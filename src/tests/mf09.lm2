@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# moveField, case 9: into a descendant. Child's parent is Item, so Child is a descendant of Item; moveField(item child 0) is refused by words
+# before anything is written (exit 16, the same words as for case 8). The line after it is not reached.
+MF09:
+    import: @layout
+    Item:
+        value :int 1
+    Child:
+        value :int 2
+    return: int
+    run:
+        item :lmx @Item
+        child :lmx @Child
+        sys.changeParent(child item)
+        moveField(item child 0)
+        return: 1

@@ -1,0 +1,132 @@
+# a free name whose owner is not active has one place for the whole call that enters the owner's text from outside, and every method called below has that place
+# (LMX_semantics 17.2, 17.3): the caller's write is seen below, two calls below share it, two calls from outside do not, a path written meanwhile does not change it, a recursion shares it
+Entered_wrote:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+        down:
+            if: x = 0
+                return: base
+            base := base + 1
+            return: down(x - 1)
+    outer:
+        by :int
+        return: int
+        asked:
+            base := 1
+            return: inner\raise(by) + base
+Entered_twice:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+        down:
+            if: x = 0
+                return: base
+            base := base + 1
+            return: down(x - 1)
+    outer:
+        by :int
+        return: int
+        asked:
+            first :int inner\raise(by)
+            return: inner\raise(by) + first * 0 + base
+Entered_once:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+        down:
+            if: x = 0
+                return: base
+            base := base + 1
+            return: down(x - 1)
+    outer:
+        by :int
+        return: int
+        asked:
+            return: inner\raise(by)
+Entered_graphed:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+        down:
+            if: x = 0
+                return: base
+            base := base + 1
+            return: down(x - 1)
+    outer:
+        by :int
+        return: int
+        asked:
+            Entered_graphed\base := 9
+            return: base
+Entered_later:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+        down:
+            if: x = 0
+                return: base
+            base := base + 1
+            return: down(x - 1)
+    outer:
+        by :int
+        return: int
+        asked:
+            Entered_later\base := 9
+            return: inner\raise(by)
+Entered_deep:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+        down:
+            if: x = 0
+                return: base
+            base := base + 1
+            return: down(x - 1)
+    outer:
+        by :int
+        return: int
+        asked:
+            return: inner\down(by) + base
+OwnerEntered:
+    import: @layout
+    return: int
+    run:
+        if: Entered_wrote\outer\asked(5) != 12
+            return: 1
+        if: Entered_twice\outer\asked(5) != 100
+            return: 2
+        if: Entered_once\outer\asked(5) + Entered_once\outer\asked(5) != 90
+            return: 3
+        if: Entered_graphed\outer\asked(5) != 40
+            return: 4
+        if: Entered_later\outer\asked(5) != 45
+            return: 5
+        if: Entered_deep\outer\asked(5) != 90
+            return: 6
+        return: 0
+end: OwnerEntered

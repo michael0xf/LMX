@@ -49,7 +49,7 @@ CollectWaits:
     run:
         thread :@KernelLmx Thread\ref_lmx\current()
         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
-        if: CollectWaits\prepared\queue(arena "asks:\n    run:\n        asked :@ Thread\\ref_lmx\\current()\n        post:\n            ask:\n                asked\\CollectWaits\\none\\of(7)\n            timeout:\n                ms:\n                    time :int 60000\n            unanswered:\n                Door.tell(\"late\")\n            catch:\n                Bad:\n                    Door.tell(\"caught\")\nend: asks\n") != 0
+        if: CollectWaits\prepared\queue(arena "asks:\n    run:\n        asked :@ Thread\\ref_lmx\\current()\n        post:\n            ask:\n                asked\\CollectWaits\\none\\of(7)\n            timeout:\n                ms:\n                    time :int 60000\n            unanswered:\n                door.tell(\"late\")\n            catch:\n                Bad:\n                    door.tell(\"caught\")\nend: asks\n") != 0
             return: 1
         wait :@ExchangeWait (cast: (@ExchangeWait) arena\waits)
         if: wait = 0

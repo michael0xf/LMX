@@ -1,3 +1,7 @@
+# The question: `h :Holder` in the DATA of a group, an input by the name of a user Structure. "An ordinary user Structure `Model: ...` declares a
+# Structure, not variables of its type" (html/LMX_grammar.en.md, 3); "Typed pointers and `lmx` provide variables for structured values"
+# (html/LMX_semantics.en.md, the places of a Model). So the rule refuses it (11), and `h :@Holder` is the way to write it. The words of the
+# translator today, "an input of the group has no TYPE text for the header of its functions", do not name the rule yet.
 include: "<stddef.h>"
 
 Holder:

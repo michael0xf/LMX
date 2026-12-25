@@ -360,6 +360,54 @@ immutable:
                 item\parent := owner
                 return: 0
         ---
+        # moveField(item, parent, index) of the program (LMX_semantics 13.6; the interpreter's moved_field does the same): every check comes before the first write,
+        # so a refusal leaves the graph as it was: a null item or parent is a dereference of a null pointer; a move into item itself or into one of its descendants
+        # (the walk up from parent by the header parent meets item); an index past the length of parent; an item held twice in its former parent (the former slot is
+        # found before the store). Then the store into parent[index] replaces what stood there (its own parent header stays), the header parent of item becomes
+        # parent, and the former slot becomes 0; onto its own slot nothing changes
+        move_field_to_int:
+            item :@KernelLmx
+            parent :@KernelLmx
+            index :size_t
+            return: int
+            change:
+                ancestor :@KernelLmx parent
+                former :@KernelLmx 0
+                fcells :@@ 0
+                at :size_t 0U
+                found :int 0
+                slot :size_t 0U
+                if: item = 0 || parent = 0
+                    c.fprintf(c.stderr "a dereference of a null pointer\n")
+                    c.exit(16)
+                former := item\parent
+                while: ancestor != 0
+                    if: ancestor = item
+                        c.fprintf(c.stderr "a move of a field into itself or into a descendant\n")
+                        c.exit(16)
+                    ancestor := ancestor\parent
+                if: index >= length(parent)
+                    c.fprintf(c.stderr "a move of a field past the length of its new parent\n")
+                    c.exit(16)
+                if: former != 0
+                    fcells := (cast: (@@) former\storage)
+                    while: at < length(former)
+                        if: (cast: (@KernelLmx) fcells[at]) = item
+                            found := found + 1
+                            slot := at
+                        at := at + 1U
+                if: found > 1
+                    c.fprintf(c.stderr "a move of a field held twice in its former parent\n")
+                    c.exit(16)
+                if: former = parent && found = 1 && slot = index
+                    return: 0
+                pcells :@@ (cast: (@@) parent\storage)
+                pcells[index] := (cast: (@) item)
+                item\parent := parent
+                if: former != 0 && found = 1
+                    fcells[slot] := 0
+                return: 0
+        ---
         owner_name_index_to_ref:
             owner :@KernelLmx
             name :@char

@@ -1,0 +1,70 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# the six cases of owner_entered, by the interpreter
+InterpreterOwnerEntered:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        # 1 where the text is the graph of the Thread while it runs, the program's own; 0 where it came from outside and is given its parent only
+        own :int 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            thread :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+            root :@KernelLmx Thread\item_to_ref_lmx\graph(thread)
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := root
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+            if: own != 0
+                (fields\graph)@ := (cast: (@) graph)
+                graph\parent := 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            (fields\graph)@ := (cast: (@) root)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            Platform\text_code\line("answer" (cast: (int) value\magnitude))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        failed :int 0
+        Platform\text\line("wrote expected 12")
+        if: InterpreterOwnerEntered\text_expected\gives("Shared:\n    base :int 40\n    inner:\n        x :int\n        return: int\n        raise:\n            base := base + x\n            return: base\n        down:\n            if: x = 0\n                return: base\n            base := base + 1\n            return: down(x - 1)\n    outer:\n        by :int\n        return: int\n        asked:\n            base := 1\n            return: inner\\raise(by) + base\nmain:\n    return: int\n    run:\n        return: Shared\\outer\\asked(5)\n" 12ULL) = 0
+            failed := failed + 1
+        Platform\text\line("twice expected 100")
+        if: InterpreterOwnerEntered\text_expected\gives("Shared:\n    base :int 40\n    inner:\n        x :int\n        return: int\n        raise:\n            base := base + x\n            return: base\n        down:\n            if: x = 0\n                return: base\n            base := base + 1\n            return: down(x - 1)\n    outer:\n        by :int\n        return: int\n        asked:\n            first :int inner\\raise(by)\n            return: inner\\raise(by) + first * 0 + base\nmain:\n    return: int\n    run:\n        return: Shared\\outer\\asked(5)\n" 100ULL) = 0
+            failed := failed + 1
+        Platform\text\line("once expected 90")
+        if: InterpreterOwnerEntered\text_expected\gives("Shared:\n    base :int 40\n    inner:\n        x :int\n        return: int\n        raise:\n            base := base + x\n            return: base\n        down:\n            if: x = 0\n                return: base\n            base := base + 1\n            return: down(x - 1)\n    outer:\n        by :int\n        return: int\n        asked:\n            return: inner\\raise(by)\nmain:\n    return: int\n    run:\n        return: Shared\\outer\\asked(5) + Shared\\outer\\asked(5)\n" 90ULL) = 0
+            failed := failed + 1
+        Platform\text\line("graphed expected 40")
+        if: InterpreterOwnerEntered\text_expected\gives("Shared:\n    base :int 40\n    inner:\n        x :int\n        return: int\n        raise:\n            base := base + x\n            return: base\n        down:\n            if: x = 0\n                return: base\n            base := base + 1\n            return: down(x - 1)\n    outer:\n        by :int\n        return: int\n        asked:\n            Shared\\base := 9\n            return: base\nmain:\n    return: int\n    run:\n        return: Shared\\outer\\asked(5)\n" 40ULL) = 0
+            failed := failed + 1
+        Platform\text\line("later expected 45")
+        if: InterpreterOwnerEntered\text_expected\gives("Shared:\n    base :int 40\n    inner:\n        x :int\n        return: int\n        raise:\n            base := base + x\n            return: base\n        down:\n            if: x = 0\n                return: base\n            base := base + 1\n            return: down(x - 1)\n    outer:\n        by :int\n        return: int\n        asked:\n            Shared\\base := 9\n            return: inner\\raise(by)\nmain:\n    return: int\n    run:\n        return: Shared\\outer\\asked(5)\n" 45ULL) = 0
+            failed := failed + 1
+        Platform\text\line("deep expected 90")
+        if: InterpreterOwnerEntered\text_expected\gives("Shared:\n    base :int 40\n    inner:\n        x :int\n        return: int\n        raise:\n            base := base + x\n            return: base\n        down:\n            if: x = 0\n                return: base\n            base := base + 1\n            return: down(x - 1)\n    outer:\n        by :int\n        return: int\n        asked:\n            return: inner\\down(by) + base\nmain:\n    return: int\n    run:\n        return: Shared\\outer\\asked(5)\n" 90ULL) = 0
+            failed := failed + 1
+        return: failed
+end: InterpreterOwnerEntered

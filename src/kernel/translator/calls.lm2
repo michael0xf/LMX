@@ -32,6 +32,24 @@ immutable:
                     top := top\parent
                 return: top
         ---
+        # THE GRAPH FOR AN ENTRY whose signature says nothing of it: C calls the method by its address, and the running Thread has the graph. Where none can be given the program
+        # stops by words, exit 16, before the method begins. A foreign thread is refused by the rule (LMX_semantics 15.5.1: it reaches an actor by mail). A Thread made by
+        # sys.thread has a graph of its own, which the machine code, compiled for the places of the program's root, does not read: not written yet
+        method_to_ref_lmx:
+            method :@char
+            return: @KernelLmx
+            running:
+                thread :@KernelLmx Thread\ref_lmx\current()
+                if: thread = 0
+                    c.fprintf(c.stderr "the method %s is called by its address on a thread where no Thread of the program runs: a foreign thread reaches an actor by mail\n" method)
+                    c.exit(16)
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+                graph :@KernelLmx Thread\item_to_ref_lmx\graph(thread)
+                if: arena = 0 || graph = 0 || arena\program_graph != graph
+                    c.fprintf(c.stderr "the method %s is called by its address in a Thread with a graph of its own: machine code that reads such a graph is not written yet\n" method)
+                    c.exit(16)
+                return: graph
+        ---
         # THE ROW OF A NATIVE METHOD in the constant table of a unit, by its number; 0 where the table holds no such number
         rows_count_number:
             rows :@KernelNativeRow

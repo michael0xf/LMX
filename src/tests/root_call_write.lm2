@@ -1,3 +1,6 @@
+# 25 December 2026, mac-haiku (for mac-sonnet, the nine refusal-word rows): the translator of kernel 213 (self-built generation 3) says:
+# a form is not written yet: the field is a declaration that is not one record sumPtr in SignatureRootCall\run (exit 15): the call through a variable of a
+# signature declared at the root is not written yet, as the comment says. MATCH. The reference "e085 as the book writes it" was not found in docs/spec.
 include: "<stddef.h>"
 
 # signature_root_call.lm2 (examples, 23 December 2026): a call through a variable of a signature that is declared at the root of the file (e085 as the book

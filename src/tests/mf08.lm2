@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# moveField, case 8: into itself. moveField(item item 0): the walk up from the new parent meets the Structure itself, the move is refused
+# by words before anything is written (exit 16). The line after it is not reached.
+MF08:
+    import: @layout
+    Item:
+        value :int 1
+    return: int
+    run:
+        item :lmx @Item
+        moveField(item item 0)
+        return: 1

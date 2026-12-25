@@ -1,6 +1,7 @@
 include: "<stddef.h>"
 
-# group-return-d: g :lmx f() keeps the group result; g[1] is its second element (zero-based).
+# group-return-d: g :lmx f() keeps the group result; g[1] is the address of its second element (zero-based;
+# 15.1.1, 13.7), and the element is read through a typed place.
 # Book: LMX_semantics.en.md section 8.1 (the value is returned in CODE), section 11.1 (an lmx
 # value), and the zero-based selection Numbers[0] and Numbers[1] (line 199).
 # The declaration form name :type_head expression is LMX_grammar.en.md line 1467. The book
@@ -19,6 +20,7 @@ GroupReturnD:
     return: int
     run:
         g :lmx ProduceD\f()
-        if: g[1] != 8
+        second :@int (cast: (@int) g[1])
+        if: second@ != 8
             return: 1
         return: 0

@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# moveField, case 12: a null parent. moveField(item 0 0) names no Parent: the move is refused by words before anything is written
+# (exit 16, the words a null pointer gives everywhere). The line after it is not reached.
+MF12:
+    import: @layout
+    Item:
+        value :int 1
+    return: int
+    run:
+        item :lmx @Item
+        moveField(item 0 0)
+        return: 1

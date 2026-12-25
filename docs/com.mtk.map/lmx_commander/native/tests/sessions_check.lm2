@@ -56,6 +56,26 @@ SessionCheck:
                         return: 1
                 c.poll(0 0U 5)
             return: 0
+    pager:
+        id :int
+        return: int
+        # less may discard a key while processing SIGWINCH. Retry only
+        # this test's quit key, never arbitrary input to a live session.
+        quit:
+            again :size_t Clock\size_t\now()
+            until :size_t (again + 20000U)
+            while: Clock\deadline_now_to_int\passed(until Clock\size_t\now()) = 0
+                NcSessions\tick\pump()
+                if: NcSessions\job\alive(id) = 0
+                    return: 1
+                now :size_t Clock\size_t\now()
+                if: Clock\deadline_now_to_int\passed(again now)
+                    sent :int NcSessions\input\send(id "q")
+                    if: sent != 0
+                        return: 0
+                    again := now + 100U
+                c.poll(0 0U 5)
+            return: 0
     start:
         return: int
         jobs:
@@ -85,7 +105,7 @@ SessionCheck:
                 return: 30
             if: NcSessions\fit\resize(24 80) != 0 || c.strcmp(NcSessions\screen\line(a 0) "Привет") != 0
                 return: 31
-            if: NcSessions\input\send(b "q") != 0 || SessionCheck\probe\observed(b -1 "") = 0
+            if: SessionCheck\pager\quit(b) = 0
                 return: 32
             if: NcSessions\job\alive(b) || NcSessions\job\stop(b) != -1 || NcSessions\index\id(0) != a
                 return: 33

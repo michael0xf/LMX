@@ -27,23 +27,24 @@ root; lifting it is machine code that reads from the actor's own Structure — t
 ## ACCEPTED by fable_pc (25 December, with the judge of FOUND-COUNT.md)
 WHOLE: asks the kernel's graph BY NUMBER, or reaches a HOLDER of the root value (finder's 1a, 1b, 1c), or is in doubt. Else own.
 `Calls\lexical_graph\root` is no holder. Open: whether `Builder...aimed` can climb to the running root (finder is tracing it): if never, no door.
-The 49 products not built for package flags are UNJUDGED, not passed: the translator writes no own product for a program with packages until judged.
+The 49 products not built for package flags were UNJUDGED (superseded: «Packages» below; the translator's table judges them).
 THE JUDGE IS NOT ONE-TIME: «own by the rule and not alike when cut» belongs in the regular full acceptance on WSL as a number that must be 0.
 
 `Builder...aimed` is no door (finder, BUILDER-PARENT-20261225.tsv: the builder never writes a parent; the top it builds has none while it climbs).
 door_turns is not a call by address: the program writes `arena\door` and the start's turn machinery runs it. DOUBT as the translator sees it: a program
-method writes a member of a kernel record; and a program that ends a turn (the written main then reads a kernel cell for Stub\again_turn).
+method writes a pointer member of a record that is no graph Structure (below); and a program that ends a turn (the written main then reads a kernel cell for Stub\again_turn).
 
 ## The rule, final (fable_pc, 25 December)
 WHOLE: the kernel's graph asked BY NUMBER; or a HOLDER of the root value reached (finder 1a, 1b, 1c); or DOUBT: a program method writes a member of a
-pointer or function TYPE of a kernel record (9 of 524; a number or a flag is not doubt). Else OWN. On 715 products: own 515, alike 456, the 10 own but
+pointer TYPE of any record that is no Structure of the graph (the kernel's layout or a header's C record, ON PURPOSE: the walk has no Structure for
+either, and a product wrongly whole only starts slowly) or of a Structure of the kernel (9 of 524; a number or a flag is not doubt). Else OWN. On 715 products: own 515, alike 456, the 10 own but
 not alike all by number, so the judge is 0. 49 are unjudged (packages).
 
 ## Realisation (fable_pc agreed)
 The property of a kernel method is found when the KERNEL is walked and written beside `graph` in its splice mark (`free` = asks nothing of the kernel's
 graph); it travels with the C that walk made. No `free` in the mark of a held method means WHOLE; a tool whose C carries no such column walks the kernel.
 `Stub\again\turn` reads the Door's graph only when a door is set and `main` of an own product passes 0: LEANS ON THE NARROW DOUBT (a program that sets
-a door writes a pointer member of a kernel record and is whole) — do not loosen that doubt without seeing this.
+a door writes a pointer member of a record and is whole; a door found set in an own product all the same stops by words) — do not loosen that doubt without seeing this.
 
 ## Packages (fable_pc agreed, 25 December): NOT a doubt
 A package is what the program connected; its cells go into the product's own text, counted from kernel_end like the program's. The judge's cut kept them

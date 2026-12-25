@@ -1,0 +1,14 @@
+# the root reached by a climb of `parent` from a cell of the program (road 3): must come out whole
+include: "<stddef.h>"
+
+RootClimb:
+    import: @layout
+    Box:
+        n :int 1
+    return: int
+    run:
+        p :@KernelLmx (cast: (@KernelLmx) @Box)
+        while: p\parent != 0
+            p := p\parent
+        return: (cast: (int) (p = 0))
+end: RootClimb

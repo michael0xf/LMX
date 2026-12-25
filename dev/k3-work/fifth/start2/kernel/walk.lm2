@@ -21903,6 +21903,8 @@ immutable:
             node :@KernelLmx
             # the cells of node from this one on are read: 0 for a whole Structure, the program's first cell for the root
             from :size_t
+            # 1 for a method of the program: the root of its graph is also held as a value by the scope sign taken as one, and by a climb of `parent`
+            program :int
             return: int
             reads_graph:
                 arena :@KernelArena state\arena
@@ -21913,12 +21915,21 @@ immutable:
                 while: at < length(node)
                     if: Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
                         child :@KernelLmx (cast: (@KernelLmx) cells[at])
-                        if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "\\") != 0 && length(child) > 1U
-                            last :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) child\storage) + (length(child) - 1U))
-                            if: last != 0 && Printer\arena_name_word\equals(arena last "graph") != 0
+                        if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "\\") != 0
+                            if: program != 0 && length(child) = 0U
                                 return: 1
-                        if: child\parent = node && Walk\state_node_member_to_int\reads_graph(state child 0U) != 0
+                            if: length(child) > 1U
+                                last :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) child\storage) + (length(child) - 1U))
+                                if: last != 0 && (Printer\arena_name_word\equals(arena last "graph") != 0 || (program != 0 && Printer\arena_name_word\equals(arena last "parent") != 0))
+                                    return: 1
+                        if: child\parent = node && Walk\state_node_member_to_int\reads_graph(state child 0U program) != 0
                             return: 1
+                    else:
+                        # the scope sign standing alone is the root of the graph, or the scope, held as a value: `@(\)`, an actual, a place
+                        if: program != 0
+                            word :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                            if: word != 0 && Printer\arena_name_word\equals(arena word "\\") != 0
+                                return: 1
                     at := at + 1U
                 return: 0
         ---

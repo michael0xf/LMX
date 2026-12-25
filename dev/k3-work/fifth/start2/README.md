@@ -1,4 +1,4 @@
-# Share 3, slice 2: the translator decides own or whole (fifth, 25 December; READY TO LAY over fd4d6a9c3)
+# Share 3, slice 2: the translator decides own or whole (fifth, 25 December; over fd4d6a9c3; 15:25 the doubt of the root held as a value added — verifying, do not lay before its table)
 Files over main fd4d6a9c3 (BASE): kernel/{walk,layout,unit,tool,stub,splice,l1_emit_fn,arena,translator}.lm2.
 - The walk that translates the kernel writes `free` beside `graph` in the splice mark of each method found to ask nothing of the kernel's graph.
 - A product is own where neither its root nor its methods ask (by-number step, member `graph`, a held method without `free`, a write of a pointer member
@@ -8,3 +8,6 @@ Files over main fd4d6a9c3 (BASE): kernel/{walk,layout,unit,tool,stub,splice,l1_e
 THE JUDGE, over fd4d6a9c3 (25 December, 14:59): the whole table 947 of 947, generations equal; own 603, whole 251, own not PASS 0 (own_judge.sh).
 START of an own product: 0.01-0.02 s wall, 0.00 s user, 3.1 MB max resident; text beside it 0.4-1.5 KB (the same products whole: 3.4-5.1 s, 143 MB,
 4.8 MB). address_handed (a method handed by its address) is own and answers its 7.
+
+Added 15:25 (Opus/fable_pc): a program method or R0 that holds the scope sign `\` as a value, or reads a member `parent`, is doubt; the Door guard stops by
+words naming a fault of the classification. Rows: ../start3/tests (root_scope, root_kept, root_climb whole; door_road stops by words).

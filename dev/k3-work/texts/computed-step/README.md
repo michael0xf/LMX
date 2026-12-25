@@ -15,4 +15,6 @@ Tests: computed_step (compiled, 9 questions; the call runs once), interpreter_co
 
 Seen, not of this part: in the code of the KERNEL (`import: @layout`) a path through a pointer field of the graph, `S\link\n`, is translated into C that does not compile; in a program it works (root_through).
 
-PROOF: running, not ended. Do not lay before this line says so.
+PROOF (RP2, macOS, 25 December, over 10c3b39fc): generations equal, C b7cf697ab4187815; the C and the text of main by main's own tool and by the new one the same byte for byte; 204 cases asked, 204 passed, walk_check, pair, lexer, physical and interpreter_check among them.
+
+Beside others: ../forest lies after it; examples' interp-groups before it, once its step with no name is mended (their `reached` reads the name of the last step but one, and `S\(E)\n` has none).

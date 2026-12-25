@@ -7,7 +7,8 @@ Base: main at 2026-12-24 (after git pull --ff-only). The table is helpers-p2.tsv
 - Each helper was looked up in the index of `^\s*Name:\s*$` lines under lmx-dev/kernel-3/tests, kernel, programs and libraries; the first definer is listed (the case folder first, then kernel, then programs).
 
 ## Results
-X
+- 18 cases; 9 have no external helper: nested_whole, nested_count, root_int_block, root_int_write, at_group_input, root_block_length, root_field_copy, refused_index_scalar, counted_calls. Their names are defined in the case itself or are steps; their refusal is the path form «a path that names no one value».
+- 9 cases have external helpers: platform_file, const_table_call, const_table_refused, const_table_sum, l1_platform, l1_unit, definition_collision_check, book_e067, book_g023.
 - In the case folder (in closure): TestFile (platform_file → tests/test_file.lm2) and PrinterCheck (const_table_call, const_table_refused, const_table_sum, l1_unit, definition_collision_check → tests/printer.lm2).
 - In the kernel (not in closure): Platform, Memory, Message, Names, Ownership, Clock, Graph, L1Graph, L1Unit, L1Headers, L1EmitFn, L1Platform, ParserService, Settle, Thread, ThreadMail, Reader, Document.
 

@@ -19,6 +19,6 @@ It was a hidden input too many, never one too few: a wrong refusal, or a needles
 | `L1EmitHeader\` `add\run`, `escaped\run`, `grow\ensure`, `put\run`, `refuse\run`, `say\run` | `lm_arena` |
 | `L1EmitStmt\` `assign_at\find`, `else_follows\run`, `name_is\check` | `lm_refused_rule`, `lm_refused_node`, `lm_out`, `lm_used`, `lm_room`, `lm_failed` |
 
-The programs of the table: being counted; of the first 329 of 898 none changes its exit at translation and none gains an input; beside the twelve, `GraphDump\arena_structure\counted_fields` and `name_word_equals` and, in walk_random_gen, `WalkRandomGen\gen_call\build` lose some. `coder` knows (his one resolution of a name to a Structure).
+The programs of the table: 451 of the 898 were counted, in the order of the table, and the count was stopped, for it held three places of the window for an hour. Of them none changes its exit at translation and none gains an input; beside the twelve, `GraphDump\arena_structure\counted_fields` and `name_word_equals` and, in walk_random_gen, `WalkRandomGen\gen_call\build` lose some. `coder` knows (his one resolution of a name to a Structure).
 
 PROOF (RP26, macOS, 25 December, over 214, 94b9d978d, by the short way; block-path, entries, own-name, entries-handed and cell-store together): generations equal, C db6d74ada03bc328; 289 cases asked, 289 passed. The text of main is the same; its C differs by the field `address` of the rows (../entries) and by the hidden inputs that ../own-name takes away.

@@ -1,0 +1,22 @@
+# OPEN, owed by the record of the owner's active frame. The method in between has an input of the very name; the two calls below it are below ONE call that entered the owner from outside. Due: 45, then 50.
+# Both ways give 45 (each call a place of its own); the compiled one gave 20 till dev/k3-work/texts/own-input
+SameInputBox:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+    outer:
+        base :int
+        return: int
+        asked:
+            first :int inner\raise(base)
+            return: first * 0 + inner\raise(base)
+EnteredSameInput:
+    import: @layout
+    return: int
+    run:
+        return: SameInputBox\outer\asked(5)
+end: EnteredSameInput

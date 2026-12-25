@@ -1,0 +1,27 @@
+# OPEN, owed by the record of the owner's active frame. An unrelated helper stands between the holder of `base` and the method that writes it. Due: 12 (6 + 6). Interpreted 12, compiled 46.
+HelperBox:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+    outer:
+        by :int
+        return: int
+        asked:
+            base := 1
+            return: HelperAside\pass\on(by) + base
+HelperAside:
+    pass:
+        x :int
+        return: int
+        on:
+            return: HelperBox\inner\raise(x)
+EnteredHelper:
+    import: @layout
+    return: int
+    run:
+        return: HelperBox\outer\asked(5)
+end: EnteredHelper

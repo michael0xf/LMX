@@ -1,5 +1,260 @@
 include: "<port_api.h>"
 include: "<stdio.h>"
+include: "<errno.h>"
+include: "<fcntl.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<sys/stat.h>"
+include: "<sys/socket.h>"
+include: "<sys/un.h>"
+include: "<poll.h>"
+include: "<unistd.h>"
+
+# Linux local transport. The terminal has already ignored SIGPIPE.
+# The event loop alone owns this endpoint. Children cannot inherit its
+# descriptors across exec. Device and inode guard all cleanup by name.
+NcEndpoint:
+    import: @layout
+    Local:
+        listener :int -1
+        dir :int -1
+        client :int -1
+        input :int -1
+        output :int -1
+        active :int 0
+        deadline :uint64_t 0U
+        name :@char 0
+        device :uint64_t 0U
+        inode :uint64_t 0U
+        inDevice :uint64_t 0U
+        inInode :uint64_t 0U
+        outDevice :uint64_t 0U
+        outInode :uint64_t 0U
+    ---
+    fifo:
+        name :@char
+        input :int
+        return: int
+        make:
+            dir :int Local\dir
+            info :c.NcApiStat sys.c\zero(c.NcApiStat)
+            if: c.mkfifoat(dir name 384U) != 0 || c.fstatat(dir name @info c.AT_SYMLINK_NOFOLLOW) != 0
+                return: 0
+            if: c.S_ISFIFO(info\st_mode) = 0 || info\st_uid != c.geteuid()
+                return: 0
+            if: input
+                Local\inDevice := info\st_dev
+                Local\inInode := info\st_ino
+            else:
+                Local\outDevice := info\st_dev
+                Local\outInode := info\st_ino
+            return: (info\st_mode & 511U) = 384U
+        open:
+            flags :int c.O_WRONLY
+            device :uint64_t Local\outDevice
+            inode :uint64_t Local\outInode
+            if: input
+                flags := c.O_RDONLY
+                device := Local\inDevice
+                inode := Local\inInode
+            fd :int c.openat(Local\dir name (flags | c.O_NONBLOCK | c.O_CLOEXEC | c.O_NOFOLLOW))
+            if: fd < 0
+                if: input = 0 && c.errno = c.ENXIO
+                    return: -2
+                return: -1
+            info :c.NcApiStat sys.c\zero(c.NcApiStat)
+            if: c.fstat(fd @info) = 0 && c.S_ISFIFO(info\st_mode) != 0 && info\st_uid = c.geteuid() && (info\st_mode & 511U) = 384U && info\st_dev = device && info\st_ino = inode
+                return: fd
+            c.close(fd)
+            return: -1
+        remove:
+            device :uint64_t Local\outDevice
+            inode :uint64_t Local\outInode
+            if: input
+                device := Local\inDevice
+                inode := Local\inInode
+            info :c.NcApiStat sys.c\zero(c.NcApiStat)
+            dir :int Local\dir
+            if: c.fstatat(dir name @info c.AT_SYMLINK_NOFOLLOW) = 0 && c.S_ISFIFO(info\st_mode) != 0 && info\st_dev = device && info\st_ino = inode
+                return: c.unlinkat(dir name 0)
+            return: 0
+    entry:
+        path :@char
+        return: int
+        pipes:
+            old :c.mode_t c.umask(63U)
+            created :int c.mkdir(path 448U)
+            c.umask(old)
+            if: created != 0
+                return: -1
+            dir :int c.open(path (c.O_RDONLY | c.O_DIRECTORY | c.O_CLOEXEC | c.O_NOFOLLOW))
+            if: dir < 0
+                return: -1
+            info :c.NcApiStat sys.c\zero(c.NcApiStat)
+            if: c.fstat(dir @info) != 0 || info\st_uid != c.geteuid() || (info\st_mode & 511U) != 448U
+                c.close(dir)
+                return: -1
+            Local\dir := dir
+            Local\device := info\st_dev
+            Local\inode := info\st_ino
+            Local\inInode := 0U
+            Local\outInode := 0U
+            Local\name := path
+            old := c.umask(63U)
+            made :int NcEndpoint\fifo\make("request" 1) && NcEndpoint\fifo\make("reply" 0)
+            c.umask(old)
+            if: made != 0
+                Local\input := NcEndpoint\fifo\open("request" 1)
+                if: Local\input >= 0
+                    return: 1
+            NcEndpoint\port\close()
+            return: -1
+        socket:
+            addr :c.NcApiAddress sys.c\zero(c.NcApiAddress)
+            if: c.strlen(path) >= sizeof(addr\sun_path)
+                return: -1
+            fd :int c.socket(c.AF_UNIX (c.SOCK_STREAM | c.SOCK_CLOEXEC | c.SOCK_NONBLOCK) 0)
+            if: fd < 0
+                return: -1
+            addr\sun_family := c.AF_UNIX
+            c.strcpy(addr\sun_path path)
+            old :c.mode_t c.umask(127U)
+            rc :int c.bind(fd (cast: (@) @addr) sizeof(c.NcApiAddress))
+            c.umask(old)
+            info :c.NcApiStat sys.c\zero(c.NcApiStat)
+            if: rc != 0 || c.lstat(path @info) != 0 || c.S_ISSOCK(info\st_mode) = 0 || info\st_uid != c.geteuid() || (info\st_mode & 511U) != 384U
+                c.close(fd)
+                return: -1
+            Local\listener := fd
+            Local\device := info\st_dev
+            Local\inode := info\st_ino
+            Local\name := path
+            if: c.listen(fd 8) < 0
+                NcEndpoint\port\close()
+                return: -1
+            return: 1
+    port:
+        return: int
+        open:
+            if: Local\dir >= 0 || Local\listener >= 0
+                return: 1
+            pipes :@char c.getenv("LMX_COMMANDER_PIPE")
+            sock :@char c.getenv("LMX_COMMANDER_SOCKET")
+            if: pipes != 0 && pipes[0] != 0
+                if: (sock != 0 && sock[0] != 0) || pipes[0] != 47
+                    return: -1
+                return: NcEndpoint\entry\pipes(pipes)
+            if: sock = 0 || sock[0] = 0
+                return: 0
+            if: sock[0] != 47
+                return: -1
+            return: NcEndpoint\entry\socket(sock)
+        close:
+            if: Local\client >= 0
+                c.close(Local\client)
+            if: Local\input >= 0
+                c.close(Local\input)
+            if: Local\output >= 0
+                c.close(Local\output)
+            Local\client := -1
+            Local\input := -1
+            Local\output := -1
+            Local\active := 0
+            if: Local\dir < 0 && Local\listener < 0
+                return: 0
+            info :c.NcApiStat sys.c\zero(c.NcApiStat)
+            same :int c.lstat(Local\name @info) = 0 && info\st_dev = Local\device && info\st_ino = Local\inode
+            if: Local\dir >= 0
+                NcEndpoint\fifo\remove("request" 1)
+                NcEndpoint\fifo\remove("reply" 0)
+                if: same && c.S_ISDIR(info\st_mode) != 0
+                    c.rmdir(Local\name)
+                c.close(Local\dir)
+                Local\dir := -1
+            if: Local\listener >= 0
+                if: same && c.S_ISSOCK(info\st_mode) != 0
+                    c.unlink(Local\name)
+                c.close(Local\listener)
+                Local\listener := -1
+            Local\name := 0
+            return: 0
+        drop:
+            if: Local\dir >= 0 && Local\active
+                # Detach the old request before acknowledging EOF on reply.
+                c.close(Local\input)
+                Local\input := NcEndpoint\fifo\open("request" 1)
+                if: Local\output >= 0
+                    c.close(Local\output)
+                Local\output := -1
+                if: Local\input < 0
+                    NcEndpoint\port\close()
+            if: Local\client >= 0
+                c.close(Local\client)
+                Local\client := -1
+            Local\active := 0
+            return: 0
+        accepted:
+            if: Local\listener < 0 && Local\dir < 0
+                return: 0
+            now :uint64_t sys.platform\uint64_t\read()
+            if: now = 0U
+                return: -1
+            if: Local\active
+                if: now >= Local\deadline
+                    return: -1
+                return: 1
+            if: Local\dir >= 0
+                p :c.NcApiPoll sys.c\zero(c.NcApiPoll)
+                p\fd := Local\input
+                p\events := c.POLLIN
+                if: c.poll(@p 1U 0) <= 0 || (p\revents & c.POLLIN) = 0
+                    return: 0
+            else:
+                fd :int c.accept(Local\listener 0 0)
+                if: fd < 0
+                    return: 0
+                Local\client := fd
+                if: c.fcntl(fd c.F_SETFD c.FD_CLOEXEC) < 0 || c.fcntl(fd c.F_SETFL c.O_NONBLOCK) < 0
+                    return: -1
+                peer :c.NcApiPeer sys.c\zero(c.NcApiPeer)
+                n :c.socklen_t sizeof(c.NcApiPeer)
+                if: c.getsockopt(fd c.SOL_SOCKET c.SO_PEERCRED @peer @n) != 0 || n != sizeof(c.NcApiPeer) || peer\uid != c.geteuid()
+                    return: -1
+            Local\deadline := now + 5000U
+            Local\active := 1
+            return: 1
+    io:
+        data :@char
+        count :int
+        return: int
+        read:
+            fd :int Local\input
+            if: Local\listener >= 0
+                fd := Local\client
+            got :int (cast: (int) c.read(fd data (cast: (size_t) count)))
+            if: got > 0
+                return: got
+            if: got = 0
+                return: -1
+            if: c.errno = c.EAGAIN || c.errno = c.EWOULDBLOCK || c.errno = c.EINTR
+                return: 0
+            return: -2
+        write:
+            fd :int Local\client
+            if: Local\dir >= 0
+                if: Local\output < 0
+                    Local\output := NcEndpoint\fifo\open("reply" 0)
+                    if: Local\output = -2
+                        return: 0
+                    if: Local\output < 0
+                        return: -2
+                fd := Local\output
+            n :int (cast: (int) c.write(fd data (cast: (size_t) count)))
+            if: n > 0
+                return: n
+            if: n < 0 && (c.errno = c.EAGAIN || c.errno = c.EWOULDBLOCK || c.errno = c.EINTR)
+                return: 0
+            return: -2
 
 # The owner of the terminal runs one request at a time in its event loop.
 # A request can propose an operation. Only the keyboard can confirm it.
@@ -273,7 +528,7 @@ NcApi:
         open:
             if: NcApi\Wire\data != 0
                 return: 1
-            code :int c.nc_api_open()
+            code :int NcEndpoint\port\open()
             if: code != 1
                 return: code
             NcApi\Wire\data := (cast: (@char) c.malloc(16385U))
@@ -283,7 +538,7 @@ NcApi:
                 return: -1
             return: 1
         reset:
-            c.nc_api_drop()
+            NcEndpoint\port\drop()
             NcApi\Wire\used := 0
             NcApi\Wire\lengthOfReply := 0
             NcApi\Wire\sent := 0
@@ -291,7 +546,7 @@ NcApi:
             return: 0
         close:
             NcApi\tick\reset()
-            c.nc_api_close()
+            NcEndpoint\port\close()
             c.free(NcApi\Wire\data)
             c.free(NcApi\Wire\reply)
             NcApi\Wire\data := 0
@@ -301,7 +556,7 @@ NcApi:
             data :@char NcApi\Wire\data
             if: data = 0
                 return: 0
-            ready :int c.nc_api_accepted()
+            ready :int NcEndpoint\port\accepted()
             if: ready < 0
                 return: NcApi\tick\reset()
             if: ready = 0
@@ -309,7 +564,7 @@ NcApi:
             redraw :int 0
             if: NcApi\Wire\lengthOfReply = 0
                 at :int NcApi\Wire\used
-                got :int c.nc_api_read(data + at 16384 - at)
+                got :int NcEndpoint\io\read(data + at 16384 - at)
                 if: got = 0
                     return: 0
                 if: got < -1
@@ -335,7 +590,7 @@ NcApi:
                     NcApi\output\status("tooLarge")
                 redraw := NcApi\Wire\redraw
             sent :int NcApi\Wire\sent
-            n :int c.nc_api_write(NcApi\Wire\reply + sent NcApi\Wire\lengthOfReply - sent)
+            n :int NcEndpoint\io\write(NcApi\Wire\reply + sent NcApi\Wire\lengthOfReply - sent)
             if: n < 0 || n + sent = NcApi\Wire\lengthOfReply
                 NcApi\tick\reset()
             else:

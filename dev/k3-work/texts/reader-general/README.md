@@ -42,5 +42,5 @@ Generations equal, C b017e3b0d76302eb. 163 cases, 160 passed. The three red are 
 
 ## To do
 
-1. The walk and the interpreter: `p\@f` answers what `p\(@f)` answers. Today both are refused with 15, by different words (call_method against path_noname): the step `@f` is taken for a call.
-2. lmx-dev/js-parser: the same branches, if it has them. tests/parser/current/expectations.json: depth_joined_operator_refused becomes «accept_source» (opus).
+1. The walk and the interpreter: `p\@f` answers what `p\(@f)` answers: DONE, ../computed-step.
+2. lmx-dev/js-parser: DONE, js-parser/apply.py (expression.mjs, six places) and js-parser/tests/by_table.test.mjs, 25 December. The same 4432 texts by `js_generated.mjs PAIRS.json`: 793 were read otherwise than with the brackets of the table, 0 now. What it had wrong: `S\p@` was `(S\p)@` (the grammar: «To dereference the whole selected path, use `(S\p)@`»), a leading `\` bound more tightly than what follows it, `p\\f` was refused, `!p ** f` was `!(p ** f)`. Its own tests: 101 before, 117 with the new ones, all pass; every .lm2, .lm3 and .lmx of the repository outside old/, tests/parser and dev/k3* is read or refused as before. tests/parser/current/expectations.json: depth_joined_operator_refused becomes «accept_source» (opus).

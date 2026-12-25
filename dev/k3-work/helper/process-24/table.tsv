@@ -1,0 +1,25 @@
+case	group	j200b	trial_in_process	words
+pair	both_red	FAIL exit 1, expected 0	FAIL exit 1, expected 0	  a source the Reader refuses, code 8: 1
+native_rows_call	A_or_E_gen2	PASS	PASS	
+kw_bare	A_or_E_gen2	PASS	PASS	a form is not written yet: path_level status
+kw_bare_compound	A_or_E_gen2	PASS	PASS	a form is not written yet: path_level status
+bare_thread_path	A_or_E_gen2	PASS	PASS	a form is not written yet: path_level status
+dot_own_thread	A_or_E_gen2	PASS	PASS	
+own_thread	A_or_E_gen2	PASS	PASS	
+root_service	A_or_E_gen2	PASS	PASS	
+holder_field	B	PASS	REFUSED the tool's exit 15: a form is not written yet: the field is a declaration that is not one record link	a form is not written yet: the field is a declaration that is not one record link
+start_by_path	B	PASS	REFUSED the tool's exit 15: a form is not written yet: the field is a declaration that is not one record link	a form is not written yet: the field is a declaration that is not one record link
+pointer_field	B	PASS	REFUSED the tool's exit 15: a form is not written yet: the field is a declaration that is not one record link	a form is not written yet: the field is a declaration that is not one record link
+pointer_field_initial	B	PASS	REFUSED the tool's exit 15: a form is not written yet: the field is a declaration that is not one record link	a form is not written yet: the field is a declaration that is not one record link
+pointer_field_zero	B	PASS	REFUSED the tool's exit 15: a form is not written yet: the field is a declaration that is not one record link	a form is not written yet: the field is a declaration that is not one record link
+path_through_root	C	PASS	REFUSED the tool's exit 15: a form is not written yet: a path through a pointer field of the graph model	a form is not written yet: a path through a pointer field of the graph model
+root_book_e072	C	PASS	REFUSED the tool's exit 15: a form is not written yet: a path through a pointer field of the graph model	a form is not written yet: a path through a pointer field of the graph model
+root_through	C	PASS	REFUSED the tool's exit 15: a form is not written yet: a path through a pointer field of the graph model	a form is not written yet: a path through a pointer field of the graph model
+root_through_own	C	PASS	REFUSED the tool's exit 15: a form is not written yet: a path through a pointer field of the graph model	a form is not written yet: a path through a pointer field of the graph model
+thread_names	B	PASS	REFUSED the tool's exit 15: a form is not written yet: the field is a declaration that is not one record worker	a form is not written yet: the field is a declaration that is not one record worker
+shared_ref_1	D	PASS	FAIL exit 4, expected 0	
+shared_ref_2	D	PASS	FAIL exit 4, expected 0	
+shared_ref_3	D	PASS	FAIL exit 4, expected 0	
+shared_ref_5	D	PASS	FAIL exit 5, expected 0	
+walk_v3_s1	pass_both	PASS	PASS	
+pointer_model	pass_both	PASS	PASS	

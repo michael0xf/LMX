@@ -51,3 +51,6 @@ The rule and the list are right; 2 and 3 yes; 4: at EACH occurrence: `Now + Now`
 - interpreter.lm2, `computed` and `told`, before «a name that no place of the method has».
 - To be settled first: the names inside the block are read from where the block stands, while what a method needs of the graph is recorded under the method being written (WalkState method, the facts of the pointer to the graph). So the walk must look up from the block and record for the method: two things that one field, state method, does today.
 
+## 8. State
+The interpreter's part is written: apply_interpreter.py (interpreter.lm2, layout.lm2), over 211 with suffix-type, control-words, wide-operands, address-row and called-pointer. By questions: `2 * Area + 5` 85, `10 * S` 50, `1 + 2 + S + 4` 12, a block of one number, wrappers, `M\f + 1`, a block that names its neighbour, an exact decimal through a block, a block under an input of its group, a name hidden by a local; Row, a ring, a block of declarations and a block of a method are refused by their own words. `S1: 3 +` is refused, but by the words «a value that is no number».
+NOT DONE: the translator's part; the test; the proof. Until the translator has it, the two do not answer alike.

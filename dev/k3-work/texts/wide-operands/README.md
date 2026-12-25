@@ -4,4 +4,4 @@
 
 `apply.py KERNELFOLDER`, interpreter.lm2, four places. Test interpreter_wide_operands, fifteen cases. By the second count choose_operation gives the table's answer.
 
-PROOF (RP18, with ../address-row): in the queue, not ended.
+PROOF (RP18, macOS, 25 December, over 0e2ced3a1 by the short way, with ../suffix-type, ../control-words and ../address-row): generations equal; the C and text of main by the two tools the same; 121 cases asked, 121 passed.

@@ -4,4 +4,6 @@
 
 It is met only where somebody prepares a run so (the second count, ../own-count); no program of the table has such rows by itself.
 
-Seen: copy_path_outside 2 and post_native_made 0 by the second count, as the table; copy_path_inside and copy_path_block 0 as before. NO test of its own, and NOT PROVEN by generations: it goes with my next part.
+Seen: copy_path_outside 2 and post_native_made 0 by the second count, as the table; copy_path_inside and copy_path_block 0 as before. NO test of its own.
+
+PROOF (RP18, macOS, 25 December, over 0e2ced3a1 by the short way, with ../suffix-type, ../control-words and ../wide-operands): generations equal; the C and text of main by the two tools the same; 121 cases asked, 121 passed.

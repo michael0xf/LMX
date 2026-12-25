@@ -30,3 +30,12 @@ The author, 25 December (relayed by opus): only LMX is made faster. This list sa
 | --- | --- | --- |
 | tools/build_site_index.py --refresh-search-index | 804 s (opus, on Windows beside a full WSL) | each change of the site, 2-3 a day; the author waits for the mirrors |
 | docs/core_catalog/tools/validate_reading_pages.py | 528 s (the same; 71 topics, 134 373 anchors) | the same |
+
+## Evening of 25 December (217)
+
+| place | time | what it is |
+| --- | --- | --- |
+| the tool's start | ~7 s loaded (2.3 s idle), 160 MB; every translation pays it, and every program that reads the kernel's graph | reading the letters 65 %, making the graph 26 %, rest 10 %; names look-up and binding ~45 % of it; 10 % C library (memset of new records: first touch of memory) |
+| `family_types` interpreted | 12 s | 105 M of 120 M name asks by `state_group_label_marker_to_int`: the group's tree walked again for every label |
+| book_e120, e121 interpreted | ~6 s | ~97 % is the program's start |
+| a step of an interpreted loop | 35 µs | small questions about what a cell means (speed/interp/TURN.md); fable_pc's conditions stand |

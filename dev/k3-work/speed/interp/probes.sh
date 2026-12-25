@@ -1,0 +1,2 @@
+I=/mnt/c/Nyasha_Planet/LMX/dev/k3-work/speed/interp; M=/tmp/k3-speed-others; ulimit -s 524288; T=/home/mtk/.local/opt/lmx-tcc-jammy/root; CC="$T/usr/bin/tcc -B$T/usr/lib/x86_64-linux-gnu/tcc -D_GNU_SOURCE -pthread"; A=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
+D=$M/family_types/o; python3 -I $I/probes.py $D/lmx.c $D/pr.c && $CC -o $D/pr $D/pr.c $A -lm && cp $D/lmx.lmx $D/pr.lmx && (cd $M/tree && LMX_KERNEL_TEST_ROOT=$PWD LMX_KERNEL_TEST_MODULES=$PWD/lmx-dev/kernel-3 $D/pr >/dev/null 2>$D/prerr); grep ^probes $D/prerr

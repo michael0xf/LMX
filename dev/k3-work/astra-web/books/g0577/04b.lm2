@@ -1,0 +1,9 @@
+Part:
+    return: int
+    read:
+        x :int 6
+        x += 1
+Probe:
+    return: int
+    run:
+        return: Part\read()

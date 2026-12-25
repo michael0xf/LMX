@@ -1,0 +1,9 @@
+SquareData:
+    x :int
+    return: int
+    square:
+        return: x * x
+Probe:
+    return: int
+    run:
+        return: SquareData\square(5)

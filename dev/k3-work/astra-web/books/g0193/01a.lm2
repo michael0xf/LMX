@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        n :int 2 + 2
+        return: n

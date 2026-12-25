@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        values :[4]int [2 4 6 8]
+        part :[]int values[1:4]
+        return: part[0]

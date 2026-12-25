@@ -1,0 +1,5 @@
+Doc: "text"@
+Probe:
+    return: int
+    run:
+        return: (cast: (int) length(@Doc))

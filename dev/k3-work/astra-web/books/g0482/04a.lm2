@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        arr :[2]int [7 9]
+        return: arr[1]

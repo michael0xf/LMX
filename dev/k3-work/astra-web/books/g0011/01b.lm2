@@ -1,0 +1,8 @@
+Read:
+    return: @int
+    value:
+        return: 5
+Probe:
+    return: int
+    run:
+        return: Read\value()

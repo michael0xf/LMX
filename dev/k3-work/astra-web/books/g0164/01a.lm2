@@ -1,0 +1,7 @@
+Names:
+    `x`: 4
+    `x y`: 9
+Probe:
+    return: int
+    run:
+        return: Names\`x y`

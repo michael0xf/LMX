@@ -1,0 +1,9 @@
+Trio:
+    int: a b c := 1
+    return: int
+    read:
+        return: c
+Probe:
+    return: int
+    run:
+        return: Trio\read(2 3)

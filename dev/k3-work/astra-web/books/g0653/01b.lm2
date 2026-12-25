@@ -1,0 +1,6 @@
+Doc:
+    co {# c} unt :int 7
+Probe:
+    return: int
+    run:
+        return: Doc\count

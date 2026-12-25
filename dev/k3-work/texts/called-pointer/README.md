@@ -4,4 +4,4 @@
 
 `apply.py KERNELFOLDER`, interpreter.lm2, one place. Test interpreter_called_pointer, six cases (five of them were right before). By the second count signature_inline gives the table's answer.
 
-NOT PROVEN by generations yet: it goes with my next part.
+PROOF: with ../named-blocks (RP19), in the queue, not ended.

@@ -1,0 +1,8 @@
+include: "<stddef.h>"
+R2: 3 +
+RefusedBlockSide:
+    import: @layout
+    return: int
+    run:
+        return: R2 + 1
+end: RefusedBlockSide

@@ -1,0 +1,8 @@
+# case	test file	entry	expected exit	note
+named_blocks	named_blocks.lm2	NamedBlocks\run	0	an expression made of named blocks, 3.7 of the grammar: 85
+interpreter_named_blocks	interpreter_named_blocks.lm2	InterpreterNamedBlocks\run	0	the same in the interpreter, with places, calls and paths
+refused_named_block_several	refused_named_block_several.lm2	RefusedBlockSeveral\run	refused:15 a form is not written yet: a named block of several expressions in an operation R1 in RefusedBlockSeveral\run	several expressions in a block, in an operation
+refused_named_block_side	refused_named_block_side.lm2	RefusedBlockSide\run	refused:11 the operation has no right operand + in RefusedBlockSide\run	a block with a side missing is refused at its use
+refused_named_block_ring	refused_named_block_ring.lm2	RefusedBlockRing\run	refused:11 a named block that comes back to itself has no value R3 in RefusedBlockRing\run	a ring of blocks
+refused_named_block_empty	refused_named_block_empty.lm2	RefusedBlockEmpty\run	refused:11 a named block that has no value stands where a value is due R4 in RefusedBlockEmpty\run	a block of declarations
+refused_named_block_place	refused_named_block_place.lm2	RefusedBlockPlace\run	refused:15 a form is not written yet: a named block that reads a place or calls R5 in RefusedBlockPlace\run	a block that reads a place: not written yet in the translator

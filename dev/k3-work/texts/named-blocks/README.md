@@ -52,5 +52,13 @@ The rule and the list are right; 2 and 3 yes; 4: at EACH occurrence: `Now + Now`
 - To be settled first: the names inside the block are read from where the block stands, while what a method needs of the graph is recorded under the method being written (WalkState method, the facts of the pointer to the graph). So the walk must look up from the block and record for the method: two things that one field, state method, does today.
 
 ## 8. State
-The interpreter's part is written: apply_interpreter.py (interpreter.lm2, layout.lm2), over 211 with suffix-type, control-words, wide-operands, address-row and called-pointer. By questions: `2 * Area + 5` 85, `10 * S` 50, `1 + 2 + S + 4` 12, a block of one number, wrappers, `M\f + 1`, a block that names its neighbour, an exact decimal through a block, a block under an input of its group, a name hidden by a local; Row, a ring, a block of declarations and a block of a method are refused by their own words. `S1: 3 +` is refused, but by the words «a value that is no number».
-NOT DONE: the translator's part; the test; the proof. Until the translator has it, the two do not answer alike.
+Both parts are written, over 211 with suffix-type, control-words, wide-operands, address-row and called-pointer: `apply_interpreter.py KERNELFOLDER` (interpreter.lm2, layout.lm2), then `apply_translator.py KERNELFOLDER` (walk.lm2, layout.lm2). They go together.
+
+g043 gives 85 compiled. Tests: named_blocks (12 checks, compiled), interpreter_named_blocks (23), five refusals.
+
+THE TRANSLATOR'S PART IS A FIRST SLICE: a block of written numbers, of other blocks, and of signs of C over them. A block that reads a place or calls (`Now: clock()`, `twice: k * 2`) is refused, 15, «a named block that reads a place or calls»: what a method needs of the graph is gathered from the method's own text, and the text of the block is not gone through there. A path to a block, `M\\f + 1`, is the interpreter's only, too. The interpreter does all of these.
+
+The words for `S1: 3 +` differ: the translator «the operation has no right operand», the interpreter «a value that is no number is not interpreted yet».
+The question of the block is asked in two places today (Walk expression, Interpreter expression) with one rule in both: to be made one when coder's function comes under the look-up.
+
+PROOF (RP19): in the queue, not ended.

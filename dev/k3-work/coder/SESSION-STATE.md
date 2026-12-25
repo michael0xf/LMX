@@ -67,3 +67,12 @@ count-f/proof-214.txt: per row of the 214 table, the differing lines (before the
 
 ## 25 December, 15:47
 The fifty rows are compared again the LONG way (the short way takes the kernel part from the tool itself). The switch's +3.35% calls: per-method counts being taken (cm.sh). fable_pc: after equal rows — letter to mac-opus, one change for Opus with its needs mend; then the builder: «list AND scan» in its pass and the case «a name asked early, declared below» BEFORE the builder calls F. The 12 = refused_test_* rows (the build check stops after the C is made).
+
+## 25 December, 15:59 (no push from 16:00 until Opus's «go on»; after the history rewrite BASE and the commit numbers in my scripts change)
+Calls: +75M per translation = F's own work (1.27M asks, ~60 calls each); the old search it replaces was cheap (~6M saved). Mended (not pushed): the root statement-head test only where something was found (kernel/builder.lm2 of this folder; apply215h.py); being verified (sw.sh, cm2.sh). Running: cmp50.sh (long way), go215.sh.
+
+## 25 December, 16:25 — «go on» (history rewritten; main's old hashes are new ones: dev/history_rewrite/2026-12-25)
+215 count: parts 0, 1 (631 rows) mismatches 0; part 2 running. F now answers through `import: @X` (apply215i.py): kernel 0 mismatches, C byte-equal, calls +1.5%; the import source kept by word for the pass (apply215o.py, being verified). Place-stop mend (place-stop-215.patch): kernel C and the 50 table rows byte-equal; mac-opus' two cases refused alike by both (path_other get). fable_pc: before the builder calls F, mandatory programs with answers: (a) source declared below; (b) a nearer declaration below must win over an import; (c) a name asked early, declared below; then C byte-equal, table, and the graphs printed by sys.toLmx counted (pair and the like). The 1904 «more» records are expected. After this run: the table with the import-answering F.
+
+## 25 December, 16:37
+215 TABLE, the whole (947 rows: 842 translated, 105 refused as told, other 0): mismatches 0 of 2.6M asks, list-vs-scan 0 of 118617, records lost 0, extra 0 (count-f/proof-215.txt). Now over 216 (main db1799ad2): the switch with F through import AND the place stop in walk and F (w216Fm/b216F/l216F; sw216.sh: generations, C, calls), and the table count (go216.sh; counter field renamed counted_asks — 216 has its own asks). When green: write them into this folder's kernel/ over 216, BASE = main, share, tell Opus it may be laid.

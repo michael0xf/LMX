@@ -7,7 +7,7 @@ document:
     terminalsKey: "Alt+T"
     toolsKey: "Alt+Y"
     terminalsTitle: "Терминалы и закладки"
-    full: "F9 PICKFILES PICKCOMMANDS OPTIONS FONT THEME RIGHTS SYSTEM SERVICE STARTUP KEYS ABOUT F1 PROTECTED GRANTS REVOKE ACCESS COLORS POINTER RESET"
+    full: "F9 PICKFILES PICKCOMMANDS OPTIONS FONT THEME RIGHTS SYSTEM SERVICE STARTUP KEYS ABOUT F1 PROTECTED GRANTS REVOKE ACCESS SHARED COLORS POINTER RESET"
     item:
         key: "SIDE"
         caption: "Панель"
@@ -397,6 +397,9 @@ document:
             item:
                 key: "ACCESS"
                 caption: "Проверка пароля"
+            item:
+                key: "SHARED"
+                caption: "Общий документ  Alt+W"
     item:
         key: "THEME"
         caption: "Оформление"

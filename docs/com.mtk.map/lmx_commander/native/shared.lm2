@@ -1,0 +1,501 @@
+include: "<cJSON.h>"
+include: "<sys/wait.h>"
+include: "<signal.h>"
+include: "<errno.h>"
+include: "<fcntl.h>"
+include: "<unistd.h>"
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# The configured Mix client alone knows the keys and the network protocol.
+# One authenticated answer per line on a pair of private anonymous pipes.
+# No document data goes to the command log, the agent API or command argv.
+NcShared:
+    import: @layout
+    State:
+        pid :int -1
+        toChild :int -1
+        fromChild :int -1
+        request :@char 0
+        response :@char 0
+        sent :int 0
+        used :int 0
+        deadline :uint64_t 0U
+        # 1 members, 2 snapshot, 3 grant, 4 revoke. Only one in flight.
+        phase :int 0
+        retry :int 0
+        active :int 0
+        ready :int 0
+        actor :int 0
+        mask :int 0
+        roster :@ 0
+        document :@ 0
+        revision :int 0
+        top :int 0
+        selected :int 2
+        choice :int 1
+        # A proposal is a pair of integers, never a borrowed API object.
+        subject :int 0
+        rights :int 0
+        agent :int 0
+        result :@char 0
+    ---
+    # Use the absolute executable selected at startup. No shell, no PTY,
+    # no agent-supplied client path and no diagnostics on the data channel.
+    child:
+        exe :@char
+        input :@int
+        output :@int
+        return: int
+        run:
+            c.close(input[1])
+            c.close(output[0])
+            sink :int c.open("/dev/null" c.O_WRONLY)
+            if: sink < 0 || c.setsid() < 0
+                return: -1
+            if: c.dup2(input[0] 0) < 0 || c.dup2(output[1] 1) < 0 || c.dup2(sink 2) < 0
+                return: -1
+            c.close(input[0])
+            c.close(output[1])
+            c.close(sink)
+            c.signal(c.SIGPIPE c.SIG_DFL)
+            if: c.setenv("LMX_MIX_MODE" "client" 1) < 0
+                return: -1
+            return: c.execl(exe exe (cast: (@char) 0))
+        start:
+            if: c.pipe(input) != 0 || input[0] < 3 || c.pipe(output) != 0
+                return: -1
+            if: NcSessions\endpoint\prepare(input[1]) != 0 || NcSessions\endpoint\prepare(output[0]) != 0
+                return: -1
+            pid :int c.fork()
+            if: pid < 0
+                return: -1
+            if: pid = 0
+                rc :int NcShared\child\run(exe input output)
+                c._exit(127)
+            State\pid := pid
+            State\toChild := input[1]
+            State\fromChild := output[0]
+            input[1] := -1
+            output[0] := -1
+            return: 0
+    channel:
+        return: int
+        connect:
+            if: State\pid > 0
+                return: 1
+            exe :@char c.getenv("LMX_MIX_CLIENT")
+            if: exe = 0 || exe[0] != '/'
+                return: 0
+            fd :[4]int
+            i :int 0
+            while: i < 4
+                fd[i] := -1
+                i += 1
+            rc :int NcShared\child\start(exe @fd[0] @fd[2])
+            i := 0
+            while: i < 4
+                if: fd[i] >= 0
+                    c.close(fd[i])
+                i += 1
+            return: rc = 0
+        stop:
+            if: State\toChild >= 0
+                c.close(State\toChild)
+                c.close(State\fromChild)
+            State\toChild := -1
+            State\fromChild := -1
+            pid :int State\pid
+            State\pid := -1
+            if: pid > 0
+                c.kill(pid c.SIGKILL)
+                while: c.waitpid(pid 0 0) < 0 && c.errno = c.EINTR
+                    continue
+            return: 1
+    # A fresh request id survives a transport retry in State\request.
+    # /dev/urandom supplies 128 bits independently on each launch.
+    identifier:
+        out :@char
+        return: int
+        make:
+            raw :[16]byte
+            fd :int c.open("/dev/urandom" (c.O_RDONLY | c.O_CLOEXEC))
+            if: fd < 0
+                return: 0
+            n :int (cast: (int) c.read(fd @raw[0] 16U))
+            c.close(fd)
+            if: n != 16
+                return: 0
+            i :int 0
+            while: i < n
+                c.snprintf(out + 2 * i 3U "%02x" (cast: (uint) raw[i]))
+                i += 1
+            return: 1
+    view:
+        clear:
+            c.cJSON_Delete((cast: (@c.cJSON) State\document))
+            c.cJSON_Delete((cast: (@c.cJSON) State\roster))
+            State\document := 0
+            State\roster := 0
+            State\actor := 0
+            State\mask := 0
+            State\ready := 0
+            State\revision := 0
+            State\top := 0
+        close:
+            NcShared\channel\stop()
+            NcShared\view\clear()
+            c.free(State\request)
+            c.free(State\response)
+            State\request := 0
+            State\response := 0
+            State\phase := 0
+            State\retry := 0
+            State\subject := 0
+            State\active := 0
+            State\result := 0
+    panel:
+        return: int
+        open:
+            NcShared\view\close()
+            State\active := 1
+            State\selected := 2
+            State\choice := 1
+            exe :@char c.getenv("LMX_MIX_CLIENT")
+            if: exe = 0 || exe[0] != '/'
+                State\result := "Set LMX_MIX_CLIENT to the absolute path of the trusted client"
+                return: 1
+            State\request := (cast: (@char) c.malloc(256U))
+            State\response := (cast: (@char) c.malloc(163841U))
+            return: NcShared\query\begin(1)
+    query:
+        op :int
+        return: int
+        begin:
+            id :[33]char
+            if: State\request = 0 || State\response = 0 || NcShared\identifier\make(@id[0]) = 0
+                State\subject := 0
+                State\phase := 0
+                State\retry := 0
+                NcShared\view\clear()
+                State\result := "Cannot prepare request"
+                return: 1
+            if: op = 1
+                c.snprintf(State\request 256U "{\"op\":\"members\",\"id\":\"%s\"}\n" @id[0])
+            if: op = 2
+                c.snprintf(State\request 256U "{\"op\":\"snapshot\",\"id\":\"%s\"}\n" @id[0])
+            if: op = 3
+                c.snprintf(State\request 256U "{\"op\":\"grant\",\"subject\":%d,\"mask\":%d,\"id\":\"%s\"}\n" State\subject State\rights @id[0])
+            if: op = 4
+                c.snprintf(State\request 256U "{\"op\":\"revoke\",\"subject\":%d,\"id\":\"%s\"}\n" State\subject @id[0])
+            return: NcShared\query\send(op)
+        send:
+            State\subject := 0
+            State\phase := op
+            State\retry := 0
+            State\sent := 0
+            State\used := 0
+            if: op != 2
+                NcShared\view\clear()
+            now :uint64_t sys.platform\uint64_t\read()
+            if: now = 0U || NcShared\channel\connect() = 0
+                return: NcShared\exchange\lost()
+            State\deadline := now + 15000U
+            return: 1
+    number:
+        row :@c.cJSON
+        name :@char
+        max :int
+        return: int
+        get:
+            node :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(row name)
+            if: node = 0 || c.cJSON_IsNumber(node) = 0
+                return: -1
+            if: node\valueint < 0 || node\valueint > max || c.cJSON_GetNumberValue(node) != (cast: (double) node\valueint)
+                return: -1
+            return: node\valueint
+    member:
+        list :@c.cJSON
+        actor :int
+        return: int
+        mask:
+            while: list != 0
+                if: NcShared\number\get(list "actor" 5) = actor
+                    return: NcShared\number\get(list "mask" 7)
+                list := list\next
+            return: -1
+    reply:
+        data :@c.cJSON
+        return: int
+        accept:
+            op :int State\phase
+            if: c.cJSON_IsObject(data) = 0
+                c.cJSON_Delete(data)
+                return: NcShared\exchange\lost()
+            ok :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(data "ok")
+            if: c.cJSON_IsTrue(ok) = 0
+                reason :@char c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(data "error"))
+                message :@char 0
+                if: c.cJSON_IsFalse(ok) && reason != 0
+                    if: c.strcmp(reason "denied") = 0
+                        message := "Denied by owner   Enter Refresh"
+                    if: c.strcmp(reason "idConflict") = 0
+                        message := "Request ID conflict   Enter Refresh"
+                    if: c.strcmp(reason "receiptLimit") = 0
+                        message := "Owner receipt limit   Enter Refresh"
+                c.cJSON_Delete(data)
+                if: message = 0
+                    return: NcShared\exchange\lost()
+                NcShared\view\clear()
+                State\phase := 0
+                State\result := message
+                return: 1
+            if: op = 1
+                who :int NcShared\number\get(data "actor" 5)
+                role :int NcShared\number\get(data "mask" 7)
+                roster :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(data "members")
+                valid :int who > 0 && role > 0 && c.cJSON_IsArray(roster) && c.cJSON_GetArraySize(roster) = 5
+                i :int 1
+                while: valid && i <= 5
+                    m :int NcShared\member\mask(roster\child i)
+                    valid := m >= 0 && (i != who || m = role)
+                    i += 1
+                if: valid = 0
+                    c.cJSON_Delete(data)
+                    return: NcShared\exchange\lost()
+                State\actor := who
+                State\mask := role
+                State\roster := (cast: (@) data)
+                if: (role & 1) != 0
+                    return: NcShared\query\begin(2)
+                State\ready := 1
+                State\phase := 0
+                return: 1
+            if: op = 2
+                rev :int NcShared\number\get(data "revision" 2147483647)
+                if: rev < 0 || c.cJSON_IsArray(c.cJSON_GetObjectItemCaseSensitive(data "cells")) = 0
+                    c.cJSON_Delete(data)
+                    return: NcShared\exchange\lost()
+                State\document := (cast: (@) data)
+                State\revision := rev
+                State\phase := 0
+                State\ready := 1
+                return: 1
+            c.cJSON_Delete(data)
+            State\result := "Granted"
+            if: op = 4
+                State\result := "Revoked"
+            return: NcShared\query\begin(1)
+    exchange:
+        return: int
+        lost:
+            NcShared\channel\stop()
+            # A snapshot retry must start from members, to recheck the role.
+            # A confirmed mutation keeps both original bytes and original id.
+            State\retry := State\phase
+            if: State\retry = 2
+                State\retry := 1
+            NcShared\view\clear()
+            State\phase := 0
+            State\result := "No reply   R Retry   Esc Close"
+            return: 1
+        pump:
+            if: State\phase = 0
+                return: 0
+            now :uint64_t sys.platform\uint64_t\read()
+            if: now = 0U || now >= State\deadline
+                return: NcShared\exchange\lost()
+            length :int (cast: (int) c.strlen(State\request))
+            if: State\sent < length
+                put :int NcSessions\transfer\write(State\toChild State\request + State\sent length - State\sent)
+                if: put < 0
+                    return: NcShared\exchange\lost()
+                State\sent += put
+                if: State\sent < length
+                    return: 0
+            charLine :@char State\response
+            n :int NcSessions\transfer\read(State\fromChild charLine + State\used 163840 - State\used)
+            if: n < 0
+                return: NcShared\exchange\lost()
+            if: n = 0
+                return: 0
+            State\used += n
+            if: c.memchr(charLine 0 (cast: (size_t) State\used)) != 0
+                return: NcShared\exchange\lost()
+            charLine[State\used] := 0
+            end :@char c.strchr(charLine 10)
+            if: end != 0
+                if: c.strlen(end) != 1U
+                    return: NcShared\exchange\lost()
+                return: NcShared\reply\accept(c.cJSON_ParseWithOpts(charLine 0 1))
+            if: State\used = 163840
+                return: NcShared\exchange\lost()
+            return: 0
+    # This is the only API entry. Both callers stage the same two integers.
+    # The owner checks the live rights again when a request actually arrives.
+    proposal:
+        subject :int
+        rights :int
+        agent :int
+        return: int
+        stage:
+            if: subject < 2 || subject > 5 || rights < 0 || rights > 6
+                return: -1
+            if: State\active = 0 || State\ready = 0 || State\subject != 0 || State\phase != 0
+                return: -2
+            if: subject = State\actor || (State\mask & 4) = 0
+                return: -1
+            if: rights = State\mask || (rights & State\mask) != rights
+                return: -1
+            State\subject := subject
+            State\rights := rights
+            State\agent := agent
+            State\result := 0
+            return: 1
+    role:
+        mask :int
+        return: @char
+        text:
+            if: mask = 1
+                return: "Чтение"
+            if: mask = 2
+                return: "Запись"
+            if: mask = 3
+                return: "Чтение, запись"
+            if: mask = 4
+                return: "Передача"
+            if: mask = 5
+                return: "Чтение, передача"
+            if: mask = 6
+                return: "Запись, передача"
+            if: mask = 7
+                return: "Чтение, запись, передача"
+            return: "Нет прав"
+    screen:
+        width :int
+        height :int
+        return: int
+        draw:
+            buf :[256]char
+            s :@char @buf[0]
+            NcConsole\line\put(0 0 width 41 "Общий документ Mix    Alt+W")
+            if: width < 48 || height < 13
+                NcConsole\line\put(2 0 width 5 "Resize   Esc Back")
+                NcConsole\cursor\finish(-1 0)
+                return: 1
+            if: State\phase
+                NcConsole\line\put(2 0 width 6 "Waiting for owner   Esc Close")
+            else:
+                if: State\result != 0
+                    NcConsole\line\put(height - 2 0 width 4 State\result)
+                if: State\ready = 0
+                    NcConsole\line\put(height - 1 0 width 46 "Esc Back")
+            if: State\ready
+                c.snprintf(s 256U "Моя роль   #%d   %s" State\actor role\text(State\mask))
+                NcConsole\line\put(1 0 width 3 s)
+                roster :@c.cJSON c.cJSON_GetObjectItemCaseSensitive((cast: (@c.cJSON) State\roster) "members")
+                i :int 1
+                while: i <= 5
+                    label :@char "Участник"
+                    if: i = 1
+                        label := "Владелец"
+                    m :int member\mask(roster\child i)
+                    c.snprintf(s 256U "%s #%d   %s" label i role\text(m))
+                    color :int 40
+                    if: i = State\selected
+                        color := 41
+                    NcConsole\line\put(i + 1 0 width color s)
+                    i += 1
+                if: State\document != 0
+                    doc :@c.cJSON (cast: (@c.cJSON) State\document)
+                    cells :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(doc "cells")
+                    c.snprintf(s 256U "Редакция %d   Строк %d   PgUp PgDn" State\revision c.cJSON_GetArraySize(cells))
+                    NcConsole\line\put(7 0 width 46 s)
+                    cell :@c.cJSON c.cJSON_GetArrayItem(cells State\top)
+                    y :int 8
+                    while: y < height - 3 && cell != 0
+                        text :@char c.cJSON_PrintUnformatted(cell)
+                        if: text != 0
+                            NcConsole\line\put(y 0 width 40 text)
+                            c.cJSON_free(text)
+                        y += 1
+                        cell := cell\next
+                if: State\subject
+                    origin :@char "Keyboard"
+                    if: State\agent
+                        origin := "Agent"
+                    if: State\rights = 0
+                        c.snprintf(s 256U "%s   Revoke #%d" origin State\subject)
+                        NcConsole\line\put(height - 3 0 width 5 s)
+                        NcConsole\line\put(height - 2 0 width 5 "Отозвать билет и все права по цепочке")
+                    else:
+                        c.snprintf(s 256U "%s   Grant #%d   mask %d" origin State\subject State\rights)
+                        NcConsole\line\put(height - 3 0 width 4 s)
+                        NcConsole\line\put(height - 2 0 width 4 role\text(State\rights))
+                    NcConsole\line\put(height - 1 0 width 3 "F2 Confirm   Esc Cancel")
+                else:
+                    if: (State\mask & 4) != 0
+                        c.snprintf(s 256U "← →   %d   %s" State\choice role\text(State\choice))
+                        NcConsole\line\put(height - 3 0 width 6 s)
+                        NcConsole\line\put(height - 1 0 width 46 "↑ ↓   F5 Grant   F8 Revoke   Enter Refresh   Esc")
+                    else:
+                        NcConsole\line\put(height - 1 0 width 46 "Enter Refresh   Esc Back")
+            NcConsole\cursor\finish(-1 0)
+            return: 1
+    keyboard:
+        key :int
+        return: int
+        press:
+            if: key = 27
+                if: State\subject
+                    State\subject := 0
+                    State\result := "Cancelled"
+                    return: 1
+                NcShared\view\close()
+                return: 0
+            if: State\phase
+                return: 1
+            if: State\subject
+                # Ignore clicks, ordinary typed bytes and truncated prompts.
+                if: key != 1002 || NcConsole\device\width() < 48 || NcConsole\device\height() < 13
+                    return: 1
+                if: State\rights = 0
+                    return: NcShared\query\begin(4)
+                return: NcShared\query\begin(3)
+            if: State\retry
+                if: key = 2000
+                    ch :@char NcConsole\text\key()
+                    if: ch[0] = 'r' || ch[0] = 'R'
+                        State\result := 0
+                        if: State\retry = 1
+                            return: NcShared\query\begin(1)
+                        return: NcShared\query\send(State\retry)
+                return: 1
+            if: key = 13
+                State\result := 0
+                return: NcShared\query\begin(1)
+            if: State\ready = 0
+                return: 1
+            State\result := 0
+            if: key = 1101 && State\selected > 2
+                State\selected -= 1
+            if: key = 1102 && State\selected < 5
+                State\selected += 1
+            if: key = 1107 && State\choice > 1
+                State\choice -= 1
+            if: key = 1108 && State\choice < 6
+                State\choice += 1
+            if: key = 1103 && State\top > 0
+                State\top -= 1
+            if: key = 1104 && State\document != 0
+                cells :@c.cJSON c.cJSON_GetObjectItemCaseSensitive((cast: (@c.cJSON) State\document) "cells")
+                if: State\top + 1 < c.cJSON_GetArraySize(cells)
+                    State\top += 1
+            if: key = 1005 || key = 1008
+                mask :int 0
+                if: key = 1005
+                    mask := State\choice
+                if: NcShared\proposal\stage(State\selected mask 0) != 1
+                    State\result := "Cannot propose these rights"
+            return: 1

@@ -2391,6 +2391,8 @@ NcWindow:
                 NcConsole\line\put(0 0 w 5 "Resize   F10 Quit")
                 NcConsole\cursor\finish(-1 0)
                 return: 0
+            if: State\popup = 3
+                return: NcShared\screen\draw(w h)
             prompt :int h - 1
             if: State\shown
                 prompt := 1
@@ -2610,6 +2612,10 @@ NcWindow:
             if: c.strcmp(key "LEFTCOMMANDS") = 0 || c.strcmp(key "RIGHTCOMMANDS") = 0
                 State\side := (c.strcmp(key "RIGHTCOMMANDS") = 0)
                 return: menuOpen\show(side\get(State\side) "COMMANDS")
+            if: c.strcmp(key "SHARED") = 0
+                State\shown := 1
+                State\popup := 3
+                return: NcShared\panel\open()
             if: shared\contains(key)
                 return: shared\open(key)
             return: 0
@@ -2808,6 +2814,10 @@ NcWindow:
             if: k = 1201
                 fit :int NcSessions\fit\resize(NcConsole\device\height() - 1 NcConsole\device\width())
                 return: 1
+            if: State\popup = 3
+                if: NcShared\keyboard\press(k) = 0
+                    State\popup := 0
+                return: 1
             if: State\phase != 0
                 return: consent\press(k)
             if: State\inputMode = 12
@@ -2891,6 +2901,8 @@ NcWindow:
                 return: browse\move(p -1)
             if: k = 6 && State\shown
                 return: browse\move(p 1)
+            if: k = 1419 && State\shown && State\inputMode = 0
+                return: shared\choose("SHARED")
             if: k = 1409 && State\shown
                 return: review\show(p 0)
             if: p\mode = 7 && State\shown && State\inputMode = 0 && (k = 1109 || k = 2000)
@@ -3063,6 +3075,8 @@ NcWindow:
                     dirty := 1
                 if: provider\tick(side\get(1))
                     dirty := 1
+                if: State\popup = 3 && NcShared\exchange\pump()
+                    dirty := 1
                 if: k = 0 && NcApi\tick\pump()
                     dirty := 1
                 if: NcSessions\tick\pump()
@@ -3077,6 +3091,7 @@ NcWindow:
                 aborted :int CmdFiles\drive\cancel()
             CmdMarks\drive\release()
             cleared :int CmdFiles\drive\clear()
+            NcShared\view\close()
             endpoint :int NcApi\tick\close()
             NcFind\results\close()
             logRows :@@char Journal\rows

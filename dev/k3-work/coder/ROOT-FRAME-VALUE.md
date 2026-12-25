@@ -78,3 +78,11 @@ Ready and waiting here (NOT to lay alone): kernel-3/kernel/builder.lm2 (the two 
 ## helper's correction: the 21 compared different modes
 
 The trial's whole run writes the whole unit (605 of 675 rows, 0 bytes taken as stored), j200b takes the kernel's stored C: B, C and the others are NOT to be taken as caused by `owed`/`aimed` until the trial-against-control comparison of one mode is in. The three store rows (holder_field, start_by_path, pointer_field) are per-row facts and stand.
+
+## helper's second correction, the valid comparison (one mode): 14 new reds are builder effects
+
+- B (6, 15 «the field is a declaration that is not one record»): holder_field, pointer_field, pointer_field_initial, pointer_field_zero, start_by_path, thread_names.
+- C (4, 15 «a path through a pointer field of the graph model»): path_through_root, root_book_e072, root_through, root_through_own.
+- D (4): shared_ref_1, _2, _3, _5: the run-time read (sys.fromLmx → L1Graph → `arena_root_from`) builds the graph by the same builder, so `p :@Inside 0` stays a declaration there too, and `aim\set` writes into it (the tests, as noted above).
+- So the store and the read of a written declaration must serve the run-time-built graph as well, not only translation.
+- A and E (7 rows) were the seed-built generation 2, not the builder.

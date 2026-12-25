@@ -1818,3 +1818,31 @@ level holds under `context:` gets no caller's link until the list is made anew, 
 lexical place; from the next turn, the caller's. Inside the turn that is the book's unspecified time (:3343). Owed:
 a row ACROSS the boundary (rename in one turn, read in the next, the caller's place for the context name) — the
 proof that «next turn» is kept.
+
+**Section 47, the mend gave no speed; a new shape (25 Dec; speed's measure; the design D, mine, not yet built).**
+parser_random 1185 s before, 1279 s with the mend. Profile: 28.5 % in the print of the LEVELS, 24.6 % of it
+`Names arena_slot lookup` for their names — the root level is the whole top of the program and `binds` moves all
+the time (the native parser binds), so the names of every root cell were asked again and again. The method's own
+code was never the cost; the premise of the split was wrong (the split itself is harmless and stands).
+His options: (a) a counter of renames, leaving a nameless OLD record first-named within a turn unseen until the
+turn's end; (b) exact by some count he saw no way to keep; (c) drop the mend. Ruled: not (a) — that case is a
+DECLARATION of a level appearing, the graph's structure, not an executable edit (:3343 is about those and native
+entries; the author's model: staleness is compiled code's only). Nor by the callers: `rename` and both `bind`s end
+in `arena_address_record\bind` (names.lm2 :56-66, :346-375), the builder calls `rename` itself, the low bind has
+thirty callers in seven modules.
+The shape: ask by SPELLING. The kept list depends on where each of the method's free names is bound, not on the
+names of all cells above. The arena keeps `named[256]` by a few bits of the interned spelling's address; the one
+bind adds 1 for the spelling bound and 1 for the spelling replaced, forget 1 for the one removed; wholesale drops
+(revert, join, collection) move an epoch. The list keeps each free name's bucket value. The check: the levels'
+slots as addresses (catches a NAMED record carried into a nearer level with no bind, and a changed parent chain),
+the epoch, K comparisons. A moved bucket: resolve that one name by the ordinary look-up and compare with the kept
+cell. A collision costs a look-up, never an answer. Asked beside it: whether the check runs after every machine
+call inside a frame — the book gives an active frame its targets (:3341), the check belongs to the entry.
+Proof owed: old deciding, 0 lost «changed»; rows: a nameless record first-named between two calls; a named record
+moved into a nearer level; a reverted `sys.fromLmx`; the seconds beside 1185.
+
+**coder, the same hour:** the C of all 50 rows where the search stopped at a place is EQUAL by both tools by the
+full road (49 equal, one has no C by either at an equal outcome); with the kernel byte-equal, «the search stops at
+the nearer place» changes nothing. Written to mac-opus; the patch waits for Opus's «go on». Step 2 begun: F through
+`import: @X` (the level's own declarations → all imports in order → the climb; two different Structures are two
+bearers, the same one twice is one; `K.*` still a retreat).

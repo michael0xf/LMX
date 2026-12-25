@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        a :[]int [3 4 5]
+        saved :lmx type(a)
+        d :@ sys.descriptor(saved)
+        return: d = saved

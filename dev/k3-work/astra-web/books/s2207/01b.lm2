@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        a :[]int [8 9 10]
+        d :@ sys.descriptor(a)
+        sys.resize(a, 1)
+        return: (d\length)@

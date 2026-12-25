@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        a :[]int [1 2]
+        b :[2]int [1 2]
+        info :@ sys.descriptor(type(a))
+        return: info = type(b)

@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        n :int 9
+        p :@int 0
+        q :@@int @p
+        return: type@(q) = nil

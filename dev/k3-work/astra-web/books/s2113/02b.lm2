@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        return: sys.capacity(a) >= length(a)

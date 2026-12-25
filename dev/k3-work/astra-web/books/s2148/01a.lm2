@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        a :[1][2]int [19 23]
+        row :uint64_t 0ULL
+        return: a[row][0]

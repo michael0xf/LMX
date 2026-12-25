@@ -1,0 +1,11 @@
+Check:
+    p :@[]int
+    return: int
+    run:
+        model :[3]int [0 0 0]
+        return: type@(p) = type(model)
+Probe:
+    return: int
+    run:
+        a :[3]int [3 4 5]
+        return: Check\run(@a)

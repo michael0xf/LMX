@@ -1,0 +1,12 @@
+Current:
+    value :int 7
+Other:
+    value :double 2.5
+Probe:
+    return: int
+    run:
+        previous :@int @(Current\value)
+        @[]@: target := @Current, source := @Other
+        if: 0
+            target[0] := source[0]
+        return: 10 * (type(Current\value) = type(Other\value)) + previous@

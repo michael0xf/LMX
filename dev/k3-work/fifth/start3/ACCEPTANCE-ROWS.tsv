@@ -1,7 +1,9 @@
-# fifth, 25 December: rows of share 3 slice 2 (own or whole). The tests are in start3/tests -> lmx-dev/kernel-3/tests.
+# fifth, 25 December: rows of share 3 slice 2 (own or whole). New tests are in start3/tests -> lmx-dev/kernel-3/tests.
 # note `whole:` / `own:` — own_judge.sh asks that class of the product; `says=WORDS;` — the words asked in run.err.
-root_scope	root_scope.lm2	RootScope\run	refused:15	today the walk refuses `\` as a value (form not written); when it is written this row must answer 0 and be `whole:`
-root_kept	root_kept.lm2	RootKept\run	refused:15	today the walk refuses `\` as a value (form not written); when it is written this row must answer 0 and be `whole:`
+# No row for the root by the scope sign (`@(\)`, `\` as a value): the translator does not write that form; its row comes with the form (fable_pc).
 root_climb	root_climb.lm2	RootClimb\run	0	whole: a climb by the member `parent`
 root_parent_call	root_parent_call.lm2	RootParentCall\run	0	whole: the word `parent(x)`
+root_running	root_running.lm2	RootRunning\run	0	whole: the program takes its graph itself by Calls\method_to_ref_lmx\running
 door_road	door_road.lm2	DoorRoad\run	abort	own: says=fault of the classification; a door set through the address of the member stops by words
+callback_graph	callback_graph.lm2	CallbackGraph\run	0	own: (a row already in the table: this note) a handler by address called back by C reads its graph; the entry takes it
+callback_foreign	callback_foreign.lm2	CallbackForeign\run	16	own: (a row already in the table: this note) a foreign thread calls the handler: words

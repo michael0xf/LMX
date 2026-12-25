@@ -255,6 +255,17 @@ immutable:
                     state\asks_room := asks_wide
                 state\asks[state\writing] := 1
                 return: 0
+            # WHY ONE TAKING IS NOT DOUBT: a getter of the program's graph whose value goes only into a call of the program's own entry asks nothing, as R0's own taking
+            # asks nothing (starting). The walk writes such a call for an entry whose signature says nothing of the graph (the text of the entry, `running`). A call of
+            # it that a program writes in its own text holds its root as a value, and asks. 0, or 1 where memory is short
+            taking_by_hand:
+                if: state\starting != 0 || state\method = 0 || state\callee = 0
+                    return: 0
+                if: state\entry_taking = 0
+                    state\entry_taking := Walk\state_text_text_text_to_ref_lmx\library(state "Calls" "method_to_ref_lmx" "running")
+                if: state\callee != state\entry_taking
+                    return: 0
+                return: Walk\state_to_int\asking(state)
             # the method reached_number is called by the code of the root
             rooted:
                 if: state\reached_number >= state\root_room
@@ -10066,8 +10077,13 @@ immutable:
                     state\callee := Walk\state_text_text_text_to_ref_lmx\library(state "Calls" "method_to_ref_lmx" "running")
                     if: state\callee = 0
                         return: Walk\state_form_to_int\note(state "entry_graph")
+                    # this call is the walk's own: the entry's taking of its graph (state_to_int\taking_by_hand)
+                    state\entry_taking := state\callee
+                    kept_starting :int state\starting
+                    state\starting := 1
                     if: LowerOut\text_word_to_int\add(made "    lm0_graph :@KernelLmx ") != 0 || Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_word_to_int\add(made "(\"") != 0
                         return: 2
+                    state\starting := kept_starting
                     if: Walk\state_node_text_to_int\written(state method made) != 0 || LowerOut\text_word_to_int\add(made "\")\n") != 0
                         return: 2
                     state\callee := 0
@@ -12251,6 +12267,8 @@ immutable:
                         return: 0
                     if: Walk\state_word_to_int\undeclared(state name) != 0
                         return: Walk\state_rule_to_int\refuse(state "the name is not declared")
+                    # the scope sign taken as a value (`@(\)`, `\` as an actual) stops here today. When this form is written, the product that uses it is
+                    # whole: the root of the graph as a value in the program's hands (own or whole, THE-START share 3)
                     return: Walk\state_form_to_int\note(state "name")
                 out\type := state\found
                 out\sort := Operations\sorts\value
@@ -20058,6 +20076,8 @@ immutable:
                         return: 2
                     if: state\writing = 0U && state\starting = 0 && Walk\state_to_int\rooted(state) != 0
                         return: 2
+                    if: Walk\state_to_int\taking_by_hand(state) != 0
+                        return: 2
                     # a call of the code of the root has no caller to be recorded for; the catalogue, where one is written, is told of it by a row of its own
                     if: state\writing = 0U && state\arena\catalogue != 0 && state\r0 != 0 && state\method = state\code_root && Walk\state_to_int\outside(state) != 0
                         return: 2
@@ -21903,7 +21923,7 @@ immutable:
             node :@KernelLmx
             # the cells of node from this one on are read: 0 for a whole Structure, the program's first cell for the root
             from :size_t
-            # 1 for a method of the program: the root of its graph is also held as a value by the scope sign taken as one, and by a climb of `parent`
+            # 1 for a method of the program: the root of its graph is also reached by a climb of `parent`
             program :int
             return: int
             reads_graph:
@@ -21916,8 +21936,6 @@ immutable:
                     if: Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
                         child :@KernelLmx (cast: (@KernelLmx) cells[at])
                         if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "\\") != 0
-                            if: program != 0 && length(child) = 0U
-                                return: 1
                             if: length(child) > 1U
                                 last :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) child\storage) + (length(child) - 1U))
                                 if: last != 0 && (Printer\arena_name_word\equals(arena last "graph") != 0 || (program != 0 && Printer\arena_name_word\equals(arena last "parent") != 0))
@@ -21927,12 +21945,6 @@ immutable:
                             return: 1
                         if: child\parent = node && Walk\state_node_member_to_int\reads_graph(state child 0U program) != 0
                             return: 1
-                    else:
-                        # the scope sign standing alone is the root of the graph, or the scope, held as a value: `@(\)`, an actual, a place
-                        if: program != 0
-                            word :@KernelLmx Names\arena_slot\lookup(arena cells + at)
-                            if: word != 0 && Printer\arena_name_word\equals(arena word "\\") != 0
-                                return: 1
                     at := at + 1U
                 return: 0
         ---

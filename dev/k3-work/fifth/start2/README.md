@@ -11,3 +11,6 @@ START of an own product: 0.01-0.02 s wall, 0.00 s user, 3.1 MB max resident; tex
 
 Added 15:25 (Opus/fable_pc): a program method or R0 that holds the scope sign `\` as a value, or reads a member `parent`, is doubt; the Door guard stops by
 words naming a fault of the classification. Rows: ../start3/tests (root_scope, root_kept, root_climb whole; door_road stops by words).
+
+Added after 216 (Opus's service was whole by one false doubt): the taking of the graph that the walk writes for an entry asks nothing
+(state\entry_taking; a program's own call of it asks). The scope-sign doubt is removed (the form is not written). Rows: ../start3/ACCEPTANCE-ROWS.tsv.

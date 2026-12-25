@@ -50,3 +50,11 @@ a door writes a pointer member of a record and is whole; a door found set in an 
 A package is what the program connected; its cells go into the product's own text, counted from kernel_end like the program's. The judge's cut kept them
 (it cuts kernel_end items only) and 464 ran alike. The 49 built with their packages' flags are judged by the acceptance; until a product of that kind has
 passed it, it is unjudged. (Coming: a package becomes one root cell, the author's rule; nothing may count how many cells a package has.)
+
+## The roads to the root as a value (fable_pc, Opus, 25 December)
+- By `parent`: a program method or R0 that reads a member `…\parent` or calls `parent(x)` is DOUBT → whole (16 kernel tests of the table pay this).
+- By the scope sign (`@(\)`, `\` as an actual): the translator does not write this form today (refused, «name \»). When it is written, the product
+  that uses it is WHOLE, and its row comes with the form. No code for a form that is not written.
+- NOT DOUBT, and why: a getter of the program's graph whose value goes only into a call of the program's own entry asks nothing — as R0's own taking
+  asks nothing. The walk writes such a call for an entry whose signature says nothing of the graph; the same call written by a program in its own text
+  holds its root as a value and is whole (the walk tells them apart by who wrote the call, not by a name).

@@ -8,3 +8,9 @@ Not mine: the faces of sys in lower case (someone else).
 Trial trees: WSL /tmp/k3-coder-* (mine only, may go). Scripts: C:/Users/mtkra/AppData/Local/Temp/claude/s/917004494066/scratchpad (row.sh, rowall.sh, rowfix.sh, lot.sh, j8.sh, wf.sh, cw.sh, fr2.sh).
 
 Learned: a tab-separated row written through `printf` turns `\r` into CR; an acceptance out folder must not exist; a name given twice in the case list breaks the preparation; Types\arena_spelled_description\get takes text, not a name.
+
+## The pointer round trip (now, 25 December, about 04:50)
+Opus: mine, no deadline. Slice 1 cut in two: **1a** the resolution of a name moved into ONE module that gets all it needs as inputs (structures, named, ambiguous, aliases) and writes nothing of the walk's state, ONLY the translator calls it; proof: the C of main and of every program of the table byte for byte the same; a share by itself. **1b** the builder calls it in place of `upward`/`only`; every changed answer is a finding, listed. If in 1a state is asked for in the middle of a resolution (an inline that itself resolves): stop, write to fable_pc and Opus what it is. Then slices 2–4 (DESIGN-STATIC-POINTERS.md).
+Entry: walk.lm2 `state_name_to_ref_lmx` (structure_typed, structure: inline, aliased) — calls `Walk\state_name_to_ref_lmx\structure(state name)` 27 places; builder.lm2 `arena_level_name_to_ref_lmx` (only, upward), 4 callers + interpreter.lm2 5.
+Slice 4 probe: `@(parent(A)\B)` answers 15 «path_level next» (sent to fable_pc).
+Cases: mac-haiku writes five (asked).

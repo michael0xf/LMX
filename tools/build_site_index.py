@@ -374,7 +374,7 @@ def source_files_document(root=None, implementation=None, published=None, head=N
     for name in published:
         if (Path(name).suffix.lower() in LMX_SUFFIXES | {".c", ".h", ".cc", ".cpp", ".cxx", ".hh", ".hpp", ".hxx", ".inc", ".inl"}
                 or str(name).lower().endswith((".h.in", ".h.generic"))):
-            names.add(str(name))
+            names.add(Path(name).as_posix())
     files, unpinned = {}, []
     for name in sorted(names):
         relative = Path(name)

@@ -1547,3 +1547,31 @@ So compiled code binds every step, the middle ones too, for good, whoever is cal
 graph would give exactly these. **To settle on the page (his point):** a BARE name read from the graph (`a` in a
 method of S) is looked up by its name as well; it stands in the same question as `S\a`. His half-written note
 beside the frames is put away; nothing of it is laid.
+
+## 39. The author on mutations of the graph (25 Dec, my chat, word for word)
+
+«По поводу мутаций графа -- это все случаи наподобие "что будет если записать по  адресу функции какое-нибудь
+число". С одной стороны, граф мы не защищает от записи и это минус. Но с другой стороны если мы хотим
+мутабельность то нужны какие-то инструменты. Можно было бы конечно разрешать запись только в клон графа, но мне
+кажется что это и так очевидно и мы это уже обсуждали -- хороший стиль это делать такие мутации в клоне. Запрещать
+в работающем графе такие операции было бы неправильно если мы заявляем мутабельность. Это все равно что запрещать
+бесконечные циклы на основании того что они могут зависнуть и тп».
+
+Applied (D): the cases of the night (a slot copy, a path that no longer finds its field, a replaced target) are
+the program's doing, answered by the ordinary rule where they are met; no ban on the operation that caused them.
+Put to him: whether the refusal of a ring by `sys.changeParent` in checked modes (section 34; in 13.6 since
+tonight, mirroring his `moveField` sentence) stays, since its reason is his own analogy of a loop that hangs.
+
+**Section 34 and 39, the author's answer on the ring (25 Dec, my chat, word for word):** «также мы вчера вводили
+правило (для массивов было) что если проверка не дороже 10% среднестатистически для типичный обсуждаемых случаев,
+то мы эту проверку деаем даже в L2 нативном. Вопрос только в том, чтобы мы не отсекали какие-то полезные
+механизмы. В случае массивов очевидно что странные присваивания легко организуются явно через буферы и проверкой
+типа мы ничего не отсекаем. И тут такой же ответ (наверно оставить)».
+
+So the refusal of a ring by `sys.changeParent` stays (13.6 and the interpreter's check as landed). WRONG in my
+section 34 and in the ruling on an owner outside both chains: «native L2 checks nothing» given as a principle; his
+rule of 23 Dec is that a cheap check is made in native L2 too. The two tests of a check: cheap for the typical
+case, and cutting off no useful mechanism. For native L2 (D): the ring check costs the depth of the new parent at
+every `sys.changeParent`, and the builder calls it for every Structure; a measure is asked of Opus to place (calls,
+mean and largest depth, calls of one translation with and without). If it goes into L2, the clause «native L2 does
+not add this check automatically» of 13.6 is patched on his word, after the measure.

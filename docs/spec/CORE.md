@@ -762,7 +762,7 @@ first. The one that posts wakes the one that waits; the limit is there because a
 parent periodically and cannot sleep long. This belongs to the mail and is not a lock. A Thread whose box is not empty
 does not sleep between its turns. The author's words of 23 December 2026, «Если есть ходв с ввигрышем -- делайте именно
 их» ([the page](../../LMX_blog/2026-12-23-waiting-take-the-way-that-gains.md)), replace the short sleep without waking of
-[17 December](../../LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md). The kernel still looks and sleeps a
+[17 December](https://github.com/michael0xf/LMX/blob/cee0525ae6d8/LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md). The kernel still looks and sleeps a
 millisecond until the wait is built.
 
 *Sources of this paragraph.* The cell is the source book's `handoff_safe`

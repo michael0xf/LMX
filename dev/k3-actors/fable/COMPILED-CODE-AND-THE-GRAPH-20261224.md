@@ -723,3 +723,30 @@ the two sentences on pointers in the 24 Dec entry, and the three passages on the
 table a remark that a reader could take for the opposite of the rule that stands is removed, not kept with a note.
 Done by Opus already: «А зачем построителю указатели?» and the three passages on the slot's name of 1 Dec; the
 documents of the night are committed and pushed (html 77226fb8c, docs/spec cee0525ae).
+
+**The journal filter, first batch judged (25 Dec; finder's CANDIDATES.md, 38 rows; passages of the doubtful rows
+opened by me).** To remove, by finder's row numbers: 3, 4 (the 27 Nov `;` rule), 5, 6 and one sentence of 7 (the
+slot-keyed table of 30 Nov), 10-13 and one sentence of 14 (1 Dec: operator kinds, «lmx … не считаем указателем»,
+point 10, «lmx это link»), 15 (lmx-link), 16 («убрали все не-infix формы»), 17 (the grouper unwrapping a group),
+18 (until: an order and its cancellation), 19, 20 (the depth example and the lexical-variable way), 21, 22 (`%`),
+23 (comma wraps the operator part), 25, 27 (T07, organisational), 28 (17 Dec waiting), 31 («сборщику мусора там
+делать нечего»), 36/37 («зачем построителю графа нужны вообще типы-структуры»). Kept: 1, 2, 24, 26, 29, 30, 32,
+33, 34, 35. Done before: 8, 9, 38. Sent to Opus to delete, name in the commit, and push. A second pass is asked
+of finder (operator forms of 3 Dec, the `;` lineage of 10 Dec, `end:` of 4 Dec, the quotes of 6-23 Dec, q/).
+
+**The journal filter, CORRECTED after finder's second pass (25 Dec).** Three of my first verdicts were wrong; I had
+taken finder's label «kind 2» without opening the passages. Rows 3 and 4 (27 Nov, `;`) STAND: the 17 Dec entry
+quotes that remark as the rule and links to it. Row 11 (1 Dec :59, the two unary kinds of operator) STANDS. Row 10:
+only the clause «операторы infix и postfix убираем,» is cut. Row 16: the excerpt goes, the clarifications after it
+(:84-92) stay. Second pass (rows 39-52): only row 49 is removed (5 Dec, point 3, «просто убираем "required"…»);
+39, 40, 41, 44-48, 50-52 are kept. Sent to Opus before the batch was applied (his last journal commit was
+6f9a87d57). Mine to remember: a row labelled «replaced» is opened like a doubtful one before it is condemned.
+
+**The journal filter, the first batch applied (Opus, 25 Dec).** He read every place before cutting and kept four
+against my table, with grounds in the text: row 23 (the comma of 8 Dec — restored «в общем виде» on 9 Dec, so «Да,
+правильно» stands), row 25 (the first reply of 12 Dec on TYPE counts — the replaced wording is not in the file),
+row 18 (only the order on `until` and its cancellation went; «until будет себя вести как end» stays), row 13 (only
+the clause on the last declaration went). Agreed. His own find, agreed and to be cut: 1 Dec, points 6 and 12, the
+clause «повторные объявления переменных одного уровня запрещаем» — the book :2270 «Repeated declarations are
+allowed … selecting that name requires `(i)`». In the journal too: 2026-12-25-graph-mutations-are-not-forbidden.md.
+The measure of the ring check in native L2 is with speed.

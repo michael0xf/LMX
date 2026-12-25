@@ -1,1 +1,3 @@
 store_empty	store_empty.lm2	StoreEmpty\run	0	x
+store_read	store_read.lm2	StoreRead\run	0	x
+store_unread	store_unread.lm2	StoreUnread\run	abort	x

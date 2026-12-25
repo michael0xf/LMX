@@ -1,0 +1,23 @@
+# fifth: what an explicit store wrote into a pointer declared without a value is read back by its path (slice 2)
+include: "<stddef.h>"
+
+Shared:
+    cell :int 6
+    p :@int
+
+StoreRead:
+    import: @layout
+    return: int
+    run:
+        Shared\p := @(Shared\cell)
+        y :@int Shared\p
+        if: y@ != 6
+            return: 1
+        Shared\cell := 9
+        if: y@ != 9
+            return: 2
+        x :int 5
+        Shared\p := @x
+        z :@int Shared\p
+        return: (cast: (int) (z@ != 5))
+end: StoreRead

@@ -367,6 +367,25 @@ immutable:
                     Platform\text\abort("a store: memory is short")
                 return: (cast: (@) record)
         ---
+        # THE READ OF A POINTER DECLARED WITHOUT A VALUE: the record a store has made, or the program stops by words (LMX_semantics :3522); the names are those the
+        # read of any place takes, the method and the input
+        owner_index_method_filled_to_ref:
+            owner :@KernelLmx
+            index :size_t
+            method :@char
+            input :@char
+            return: @
+            read:
+                if: owner != 0 && index < length(owner)
+                    fields :@@ (cast: (@@) owner\storage)
+                    if: fields[index] != 0 && Types\item\bytes(Records\value\type_of((cast: (@byte) fields[index]))) != 0U
+                        return: fields[index]
+                c.fputs("the place has no value to be read: nothing was stored in it, for the input " c.stderr)
+                c.fputs(input c.stderr)
+                c.fputs(" of the method " c.stderr)
+                Platform\text\abort(method)
+                return: 0
+        ---
         owner_name_index_to_ref:
             owner :@KernelLmx
             name :@char

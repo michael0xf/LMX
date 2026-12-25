@@ -6,3 +6,9 @@ Files: kernel/{walk,layout,records}.lm2; test store_empty (stores twice; it does
 read», slice 2; copy_path_stored stays red until then). 136 of 136 named (walk_check, physical, refused_*, root_*, static_*, absent_*, interpreter*,
 ownership, shared_ref*, pointer_*, holder_*, post_copy*, callback). No whole table.
 Not done: a Structure pointer's record has no target (generic); compound stores (`+=`) still refused.
+
+## Slice 2: the read by a path
+A path read of a pointer declared without a value is no longer refused at translation: at run `Records\owner_index_method_filled_to_ref` gives the record a
+store made, or stops the program by words (:3522). Cases: store_read (two stores, read back, through a changed cell), store_unread (abort with the words;
+the input and method names are empty for a path read), copy_path_stored PASS (the made Thread's copy aims at its own cell). 138 of 138 named, plus
+store_unread. NOT yet: a method that names such a place bare (the head places); a path THROUGH a written pointer field (slice 3); `owed`/`aimed` out (4).

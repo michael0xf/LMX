@@ -1280,6 +1280,8 @@ immutable:
             storing :int
             store_leaf :@@
             store_type :@KernelLmx
+            # the same for a read: the leaf of a path read where it is a pointer declared without a value; at run the read finds a record a store made, or stops by words
+            read_leaf :@@
             # the module that declared the alias that aliased found last (its typedef is named by it: two modules may hold an alias of one name)
             alias_owner :@KernelLmx
             # where the text of a TYPE starts in the text being written (aliased_tail rewrites it from there)

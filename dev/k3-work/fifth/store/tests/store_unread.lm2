@@ -1,0 +1,13 @@
+# fifth: a pointer declared without a value and never stored into, read by its path: the program stops by words (LMX_semantics :3522), never with what lies in the empty record
+include: "<stddef.h>"
+
+Shared:
+    p :@int
+
+StoreUnread:
+    import: @layout
+    return: int
+    run:
+        y :@int Shared\p
+        return: (cast: (int) (y != 0))
+end: StoreUnread

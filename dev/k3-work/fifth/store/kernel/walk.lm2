@@ -16663,6 +16663,24 @@ immutable:
                     return: 2
                 return: 0
         ---
+        # THE DECLARED TYPE of an empty record that is a pointer's (a pointer declared without a value), 0 for any other cell
+        state_slot_to_ref_meant:
+            state :@WalkState
+            place :@@
+            return: @KernelLmx
+            empty_pointer:
+                arena :@KernelArena state\arena
+                if: place = 0 || Printer\arena_place\field(arena place) != Printer\field\record || Types\item\bytes(Records\value\type_of((cast: (@byte) place@))) != 0U
+                    return: 0
+                empty_type :@KernelTypeFields (cast: (@KernelTypeFields) (Records\value\type_of((cast: (@byte) place@)))\storage)
+                meant :@KernelLmx (cast: (@KernelLmx) (empty_type\target)@)
+                if: meant = 0
+                    return: 0
+                meant_fields :@KernelTypeFields (cast: (@KernelTypeFields) meant\storage)
+                if: meant_fields\family != Types\arena_to_ref_lmx\pointer(arena)
+                    return: 0
+                return: meant
+        ---
         state_slot_text_to_int:
             state :@WalkState
             slot :@@
@@ -17366,7 +17384,9 @@ immutable:
                 if: graph_cell\path_cell = 0
                     return: Walk\state_form_to_int\note(state "a leading backslash to what is no place")
                 # a place declared without a value holds nothing to read, as it takes no write (LMX_semantics :3522, :3644)
-                if: Walk\arena_place_to_int\unwritable(state\arena graph_cell\path_cell) != 0
+                if: Walk\state_slot_to_ref_meant\empty_pointer(state graph_cell\path_cell) != 0
+                    state\read_leaf := graph_cell\path_cell
+                if: state\read_leaf != graph_cell\path_cell && Walk\arena_place_to_int\unwritable(state\arena graph_cell\path_cell) != 0
                     return: Walk\state_rule_to_int\refuse(state "the place has no value to be read: it is declared without one (LMX_semantics :3522)")
                 state\graph_type := graph_cell\type
                 return: Walk\state_owner_leaf_text_to_int\graph_place(state graph_cell\path_owner graph_cell\path_cell text)
@@ -18387,7 +18407,9 @@ immutable:
                         return: named_ref
                     if: graph_outcome = 0 && graph_cell\path_cell != 0
                         # a place declared without a value holds nothing to read, as it takes no write (LMX_semantics :3522, :3644)
-                        if: state\store_leaf != graph_cell\path_cell && Walk\arena_place_to_int\unwritable(state\arena graph_cell\path_cell) != 0
+                        if: state\store_leaf != graph_cell\path_cell && Walk\state_slot_to_ref_meant\empty_pointer(state graph_cell\path_cell) != 0
+                            state\read_leaf := graph_cell\path_cell
+                        if: state\store_leaf != graph_cell\path_cell && state\read_leaf != graph_cell\path_cell && Walk\arena_place_to_int\unwritable(state\arena graph_cell\path_cell) != 0
                             return: Walk\state_rule_to_int\refuse(state "the place has no value to be read: it is declared without one (LMX_semantics :3522)")
                         state\graph_type := graph_cell\type
                         return: Walk\state_owner_leaf_text_to_int\graph_place(state graph_cell\path_owner graph_cell\path_cell text)
@@ -19559,6 +19581,12 @@ immutable:
                     # the TYPE of the place is the declared one, not the empty record's
                     place_type := state\store_type
                     place_text := 0
+                checked :int 0
+                if: stored = 0 && state\read_leaf = leaf
+                    state\read_leaf := 0
+                    checked := 1
+                    place_type := Walk\state_slot_to_ref_meant\empty_pointer(state leaf)
+                    place_text := 0
                 if: place_type = 0 && place_text = 0
                     return: Walk\state_form_to_int\note(state "graph_place_none")
                 read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_method_input_to_ref")
@@ -19643,14 +19671,17 @@ immutable:
                     return: 2
                 # the last step of a store into a declaration makes the record; it is the outermost read, the first one opened
                 record_call :@KernelLmx 0
-                if: stored != 0
-                    record_call := Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_marks_base_to_ref")
+                if: stored != 0 || checked != 0
+                    checked_name :@char "owner_index_marks_base_to_ref"
+                    if: checked != 0
+                        checked_name := "owner_index_method_filled_to_ref"
+                    record_call := Walk\state_text_text_to_ref_lmx\library(state "Records" checked_name)
                     if: record_call = 0
                         return: Walk\state_form_to_int\note(state "graph_place_read")
                 level :size_t from
                 while: level < depth
                     state\callee := read_call
-                    if: stored != 0 && level = from
+                    if: (stored != 0 || checked != 0) && level = from
                         state\callee := record_call
                     if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                         return: 2

@@ -1,7 +1,8 @@
-# A ROOT WHOSE METHOD RUNS THE INTERPRETER OVER A TEXT OF ITS OWN: what the inner run reads into the graph is no system, so its method reaches the kernel's names as in a running program,
-# also where an outer interpreter runs this root and holds the boundary of the system (mac-opus, 24 December 2026). The exit is the length the inner run measures: 7
 include: "<stddef.h>"
-Inner:
+
+# AN INTERPRETER RUN INSIDE A RUN, OVER A TEXT OF ITS OWN (24 December 2026): what the inner run reads into the graph is no system, so its method reaches the kernel's names as in a running
+# program, also where an outer interpreter runs this case and holds the boundary of the system. 0: the inner run answers the length it measures, 7; else the number of the step that fails
+InterpreterOverText:
     import: @layout
     return: int
     run:
@@ -21,8 +22,8 @@ Inner:
         rule :@char 0
         flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
         answer :int 3
-        if: flow = Interpreter\flows\returned && value\state = Static\states\known
-            answer := (cast: (int) value\magnitude)
+        if: flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = 7ULL
+            answer := 0
         Memory\address\free(value)
         return: answer
-Inner\run()
+end: InterpreterOverText

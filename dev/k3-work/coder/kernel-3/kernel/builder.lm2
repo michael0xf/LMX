@@ -663,10 +663,18 @@ immutable:
                         if: row\matches[at] = 1U
                             return: (cast: (@KernelLmx) row\held[at])
                         if: row\resolved[at] != 0
+                            # the list itself, kept beside a word, says that the walk found no source of it. Right for a pass over a tree that is read whole, as the translator's is. A BUILDER's
+                            # pass grows the tree under its modifier blocks without changing the root's length or storage, so before it asks here it keeps no failure, or drops the
+                            # lists at any growth of the tree; a source that was found may be kept always
+                            if: (cast: (@) row\resolved[at]) = (cast: (@) row)
+                                told@ := 4
+                                return: 0
                             return: (cast: (@KernelLmx) row\resolved[at])
                 root_slot :@@ Walk\arena_named_to_ref_ref\found(arena top word)
                 if: root_slot = 0 || Records\value\type_of((cast: (@byte) root_slot@)) != Types\arena_to_ref_lmx\structure(arena)
                     told@ := 4
+                    if: row != 0
+                        Builder\row_name_cell_to_int\kept(row word (cast: (@KernelLmx) row))
                     return: 0
                 owner :@KernelLmx (cast: (@KernelLmx) root_slot@)
                 if: row != 0

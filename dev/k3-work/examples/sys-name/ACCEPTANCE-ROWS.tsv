@@ -1,0 +1,4 @@
+sys_name_written	sys_name_written.lm2	SYS_NAME_WRITTEN\run	3	examples: sys.name of a written identifier (13.8), an undeclared word
+sys_name_cyrillic	sys_name_cyrillic.lm2	SYS_NAME_CYRILLIC\run	6	examples: sys.name of a written identifier (13.8), Cyrillic letters are bytes
+sys_name_declared	sys_name_declared.lm2	SYS_NAME_DECLARED\run	5	examples: sys.name of a written identifier (13.8), a declared word gives its own bytes
+interpreter_sys_name	interpreter_sys_name.lm2	InterpreterSysName\run	0	examples: the same texts asked of the interpreter

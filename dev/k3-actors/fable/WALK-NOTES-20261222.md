@@ -1303,3 +1303,124 @@ service.lm2:32, deliver.lm2:137, types.lm2:359). The graph's own parent is 0 and
 withdrew «it climbs by the Thread record's parent»: his trace named the first item that refers to `arena\root`,
 not the step that put it on the list; the real step is being traced. So my leaning above is not confirmed either:
 the way in is something reached from the program's root or the tests. No ruling until his trace.
+
+## 36. The registration's walk: the real road, and the ruling (25 Dec; speed's trace, his runs; nothing run by me)
+
+The road, traced by the place each item came from: Thread graph → program root → `immutable` → Types → the method
+`arena_type_record_negate` → a written number (18446744073709551616.0) → its value record → the PARENT header of
+that record: a 22-cell record → its PARENT: `arena\root`. The walk then goes through the arena's own tables (the
+6.4 M items) and meets six fields of the root record that point into the Stub's arena: `owner_refused`. Any graph
+that holds such a constant takes this road; an empty one does not (controls: 0 cells — ok, 2 items; 2 cells both
+0 — ok, 3 items). The Thread's record is not the way in.
+
+**Ruling.** The book 13.6 («A subsequent ordinary call of Struct takes its DATA from the resulting parent») and
+:2580 («lexical chains to a zero parent»): `parent` is the lexical parent. (D) So a chain of parents from anything
+in a program's graph ends at 0, never in the arena's bookkeeping; the walk (reparent.lm2 :290) follows `parent`
+rightly and gets no stop for `arena\root`; the fault is the maker that writes a bookkeeping record into the
+`parent` header of a written constant's value record.
+
+**Owed:** speed names the maker and the 22-cell record; if all value records carry a description as `parent`, it is
+a convention and comes back to me. **The check:** the same experiment then answers ok with items of the order of
+the program's own graph. Only after it does mac's order turn back to fill-then-register. Not in the row: the
+kernel's own records made under `arena\root` (message.lm2:102, post.lm2:30, service.lm2:32, deliver.lm2:137). My
+first plan row («a visited mark in `arena_items_value_append`») is replaced: the square was a symptom of walking
+the whole arena.
+
+**Beside it (25 Dec):** haiku reported a trial «the row address → int of the conversion table does nothing»: 116
+of 116 on the base, 114 of 116 with the row off (cast_places refused 11; conversions FAIL 32). I have no record of
+ordering it; asked him who set it. By itself it shows the row is load-bearing and guarded by two cases.
+
+## 37. The row «address → int» of the conversion table (25 Dec; Opus's trial through helper and haiku; D; nothing run by me)
+
+The trial (conversion_table.lm2:226 made to do nothing; generations equal): 116 of 116 families on the base, 114
+with the row off — cast_places (refused 11) and conversions (FAIL 32, conversion_table.lm2:81), both asserting the
+row itself. The full 204 run is in progress.
+
+No sentence of the book wants the row. :1983 is the other direction («`p := 16384` checks address 16384»); :257 is
+the mechanism («Without such a route, the conversion is rejected»); :237 («keeps the low bits») is between integer
+types; :170 («Addresses, atoms, and opaque resources have separate contracts») keeps an address out of the numeric
+chain. The row puts an address into a 32-bit `int` silently: the cause of `return: int` giving a TYPE record's
+address as a status.
+
+**Verdict (D):** the row may go if the full run shows no red beyond cases that assert the row itself, and if an
+explicit `(cast: (int) p)` still translates with the row off. Then conversion_table moves `bare → int` to its «not
+admitted» list and cast_places' int line gets the explicit cast. The size_t rows wait for their own trial: :1983
+stands behind «a number into an address»; «an address into size_t» has no sentence but loses nothing.
+
+**Section 37, the check came back (haiku's runs, base 204 and the trial tool, tree 10c3b39fc).** `p :@int 0`,
+`n :int (cast: (int) p)`: both tools translate it and TinyCC refuses the C, «cast between pointer and integer of
+different size» (lmx.c:91935). So today the row is the only working way of an address into an int place; my
+condition («an explicit cast still works») is not met and the row does not go first. Order now: (1) mend the
+explicit cast, a fault of its own (a translator never prints C that does not compile): (D) a `cast:` from an
+address to an integer TYPE of another width goes through the unsigned integer of the pointer's width, one rule
+for every integer TYPE; cases into `int`, `uchar`, `long` on both systems; (2) then the row, as section 37 says.
+The verdict on the row itself is unchanged.
+
+**Section 36, the maker found: a convention (speed, read in code and traced; 25 Dec).** The 22-cell record is the
+interned SPELLING «18446744073709551616.0» (TYPE characters, 22 bytes), not a type. The one maker of spellings,
+`Names\arena_bytes_count\intern` (names.lm2), makes every one with `parent = arena\root`. The value record that
+points to it (a literal_spelling pointer record) has no parent header; the walk follows its target and then, for
+the characters family as for a Structure, the target's `parent`. So any graph that holds a written literal or a
+name takes this road (an ordinary `5`: read from the code by him, not traced).
+
+**Direction (D).** An interned spelling has no lexical parent (it is shared by every occurrence: :2384 «A name
+belongs to an occurrence in the graph», :3012 «The graph holds interned name bytes»): its header should be 0. The
+walk stays, the characters family included. **Before the one line changes:** a census of readers, asked of finder
+(dev/k3-work/finder/parent-readers): comparisons of a parent with `arena\root`, reads of the parent of a characters
+record, every maker that passes `arena\root` as parent, whether the collection follows or tests a parent. No
+reader: the mend is one line in names.lm2, then the experiment. A reader: it uses the header in a second meaning,
+and I rule then. Next road of the same kind to expect: a TYPE reference held as a value (`arena\root\types` is
+made under `arena\root`, types.lm2:359).
+
+## 38. OPEN, for the author: does a name belong to the slot or to the record? (25 Dec; mac-opus's case view_slots; nothing run by me)
+
+The case: `slots :@[]@ @S`, S has `a`, `b`; `slots[0] := @(S\b)`; then `S\a` and `S\b := 9`. The compiled program
+takes both by their places (`S\a` reads b's record). The interpreter looks fields up by the names of the records:
+no `a`, two `b`.
+
+**The name belongs to the slot:**
+- the author, 30 Nov (LMX_blog/2026-11-30-data-and-assignment.md :121): «NAME вы ищете только при печати lmx
+  текста, _оно не ключ_ … заведите вторую таблицу structAddress->slotAddress по которой и ищите name»;
+- the author, 1 Dec (LMX_blog/2026-12-01-lmx-revision.md :23, :32): «Имя остается со слотом поскольку у самого
+  слота есть конкретный адрес которому в таблице соответствует имя»; «У T\y name не поменялся потому что name
+  привязан к адресу слота в storrage»;
+- the guide 7.1 (html since 3 Dec, 946f33abd): «replaces the address in destination slot `x` and preserves its
+  name … The names belong to the owning slots, rather than their shared primitive record».
+
+**The name belongs to the record's address:**
+- semantics :330 «the name table associates `count` with the value address of that record» (14 Dec, d812846ea);
+  12.1.5 / 13.6 :2396 «Graph-name lookup reads the name associated with the new stored value address; the write
+  registers no separate slot name» (14 Dec, 2787720cd «redisign 5»); 14.1.1 :2435; our contract; the kernel
+  (names.lm2: «Compatibility at the caller boundary only; no slot-keyed storage»).
+
+No words of the author found that take 1 December back; the redesign's rules do not name the table's key.
+
+**mac-opus's middle way:** a path written in the source is bound to its declared place (17.3.4, 17.3.5); a look-up
+by name at run (sys.name, the catalogue, toLmx) reads the record's name. My doubt: binding `S\a` to slot 0 needs
+the slot's declared name kept somewhere: two sources of one name. And the models differ beyond this case:
+`moveField` (13.6) and what `sys.toLmx` prints after such a store (`a, b` or `b, b`), so a restored program selects
+other fields.
+
+**My recommendation to him:** the slot (his words twice, the guide, one source of a name). Its cost: the key of
+the name table in names.lm2, three places of the semantics, one of the contract. Until he answers: nothing is
+written, the case stays open.
+
+**Section 36 TURNED by the census (finder, dev/k3-work/finder/parent-readers/READERS.md, main 95d8482eb; grep and
+reading, no runs).** `parent = arena\root` is a convention of the kernel, not one maker's habit: 33 makers pass
+`arena\root` or `scratch\root` as the parent (names.lm2:168, message.lm2:102, post.lm2:30, service.lm2:32,
+deliver.lm2:137, types.lm2:359, tables, the scratch records of collection, retention, graph_transfer, reparent);
+at least 7 readers lean on it (a lower bound; 443 reads of `parent`, most unclassified): graph_tool.lm2:1326
+recognises a spelling by it, :694 numbers by it, graph_transfer.lm2:451 and :463 copy and reparent by it,
+collection.lm2:702 pushes it, retention.lm2:172 records it, reparent.lm2:290 climbs it.
+
+**Ruling now (D).** In the kernel a `parent` that holds the root record of the record's own arena means «no
+lexical parent: the arena's own». The root record is the arena, not a thing in a graph; a Thread that moves takes
+its arena with it, and the root record's links to the arena that opened it are bookkeeping, not eternal branches
+the Thread uses (15.7.2). So the walk does not enter it: in reparent.lm2 `scan` a parent equal to `home\root` is
+not followed. Withdrawn: «the spelling's parent should be 0» and «no stop for `arena\root`» — both given before
+the census.
+
+**Next:** speed tries the one test in his scratch: expected ok, items of the order of the program's graph. Watch
+for another road (a TYPE record reached by a pointer value: its parent is `roots\types`, whose parent is the
+root) and for a real `owner_refused` (then the holder names). The change for main, with mac's `idled` filled
+before registration as its case, is Opus's to place; then mac's order turns back.

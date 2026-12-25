@@ -600,3 +600,34 @@ last three were added. The computed kind (`n :int base + 1` read by a callee) is
 nothing that calls or reads a place runs at the head; a literal value stays there. Calls of one translation
 (speed's calls.sh): 2 966 375 028 before, 2 963 066 536 after. Not run, by his own line: the whole table, and the
 interpreter's answer to the same cases (one rule, so the same numbers are owed). Accepted by design.
+
+## OPEN, for the author: a stored pointer after `sys.toLmx` / `sys.fromLmx` (25 Dec; found on coder's question; nothing run)
+
+Three requirements that do not fit together:
+(a) the author, 24 Dec: the builder makes no pointers, a written path stays as written;
+(b) 14.1.1 as I applied it in «WITHDRAWN» above: a named store changes only a record that exists, so a declaration
+    that stands as written takes no store;
+(c) the introduction and 15.3.3 (:3008): `sys.toLmx` and `sys.fromLmx` restore the live graph.
+
+Minimal case: `p :@int 0`; the program stores `S\p := @(S\cell)`; `sys.toLmx` prints the record as a written
+reference; `sys.fromLmx` gives, by (a), a declaration as written; by (b) the next `S\p := …` is refused. The
+restored program is not the saved one.
+
+(a) and (c) are his. So (b) must give for a declaration that HAS a written value: a named store replaces the
+written value, the place keeps its TYPE (the same paragraph of the book: «The general graph-assignment rules also
+permit replacing method Structures such as if, for, copy, merge, or import and their arguments. The chosen place
+keeps its type»). The refusal for a declaration with NO value stays (the book's explicit sentence). That would
+bring coder's struck point 2 back for that kind. Put to the author with the example; nothing changes until he
+answers: fifth's store slices stay out (the no-value kind), coder's share stays the read, cases declare `0`.
+
+## The spelling of a forward reference in `sys.toLmx` (25 Dec; coder's question; D; nothing run)
+
+Not a refused graph: :3008 «The text preserves enough information to reconstruct the graph: … shared references,
+cycles». :920: «An explicit path starting from an already available object can reach a later field of that
+object; the path's first segment must already be available.» Grammar 6.1: «Leading `\` selects lexical scope, as
+in `\state`. Standalone `\` denotes that scope and `@\` takes its address.»
+1. A cell directly in the printed Structure, aiming at a later field B of it: `@(\B)`.
+2. A cell inside a named child A: `@(parent(A)\B)` (:3628) — least sure; «not written yet» until a case shows the
+   Reader and the evaluation give it.
+3. A path that stands as written is printed as written, never respelled (the author, 24 Dec).
+4. Check both ways: the restored cell aims at the restored B; the text printed again is the same text.

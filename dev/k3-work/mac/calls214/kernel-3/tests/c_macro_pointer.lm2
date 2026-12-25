@@ -1,0 +1,21 @@
+include: "<sys/select.h>"
+
+# A POINTER TO A TYPE OF C GOES TO A CALL OF C BY THAT TYPE (mac, 25 December 2026, for opus): FD_SET and FD_ISSET are macros and take `fd_set *`, never a bare
+# address. The program keeps a row and a thunk of every call of C it writes, whether or not anybody interprets them, so the thunk has to build
+CMacroPointer:
+    import: @layout
+    return: int
+    run:
+        group :c.fd_set
+        c.FD_ZERO(@group)
+        c.FD_SET(3 @group)
+        if: c.FD_ISSET(3 @group) = 0
+            return: 1
+        if: c.FD_ISSET(4 @group) != 0
+            return: 2
+        held :@c.fd_set @group
+        c.FD_CLR(3 held)
+        if: c.FD_ISSET(3 held) != 0
+            return: 3
+        return: 0
+end: CMacroPointer

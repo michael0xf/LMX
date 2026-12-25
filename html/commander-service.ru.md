@@ -2,7 +2,7 @@
 
 [Поручение агенту](commander.ru.md#service) · [Подключение по MCP](commander.ru.md#mcp)
 
-Программа читает один файл [keys.lmx](../docs/com.mtk.map/lmx_commander/examples/keys.lmx). При запуске она выбирает вторую строку списка, печатает статью о клавише **F5**, затем номер порта HTTP-сервера. Выбор строки выполняет модуль Commander. В этом примере вместо вывода второй панели результат печатается в терминале.
+Статьи хранятся в документе [keys.lmx](../docs/com.mtk.map/lmx_commander/examples/keys.lmx). При запуске она выбирает вторую строку списка, печатает статью о клавише **F5**, затем номер порта HTTP-сервера и адрес для связи с агентом. Выбор строки выполняет модуль Commander. В этом примере вместо вывода второй панели результат печатается в терминале.
 
 ## Выбор статьи
 
@@ -43,9 +43,9 @@ HelpSite:
             http.control\drain(req)
             return: http.reply\text(req 200 "finished")
         key :@char http.route\getUnder(req "/help/")
-        if: key = 0
-            return: 0
-        return: HelpDemo\source\use(0 req key)
+        if: key != 0
+            return: HelpDemo\source\use(0 req key 0)
+        return: HelpAgent\request\serve(req)
     ---
     article:
         req :@Request
@@ -66,8 +66,10 @@ HelpSite:
 <a id="run"></a>
 ## Сборка и проверка
 
-В Linux из корня проекта [соберите Tool](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/validation/native/README.md#получение-tool-из-seed). Сохраните значение переменной `D`. Выполните `bash docs/com.mtk.map/validation/temporary/commander_help.sh "$D/tool" "$D/help"`. Второй каталог должен быть новым. [Сценарий](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/validation/temporary/commander_help.sh) собирает [точку входа](../docs/com.mtk.map/lmx_commander/examples/program.lm2) с модулями Commander и HTTP и запускает проверку на копии документа.
+В Linux из корня проекта [соберите Tool](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/validation/native/README.md#получение-tool-из-seed). Сохраните значение переменной `D`. Выполните `CC=gcc sh docs/com.mtk.map/validation/temporary/commander_help.sh "$D/tool" "$D/help"`. Второй каталог должен быть новым. Если установлен TinyCC, можно опустить `CC=gcc`. [Сценарий](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/validation/temporary/commander_help.sh) собирает [точку входа](../docs/com.mtk.map/lmx_commander/examples/program.lm2) с модулями Commander и HTTP и запускает проверку на копии документа.
 
-Для самостоятельного запуска перейдите в `docs/com.mtk.map/lmx_commander/examples` и выполните `"$D/help/out/lmx"`. Во второй строке вывода указан порт. Откройте в браузере `http://127.0.0.1:ПОРТ/help/copy`, подставив это число. В другом терминале запрос `curl -X POST http://127.0.0.1:ПОРТ/finish` завершает пример.
+Для самостоятельного запуска перейдите в каталог сборки командой `cd "$D/help"` и выполните `./product/lmx`. Здесь находятся справочник, описание интерфейса и две базы SQLite. Во второй строке вывода указан порт. Откройте в браузере `http://127.0.0.1:ПОРТ/help/copy`, подставив это число. В другом терминале запрос `curl -X POST http://127.0.0.1:ПОРТ/finish` завершает пример.
 
-Для следующего задания попросите агента добавить в конец списка пункт с ключом `move`, подписью `F6` и текстом «F6 — Перемещение.». Сохраните документ и откройте `/help/move`. Программу перезапускать не требуется. Проверьте также старый адрес `/help/copy` и неизвестный ключ `/help/missing`. В последнем случае сервер вернёт 404.
+Третью строку передайте [клиенту агента](commander.ru.md#chat). По этому адресу [обработчик](../docs/com.mtk.map/lmx_commander/examples/agent.lm2) выдаёт описание и принимает сообщения через [пакет `ai`](operators/basic.ru.md#agent-api). При запуске `http.application\listen` получает ссылку на состояние списка. Поэтому команда `select` изменяет положение курсора в том же списке, который использует программа. Сервер примера доступен только на этой машине и рассчитан на одного доверенного пользователя.
+
+Для следующего задания попросите агента добавить в конец списка пункт с ключом `move`, подписью `F6` и текстом «F6 — Перемещение.». Сохраните `keys.lmx` в каталоге сборки и откройте `/help/move`. Программу перезапускать не требуется. Проверьте также старый адрес `/help/copy` и неизвестный ключ `/help/missing`. В последнем случае сервер вернёт 404.

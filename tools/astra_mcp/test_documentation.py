@@ -1,5 +1,4 @@
 """Document checks exercise the current JS route, never bootstrap or execution."""
-import json
 from pathlib import Path
 import re
 import shutil
@@ -22,23 +21,27 @@ class DocumentationTests(unittest.TestCase):
     def tearDown(self):
         self.directory.cleanup()
 
-    def test_commander_guide_calls_work_on_the_referenced_files(self):
+    def test_commander_description_is_the_source_of_the_guide_examples(self):
+        source = "docs/com.mtk.map/lmx_commander/examples/endpoint.md"
+        description = (ROOT / source).read_text(encoding="utf-8")
+        samples = re.findall(r'^```lmx\n(.*?)^```$', description, re.M | re.S)
+        self.assertEqual(len(samples), 6)
+        checked = check_examples(ROOT, [source])
+        self.assertEqual((checked["total"], checked["result"]), (6, "accepted"))
+        rule = read_rule(ROOT, {"topic": "runtime.text_api", "max_chars": 8000})
+        self.assertEqual(rule["status"], "found")
+        self.assertIn(samples[4].replace("tools-1", "list-1"), rule["text"])
         for lang in ("ru", "en"):
             with self.subTest(language=lang):
                 guide = (ROOT / f"html/commander.{lang}.md").read_text(encoding="utf-8")
-                call = json.loads(re.search(r'^```json\n(.*?)^```$', guide, re.M | re.S)[1])
-                self.assertEqual(call["name"], "check_file")
-                self.assertEqual(call["arguments"], {
-                    "phase": "syntax", "file": "docs/com.mtk.map/lmx_commander/menus.lmx"})
-                self.assertEqual(check_file(ROOT, call["arguments"]["file"])["result"], "accepted")
-                params = [json.loads(x) for x in re.findall(r'`(\{[^\n`]+\})`', guide)]
-                spec = next(p for p in params if p.get("topic") == "runtime.agent_api")
-                self.assertEqual(read_rule(ROOT, spec)["status"], "found")
-                files = [f"html/commander-service.{lang}.md"]
-                self.assertIn({"files": files}, params)
-                result = check_examples(ROOT, files)
-                self.assertEqual(result["total"], 2)
-                self.assertEqual(result["result"], "accepted")
+                instructions = guide.split('<a id="agents">')[1]
+                self.assertNotIn("menus.lmx", instructions)
+                for part in ("GET", "POST", "tools/list", "tools/call", source, "#agent-api"):
+                    self.assertIn(part, instructions)
+                basic = (ROOT / f"html/operators/basic.{lang}.md").read_text(encoding="utf-8")
+                self.assertIn(samples[0], basic.split('<a id="agent-api">')[1])
+                result = check_examples(ROOT, [f"html/commander-service.{lang}.md"])
+                self.assertEqual((result["total"], result["result"]), (2, "accepted"))
 
     def test_foreign_fences_are_not_validated_as_lmx(self):
         text = "~~~python\na-b\n~~~\n\n~~~lmx\ni :int (2 + 2)\n~~~\n"

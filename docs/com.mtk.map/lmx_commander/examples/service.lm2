@@ -9,9 +9,9 @@ HelpSite:
             http.control\drain(req)
             return: http.reply\text(req 200 "finished")
         key :@char http.route\getUnder(req "/help/")
-        if: key = 0
-            return: 0
-        return: HelpDemo\source\use(0 req key)
+        if: key != 0
+            return: HelpDemo\source\use(0 req key 0)
+        return: HelpAgent\request\serve(req)
     ---
     article:
         req :@Request

@@ -1,0 +1,155 @@
+include: "<stdio.h>"
+
+# Serialize only the requested node. Its name belongs to the slot in its
+# parent. A temporary one-slot root preserves it without adding siblings.
+HelpGraph:
+    import: @layout
+    import: @ai
+    import: @http
+    # One absolute byte interval, inclusive, with an optional upper bound.
+    # Reject overflows before either a pointer or a count is calculated.
+    interval:
+        spec :@char
+        total :size_t
+        first :@size_t
+        last :@size_t
+        return: int
+        parse:
+            if: c.strncmp(spec "bytes=" 6U) != 0
+                return: 0
+            cursor :@char spec + 6U
+            value :size_t 0U
+            part :int 0
+            while: 1
+                if: cursor[0] < '0' || cursor[0] > '9'
+                    return: 0
+                while: cursor[0] >= '0' && cursor[0] <= '9'
+                    digit :size_t (cast: (size_t) cursor[0]) - 48U
+                    if: value > ((cast: (size_t) -1) - digit) / 10U
+                        return: 0
+                    value := value * 10U + digit
+                    cursor := cursor + 1U
+                if: part = 1
+                    if: cursor[0] != 0 || value < first@
+                        return: 0
+                    if: value < total
+                        last@ := value
+                    return: 1
+                if: cursor[0] != '-' || value >= total
+                    return: 0
+                first@ := value
+                last@ := total - 1U
+                cursor := cursor + 1U
+                if: cursor[0] = 0
+                    return: 1
+                value := 0U
+                part := 1
+    export:
+        req :@Request
+        bytes :@char
+        total :size_t
+        return: int
+        send:
+            # The validator describes the actual wire bytes, not the input file.
+            hash :uint64_t L1CName\fnv\hash(bytes total)
+            tag :[64]char
+            c.snprintf(@tag[0] 64U "\"%016llx-%zu\"" (cast: (ulonglong) hash) total)
+            http.response\header(req "ETag" @tag[0])
+            http.response\header(req "Accept-Ranges" "bytes")
+            match :@char http.header\get(req "If-Match")
+            if: match != 0 && c.strcmp(match @tag[0]) != 0
+                return: http.reply\text(req 412 "Graph changed. Restart from byte zero.")
+            spec :@char http.header\get(req "Range")
+            if: spec = 0 || req\method != c.HTTP_GET
+                if: total > 16777216U
+                    return: http.reply\text(req 413 "Use a byte range or select a branch")
+                return: http.bytes\send(req 200 "application/lmx" bytes total)
+            size_t: low := 0U, high := 0U
+            span :[96]char
+            if: HelpGraph\interval\parse(spec total @low @high) = 0
+                c.snprintf(@span[0] 96U "bytes */%zu" total)
+                http.response\header(req "Content-Range" @span[0])
+                return: http.reply\text(req 416 "Expected bytes=first-last")
+            if: low != 0U && match = 0
+                return: http.reply\text(req 428 "Repeat the first ETag in If-Match")
+            amount :size_t high - low + 1U
+            if: amount > 16777216U
+                return: http.reply\text(req 413 "Request at most 16 MiB")
+            c.snprintf(@span[0] 96U "bytes %zu-%zu/%zu" low high total)
+            http.response\header(req "Content-Range" @span[0])
+            return: http.bytes\send(req, 206, "application/lmx", bytes + low, amount)
+    branch:
+        req :@Request
+        arena :@KernelArena
+        node :@KernelLmx
+        label :@char
+        return: int
+        send:
+            root :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+            if: root = 0
+                return: http.reply\text(req 500 "No graph root")
+            slot :@@ (cast: (@@) root\storage)
+            # The writer saves a reference to a node owned elsewhere. Obtain a
+            # detached copy from its complete text instead of moving the node.
+            body :@KernelLmx ai.graph\dump(arena node)
+            if: body = 0
+                return: http.reply\text(req 500 "Cannot export graph")
+            detached :@KernelLmx sys.fromLmx(arena body)
+            if: detached = 0
+                return: http.reply\text(req 500 "Cannot reconstruct branch")
+            slot[0] := (cast: (@) detached)
+            if: Names\arena_slot_bytes_count\bind(arena slot label Memory\text\measure(label)) != 0
+                return: http.reply\text(req 500 "No graph name")
+            text :@KernelLmx ai.graph\dump(arena root)
+            if: text = 0
+                return: http.reply\text(req 500 "Cannot export graph")
+            return: HelpGraph\export\send(req, (cast: (@char) text\storage), length(text))
+    page:
+        req :@Request
+        arena :@KernelArena
+        page :@KernelLmx
+        return: int
+        dump:
+            return: HelpGraph\branch\send(req arena page "document")
+    item:
+        req :@Request
+        arena :@KernelArena
+        page :@KernelLmx
+        key :@char
+        return: int
+        dump:
+            i :size_t 0U
+            while: 1
+                row :@KernelLmx MixaData\lookup\get(arena page "item" i)
+                if: row = 0
+                    return: http.reply\text(req 404 "Unknown article")
+                name :@KernelLmx MixaData\string\get(arena row "key")
+                if: MixaData\word\same(name key)
+                    return: HelpGraph\branch\send(req arena row "item")
+                i := i + 1U
+    # The only runtime root published here is the view that the owner lent
+    # to the server. Never look up an arbitrary name in the application.
+    live:
+        req :@Request
+        return: int
+        dump:
+            if: req\userData = 0
+                return: http.reply\text(req 503 "No panel")
+            owner :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(owner)
+            view :@KernelLmx (cast: (@KernelLmx) req\userData)
+            # Both the snapshot and the writer's text die with this request.
+            donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), 4096U)
+            if: donor = 0
+                return: http.reply\text(req 500 "Cannot allocate snapshot")
+            snapshot :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(arena donor view 0)
+            if: snapshot = 0
+                Ownership\arena\release(donor)
+                return: http.reply\text(req 500 "Cannot copy panel")
+            text :@KernelLmx ai.graph\dump(donor snapshot)
+            if: text = 0
+                Ownership\arena\release(donor)
+                return: http.reply\text(req 500 "Cannot export panel")
+            result :int HelpGraph\export\send(req, (cast: (@char) text\storage), length(text))
+            Ownership\arena\release(donor)
+            return: result

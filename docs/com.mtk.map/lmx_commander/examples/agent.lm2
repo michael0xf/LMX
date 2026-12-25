@@ -1,0 +1,175 @@
+# A synchronous application profile. The reader builds data only. The owner
+# admits one expression, replies once and retains no pointer into the packet.
+HelpAgent:
+    import: @layout
+    import: @ai
+    import: @http
+    import: @MixaList
+    request:
+        req :@Request
+        return: int
+        serve:
+            if: http.route\get(req "/agent")
+                return: HelpAgent\file\send(req "endpoint.md" "text/plain; charset=utf-8")
+            if: http.route\get(req "/agent/catalogue")
+                return: HelpAgent\file\send(req "keys.sqlite" "application/vnd.sqlite3")
+            if: http.route\get(req "/agent/build")
+                return: HelpAgent\file\send(req "build.sqlite" "application/vnd.sqlite3")
+            if: http.route\get(req "/agent/graph")
+                if: req\query != 0 && c.strcmp(req\query "root=panel") = 0
+                    return: HelpGraph\live\dump(req)
+                name :[65]char
+                found :int http.query\get(req "key" @name[0] 65U)
+                if: found < 0
+                    return: http.reply\text(req 400 "Invalid key")
+                if: found = 1
+                    return: HelpDemo\source\use(0 req @name[0] 0)
+                if: req\query != 0
+                    return: http.reply\text(req 400 "Expected key")
+                return: HelpDemo\source\use(0 req 0 0)
+            if: http.route\post(req "/agent") = 0
+                return: 0
+            media :@char http.header\get(req "Content-Type")
+            if: media = 0 || c.strcasecmp(media "application/lmx") != 0
+                return: http.reply\text(req 415 "Expected application/lmx")
+            if: req\size = 0U || req\size > 8192U || c.memchr(req\body 0 req\size) != 0
+                return: http.reply\text(req 400 "Expected one LMX message (1..8192 bytes)")
+            result :int ai.message\send(req\body, req\size, (cast: (@) req), @(HelpAgent\message\dispatch))
+            if: result < 0
+                return: http.reply\text(req 500 "Cannot start reader")
+            if: result = 0 && req\sent = 0
+                return: http.reply\text(req 400 "Invalid LMX message. GET this URL for examples.")
+            return: result
+    file:
+        req :@Request
+        name :@char
+        media :@char
+        return: int
+        send:
+            count :size_t 0U
+            data :@char Platform\path_out_count\read(name @count)
+            if: data = 0
+                return: http.reply\text(req 503 "Resource unavailable")
+            if: count > 16777216U
+                Memory\address\free(data)
+                return: http.reply\text(req 413 "Resource exceeds 16 MiB")
+            result :int http.bytes\send(req 200 media data count)
+            Memory\address\free(data)
+            return: result
+    message:
+        client :@
+        arena :@KernelArena
+        action :@KernelLmx
+        id :@char
+        return: int
+        dispatch:
+            req :@Request http.request\read(client)
+            call :@KernelLmx ai.field\read(arena action "invoke")
+            if: call != 0
+                return: HelpAgent\bridge\invoke(req arena call id)
+            op :@KernelLmx ai.field\read(arena action "catalogue")
+            if: op != 0
+                return: HelpAgent\operation\apply(req arena op id "catalogue")
+            op := ai.field\read(arena action "current")
+            if: op != 0
+                return: HelpAgent\operation\apply(req arena op id "current")
+            op := ai.field\read(arena action "select")
+            if: op != 0
+                return: HelpAgent\operation\apply(req arena op id "select")
+            return: HelpAgent\error\send(req id 422 "unsupported")
+    # Two spellings, one admission and one effect. A tools/call cannot reach
+    # anything that is unavailable directly to the same caller.
+    bridge:
+        req :@Request
+        arena :@KernelArena
+        call :@KernelLmx
+        id :@char
+        return: int
+        invoke:
+            params :@KernelLmx 0
+            method :@KernelLmx ai.invocation\read(arena call @params)
+            if: method = 0
+                return: 0
+            if: MixaData\word\same(method "tools/list")
+                if: params != 0 && length(params) != 0U
+                    return: 0
+                listed :[768]char
+                c.snprintf(@listed[0] 768U "message:\n    correlation: \"%s\"\n    expression:\n        result:\n            tool:\n                name: \"current\"\n                effect: \"read\"\n            tool:\n                name: \"select\"\n                effect: \"write\"\n                required: \"key\"\n            tool:\n                name: \"catalogue\"\n                effect: \"read\"\n                optional: \"key\"\n" id)
+                return: http.reply\document(req 200 @listed[0])
+            if: MixaData\word\same(method "tools/call") = 0
+                return: HelpAgent\error\send(req id 422 "unsupported")
+            name :[33]char
+            args :@KernelLmx 0
+            target :@KernelLmx ai.tool\read(arena params @args)
+            if: ai.token\copy(target @name[0]) = 0
+                return: 0
+            return: HelpAgent\operation\apply(req arena args id @name[0])
+    operation:
+        req :@Request
+        arena :@KernelArena
+        args :@KernelLmx
+        id :@char
+        name :@char
+        return: int
+        apply:
+            size :size_t 0U
+            if: args != 0
+                size := length(args)
+            if: c.strcmp(name "catalogue") = 0
+                return: HelpCatalogue\query\send(req arena args id)
+            view :@View (cast: (@View) req\userData)
+            if: view = 0
+                return: HelpAgent\error\send(req id 503 "noPanel")
+            if: c.strcmp(name "current") = 0 && size = 0U
+                return: HelpDemo\source\use(view req 0 id)
+            if: c.strcmp(name "select") = 0 && size = 1U
+                key :[33]char
+                value :@KernelLmx ai.field\text(arena args "key")
+                if: ai.token\copy(value @key[0])
+                    return: HelpDemo\source\use(view req @key[0] id)
+            return: HelpAgent\error\send(req id 422 "unsupported")
+    error:
+        req :@Request
+        id :@char
+        code :int
+        reason :@char
+        return: int
+        send:
+            buffer :[256]char
+            c.snprintf(@buffer[0] 256U "message:\n    correlation: \"%s\"\n    expression:\n        failure:\n            reason: \"%s\"\n" id reason)
+            return: http.reply\document(req code @buffer[0])
+    panel:
+        req :@Request
+        arena :@KernelArena
+        page :@KernelLmx
+        view :@View
+        id :@char
+        key :@char
+        return: int
+        apply:
+            count :int 0
+            index :int -1
+            chosen :@KernelLmx 0
+            while: 1
+                item :@KernelLmx MixaData\lookup\get(arena page "item" (cast: (size_t) count))
+                if: item = 0
+                    break
+                name :@KernelLmx MixaData\string\get(arena item "key")
+                if: (key = 0 && view\focus = count) || (key != 0 && MixaData\word\same(name key))
+                    if: index >= 0
+                        return: HelpAgent\error\send(req id 409 "ambiguous")
+                    index := count
+                    chosen := name
+                count := count + 1
+            if: index < 0
+                return: HelpAgent\error\send(req id 404 "missing")
+            token :[33]char
+            if: ai.token\copy(chosen @token[0]) = 0
+                return: HelpAgent\error\send(req id 409 "invalidKey")
+            if: key != 0
+                view\count := count
+                view\focus := index
+                MixaList\move\apply(view 9)
+            buffer :[256]char
+            c.snprintf(@buffer[0] 256U "message:\n    correlation: \"%s\"\n    expression:\n        result:\n            key: \"%s\"\n            row: \"%d\"\n" id @token[0] (index + 1))
+            return: http.reply\document(req 200 @buffer[0])

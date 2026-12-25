@@ -11,6 +11,7 @@
 Choose a task and open its group. The name above the table gives the path to its methods. For external libraries see the [call examples](#adapter-examples).
 
 - **[Basic operators](operators/basic.en.md)** — assignment, declarations, control forms and links to specialized groups.
+- **[The `ai` package](operators/basic.en.md#agent-api)** — text messages, tool calls, graph export and SQLite catalogues.
 - **[Types and implementations](operators/types.en.md)** — native C99 representations, library-backed types, conversions and implementation code.
 - **[System operators](operators/sys.en.md)** — types, memory, names, compilation and serialization.
 

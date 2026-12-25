@@ -1,0 +1,154 @@
+include: "<string.h>"
+
+# Native adapter for the ai package. One owner supplies a provider and its
+# opaque handle. No program graph, tool names, routes or credentials are global.
+ai:
+    import: @layout
+    Shape:
+        client :@
+        arena :@KernelArena
+        action :@KernelLmx
+        id :@char
+        return: int
+    Provider :: @Shape
+    ---
+    # Source bytes are borrowed for this call. Nothing in the request arena,
+    # including the id, may outlive the synchronous callback. No evaluation.
+    message:
+        source :@char
+        size :size_t
+        client :@
+        receive :@Provider
+        return: int
+        send:
+            if: receive = 0 || source = 0 || size = 0U || c.memchr(source 0 size) != 0
+                return: 0
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0
+                return: -1
+            result :int -1
+            if: Types\arena_to_int\start(arena) = 0
+                result := 0
+                doc :@P0Document Reader\arena_source_count\read(arena source size)
+                if: doc != 0
+                    if: doc\code = 0 && Builder\arena_root\graph(arena doc\root) = 0
+                        result := ai.envelope\dispatch(arena doc\root client receive)
+                    Document\document\close(doc)
+            Arena\arena\release(arena)
+            return: result
+    # Exactly one matching field is required. A repeated name is ambiguous.
+    field:
+        arena :@KernelArena
+        node :@KernelLmx
+        name :@char
+        return: @KernelLmx
+        read:
+            if: node = 0
+                return: 0
+            slots :@@ (cast: (@@) node\storage)
+            result :@KernelLmx 0
+            i :size_t 0U
+            while: i < length(node)
+                asked :c.CellAsked sys.c\zero(c.CellAsked)
+                Graph\cell_asked\fill(arena slots + i @asked)
+                if: asked\kind = Printer\field\frame && Printer\arena_name_word\equals(arena asked\name name)
+                    if: result != 0
+                        return: 0
+                    result := (cast: (@KernelLmx) slots[i])
+                i := i + 1U
+            return: result
+        text:
+            field :@KernelLmx ai.field\read(arena node name)
+            if: field = 0 || length(field) != 1U
+                return: 0
+            asked :c.CellAsked sys.c\zero(c.CellAsked)
+            Graph\cell_asked\fill(arena (cast: (@@) field\storage) @asked)
+            if: asked\kind != Printer\field\literal || asked\family != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            return: (cast: (@KernelLmx) asked\value)
+    # A validated identifier fits a buffer of 33 bytes, including the NUL.
+    token:
+        value :@KernelLmx
+        out :@char
+        return: int
+        copy:
+            if: value = 0 || length(value) = 0U || length(value) > 32U
+                return: 0
+            bytes :@char (cast: (@char) value\storage)
+            i :size_t 0U
+            while: i < length(value)
+                ch :char bytes[i]
+                if: (ch < '0' || ch > '9') && (ch < 'a' || ch > 'z') && (ch < 'A' || ch > 'Z') && ch != '_' && ch != '-'
+                    return: 0
+                out[i] := ch
+                i := i + 1U
+            out[i] := 0
+            return: 1
+    envelope:
+        arena :@KernelArena
+        root :@KernelLmx
+        client :@
+        receive :@Provider
+        return: int
+        dispatch:
+            if: root = 0 || length(root) != 1U || receive = 0
+                return: 0
+            packet :@KernelLmx ai.field\read(arena root "message")
+            if: packet = 0 || length(packet) != 2U
+                return: 0
+            id :[33]char
+            name :@KernelLmx ai.field\text(arena packet "id")
+            if: ai.token\copy(name @id[0]) = 0
+                return: 0
+            action :@KernelLmx ai.field\read(arena packet "expression")
+            if: action = 0 || length(action) != 1U
+                return: 0
+            return: receive(client arena action @id[0])
+    # A method is an opaque provider name (including slash or dots).
+    # Protocol adapters can reuse this for any method, without a name list.
+    invocation:
+        arena :@KernelArena
+        call :@KernelLmx
+        parameters :@@KernelLmx
+        return: @KernelLmx
+        read:
+            method :@KernelLmx ai.field\text(arena call "method")
+            if: method = 0 || length(method) = 0U || parameters = 0
+                return: 0
+            params :@KernelLmx ai.field\read(arena call "params")
+            if: params = 0
+                if: length(call) != 1U
+                    return: 0
+            else:
+                if: length(call) != 2U
+                    return: 0
+            parameters@ := params
+            return: method
+    # The restricted tools/call profile accepts a name and optional arguments.
+    # Never convert a missing or malformed name into a default action.
+    tool:
+        arena :@KernelArena
+        params :@KernelLmx
+        arguments :@@KernelLmx
+        return: @KernelLmx
+        read:
+            name :@KernelLmx ai.field\text(arena params "name")
+            if: name = 0 || length(name) = 0U || arguments = 0
+                return: 0
+            args :@KernelLmx ai.field\read(arena params "arguments")
+            if: args = 0
+                if: length(params) != 1U
+                    return: 0
+            else:
+                if: length(params) != 2U
+                    return: 0
+            arguments@ := args
+            return: name
+    # The caller has already selected a permitted root on the owner's turn.
+    # A refusal to serialize it must never be replaced with a partial dump.
+    graph:
+        arena :@KernelArena
+        node :@KernelLmx
+        return: @KernelLmx
+        dump:
+            return: sys.toLmx(arena node)

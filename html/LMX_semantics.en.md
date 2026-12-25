@@ -3317,7 +3317,7 @@ The model adapter exchanges text, the command method parses and prepares it, the
 
 <a id="edit-api-chat-cycle"></a>
 <a id="edit-api-provider"></a>
-The adapter supplies the task, language rules, permitted references, and actual observations. It accepts only a whole completed command document; a plausible prefix of a truncated response is not executed. The owner returns actual results or diagnostics, which inform the next exchange. A chat response, command, and Thread turn need not coincide. HTTP, JSON, SDK, credentials, model choice, and price belong to adapter configuration; a local model uses the same text exchange.
+The adapter retrieves the [text API description](operators/basic.en.md#agent-api) at the application address. It gives the model the task, language rules, permitted references and observations, and passes a complete LMX message to the owner. A truncated document cannot trigger execution. The owner supplies actual results or diagnostics for the next exchange. A model response, command and Thread turn can occur at different times. Transport, SDK, credentials, model and spending limits belong to the adapter configuration. Local models use the same text exchange.
 
 <a id="edit-api-addressing"></a>
 A source reference, receiving place, execution target, and observation root can denote different objects. Preparation resolves textual names in the supplied context. Mutation requires a real PLACE and its owner, not a global object ID or a portable interpretation of a raw RAM address.

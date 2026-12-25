@@ -26,11 +26,12 @@ HelpDemo:
             c.fwrite(text\storage 1U length(text) c.stdout)
             c.putchar(10)
             return: 0
-    # The HTTP callback has no implicit program graph. Only start passes a panel view.
+    # The caller supplies the view. No callback looks up the program root.
     source:
         view :@View
         req :@Request
         key :@char
+        id :@char
         return: int
         use:
             count :size_t 0U
@@ -50,7 +51,16 @@ HelpDemo:
                             if: req = 0
                                 result := HelpDemo\panel\show(view arena page)
                             else:
-                                result := HelpSite\article\send(req arena page key)
+                                if: id != 0
+                                    result := HelpAgent\panel\apply(req arena page view id key)
+                                else:
+                                    if: http.route\get(req "/agent/graph")
+                                        if: key = 0
+                                            result := HelpGraph\page\dump(req arena page)
+                                        else:
+                                            result := HelpGraph\item\dump(req arena page key)
+                                    else:
+                                        result := HelpSite\article\send(req arena page key)
                     Document\document\close(doc)
             if: arena != 0
                 Arena\arena\release(arena)
@@ -61,13 +71,13 @@ HelpDemo:
     start:
         return: int
         run:
-            result :int HelpDemo\source\use(@(MixaList\View) 0 0)
+            result :int HelpDemo\source\use(@(MixaList\View) 0 0 0)
             if: result != 0
                 return: result
-            port :int http.server\listen(0 @(HelpSite\handle))
+            port :int http.application\listen(0, @(HelpSite\handle), (cast: (@) @(MixaList\View)))
             if: port = 0
                 return: 6
-            c.printf("%d\n" port)
+            c.printf("%d\nhttp://127.0.0.1:%d/agent\n" port port)
             c.fflush(c.stdout)
             while: http.loop\poll() > 0
                 continue

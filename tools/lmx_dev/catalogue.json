@@ -26,6 +26,8 @@
     "docs/spec/patterns/LMX_Fn_Receivers/tests/ADAPTER_ACCEPTANCE.md": "implementation",
     "docs/runtime_server/README.md": "implementation",
     "docs/runtime_server/API.md": "implementation",
+    "docs/runtime_server/TEXT_API.md": "implementation",
+    "docs/runtime_server/TEXT_API_PARITY.md": "implementation",
     "docs/runtime_server/CATALOGUE.md": "implementation",
     "docs/runtime_server/MCP.md": "implementation",
     "docs/runtime_server/ACCEPTANCE.md": "implementation",
@@ -1330,7 +1332,25 @@
       ],
       "related": [
         "docs/runtime_server/API.md#runtime-operations",
+        "runtime.text_api",
         "runtime.catalogue",
+        "runtime.mcp"
+      ]
+    },
+    {
+      "id": "runtime.text_api",
+      "budget": 3400,
+      "source": "docs/runtime_server/TEXT_API.md#text-api",
+      "aliases": [
+        "текстовый API",
+        "пакет ai",
+        "ai package",
+        "LMX text API"
+      ],
+      "related": [
+        "docs/runtime_server/TEXT_API.md#exports",
+        "docs/runtime_server/TEXT_API.md#development-adapter",
+        "docs/runtime_server/TEXT_API_PARITY.md#methods",
         "runtime.mcp"
       ]
     },

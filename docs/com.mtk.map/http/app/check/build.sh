@@ -2,6 +2,8 @@
 # Builds the http check application: build.sh TOOL OUT, TOOL an LMX tool of this machine, OUT a new folder. The C compiler is $CC (tcc where it is not named),
 # ATOMIC the atomic library where the target needs one; TARGET=win takes the Windows rows from another machine, with a win32 compiler in CC. The product is OUT/product/lmx.
 # Another application over the package: MODULES its modules and PROGRAM its program, paths from the root of the checkout.
+# EXTRA_PACKAGES names libraries under lmx-dev/libraries. BUILD_CATALOGUE=1
+# records a self-contained input tree for the application's lmx.rows export.
 set -u
 [ $# = 2 ] || { echo "build.sh TOOL OUT" >&2; exit 2; }
 TOOL=$(cd "$(dirname "$1")" && pwd)/$(basename "$1") || exit 2
@@ -14,7 +16,18 @@ cp "$APP/http.lm2" "$OUT/src/modules/" || exit 2
 for module in ${MODULES:-docs/com.mtk.map/http/app/check/site.lm2}; do
     cp "$ROOT/$module" "$OUT/src/modules/" || exit 2
 done
-(cd "$OUT" && "$TOOL" "$APP/check/recipe.lm2" "$OUT/src" "$ROOT/${PROGRAM:-docs/com.mtk.map/http/app/check/program.lm2}" "$OUT/product") > "$OUT/tool.out" 2>&1 || { tail -n 5 "$OUT/tool.out"; exit 3; }
+for package in ${EXTRA_PACKAGES:-}; do
+    cp "$ROOT/lmx-dev/libraries/$package/"*.lm2 "$OUT/src/modules/" || exit 2
+done
+recipe=$APP/check/recipe.lm2
+program=$ROOT/${PROGRAM:-docs/com.mtk.map/http/app/check/program.lm2}
+if [ "${BUILD_CATALOGUE:-0}" = 1 ]; then
+    cp "$program" "$OUT/src/program.lm2" || exit 2
+    awk '{print} /^    product:/ {print "    catalogue: \"lmx.rows\""}' "$recipe" > "$OUT/src/recipe.lm2" || exit 2
+    recipe=$OUT/src/recipe.lm2
+    program=$OUT/src/program.lm2
+fi
+(cd "$OUT" && "$TOOL" "$recipe" "$OUT/src" "$program" "$OUT/product") > "$OUT/tool.out" 2>&1 || { tail -n 5 "$OUT/tool.out"; exit 3; }
 [ "${TARGET:-}" != win ] || uname() { printf 'MINGW\n'; }
 . "$ROOT/tools/lmx_dev/target_row.sh"
 . "$ROOT/tools/lmx_dev/packages.sh"
@@ -27,6 +40,9 @@ FLAGS=$OUT/product/lmx.build
 lmx_target "$FLAGS" "${ATOMIC:-}"
 : > "$OUT/rows"
 packages_write "$APP" http "$OUT/rows" || exit 2
+for package in ${EXTRA_PACKAGES:-}; do
+    packages_write "$ROOT/lmx-dev/libraries/$package" "$package" "$OUT/rows" || exit 2
+done
 packages_apply "$OUT/rows"
 EXE=
 case $(uname -s) in MINGW*|MSYS*|CYGWIN*) EXE=.exe ;; esac

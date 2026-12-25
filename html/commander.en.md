@@ -4,7 +4,7 @@ LMX Commander is a two-panel file manager with a command line. To copy a file, o
 
 The panel containing the list cursor is the *current panel*. **Tab** moves the cursor to the other panel. Pressing **F5** now copies in the opposite direction. **Ctrl+U** exchanges the panels, including their contents and navigation histories.
 
-[Editing a menu in chat](#chat) · [Connecting an agent over MCP](#mcp) · [HTTP service example](#service)
+[Text API](#chat) · [Connecting an agent over MCP](#mcp) · [HTTP service example](#service)
 
 <a id="screen"></a>
 ## Screen and menus
@@ -86,64 +86,42 @@ In the [document in the left panel](../docs/com.mtk.map/lmx_commander/example.lm
 The [Commander window](../docs/com.mtk.map/lmx_commander/layout.lmx) is itself a document of this kind. The document also specifies the font. A nested workspace inherits the font settings unless it supplies its own. The figure uses a font height of 20 pixels in the outer document, 16 in the nested workspace and 18 in its terminal.
 
 <a id="agents"></a>
-## Using an AI assistant to change Commander
+## Connecting an agent
 
-**LMX Commander is the first application written in LMX.** Some changes require editing only a document. For example, you can change a menu caption while keeping the shortcut and the action assigned to it.
-
-Suppose you want to rename «Калькулятор» (Calculator) to «Расчёт» (Calculation) in the **F2** menu. There are four occurrences of the key `CALC` in the [menu file](../docs/com.mtk.map/lmx_commander/menus.lmx). Identify the parent menu as well as the key in your instructions.
+**LMX Commander is the first application written in LMX.** The application graph contains both data and the methods that act on it. The owner decides which parts of the graph an agent can inspect and which actions it can perform. One agent might have permission to read the keyboard reference. Another might also have permission to add articles.
 
 <a id="chat"></a>
-### A text-only conversation
+### Text API
 
-Attach `menus.lmx`. If the chat accepts only text, copy the entire `item` whose key is `F2` and which contains a `payload` branch. Preserve indentation so the assistant can tell which entries belong to the menu.
+The only connection detail the agent needs is the address of the running application. The [keyboard reference example](commander-service.en.md#run) prints it on the third line. Copy the complete address into a client that can reach the application and give the agent a task.
 
-> In the F2 user menu, find the item with key CALC inside payload. Change its caption from «Калькулятор» to «Расчёт». Preserve the key, the position of the item and all other lines. Return the complete F2 item with the original indentation.
+> Read the description at this address. Tell me which article is selected. Find the article about viewing a file, move the cursor to it and check the selection.
 
-Compare the reply with the original. A single line should change to `caption: "Расчёт"`. Replace the item in your copy of the file and reload the menu document. Press **F2**. The fourth line should now read «Расчёт». Press **Enter** to open the calculator.
+The client's first `GET` retrieves the [interface description](../docs/com.mtk.map/lmx_commander/examples/endpoint.md). It lists the available actions, their arguments and results, and includes complete LMX messages. The client sends each message by `POST` to the same address.
 
-<a id="mcp"></a>
-### An agent with file access and MCP
-
-The Model Context Protocol (MCP) allows the application hosting the agent to call external tools. This example uses an editor and an LMX checking server. Open the repository root in the editor. Start the server from the same working copy so it checks the file saved by the editor.
-
-In the MCP client settings, choose a local process with standard input and output (`stdio`). Use `python3` version 3.11 or later with the arguments `-E -s -S -B -X utf8 /path/to/LMX/tools/astra_mcp/entry.py`. Replace `/path/to/LMX` with the absolute path to the project. On Windows, specify the path to `python.exe`. The syntax checker needs Node.js. [Configuration for clients that use mcpServers](https://github.com/michael0xf/LMX/blob/main/tools/astra_mcp/README.md#запуск).
-
-Once connected, request the tool list (`tools/list`). Look for `get_spec_rule` to read a rule and `check_file` to check a file. Give the agent the following task.
-
-> Open docs/com.mtk.map/lmx_commander/menus.lmx. Run check_file with phase="syntax". Use the editor to change only the caption of CALC in the F2 user menu from «Калькулятор» to «Расчёт». Save the file and repeat the check. Show the diff and both results. If you can open the menu, press F2 and Enter on the renamed item and report which application opens.
-
-The client supplies the tool name and arguments as the parameters of `tools/call`. The same parameters apply to both checks.
-
-```json
-{
-  "name": "check_file",
-  "arguments": {
-    "file": "docs/com.mtk.map/lmx_commander/menus.lmx",
-    "phase": "syntax"
-  }
-}
-```
-
-The result `accepted` means the syntax check succeeded. For `rejected`, inspect the line number and the diagnostic. The result `indeterminate` indicates a construct outside the parser’s coverage. To verify the action assigned to an item, select it in the menu.
+For a text-only model, the chat client handles the connection. It gives the model the task and description, sends the model's LMX message to the application and passes the reply back to the model. This [exchange](LMX_semantics.en.md#edit-api-chat-cycle) continues until the task is complete or the application refuses a request. The address `127.0.0.1` refers to the machine running the client. Use a local client or a relay on that machine.
 
 <a id="live"></a>
-### Access to a running program
+### Checking the result
 
-A file on disk may differ from the [current program graph](LMX_semantics_guide.en.md#guide-live-program). To discuss the current state, the owner can send a text representation of the selected structure `S` to the chat using `sys.toLmx(@S)`. Calling [`sys.fromLmx(text)`](LMX_semantics.en.md#from-lmx-contract) on the reply builds a separate graph for comparison.
+Initially the cursor is on the second row, **F5**. The agent learns this by calling `current`. It finds the key `view` in the catalogue, passes it to `select` and calls `current` again. The reply now gives `view` and row 1. The panel graph provides an independent check. Its `focus` field changes from 1 to 0 because indices start at zero.
 
-To read the rules for graph access, ask the agent to call `get_spec_rule` with `{"topic":"runtime.agent_api","max_chars":8000}`.
+The SQLite catalogue records the articles at build time. Moving the cursor leaves it unchanged. To see the current text of an article, request it from the live document. A second database describes the program. For example, it can tell you which method reads an agent's message. The [`ai` package reference](operators/basic.en.md#agent-api) gives both database addresses and explains how to retrieve the graph.
 
-The [runtime interface](LMX_semantics.en.md#edit-api-runtime-server) lets the owner determine which data and operations the agent can access. If the server advertises a tool named `lmx`, the client passes a complete command in its `document` argument. Begin by asking the agent to inspect the supplied field and report its value. The [inspection example](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/examples/04_remote_documents.lmx) assumes the owner has supplied `runtime`, `scope` and `Work`. After a write, inspect the same field again. The source checker configured above has no access to fields of the running Commander.
+<a id="mcp"></a>
+### Connecting over MCP
+
+MCP (Model Context Protocol) lets a client discover and call the tools an application offers. In your client, configure the MCP connection supplied by the application owner. The client negotiates a protocol version and requests the list of tools with `tools/list`. It passes a tool name and arguments to `tools/call`.
+
+A text client can keep using the original address. If the description lists `invoke`, the client can send the same operation names and arguments in an LMX message. For example, it can list the tools and then call `catalogue` with the key `copy`. The [last two examples](../docs/com.mtk.map/lmx_commander/examples/endpoint.md) show the messages. The application owner determines which operations are available.
 
 <a id="service"></a>
 ## A keyboard reference as an HTTP service
 
-Replace the directory listing with a list of keys. A row shows **F5**. Selecting it opens an article on copying files. Another application can obtain the same text from an [HTTP service](reading/http.en.md#reading-content).
+A person using the panel and a program making a network request may need the same article. The person moves the cursor to **F5**. The program requests `GET /help/copy`. Both read the same list item. The key `copy` remains valid if the rows change places.
 
-Give the agent the [two-entry document](../docs/com.mtk.map/lmx_commander/examples/keys.lmx). In the repository, point it to `docs/com.mtk.map/lmx_commander/examples/` and give it the following instructions.
+An agent with access to editing and testing tools can take on the following task.
 
-> Build a keyboard reference for Commander. Use the list from ../list.lm2 and the document reader from ../document.lm2. Pick the article by the current row in the panel and by the key after /help/ in the http package. In both cases read the text from the selected item’s payload. Keep a single copy of the articles in the document. Compare the F5 text with the response to GET /help/copy. Check for a 404 response to an unknown key.
+> Read the application description. Find out how to read the key list and which changes you can make. Turn the list into a keyboard reference. Display the selected article in the other panel and serve the same text at GET /help/key. Compare /help/copy with the F5 article. Check that an unknown key returns 404. If you lack write access, return a proposed handler.
 
-To check the examples in this manual, ask the agent to call `check_doc_examples` with `{"files":["html/commander-service.en.md"]}`. This checks two listings, the document and the handler. Follow the [build and test instructions](commander-service.en.md#run) to verify the actual responses.
-
-In the [sample application](commander-service.en.md), `GET /help/copy` returns «F5 — Копирование в каталог другой панели.» (Copy to the directory in the other panel). To add help for **F6**, append an entry with the key `move` to the document. The next request to `GET /help/move` will read the new article. The Commander document supplies the data for both a local application and an HTTP server.
+The [sample program](commander-service.en.md) shows how to select an article by row and look it up by key. Adding an article about **F6** takes one more list item. The built-in [HTTP package](reading/http.en.md#reading-content) handles network requests. These same facilities let you turn Commander into another application, an HTTP server or an individual service.

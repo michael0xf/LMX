@@ -2,7 +2,7 @@
 
 [Assignment for the agent](commander.en.md#service) · [MCP connection](commander.en.md#mcp)
 
-The program reads one file, [keys.lmx](../docs/com.mtk.map/lmx_commander/examples/keys.lmx). On startup, it selects the second row of the list, prints the article on **F5**, then prints the port number of the HTTP server. Commander’s list module selects the row. This example displays the result in the terminal in place of the second panel.
+The articles come from [keys.lmx](../docs/com.mtk.map/lmx_commander/examples/keys.lmx). On startup, it selects the second row of the list, prints the article on **F5**, then prints the HTTP port number and the address for the agent. Commander’s list module selects the row. This example displays the result in the terminal in place of the second panel.
 
 ## Selecting an article
 
@@ -43,9 +43,9 @@ HelpSite:
             http.control\drain(req)
             return: http.reply\text(req 200 "finished")
         key :@char http.route\getUnder(req "/help/")
-        if: key = 0
-            return: 0
-        return: HelpDemo\source\use(0 req key)
+        if: key != 0
+            return: HelpDemo\source\use(0 req key 0)
+        return: HelpAgent\request\serve(req)
     ---
     article:
         req :@Request
@@ -66,8 +66,10 @@ For each article request, `HelpDemo\source\use` reads `keys.lmx` again, builds t
 <a id="run"></a>
 ## Building and testing
 
-On Linux, [build the Tool](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/validation/native/README.md#получение-tool-из-seed) from the repository root. Keep the variable `D` set. Run `bash docs/com.mtk.map/validation/temporary/commander_help.sh "$D/tool" "$D/help"`. The second directory must be new. The [script](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/validation/temporary/commander_help.sh) builds the [entry point](../docs/com.mtk.map/lmx_commander/examples/program.lm2) with the Commander and HTTP modules and runs the checks on a copy of the document.
+On Linux, [build the Tool](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/validation/native/README.md#получение-tool-из-seed) from the repository root. Keep the variable `D` set. Run `CC=gcc sh docs/com.mtk.map/validation/temporary/commander_help.sh "$D/tool" "$D/help"`. The second directory must be new. With TinyCC installed, you can omit `CC=gcc`. The [script](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/validation/temporary/commander_help.sh) builds the [entry point](../docs/com.mtk.map/lmx_commander/examples/program.lm2) with the Commander and HTTP modules and runs the checks on a copy of the document.
 
-To run the application yourself, change to `docs/com.mtk.map/lmx_commander/examples` and run `"$D/help/out/lmx"`. The second output line gives the port number. Substitute it for PORT in `http://127.0.0.1:PORT/help/copy` and open the URL in a browser. To stop this example, run `curl -X POST http://127.0.0.1:PORT/finish` in a second terminal.
+To run the application yourself, use `cd "$D/help"` and run `./product/lmx`. The build directory contains the articles, interface description and both SQLite databases. The second output line gives the port number. Substitute it for PORT in `http://127.0.0.1:PORT/help/copy` and open the URL in a browser. To stop this example, run `curl -X POST http://127.0.0.1:PORT/finish` in a second terminal.
 
-For the next assignment, ask the agent to append an item with key `move`, caption `F6` and text «F6 — Перемещение.». Save the document and open `/help/move`. The service reads the new article without a restart. Check the original path `/help/copy` and an unknown key `/help/missing` as well. The latter returns 404.
+Give the third line to the [agent client](commander.en.md#chat). At that address the [handler](../docs/com.mtk.map/lmx_commander/examples/agent.lm2) serves the description and receives messages through the [`ai` package](operators/basic.en.md#agent-api). On startup `http.application\listen` takes a reference to the list state. Thus `select` moves the cursor in the same list the application uses. The example listens on the local machine for one trusted user.
+
+For the next assignment, ask the agent to append an item with key `move`, caption `F6` and text «F6 — Перемещение.». Save `keys.lmx` in the build directory and open `/help/move`. The service reads the new article without a restart. Check the original path `/help/copy` and an unknown key `/help/missing` as well. The latter returns 404.

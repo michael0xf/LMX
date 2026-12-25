@@ -1,6 +1,6 @@
 # Structures and graph
 
-[All operator groups](../operators.en.md)
+[All operator groups](../operators.en.md) · [Application text API](basic.en.md#agent-api)
 
 Group: `graph`.
 

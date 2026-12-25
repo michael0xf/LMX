@@ -29,6 +29,7 @@ http:
         verbs :int 0
         stopping :int 0
         listener :@ 0
+        userData :@ 0
     ---
     server:
         port :int
@@ -56,6 +57,18 @@ http:
             req\handler := (cast: (@) serve)
             c.dyad_addListener(stream c.DYAD_EVENT_ACCEPT @(http\event\accept) req)
             return: c.dyad_getPort(stream)
+    # Borrow application state for the lifetime of this listener. Its owner
+    # keeps it alive until close. A callback needs no hidden graph reference.
+    application:
+        port :int
+        serve :@Handler
+        data :@
+        return: int
+        listen:
+            opened :int http.server\listen(port serve)
+            if: opened != 0
+                http\Request\userData := data
+            return: opened
     loop:
         return: int
         poll:
@@ -74,6 +87,7 @@ http:
             http\Request\settings := 0
             http\Request\handler := 0
             http\Request\listener := 0
+            http\Request\userData := 0
             return: 1
     request:
         raw :@

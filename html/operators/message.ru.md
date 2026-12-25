@@ -1,6 +1,6 @@
 # Сообщения
 
-[Все группы операторов](../operators.ru.md)
+[Все группы операторов](../operators.ru.md) · [Текстовый API приложения](basic.ru.md#agent-api)
 
 Группа: `message`.
 

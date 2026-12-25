@@ -1,0 +1,149 @@
+# L3 application contract, TEXT_API.md and TEXT_API_PARITY.md#invoke.
+# Runs on the application's owner lane. The listener alone supplies scope.
+# Bind the ports below to the owner's providers, codec and receipt store.
+# No HTTP path, MCP tool name or application operation is built into the router.
+
+# One request after admission of a complete envelope. id identifies this
+# exchange. A resume has a fresh id and the provider's opaque continuation.
+# An explicit retry asks for a previous receipt and can never enter dispatch.
+# params retains the original field order and the distinction between an
+# omitted argument and an empty value. No supplied field can replace scope.
+LmxTextCall:
+    id :[]char
+    method :[]char
+    params :@
+    profile :@
+    continuation :@
+    retry :int
+    previous :@
+
+# discover advertises how to read subsequent pages on the same endpoint.
+# list consumes only a provider-issued cursor tied to scope and that listing.
+# decode reads DATA, including message.expression.invoke.method and params
+# or one application expression. The negotiated MCP adapter supplies a whole
+# structured request. Both routes bind the same operations under this scope.
+LmxTextDiscoverAPI :: (scope :@; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
+LmxTextListAPI :: (scope :@; cursor :@; limit :int; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
+LmxTextDecodeAPI :: (scope :@; input :@; return: @LmxTextCall; throws: copy(@LmxServerPortThrows))
+
+# A terminal claim may contain a successful saved receipt. Its flag has
+# different semantics from the preparation stage in the runtime service.
+LmxTextClaim:
+    ready :int
+    payload :@
+
+# reserve atomically checks current access, profile, method and inputs,
+# consumes any continuation once and reserves (client, scope, id). The
+# provider pins the bound operation and its arguments before returning.
+# ready 0 carries the actual saved, pending, unknown or refused Receipt.
+# A duplicate with different inputs is a conflict. ready 1 carries the
+# one-use permit for this exact owner-side operation. Keep that reservation
+# through cancellation, re-entry and lost replies. Expired or unverifiable
+# retries cannot be silently turned into fresh commands.
+LmxTextReserveAPI :: (scope :@; request :@LmxTextCall; return: @LmxTextClaim; throws: copy(@LmxServerPortThrows))
+LmxTextDispatchAPI :: (scope :@; permit :@; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
+LmxTextRecordAPI :: (scope :@; permit :@; outcome :@LmxServerReceipt; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
+LmxTextUncertainAPI :: (scope :@; permit :@)
+LmxTextReceiptAPI :: (scope :@; previous :@; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
+LmxTextPresentAPI :: (scope :@; request :@LmxTextCall; outcome :@LmxServerReceipt; return: @; throws: copy(@LmxServerPortThrows))
+
+LmxTextProvider:
+    discover :@LmxTextDiscoverAPI
+    list :@LmxTextListAPI
+    message :@LmxTextDecodeAPI
+    mcp :@LmxTextDecodeAPI
+    reserve :@LmxTextReserveAPI
+    dispatch :@LmxTextDispatchAPI
+    record :@LmxTextRecordAPI
+    uncertain :@LmxTextUncertainAPI
+    receipt :@LmxTextReceiptAPI
+    reply :@LmxTextPresentAPI
+    mcpReply :@LmxTextPresentAPI
+
+# GET of the supplied address, then optional pages. The same provider
+# publishes schemas, effects and ready examples for this client's grants.
+LmxTextDescription:
+    provider :@LmxTextProvider
+    scope :@
+    return: @LmxServerReceipt
+    discover:
+        throws: copy(@LmxServerPortThrows)
+        return: provider\discover(scope := scope)
+    ---
+    provider :@LmxTextProvider
+    scope :@
+    cursor :@
+    limit :int
+    return: @LmxServerReceipt
+    list:
+        throws: copy(@LmxServerPortThrows)
+        if: limit <= 0
+            throw: LmxServerPortFailure(cursor)
+        return: provider\list(scope := scope, cursor := cursor, limit := limit)
+
+# An unrecorded effect is unresolved. uncertain is a non-throwing compare
+# and mark on this permit only. It must preserve a concurrent final receipt
+# and never release the id for another execution. record persists the actual
+# outcome including a pending job or a request for more input.
+LmxTextOnce:
+    provider :@LmxTextProvider
+    @: scope permit
+    return: @LmxServerReceipt
+    dispatch:
+        throws: copy(@LmxServerPortThrows)
+        saved :int 0
+        finally:
+            if: saved = 0
+                provider\uncertain(scope := scope, permit := permit)
+        ---
+        outcome :@LmxServerReceipt provider\dispatch(scope := scope, permit := permit)
+        stored :@LmxServerReceipt provider\record(scope := scope, permit := permit, outcome := outcome)
+        saved := 1
+        return: stored
+
+# One point of entry for native operations, invoke and the MCP projection.
+# receipt must check current rights even for an already completed request.
+LmxTextInvoke:
+    provider :@LmxTextProvider
+    scope :@
+    request :@LmxTextCall
+    return: @LmxServerReceipt
+    invoke:
+        throws: copy(@LmxServerPortThrows)
+        if: length(request\id) = 0
+            throw: LmxServerPortFailure(request)
+        if: request\retry = 1
+            return: provider\receipt(scope := scope, previous := request\previous)
+        if: request\retry != 0 || length(request\method) = 0
+            throw: LmxServerPortFailure(request)
+        claim :@LmxTextClaim provider\reserve(scope := scope, request := request)
+        if: claim\ready = 0
+            return: claim\payload
+        if: claim\ready != 1
+            throw: LmxServerPortFailure(claim)
+        return: LmxTextOnce\dispatch(provider := provider, scope := scope, permit := claim\payload)
+
+# Serialize AFTER the receipt is stored. A failed response write does not
+# reopen the operation. The reply codec uses the current id as correlation.
+# Both adapters render the same outcome including continuation and failures.
+LmxTextEndpoint:
+    provider :@LmxTextProvider
+    scope :@
+    document :[]char
+    return: []char
+    exchange:
+        throws: copy(@LmxServerPortThrows)
+        graph :@ sys.fromLmx(document)
+        request :@LmxTextCall provider\message(scope := scope, input := graph)
+        outcome :@LmxServerReceipt LmxTextInvoke\invoke(provider := provider, scope := scope, request := request)
+        reply :@ provider\reply(scope := scope, request := request, outcome := outcome)
+        return: sys.toLmx(reply)
+    ---
+    provider :@LmxTextProvider
+    @: scope packet
+    return: @
+    mcp:
+        throws: copy(@LmxServerPortThrows)
+        request :@LmxTextCall provider\mcp(scope := scope, input := packet)
+        outcome :@LmxServerReceipt LmxTextInvoke\invoke(provider := provider, scope := scope, request := request)
+        return: provider\mcpReply(scope := scope, request := request, outcome := outcome)

@@ -243,6 +243,39 @@ Each actor has a [conversion table](../LMX_semantics.en.md#conversion-context) i
 
 [Message exchange and ownership](message.en.md#base-message-operations)
 
+<a id="agent-api"></a>
+### The `ai` package. A text interface to an application
+
+The client starts with the address of the running application. A `GET` request returns a description of the available data, operations and message formats. A `POST` to the same address carries one LMX [message](message.en.md#base-message-operations) in UTF-8 with the content type `application/lmx`.
+
+For instance, ask the [Commander keyboard reference](../commander.en.md#chat) which article is selected.
+
+```lmx
+message:
+    id: "read-1"
+    expression:
+        current:
+```
+
+The reply repeats the request identifier in `correlation`. Its `expression` contains either a `result` or a `failure`. At startup the selected key is `copy` and its row is `"2"`. Calling `select` with the key `view` moves the cursor. A new `current` request with a fresh identifier returns `view` and `"1"`.
+
+**Retrieving data.** These addresses come from the [description returned by the reference application](../../docs/com.mtk.map/lmx_commander/examples/endpoint.md). Each application defines its own commands and graph roots.
+
+| Task | Reference application request |
+| --- | --- |
+| Look up articles in SQLite | `POST /agent` with a `catalogue` expression. An optional `key` restricts the lookup to a single article. |
+| Download the article database or the build's method catalogue | `GET /agent/catalogue` or `GET /agent/build`. Run SQL on the downloaded copy. |
+| Export the current document, one article or the panel state | `GET /agent/graph`, `GET /agent/graph?key=view` or `GET /agent/graph?root=panel`. To resume a download, send `Range` and supply the previous `ETag` in `If-Match`. |
+| Discover or call tools | `POST /agent` with an `invoke` expression. Take `method` from the description. For `tools/call`, put `name` and `arguments` inside `params`. |
+
+**Using the package.** Add `import: @ai` to the L2 module. The [request handler](../../docs/com.mtk.map/lmx_commander/examples/agent.lm2) calls `ai.message\send(req\body, req\size, (cast: (@) req), @(HelpAgent\message\dispatch))`. The first two arguments give the document address and byte count. The last two supply the application context and method.
+
+- `ai.message\send` reads a complete message and calls the method once with the context, temporary arena, expression and identifier. It returns −1 if arena or type setup fails, 0 if decoding fails and the method's result when called.
+- `ai.field\read` selects a unique named field. `ai.field\text` reads a string literal. `ai.invocation\read` extracts the method name and parameters. `ai.tool\read` extracts the tool name and arguments. The application decides whether to proceed.
+- `ai.graph\dump(arena node)` returns the text of a permitted node using [`sys.toLmx`](sys.en.md). The [graph export example](../../docs/com.mtk.map/lmx_commander/examples/graph.lm2) shows how to serve it in parts.
+
+[Package source](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/ai/ai.lm2) · [Agent exchange](../LMX_semantics.en.md#edit-api-chat-cycle) · [Shared interface and MCP](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/TEXT_API.md)
+
 ## 9. The L2 machine interface
 
 | Form | Action |

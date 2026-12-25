@@ -7,9 +7,10 @@ readme_index:
 # Jekyll 3 matches nested entries by basename; keep this allowlist explicit.
 include:
   - docs
-  # Commander uses the original figures and the two example documents.
+  # Commander uses the original figures and the reference application and its agent description.
   - '[c]om.mtk.map'
   - '[l]mx_commander'
+  - '[e]ndpoint.md'
   - '[l]mx-commander.png'
   - '[l]mx-commander-vertical.png'
   # Commander and the HTTP article link to http/app/check/site.lm2.

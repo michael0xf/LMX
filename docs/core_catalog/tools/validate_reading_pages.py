@@ -118,7 +118,7 @@ def reader_targets(markdown, document):
         if target.startswith(("./", "../")):
             target = posixpath.normpath(posixpath.join("html", target))
         elif "ref" not in query and (target.startswith("operators/") or re.fullmatch(
-                r"(?:introduction|catalog|patterns|examples|operators|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md",
+                r"(?:index|language|commander|agents|microservice|introduction|catalog|patterns|examples|operators|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md",
                 target, re.I)):
             target = "html/" + target
         if not target.endswith(".md"):
@@ -134,17 +134,17 @@ def validate_introduction(markdown, language):
     items = re.findall(r"(?m)^([0-9]+)\. (.+)$", markdown)
     selected = [index for index, (_number, text) in enumerate(items)
                 if "html/reading/index." in text]
-    expected = next((i + 1 for i, (_, text) in enumerate(items) if "doc=commander&" in text),
+    expected = next((i + 1 for i, (_, text) in enumerate(items) if "](operators.html?" in text),
                     len(items) - 2)
     if selected != [expected]:
-        raise ValueError("Expected one reading link immediately after Commander")
+        raise ValueError("Expected one reading link immediately after the language operators")
     link = routes.reader_url("html/reading/index." + language + ".md", language,
-                             from_document="html/introduction." + language + ".md")
+                             from_document="html/index." + language + ".md")
     if "](" + link + ")" not in items[expected][1]:
-        raise ValueError("Introduction reading link uses the wrong language or document")
+        raise ValueError("Project index reading link uses the wrong language or document")
     numbers = [int(number) for number, _text in items]
     if numbers != list(range(numbers[0], numbers[0] + len(numbers))):
-        raise ValueError("Introduction navigation numbering has gaps or duplicates")
+        raise ValueError("Project index navigation numbering has gaps or duplicates")
     return 1
 
 
@@ -368,8 +368,8 @@ def validate_reading_pages(project_root, *, expected_topics=71, expected_origins
     for language in ("en", "ru"):
         index_document = "html/reading/index." + language + ".md"
         index = (project / index_document).read_text(encoding="utf-8")
-        index_parents = [{"document": "html/introduction." + language + ".md", "anchor": "",
-                          "label": "Введение" if language == "ru" else "Introduction"}]
+        index_parents = [{"document": "html/index." + language + ".md", "anchor": "",
+                          "label": "Документы проекта LMX" if language == "ru" else "Project documents LMX"}]
         index_docs = [{"document": "html/operators." + language + ".md", "anchor": "reading-index-link",
                        "label": "Операторы и полная справка" if language == "ru" else "Operators and full reference"}]
         routes.validate_parent_links(index, index_parents, index_docs, from_document=index_document, language=language)
@@ -408,7 +408,7 @@ def validate_reading_pages(project_root, *, expected_topics=71, expected_origins
             raise ValueError("Reading hierarchy does not link once to every shared leaf: " + language)
         checked["hierarchy_leaf_links"] += len(hierarchy)
 
-        intro_document = "html/introduction." + language + ".md"
+        intro_document = "html/index." + language + ".md"
         intro = (project / intro_document).read_text(encoding="utf-8")
         checked["reading_introduction_items"] += validate_introduction(intro, language)
         targets += reader_targets(intro, intro_document)

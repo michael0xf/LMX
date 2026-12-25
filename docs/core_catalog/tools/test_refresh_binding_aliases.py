@@ -176,22 +176,41 @@ def fixture():
 
 class BindingAliasTests(unittest.TestCase):
     def test_group_removal_preserves_library_references_and_recomputes_coordinates(self):
-        prefix = ("lib:\n    @Unary:\n"
-                  "        a := math.lib\\body\\a\n        b := math.lib\\body\\b\n")
-        source = prefix + ("@math.lib\\Unary:\n    a := math.lib\\a\n    b := math.lib\\b\n")
-        previous = {"math." + name: {"signature": "math.lib\\Unary", "target": "math.lib\\" + name}
-                    for name in ("a", "b")}
-        current = {"math.b": previous["math.b"]}
-        rendered, locations, digest = refresh.rewrite_aliases(source, previous, current)
-        self.assertEqual(rendered, prefix + "    @math.lib\\Unary: b := math.lib\\b\n")
-        self.assertEqual(locations["math\\b"], 6)
+        entries, source = fixture()
+        filename = entries[SDL]["adapter_file"]
+        previous = refresh.managed_aliases(entries)
+        current = previous.copy()
+        del current["math\\cephes_sqrt"]
+
+        # Public aliases are individual fields. Removing the unused cephes
+        # alias moves both SDL references up one line and leaves both libraries.
+        prefix, removed, kept = source.partition(
+            "cephes_sqrt :@math.cephes\\cephes_double_x @(math.cephes\\case\\double\\x\\sqrt)\n")
+        self.assertTrue(removed)
+        rendered, locations, digest = refresh.rewrite_aliases(source, previous, current, filename)
+        self.assertEqual(rendered, prefix + kept)
+        self.assertNotIn("math\\cephes_sqrt", locations)
+        self.assertEqual(locations["math\\sdl_sqrt"], 15)
+        self.assertEqual(locations["math\\sqrt"], 16)
         self.assertEqual(digest, refresh.digest(prefix.encode()))
-        self.assertEqual(refresh.rewrite_aliases(rendered, current, previous)[0], source)
-        self.assertEqual(refresh.rewrite_aliases(source, previous, {})[0], prefix)
+        self.assertEqual(refresh.rewrite_aliases(rendered, current, previous, filename)[0], source)
+        self.assertEqual(refresh.rewrite_aliases(source, previous, {}, filename)[0], prefix)
+
+        # When only one declaration is managed the other two must survive verbatim.
+        owned = {"math\\cephes_sqrt": previous["math\\cephes_sqrt"]}
+        self.assertEqual(refresh.rewrite_aliases(source, owned, {}, filename)[0], rendered)
+
+    def test_partial_index_cannot_remove_a_shared_type_head(self):
+        # A legacy shared head does not match individual published declarations.
+        # Neither member alone gives the updater permission to remove the group.
+        source = ("@math.lib\\Unary:\n    a := math.lib\\a\n    b := math.lib\\b\n")
         for name in ("a", "b"):
-            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "Partly indexed alias group"):
-                path = "math\\" + name
-                refresh.rewrite_aliases(source, {path: previous[path]}, {})
+            path = "math\\" + name
+            previous = {path: {"signature": "math\\lib\\Unary", "target": "math\\lib\\" + name,
+                               "target_kind": "reference"}}
+            with self.subTest(name=name), self.assertRaisesRegex(
+                    ValueError, r"^Indexed alias does not match its source: math\\" + name + "$"):
+                refresh.rewrite_aliases(source, previous, {}, "bindings/math.lm2")
 
     def test_group_policy_and_explicit_choices_select_prefixed_references(self):
         for choices, selected in (({}, "sdl"), ({"math\\sqrt": CEPHES}, "cephes")):

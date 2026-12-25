@@ -2,7 +2,7 @@
 /** Explicit ancestor links carried by each URL. No browser-history or storage inference. */
 import {parseRepositorySource} from './source-links.mjs';
 import {COMPACT_CONTEXT_PREFIX, encodeTrailTuples, decodeTrailTuples,
-  encodeArrivalTuple, decodeArrivalTuple} from './navigation-context-codec.mjs?v=55';
+  encodeArrivalTuple, decodeArrivalTuple} from './navigation-context-codec.mjs?v=60';
 
 export const NAVIGATION_TRAIL_PARAM = 'trail';
 export const CURRENT_ARRIVAL_PARAM = 'arrival';
@@ -10,12 +10,13 @@ export const MAX_TRAIL_LENGTH = 65536;
 const MAX_ARRIVAL_LENGTH = 8192;
 const MAX_TITLE_LENGTH = 240;
 const ENTRY_FILES = {
-  introduction:'html/introduction.html', patterns:'html/patterns.html',
+  index:'html/index.html', patterns:'html/patterns.html',
   examples:'html/examples.html', operators:'html/operators.html',
+  language:'html/read.html', agents:'html/read.html', microservice:'html/read.html',
   grammar:'html/read.html', semantics:'html/read.html', guide:'html/read.html', commander:'html/read.html',
 };
 const BOOK_FILES = {grammar:'LMX_grammar', semantics:'LMX_semantics', guide:'LMX_semantics_guide'};
-const ROOTS = new Set(['introduction']);
+const ROOTS = new Set(['index']);
 
 export class NavigationTrailError extends Error {
   constructor(message = 'Invalid navigation context in this URL') {
@@ -34,11 +35,12 @@ function configuration(htmlDir) {
   const site = new URL('../', html), paths = new Map();
   for (const [key, path] of Object.entries(ENTRY_FILES)) if (path !== "html/read.html")
     paths.set(new URL(path, site).pathname, key);
-  paths.set(site.pathname, 'introduction');
-  paths.set(new URL('index.html', site).pathname, 'introduction');
-  // Historical catalog links resolve to the single landing document. There is
-  // no catalog.html asset; navigation must also rewrite the destination URL.
-  paths.set(new URL('catalog.html', html).pathname, 'introduction');
+  paths.set(site.pathname, 'index');
+  paths.set(new URL('index.html', site).pathname, 'index');
+  // Catalog and introduction bookmarks, including old navigation trails, share one root.
+  paths.set(html.pathname, 'index');
+  paths.set(new URL('introduction.html', html).pathname, 'index');
+  paths.set(new URL('catalog.html', html).pathname, 'index');
   paths.set(new URL('read.html', html).pathname, 'reader');
   return {html, site, paths};
 }
@@ -69,8 +71,8 @@ function entryReference(key, language, config) {
 }
 
 function knownSourceEntry(path) {
-  const catalog = /^html\/catalog\.(en|ru)\.md$/.exec(path);
-  if (catalog) return {key:'introduction', language:catalog[1]};
+  const catalog = /^html\/(?:catalog|introduction)\.(en|ru)\.md$/.exec(path);
+  if (catalog) return {key:'index', language:catalog[1]};
   for (const key of Object.keys(ENTRY_FILES)) {
     const names = BOOK_FILES[key] ? ['html/' + BOOK_FILES[key], 'docs/spec/' + BOOK_FILES[key]] : ['html/' + key];
     for (const name of names) for (const language of ['en', 'ru'])
@@ -105,7 +107,7 @@ export function canonicalViewerReference(value, {htmlDir, language, patternDocum
   const docs = url.searchParams.getAll('doc'), refs = url.searchParams.getAll('ref');
   if (docs.length !== 1 || !docs[0] || refs.length > 1) return null;
   const doc = docs[0];
-  if (!refs.length && doc === 'catalog') return entryReference('introduction', lang, config);
+  if (!refs.length && ['catalog', 'introduction', 'intro'].includes(doc)) return entryReference('index', lang, config);
   if (!refs.length && Object.hasOwn(ENTRY_FILES, doc)) return entryReference(doc, lang, config);
   if (!refs.length && doc === 'search') {
     const query = url.searchParams.get('q') || '';
@@ -121,7 +123,7 @@ export function canonicalViewerReference(value, {htmlDir, language, patternDocum
   }
   let source;
   try {
-    const legacy = /^(?:introduction|catalog|patterns|examples|operators|commander|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md$/i.test(doc);
+    const legacy = /^(?:index|introduction|catalog|language|agents|microservice|patterns|examples|operators|commander|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md$/i.test(doc);
     source = /^(?:\.{1,2}\/|\/|[a-z][a-z0-9+.-]*:)/i.test(doc) || !refs.length && (doc.startsWith('operators/') || legacy)
       ? new URL(doc, config.html) : new URL(doc, config.site);
   } catch { return null; }
@@ -258,7 +260,7 @@ export function readNavigationTrail(currentUrl, options = {}) {
         || tuple[0].startsWith('/') || /^[a-z][a-z0-9+.-]*:/i.test(tuple[0]) || tuple[1].startsWith('#')
         || !tuple[2] || [...tuple[2]].length > MAX_TITLE_LENGTH || /[\u0000-\u001f\u007f]/.test(tuple[2])) throw new NavigationTrailError();
     const ref = canonicalViewerReference(tuple[0], options);
-    // The introduction bookmark is the one hidden fixed entry, allowed only at
+    // The index bookmark is the one hidden fixed entry, allowed only at
     // the beginning. Dynamic ancestors after it retain their ordinary prefix.
     if (!ref || ref.fixedRoot && entries.length !== 0 || ref.identity === currentRef?.identity || identities.has(ref.identity))
       throw new NavigationTrailError();
@@ -278,7 +280,7 @@ export function withNavigationTrail(href, options = {}) {
   const target = canonicalViewerReference(destination, options);
   if (!target) return original;
   const from = current && canonicalViewerReference(current, options);
-  // The introduction is an explicit safe exit even from malformed context.
+  // The index is an explicit safe exit even from malformed context.
   // Rewrite legacy catalog/root aliases so no link points to a removed asset;
   // keep the ordinary destination's explicit position and nonrouting query.
   if (target.fixedRoot) {
@@ -339,15 +341,13 @@ export function currentPageLink(currentUrl, options = {}) {
   return {title:arrival.title, href:navigationHref(destination), current:true};
 }
 
-/** Jump to the stable paragraph-41 anchor; elsewhere restore the saved departure. */
+/** Revisit the saved departure or jump to the document list, independently of paragraph counts. */
 export function projectDocumentsLink(currentUrl, options = {}) {
   const config = configuration(options.htmlDir), current = viewerUrl(currentUrl, config);
   const from = current && canonicalViewerReference(current, options);
-  let bookmark;
-  if (from?.fixedRoot) bookmark = {...from, position:'project-documents'};
-  else bookmark = readNavigationTrail(currentUrl, options).find(entry => entry.fixedRoot);
-  const fallback = entryReference('introduction', edition(current || new URL(config.html), options.language), config);
+  const bookmark = from?.fixedRoot ? from : readNavigationTrail(currentUrl, options).find(entry => entry.fixedRoot);
+  const fallback = entryReference('index', edition(current || new URL(config.html), options.language), config);
   const destination = new URL((bookmark || fallback).ref, config.site);
-  destination.hash = bookmark?.position || '';
+  destination.hash = bookmark?.position || 'project-documents';
   return destination.href;
 }

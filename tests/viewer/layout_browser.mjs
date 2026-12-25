@@ -9,6 +9,9 @@ import { resolve, extname, join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const project = fileURLToPath(new URL("../../", import.meta.url));
+const readerEntry = await readFile(join(project, "html/read.html"), "utf8");
+const [, viewerRevision] = readerEntry.match(/reader\.js\?v=(\d+)/);
+const viewerVersion = "v" + viewerRevision;
 const require = createRequire(import.meta.url);
 let playwright;
 try { playwright = require("playwright"); }
@@ -118,14 +121,14 @@ function visiblePanels(state, label) {
   assert.equal(state.panels, 1, label + ": there is one navigation panel");
   assert.deepEqual(state.baseLinks.map(link => link.text), state.language === "ru"
     ? ["Назад", "Документы проекта LMX"] : ["Back", "Project documents LMX"], label + ": exactly two fixed links remain");
-  assert.equal(new URL(state.baseLinks[1].href).pathname, "/LMX/html/introduction.html");
+  assert.equal(new URL(state.baseLinks[1].href).pathname, "/LMX/html/index.html");
   assert.equal(state.separateCatalogLinks, 0, label + ": LMX is part of the project-documents link, not a separate catalog link");
   assert.ok(state.current?.text.trim(), label + ": the loaded current document has a titled link");
   assert.equal(state.current.ariaCurrent, "page");
   assert.equal(state.current.lastDocument, true, label + ": current follows every ancestor and precedes Git/version");
   assert.equal(parseFloat(state.bottomPadding), 0, label + ": no bottom-panel padding remains");
   assert.equal(state.footerReservation.trim(), "", label + ": no footer height is reserved");
-  assert.equal(state.version.text, "v50");
+  assert.equal(state.version.text, viewerVersion);
   assert.equal(state.version.last, true, label + ": the version is last in the shared inline links");
   assert.ok(Math.abs(state.header.top) <= 1, label + ": header stays at viewport top");
   assert.ok(Math.abs(state.headerReservation - state.header.height) <= 1, label + ": measured header height follows the actual layout");

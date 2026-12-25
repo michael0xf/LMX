@@ -1,6 +1,6 @@
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Introduction](../read.html?doc=html/introduction.en.md&lang=en)
+**Back to Reading for the Curious:** [Project documents LMX](../read.html?doc=html/index.en.md&lang=en)
 
 <a id="reading-content"></a>
 
@@ -249,7 +249,7 @@ Start with a question that interests you: how a program stores data, communicate
 
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Introduction](../read.html?doc=html/introduction.en.md&lang=en)
+**Back to Reading for the Curious:** [Project documents LMX](../read.html?doc=html/index.en.md&lang=en)
 
 **Back to the full reference:** [Operators and full reference](../read.html?doc=html/operators.en.md&lang=en#reading-index-link)
 

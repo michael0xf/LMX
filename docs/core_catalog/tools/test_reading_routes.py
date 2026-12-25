@@ -11,7 +11,7 @@ from reading_routes import (BOTTOM_ANCHOR, CONTENT_ANCHOR, SOURCES_ANCHOR, TOP_A
 
 class ReadingRouteTests(unittest.TestCase):
     topic = "docs/reading/checksums.ru.md"
-    reading = [{"document": "html/introduction.ru.md", "anchor": "reading-data",
+    reading = [{"document": "html/index.ru.md", "anchor": "reading-data",
                 "label": "Данные и их сохранность"}]
 
     def documentation(self, count=1):

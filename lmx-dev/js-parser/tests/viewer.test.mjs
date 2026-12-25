@@ -855,21 +855,21 @@ test('reader URLs preserve project source paths and line anchors through the rea
 
 test('back navigation uses history for ordinary clicks and retains a usable direct-entry link', () => {
   const htmlDir = new URL('https://example.test/LMX/html/');
-  const introductionUrl = new URL('introduction.html?lang=ru', htmlDir);
+  const indexUrl = new URL('index.html?lang=ru', htmlDir);
   let wentBack = 0;
   const history = { length: 2, back() { wentBack++; } };
   const api = runInNewContext(
     between(readerSource, '  function legacyCatalogDestination(', '  for (const link of document.querySelectorAll(".back-link"))')
       + '\n({ backDestination, followBack });',
-    { URL, htmlDir, introductionUrl, history },
+    { URL, htmlDir, indexUrl, history },
   );
   const referrer = 'https://example.test/LMX/html/operators.html?lang=ru#math';
   assert.equal(api.backDestination(referrer).href, referrer);
   for (const invalid of ['', 'not a URL', 'javascript:alert(1)', 'data:text/html,test']) {
-    assert.equal(api.backDestination(invalid).href, introductionUrl.href);
+    assert.equal(api.backDestination(invalid).href, indexUrl.href);
   }
   assert.equal(api.backDestination('https://example.test/LMX/html/catalog.html?lang=en#language').href,
-    'https://example.test/LMX/html/introduction.html?lang=en#language');
+    'https://example.test/LMX/html/index.html?lang=en#language');
   const click = overrides => ({ button: 0, preventDefault() { this.prevented = true; }, ...overrides });
   const normal = click();
   api.followBack(normal);
@@ -892,7 +892,7 @@ function methodHelpFixture(lang, requested) {
   const site = new URL('https://example.test/LMX/');
   const htmlDir = new URL('html/', site);
   const methodHelpDir = new URL('docs/core_catalog/bindings/help/', site);
-  const introductionUrl = new URL('introduction.html?lang=' + lang, htmlDir);
+  const indexUrl = new URL('index.html?lang=' + lang, htmlDir);
   let fetched;
   let shown;
   const api = runInNewContext(
@@ -904,7 +904,7 @@ function methodHelpFixture(lang, requested) {
       + between(readerSource, '  async function load(', '  load().catch(')
       + '\n({ methodHelpPath, methodHelpSource, methodHelpReaderUrl, linkUrl, load });',
     {
-      URL, site, htmlDir, introductionUrl, methodHelpDir, lang, requested, known: false, key: requested,
+      URL, site, htmlDir, indexUrl, methodHelpDir, lang, requested, known: false, key: requested,
       page: 'reader', address: new URL('read.html', htmlDir), sourceLinks,
       loadNavigationTrail: async () => {},
       loadSourceLinks: () => Promise.resolve(sourceLinks),

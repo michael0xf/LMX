@@ -28,7 +28,8 @@ class SitemapTests(unittest.TestCase):
         for lang in ("en", "ru"):
             for book in ("semantics", "grammar", "semantics_guide"):
                 self.put(f"docs/spec/LMX_{book}.{lang}.md", "# Book\n")
-            self.put(f"html/commander.{lang}.md", "# LMX Commander\n")
+            for page in ("language", "commander", "agents", "microservice"):
+                self.put(f"html/{page}.{lang}.md", f"# {page}\n")
             self.put(f"html/operators/math-sqrt.{lang}.md", "# Operator\n")
         for path in (self.help_file, "docs/core_catalog/bindings/help/demo.ru.md",
                      "docs/spec/patterns/01_demo.md", "docs/spec/patterns/01_demo.en.md"):
@@ -39,21 +40,23 @@ class SitemapTests(unittest.TestCase):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text, encoding="utf-8")
 
-    def test_introduction_replaces_catalog_and_keeps_root_entry_and_bilingual_pairs(self):
+    def test_index_replaces_introduction_and_keeps_root_entry_and_bilingual_pairs(self):
         content, docs = site.sitemap_document("https://example.test/LMX/")
         tree = ET.fromstring(content)
         locations = [node.find(f"{{{site.SITEMAP}}}loc").text for node in tree]
         self.assertIn("https://example.test/LMX/", locations)
         self.assertIn("https://example.test/LMX/?lang=ru", locations)
-        self.assertIn("https://example.test/LMX/html/introduction.html?lang=en", locations)
-        self.assertIn("https://example.test/LMX/html/introduction.html?lang=ru", locations)
+        self.assertIn("https://example.test/LMX/html/index.html?lang=en", locations)
+        self.assertIn("https://example.test/LMX/html/index.html?lang=ru", locations)
         self.assertNotIn(b"catalog.html", content)
         self.assertEqual(len(locations), len(set(locations)))
-        self.assertEqual(len(tree), 24)
-        self.assertEqual(len(docs), 14)
+        self.assertNotIn(b"introduction.html", content)
+        self.assertEqual(len(tree), 30)
+        self.assertEqual(len(docs), 20)
         for lang in ("en", "ru"):
-            self.assertIn(f"https://example.test/LMX/html/read.html?doc=commander&lang={lang}", locations)
-            self.assertIn(f"html/commander.{lang}.md", docs)
+            for page in ("language", "commander", "agents", "microservice"):
+                self.assertIn(f"https://example.test/LMX/html/read.html?doc={page}&lang={lang}", locations)
+                self.assertIn(f"html/{page}.{lang}.md", docs)
         for node in tree:
             alternatives = node.findall(f"{{{site.XHTML}}}link")
             self.assertEqual({item.attrib["hreflang"] for item in alternatives}, {"en", "ru"})

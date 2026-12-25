@@ -2,7 +2,7 @@
 
 # Types and declarations
 
-[Basic operators](basic.en.md) · [All operator groups](../operators.en.md) · [Project documents LMX](../introduction.html?lang=en)
+[Basic operators](basic.en.md) · [All operator groups](../operators.en.md) · [Project documents LMX](../index.html?lang=en)
 
 <!-- BEGIN SHARED TYPE TABLE -->
 <a id="type-registry"></a>

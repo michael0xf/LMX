@@ -14,7 +14,7 @@ not evidence that the new syntax has been implemented.
 | Grammar | [English](LMX_grammar.en.md) · [Russian](LMX_grammar.ru.md) | [English](../../html/LMX_grammar.en.md) · [Russian](../../html/LMX_grammar.ru.md) |
 | Semantics | [English](LMX_semantics.en.md) · [Russian](LMX_semantics.ru.md) | [English](../../html/LMX_semantics.en.md) · [Russian](../../html/LMX_semantics.ru.md) |
 | Worked semantics | [English](LMX_semantics_guide.en.md) · [Russian](LMX_semantics_guide.ru.md) | [English](../../html/LMX_semantics_guide.en.md) · [Russian](../../html/LMX_semantics_guide.ru.md) |
-| Concise reference | [Grammar, semantics and kernel](../short/README.md) | [Introduction](../../html/introduction.en.md) |
+| Concise reference | [Grammar, semantics and kernel](../short/README.md) | [The LMX language](../../html/language.en.md) |
 | Operators | [Expression algorithm](EXPRESSION_ALGORITHM.md) | [Operator reference](../../html/operators.en.md) |
 
 The canonical grammar source is `provenance/grammar.json` and the canonical full

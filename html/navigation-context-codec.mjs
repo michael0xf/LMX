@@ -12,6 +12,10 @@ const RESERVED = /[~;|!\u0000-\u001f\u007f]/;
 // label stays literal unless it exactly matches one of those titles.
 const CAPTIONS = new Map(Object.entries({
   'project-documents.en':'Project documents LMX', 'project-documents.ru':'Документы проекта LMX',
+  'language.en':'The LMX language', 'language.ru':'Язык LMX',
+  'commander.en':'LMX Commander', 'commander.ru':'LMX Commander',
+  'agents.en':'API for agents', 'agents.ru':'API для агентов',
+  'microservice.en':'Building a microservice', 'microservice.ru':'Создание микросервиса',
   'introduction.en':'Introduction', 'introduction.ru':'Введение',
   'operators.en':'Language operators', 'operators.ru':'Операторы языка',
   'patterns.en':'Design pattern comparisons', 'patterns.ru':'Сравнительные примеры шаблонов проектирования',
@@ -74,9 +78,10 @@ function readerReference(doc, language, revision) {
 
 const REFERENCES = new Map();
 for (const language of ['en', 'ru']) {
-  for (const [alias, name] of Object.entries({intro:'introduction', operators:'operators', patterns:'patterns',
+  for (const [alias, name] of Object.entries({intro:'index', operators:'operators', patterns:'patterns',
+    language:'language', commander:'commander', agents:'agents', microservice:'microservice',
     examples:'examples', grammar:'grammar', semantics:'semantics', guide:'guide'})) {
-    const ref = ['grammar', 'semantics', 'guide'].includes(name) ? readerReference(name, language)
+    const ref = ['language', 'commander', 'agents', 'microservice', 'grammar', 'semantics', 'guide'].includes(name) ? readerReference(name, language)
       : 'html/' + name + '.html?lang=' + language;
     REFERENCES.set(alias + '.' + language, ref);
   }

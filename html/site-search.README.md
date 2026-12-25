@@ -12,7 +12,7 @@ shows 50 results at a time and can be cancelled.
 The fixed **Back** and **Project documents LMX** links are followed by the
 pages visited along the current route and the current page as the last document
 link, before **Git** and the version. The project link opens the single
-`introduction.html` landing document. For `A → B → C`, page C has links to A
+`index.html` landing document. For `A → B → C`, page C has links to A
 and B at their departure positions, then C at its original arrival position.
 Returning to B keeps only the prefix before B and makes B the current item;
 returning to A clears that prefix. Navigation captures the current page/line
@@ -30,7 +30,7 @@ a direct visit uses the loaded document title and initial anchor. Scrolling
 does not change the current link's arrival position. On a deeper departure,
 that item becomes an ancestor with the same title and the latest departure
 position. Ancestor refs never contain `arrival`, so neither parameter nests.
-Source-file links use the same rule. Introduction is represented only by the
+Source-file links use the same rule. The project index is represented only by the
 fixed **Project documents LMX** link, without a second current-page link.
 The **all** search, dynamic search results and source cards use the same rule.
 Restoring a search position waits for its results and yields to user interaction.
@@ -41,15 +41,13 @@ position.
 Page identity ignores position and UI language. The reader's actual entry
 aliases and paired Markdown editions identify the same page; an unrelated
 unsuffixed document remains distinct. Explicit source revisions and different
-search queries identify different pages. Leaving introduction stores its edition
+search queries identify different pages. Leaving the project index stores its edition
 and departure position as the first tuple of the same trail. This bookmark is
 hidden from the dynamic links; from another document, the fixed **Project
-documents LMX** link restores it and clears the route. On introduction itself,
-that link jumps to numbered paragraph 31 (`#line-31`) in either language.
-Without a saved introduction position, a return from another document uses
-the start of introduction. Historical catalog links followed inside the
-viewer and the `read.html?doc=catalog` alias resolve to introduction; there is no
-separate catalog page or server redirect for the removed file. Local file-picker documents are
+documents LMX** link restores it and clears the route. On the index itself, the link jumps to
+`#project-documents` just above the numbered list. The same anchor is the
+default when another page has no saved departure. Old introduction and
+catalog bookmarks resolve to the index. Local file-picker documents are
 not stored as recoverable ancestors. Raw Source/Git links, other sites and bare
 fragments keep their normal behavior.
 

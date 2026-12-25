@@ -293,7 +293,7 @@ To navigate within a [Mix branch](../../lmx-dev/libraries/wwm/README.md), pass t
 
 The client starts with the address of the running application. Commander serves its LMX text interface at `/mcp`. A `GET` request returns a description of the available data, operations and message formats. A `POST` to the same address carries one LMX [message](message.en.md#base-message-operations) in UTF-8 with the content type `application/lmx`.
 
-For instance, ask the [Commander keyboard reference](../commander.en.md#chat) which article is selected.
+For instance, ask the [Commander keyboard reference](../agents.en.md#chat) which article is selected.
 
 ```lmx
 message:

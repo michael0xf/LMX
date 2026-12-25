@@ -1,6 +1,6 @@
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Введение](../read.html?doc=html/introduction.ru.md&lang=ru)
+**К разделам занимательного чтения:** [Документы проекта LMX](../read.html?doc=html/index.ru.md&lang=ru)
 
 <a id="reading-content"></a>
 
@@ -249,7 +249,7 @@
 
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Введение](../read.html?doc=html/introduction.ru.md&lang=ru)
+**К разделам занимательного чтения:** [Документы проекта LMX](../read.html?doc=html/index.ru.md&lang=ru)
 
 **К разделам полной справки:** [Операторы и полная справка](../read.html?doc=html/operators.ru.md&lang=ru#reading-index-link)
 

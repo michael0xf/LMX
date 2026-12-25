@@ -2,7 +2,7 @@
 
 # Типы и объявления
 
-[Базовые операторы](basic.ru.md) · [Все группы операторов](../operators.ru.md) · [Документы проекта LMX](../introduction.html?lang=ru)
+[Базовые операторы](basic.ru.md) · [Все группы операторов](../operators.ru.md) · [Документы проекта LMX](../index.html?lang=ru)
 
 <!-- BEGIN SHARED TYPE TABLE -->
 <a id="type-registry"></a>

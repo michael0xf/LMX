@@ -1,0 +1,38 @@
+include: "<stdio.h>"
+include: "<cJSON.h>"
+
+AgentCatalogueCheck:
+    import: @AgentCatalogue
+    start:
+        return: int
+        run:
+            if: AgentCatalogueCheck.result\print(AgentCatalogue.request\find("build.sqlite" "Demo" 0)) = 0
+                return: 1
+            if: AgentCatalogueCheck.result\print(AgentCatalogue.request\callers("build.sqlite" "Shapes\\flat\\area" 0)) = 0
+                return: 2
+            if: AgentCatalogueCheck.result\print(AgentCatalogue.request\callers("build.sqlite" "Demo\\host\\answer" 0)) = 0
+                return: 3
+            if: AgentCatalogueCheck.result\print(AgentCatalogue.request\find("build.sqlite" "' OR 1=1 --" 0)) = 0
+                return: 4
+            if: AgentCatalogueCheck.result\print(AgentCatalogue.request\find("build.sqlite" "Page" 0)) = 0
+                return: 5
+            if: AgentCatalogueCheck.result\print(AgentCatalogue.request\find("build.sqlite" "Page" 64)) = 0
+                return: 6
+            missing :@c.cJSON AgentCatalogue.request\find("absent.sqlite" "Demo" 0)
+            if: missing != 0
+                c.cJSON_Delete(missing)
+                return: 7
+            return: 0
+    result:
+        value :@c.cJSON
+        return: int
+        print:
+            if: value = 0
+                return: 0
+            text :@char c.cJSON_PrintUnformatted(value)
+            c.cJSON_Delete(value)
+            if: text = 0
+                return: 0
+            c.puts(text)
+            c.cJSON_free(text)
+            return: 1

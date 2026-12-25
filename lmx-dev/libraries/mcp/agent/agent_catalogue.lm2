@@ -1,0 +1,85 @@
+include: "<cJSON.h>"
+include: "<string.h>"
+
+# Read one page from the current application's build.sqlite.
+# The owner supplies the database path and admits the request before this call.
+AgentCatalogue:
+    import: @db.sqlite
+    request:
+        path :@char
+        key :@char
+        offset :int
+        return: @c.cJSON
+        find:
+            return: AgentCatalogue\query\read(path "select path from method where instr(path,?1)>0 order by path,number limit 65 offset ?2" key offset)
+        callers:
+            return: AgentCatalogue\query\read(path "select caller.path, 'method' from method callee join call on call.callee=callee.number join method caller on caller.number=call.caller where callee.path=?1 union select '',origin from method callee join outside_call on outside_call.method=callee.number where callee.path=?1 order by 1,2 limit 65 offset ?2" key offset)
+    query:
+        path :@char
+        sql :@char
+        key :@char
+        offset :int
+        return: @c.cJSON
+        read:
+            if: path = 0 || key = 0 || key[0] = 0 || c.strlen(key) > 4096U || offset < 0
+                return: 0
+            connection :@c.sqlite3 0
+            if: c.sqlite3_open_v2(path @connection c.SQLITE_OPEN_READONLY 0) != db.sqlite\code\ok()
+                c.sqlite3_close(connection)
+                return: 0
+            database :@ (cast: (@) connection)
+            statement :@ db.sqlite\db_text_to_ref\prepare(database sql)
+            result :@c.cJSON 0
+            if: statement != 0
+                if: db.sqlite\statement_place_text_to_int\bind(statement 1 key) = db.sqlite\code\ok() && db.sqlite\statement_place_int_to_int\bind(statement 2 offset) = db.sqlite\code\ok()
+                    result := AgentCatalogue\page\collect(statement offset)
+                if: db.sqlite\statement_to_int\finalize(statement) != db.sqlite\code\ok()
+                    c.cJSON_Delete(result)
+                    result := 0
+            if: db.sqlite\db_to_int\close(database) != db.sqlite\code\ok()
+                c.cJSON_Delete(result)
+                return: 0
+            return: result
+    page:
+        statement :@
+        offset :int
+        return: @c.cJSON
+        collect:
+            page :@c.cJSON c.cJSON_CreateObject()
+            if: page = 0
+                return: 0
+            rows :@c.cJSON c.cJSON_AddArrayToObject(page "rows")
+            if: rows = 0 || AgentCatalogue\records\append(statement rows page offset) = 0
+                c.cJSON_Delete(page)
+                return: 0
+            return: page
+    records:
+        statement :@
+        rows :@c.cJSON
+        page :@c.cJSON
+        offset :int
+        return: int
+        append:
+            handle :@c.sqlite3_stmt (cast: (@c.sqlite3_stmt) statement)
+            columns :int db.sqlite\statement_to_int\column_count(statement)
+            count :int 0
+            step :int db.sqlite\statement_to_int\step(statement)
+            while: step = db.sqlite\code\row() && count < 64
+                item :@c.cJSON c.cJSON_CreateObject()
+                if: item = 0 || c.cJSON_AddItemToArray(rows item) = 0
+                    c.cJSON_Delete(item)
+                    return: 0
+                path :@char (cast: (@char) c.sqlite3_column_text(handle 0))
+                if: path = 0 || c.cJSON_AddStringToObject(item "path" path) = 0
+                    return: 0
+                if: columns = 2
+                    origin :@char (cast: (@char) c.sqlite3_column_text(handle 1))
+                    if: origin = 0 || c.cJSON_AddStringToObject(item "origin" origin) = 0
+                        return: 0
+                count += 1
+                step := db.sqlite\statement_to_int\step(statement)
+            if: step = db.sqlite\code\done()
+                return: 1
+            if: step != db.sqlite\code\row()
+                return: 0
+            return: c.cJSON_AddNumberToObject(page "nextOffset" (cast: (double) offset) + 64.0) != 0

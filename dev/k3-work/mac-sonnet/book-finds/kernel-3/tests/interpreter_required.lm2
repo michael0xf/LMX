@@ -1,0 +1,65 @@
+include: "<stddef.h>"
+
+# A `required:` INPUT IS ASKED AT THE CALL, BEFORE THE BODY, IN THE INTERPRETER (25 December 2026; books/s2823/06a.lm2 and s0115/03b.lm2: the interpreter ran the body).
+# Each case is a text of its own; the number of the case that failed, 0 where all are right
+InterpreterRequired:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        failed :int 0
+        # 1: a required input that no actual supplies, the body does not use it («Each permission must be explicit»)
+        if: InterpreterRequired\text_expected\gives("F:\n    required: x :int\n    return: int\n    calc:\n        return: 9\nProbe:\n    return: int\n    run:\n        return: F\\calc()\n" 0 "the call does not supply a required input") = 0
+            c.printf("case 1\n")
+            failed := 1
+        # 2: the body uses it
+        if: InterpreterRequired\text_expected\gives("Decide:\n    required: n :int\n    return: int\n    check:\n        if: n\n            return: 7\n        return: 2\nProbe:\n    return: int\n    run:\n        return: Decide\\check()\n" 0 "the call does not supply a required input") = 0
+            c.printf("case 2\n")
+            failed := 2
+        # 3: supplied by position
+        if: InterpreterRequired\text_expected\gives("F:\n    required: x :int\n    return: int\n    calc:\n        return: 9\nProbe:\n    return: int\n    run:\n        return: F\\calc(3)\n" 9) = 0
+            c.printf("case 3\n")
+            failed := 3
+        # 4: supplied by name
+        if: InterpreterRequired\text_expected\gives("F:\n    required: x :int\n    return: int\n    calc:\n        return: 9\nProbe:\n    return: int\n    run:\n        return: F\\calc(x := 3)\n" 9) = 0
+            c.printf("case 4\n")
+            failed := 4
+        # 5: two required, one supplied
+        if: InterpreterRequired\text_expected\gives("F:\n    required:\n        x :int\n        y :int\n    return: int\n    calc:\n        return: 9\nProbe:\n    return: int\n    run:\n        return: F\\calc(1)\n" 0 "the call does not supply a required input") = 0
+            c.printf("case 5\n")
+            failed := 5
+        # 6: two required, both supplied
+        if: InterpreterRequired\text_expected\gives("F:\n    required:\n        x :int\n        y :int\n    return: int\n    calc:\n        return: 9\nProbe:\n    return: int\n    run:\n        return: F\\calc(1 2)\n" 9) = 0
+            c.printf("case 6\n")
+            failed := 6
+        return: failed

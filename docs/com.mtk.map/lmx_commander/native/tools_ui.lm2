@@ -287,19 +287,17 @@ CommanderTools:
             fd :int launcher\open(c.dirfd(shelf\folder) name)
             if: fd < 0
                 return: -1
-            path :[64]char
-            c.snprintf(@path[0] 64U c.nc_audio_descriptor fd)
             engine :@c.ma_engine (cast: (@c.ma_engine) c.calloc(1U sizeof(c.ma_engine)))
-            sound :@c.ma_sound (cast: (@c.ma_sound) c.calloc(1U sizeof(c.ma_sound)))
+            sound :@c.ma_sound (cast: (@c.ma_sound) c.calloc(1U sizeof(c.NcAudio)))
             if: engine != 0 && sound != 0 && c.ma_engine_init(0 engine) = c.MA_SUCCESS
                 flags :int c.MA_SOUND_FLAG_STREAM | c.MA_SOUND_FLAG_NO_SPATIALIZATION
-                if: c.ma_sound_init_from_file(engine @path[0] flags 0 0 sound) = c.MA_SUCCESS
+                if: c.nc_audio_open(engine fd flags sound) = c.MA_SUCCESS
                     if: c.ma_sound_start(sound) = c.MA_SUCCESS
                         shelf\descriptor := fd
                         shelf\engine := engine
                         shelf\audio := sound
                         return: 0
-                    c.ma_sound_uninit(sound)
+                    c.nc_audio_close(sound)
                 c.ma_engine_uninit(engine)
             c.free(sound)
             c.free(engine)
@@ -310,7 +308,7 @@ CommanderTools:
         return: int
         stop:
             if: shelf\audio != 0
-                c.ma_sound_uninit(shelf\audio)
+                c.nc_audio_close(shelf\audio)
                 c.ma_engine_uninit(shelf\engine)
                 c.close(shelf\descriptor)
                 c.free(shelf\audio)

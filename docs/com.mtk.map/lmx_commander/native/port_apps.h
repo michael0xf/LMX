@@ -23,4 +23,15 @@
 #endif
 #define MINIAUDIO_IMPLEMENTATION
 #include <miniaudio.h>
+#if defined(_WIN32)
+#include <port_audio.h>
+#else
+typedef ma_sound NcAudio;
+static ma_result nc_audio_open(ma_engine *engine, int fd, int flags, ma_sound *sound) {
+    char path[64];
+    snprintf(path, sizeof(path), nc_audio_descriptor, fd);
+    return ma_sound_init_from_file(engine,path,flags,NULL,NULL,sound);
+}
+#define nc_audio_close ma_sound_uninit
+#endif
 #endif

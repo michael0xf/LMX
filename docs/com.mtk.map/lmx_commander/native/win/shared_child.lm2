@@ -1,0 +1,35 @@
+    # The configured client is started directly, never via the shell.
+    channel:
+        return: int
+        connect:
+            if: State\pid > 0
+                return: 1
+            exe :@char c.nc_win_client_path(State\tree)
+            if: exe = 0 || exe[0] != '/'
+                return: 0
+            slot :int c.nc_win_client(exe State\tree)
+            if: slot <= 0
+                return: 0
+            State\pid := slot
+            State\toChild := slot
+            State\fromChild := slot
+            return: 1
+        stop:
+            if: State\pid > 0
+                c.nc_win_wait(State\pid 1)
+            State\pid := -1
+            State\toChild := -1
+            State\fromChild := -1
+            return: 1
+    identifier:
+        out :@char
+        return: int
+        make:
+            raw :[16]byte
+            if: c.nc_win_random16(@raw[0]) = 0
+                return: 0
+            i :int 0
+            while: i < 16
+                c.snprintf(out + 2 * i 3U "%02x" (cast: (uint) raw[i]))
+                i += 1
+            return: 1

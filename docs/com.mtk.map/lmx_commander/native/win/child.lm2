@@ -1,0 +1,57 @@
+    # Windows. Job fields contain a small port id, never a truncated HANDLE.
+    # The first 17 slots belong to the existing job book. The Mix client
+    # has a private slot and cannot be listed or reached as an interactive job.
+    terminal:
+        fd :int
+        rows :int
+        cols :int
+        return: int
+        size:
+            return: c.nc_win_size(fd rows cols)
+    start:
+        record :@Job
+        cwd :@char
+        cmd :@char
+        tty :int
+        return: int
+        connect:
+            if: tty && c.nc_conpty_available() = 0
+                return: -1
+            line :[4160]char
+            n :int c.snprintf(@line[0] 4160U "cmd.exe /d /s /c \"%s\"" cmd)
+            if: n <= 0 || n >= 4160
+                return: -1
+            slot :int c.nc_win_spawn(cwd @line[0] tty record\height record\width)
+            if: slot <= 0
+                return: -1
+            record\pid := slot
+            record\output := slot
+            record\input := slot
+            return: 0
+    transfer:
+        fd :int
+        bytes :@char
+        count :int
+        return: int
+        read:
+            return: c.nc_win_read(fd bytes count)
+        write:
+            return: c.nc_win_write(fd bytes count)
+    pipe:
+        record :@Job
+        eof:
+            if: record\input > 0 && record\vt = 0
+                c.nc_win_eof(record\input)
+                record\input := -1
+    process:
+        record :@Job
+        cancel :int
+        return: int
+        wait:
+            status :int c.nc_win_wait(record\pid cancel)
+            if: status < 0
+                return: -1
+            record\input := -1
+            record\output := -1
+            record\pid := 0
+            return: status

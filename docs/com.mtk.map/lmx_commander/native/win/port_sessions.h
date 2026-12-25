@@ -1,0 +1,291 @@
+#ifndef NC_WIN_PORT_SESSIONS_H
+#define NC_WIN_PORT_SESSIONS_H
+#include <windows.h>
+#include <stdlib.h>
+#include <string.h>
+#include <wchar.h>
+#include <port_files.h>
+
+/* System boundary for the L2 session book and its single trusted connector.
+   Keep all Win32 handles pointer-sized, including HPCON on 64-bit systems. */
+typedef struct {
+    HANDLE process, job, input, output, console;
+} NcWinProcess;
+static NcWinProcess nc_processes[19];
+
+typedef struct { STARTUPINFOW si; void *attributes; } NcWinStartup;
+typedef BOOL (WINAPI *NcAttrInit)(void *, DWORD, DWORD, SIZE_T *);
+typedef BOOL (WINAPI *NcAttrSet)(void *, DWORD, DWORD_PTR, void *, SIZE_T, void *, SIZE_T *);
+typedef void (WINAPI *NcAttrFree)(void *);
+typedef HRESULT (WINAPI *NcPtyCreate)(COORD, HANDLE, HANDLE, DWORD, HANDLE *);
+typedef HRESULT (WINAPI *NcPtySize)(HANDLE, COORD);
+typedef void (WINAPI *NcPtyClose)(HANDLE);
+typedef HANDLE (WINAPI *NcJobCreate)(LPSECURITY_ATTRIBUTES, LPCWSTR);
+typedef BOOL (WINAPI *NcJobSet)(HANDLE, JOBOBJECTINFOCLASS, void *, DWORD);
+typedef BOOL (WINAPI *NcJobAssign)(HANDLE, HANDLE);
+
+/* TinyCC's import library predates STARTUPINFOEX and ConPTY. Ordinary
+   redirected commands don't depend on the availability of ConPTY. */
+#define NC_KERNEL(type, name) ((type)GetProcAddress(GetModuleHandleW(L"kernel32.dll"), name))
+static int nc_conpty_available(void) {
+    return NC_KERNEL(NcPtyCreate, "CreatePseudoConsole") &&
+           NC_KERNEL(NcPtySize, "ResizePseudoConsole") &&
+           NC_KERNEL(NcPtyClose, "ClosePseudoConsole");
+}
+static int nc_win_random16(void *bytes) {
+    typedef LONG (WINAPI *RandomBytes)(void *, unsigned char *, ULONG, ULONG);
+    WCHAR path[MAX_PATH + 16];
+    UINT n = GetSystemDirectoryW(path, MAX_PATH);
+    HMODULE module;
+    RandomBytes random;
+    int ok;
+    if (!n || n >= MAX_PATH) return 0;
+    wcscpy(path + n, L"\\bcrypt.dll");
+    module = LoadLibraryW(path);
+    if (!module) return 0;
+    random = (RandomBytes)GetProcAddress(module, "BCryptGenRandom");
+    ok = random && random(NULL, bytes, 16, 2 /* system preferred RNG */) == 0;
+    FreeLibrary(module);
+    return ok;
+}
+
+static void nc_win_drop(HANDLE *h) {
+    if (*h && *h != INVALID_HANDLE_VALUE) CloseHandle(*h);
+    *h = NULL;
+}
+static DWORD WINAPI nc_release_console(void *h) {
+    NC_KERNEL(NcPtyClose, "ClosePseudoConsole")(h);
+    return 0;
+}
+static void nc_win_dispose(NcWinProcess *p) {
+    nc_win_drop(&p->job); /* kill the entire subtree, not just cmd.exe */
+    nc_win_drop(&p->input);
+    nc_win_drop(&p->output);
+    if (p->console) nc_release_console(p->console);
+    p->console = NULL;
+    nc_win_drop(&p->process);
+}
+
+/* Build a private, double-NUL-terminated Unicode environment. Never change
+   the Commander's environment, even temporarily. Windows names ignore case.
+   0 shell; 1 Mix client; 2 tree client (also needs Mix credentials). */
+static WCHAR *nc_win_environment(int kind) {
+    WCHAR *env = GetEnvironmentStringsW(), *row, *end, *copy;
+    const WCHAR *extra = kind == 2 ? L"LMX_TREE_MODE=panel" :
+                         kind == 1 ? L"LMX_MIX_MODE=client" : NULL;
+    if (!env) return NULL;
+    for (end = env; *end; end += wcslen(end) + 1) {}
+    copy = calloc(end - env + 32, sizeof(WCHAR));
+    if (copy) {
+        end = copy;
+        for (row = env; *row; row += wcslen(row) + 1) {
+            if (!_wcsnicmp(row, L"LMX_WWM_", 8) ||
+                !_wcsnicmp(row, L"LMX_COMMANDER_", 14) ||
+                (kind != 2 && !_wcsnicmp(row, L"LMX_TREE_", 9)) ||
+                (!kind && !_wcsnicmp(row, L"LMX_MIX_", 8)) ||
+                !_wcsnicmp(row, L"LMX_TREE_MODE=", 14) ||
+                !_wcsnicmp(row, L"LMX_MIX_MODE=", 13)) continue;
+            if (extra && _wcsicmp(extra, row) < 0) {
+                wcscpy(end, extra);
+                end += wcslen(extra) + 1;
+                extra = NULL;
+            }
+            wcscpy(end, row);
+            end += wcslen(row) + 1;
+        }
+        if (extra) wcscpy(end, extra);
+    }
+    FreeEnvironmentStringsW(env);
+    return copy;
+}
+
+static int nc_win_create(int slot, const WCHAR *exe, WCHAR *line, const WCHAR *cwd,
+                         int kind, int tty, int rows, int cols) {
+    NcAttrInit init = NC_KERNEL(NcAttrInit, "InitializeProcThreadAttributeList");
+    NcAttrSet update = NC_KERNEL(NcAttrSet, "UpdateProcThreadAttribute");
+    NcAttrFree release = NC_KERNEL(NcAttrFree, "DeleteProcThreadAttributeList");
+    NcJobCreate create = NC_KERNEL(NcJobCreate, "CreateJobObjectW");
+    NcJobSet set = NC_KERNEL(NcJobSet, "SetInformationJobObject");
+    NcJobAssign assign = NC_KERNEL(NcJobAssign, "AssignProcessToJobObject");
+    NcWinProcess *p = &nc_processes[slot];
+    NcWinStartup startup = {0};
+    PROCESS_INFORMATION pi = {0};
+    JOBOBJECT_EXTENDED_LIMIT_INFORMATION limit = {0};
+    HANDLE child[3] = {NULL, NULL, NULL};
+    WCHAR *env = NULL;
+    SIZE_T bytes = 0;
+    DWORD mode = PIPE_NOWAIT;
+    DWORD flags = CREATE_SUSPENDED | CREATE_UNICODE_ENVIRONMENT | 0x00080000;
+    int initialized = 0, ok = 0, i;
+    if (p->process || !init || !update || !release || !create || !set || !assign ||
+        (tty && !nc_conpty_available())) return -1;
+    env = nc_win_environment(kind);
+    if (!env) return -1;
+    startup.si.cb = sizeof(startup);
+    init(NULL, 1, 0, &bytes);
+    if (!bytes || !(startup.attributes = malloc(bytes)) ||
+        !init(startup.attributes, 1, 0, &bytes)) goto done;
+    initialized = 1;
+    limit.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+    p->job = create(NULL, NULL);
+    if (!p->job || !set(p->job, JobObjectExtendedLimitInformation, &limit, sizeof(limit)))
+        goto done;
+    if (!CreatePipe(&child[0], &p->input, NULL, 65536) ||
+        !CreatePipe(&p->output, &child[1], NULL, 65536) ||
+        !SetNamedPipeHandleState(p->input, &mode, NULL, NULL)) goto done;
+    if (tty) {
+        COORD size;
+        size.X = (SHORT)cols;
+        size.Y = (SHORT)rows;
+        if (NC_KERNEL(NcPtyCreate, "CreatePseudoConsole")(size, child[0], child[1], 0, &p->console) < 0 ||
+            !update(startup.attributes, 0, 0x00020016 /* PSEUDOCONSOLE */,
+                    p->console, sizeof(HANDLE), NULL, NULL)) goto done;
+    } else {
+        flags |= CREATE_NO_WINDOW;
+        startup.si.dwFlags = STARTF_USESTDHANDLES;
+        startup.si.hStdInput = child[0];
+        startup.si.hStdOutput = child[1];
+        if (kind) {
+            child[2] = CreateFileW(L"NUL", GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE,
+                                   NULL, OPEN_EXISTING, 0, NULL);
+            if (child[2] == INVALID_HANDLE_VALUE) goto done;
+        }
+        startup.si.hStdError = kind ? child[2] : child[1];
+        for (i = 0; i < (kind ? 3 : 2); ++i)
+            if (!SetHandleInformation(child[i], HANDLE_FLAG_INHERIT, HANDLE_FLAG_INHERIT))
+                goto done;
+        if (!update(startup.attributes, 0, 0x00020002 /* HANDLE_LIST */,
+                    child, (kind ? 3 : 2) * sizeof(HANDLE), NULL, NULL)) goto done;
+    }
+    if (!CreateProcessW(exe, line, NULL, NULL, !tty, flags, env, cwd, &startup.si, &pi))
+        goto done;
+    p->process = pi.hProcess;
+    if (!assign(p->job, p->process) || ResumeThread(pi.hThread) == (DWORD)-1) {
+        TerminateProcess(p->process, 255);
+        goto done;
+    }
+    ok = 1;
+done:
+    nc_win_drop(&pi.hThread);
+    for (i = 0; i < 3; ++i) nc_win_drop(&child[i]);
+    if (initialized) release(startup.attributes);
+    free(startup.attributes);
+    free(env);
+    if (!ok) nc_win_dispose(p);
+    return ok ? slot : -1;
+}
+
+static int nc_win_spawn(const char *cwd, const char *cmd, int tty, int rows, int cols) {
+    WCHAR exe[MAX_PATH + 16], line[4160], *folder;
+    UINT n = GetSystemDirectoryW(exe, MAX_PATH);
+    int slot, result;
+    for (slot = 1; slot <= 17 && nc_processes[slot].process; ++slot) {}
+    if (slot > 17 || !n || n >= MAX_PATH ||
+        !MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, cmd, -1, line, 4160)) return -1;
+    wcscpy(exe + n, L"\\cmd.exe");
+    folder = nc_win_path(cwd);
+    if (!folder) return -1;
+    /* cmd's current directory must use DOS syntax rather than \\?\ syntax. */
+    result = nc_win_create(slot, exe, line, folder + 4, 0, tty, rows, cols);
+    free(folder);
+    return result;
+}
+/* The narrow CRT getenv may substitute '?' in a non-ASCII executable
+   name. Resolve the configured connector from Win32's Unicode environment.
+   This scratch buffer only lives until the next call on the UI thread. */
+static char *nc_win_read_setting(const WCHAR *key) {
+    static char utf8[32768 * 3];
+    DWORD n = GetEnvironmentVariableW(key, NULL, 0), got;
+    WCHAR *path;
+    int ok;
+    if (!n || n > 32768 || !(path = malloc(n * sizeof(WCHAR)))) return NULL;
+    got = GetEnvironmentVariableW(key, path, n);
+    ok = got && got < n &&
+         WideCharToMultiByte(CP_UTF8, 0x80, path, -1, utf8, sizeof(utf8), NULL, NULL);
+    free(path);
+    return ok ? utf8 : NULL;
+}
+static char *nc_win_client_path(int tree) {
+    return nc_win_read_setting(tree ? L"LMX_TREE_CLIENT" : L"LMX_MIX_CLIENT");
+}
+static char *nc_win_env(const char *name) {
+    WCHAR key[64];
+    if (!MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, name, -1, key, 64)) return NULL;
+    return nc_win_read_setting(key);
+}
+static int nc_win_client(const char *path, int tree) {
+    WCHAR *exe, *line;
+    int result = -1;
+    if (!path || path[0] != '/' || !nc_drive(path[1]) || path[2] != ':' ||
+        (path[3] != '/' && path[3] != '\\')) return -1;
+    exe = nc_win_path(path);
+    if (!exe) return -1;
+    line = malloc((wcslen(exe) + 3) * sizeof(WCHAR));
+    if (line) {
+        wcscpy(line, L"\"");
+        wcscat(line, exe);
+        wcscat(line, L"\"");
+        result = nc_win_create(18, exe, line, NULL, tree ? 2 : 1, 0, 0, 0);
+        free(line);
+    }
+    free(exe);
+    return result;
+}
+static int nc_win_size(int slot, int rows, int cols) {
+    COORD size;
+    if (slot < 1 || slot > 17 || !nc_processes[slot].console) return -1;
+    size.X = (SHORT)cols;
+    size.Y = (SHORT)rows;
+    return NC_KERNEL(NcPtySize, "ResizePseudoConsole")(nc_processes[slot].console, size) < 0 ? -1 : 0;
+}
+static void nc_win_eof(int slot) {
+    if (slot > 0 && slot <= 18) nc_win_drop(&nc_processes[slot].input);
+}
+static int nc_win_read(int slot, char *data, int count) {
+    NcWinProcess *p;
+    DWORD ready = 0, n = 0;
+    if (slot <= 0 || slot > 18 || count <= 0) return -1;
+    p = &nc_processes[slot];
+    if (!p->output) return -1;
+    if (p->job && WaitForSingleObject(p->process, 0) == WAIT_OBJECT_0) {
+        nc_win_drop(&p->job);
+        nc_win_drop(&p->input);
+    }
+    if (!p->job && p->console) {
+        /* On older Windows ClosePseudoConsole blocks until the last output
+           has been read. Transfer only HPCON to a helper and keep draining. */
+        HANDLE thread = CreateThread(NULL, 0, nc_release_console, p->console, 0, NULL);
+        if (thread) {
+            p->console = NULL;
+            CloseHandle(thread);
+        } else return -1;
+    }
+    if (!PeekNamedPipe(p->output, NULL, 0, NULL, &ready, NULL)) return -1;
+    if (!ready) return 0;
+    if (ready > (DWORD)count) ready = count;
+    return ReadFile(p->output, data, ready, &n, NULL) && n ? (int)n : -1;
+}
+static int nc_win_write(int slot, const char *data, int count) {
+    DWORD n = 0;
+    HANDLE h;
+    if (slot <= 0 || slot > 18 || count <= 0) return -1;
+    h = nc_processes[slot].input;
+    if (!h) return -1;
+    if (WriteFile(h, data, (DWORD)count, &n, NULL)) return (int)n;
+    return GetLastError() == ERROR_PIPE_BUSY ? 0 : -1;
+}
+static int nc_win_wait(int slot, int cancel) {
+    NcWinProcess *p;
+    DWORD status = 255;
+    if (slot <= 0 || slot > 18 || !nc_processes[slot].process) return 255;
+    p = &nc_processes[slot];
+    if (cancel) {
+        nc_win_drop(&p->job);
+        WaitForSingleObject(p->process, 2000);
+    } else if (WaitForSingleObject(p->process, 0) == WAIT_TIMEOUT) return -1;
+    if (!GetExitCodeProcess(p->process, &status) || status > 0x7fffffffU) status = 255;
+    nc_win_dispose(p);
+    return (int)status;
+}
+#undef NC_KERNEL
+#endif

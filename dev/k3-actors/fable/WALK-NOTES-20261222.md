@@ -1424,3 +1424,15 @@ the census.
 for another road (a TYPE record reached by a pointer value: its parent is `roots\types`, whose parent is the
 root) and for a real `owner_refused` (then the holder names). The change for main, with mac's `idled` filled
 before registration as its case, is Opus's to place; then mac's order turns back.
+
+**The experiment (speed, his runs; scratch join206 with mac's two fills moved back before the add; case
+test_in_data).** With the one test in reparent.lm2 `scan` (`parent(item) != home\root`): ok; 788 681 items (was
+6 375 314 with `owner_refused`); 3.8 s and 4.6 s on a loaded machine; test_in_data passes, generations equal.
+Neither watched case happened. The run needs his table by address in place of the list search: without it the
+walk is quadratic. Not checked: what the 788 681 items are.
+
+**The row as given to Opus.** Two changes of reparent.lm2 for main: the test in `scan` with a comment that states
+the convention, and the table. Case: a Thread registered with a filled graph (one named field is enough), red
+before. mac's order does not turn back yet: the walk now answers ok on a whole-program graph, so the order hides
+no refusal; what remains is about 4 s per registration of a graph that carries the whole kernel. It turns back
+with THE-START share 3 or by Opus's decision on the seconds.

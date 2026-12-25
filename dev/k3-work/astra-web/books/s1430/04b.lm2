@@ -1,0 +1,10 @@
+Model:
+    x :int
+    y :int
+OnlyX:
+    x :int 32
+Probe:
+    return: int
+    run:
+        view :@Model @OnlyX
+        return: view\y

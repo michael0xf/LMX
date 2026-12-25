@@ -928,3 +928,28 @@ inside A it looks only at direct cells, not under modifiers, so F may ANSWER whe
 import; the recount shows it as mismatches, and then F looks under modifiers there too (:383). The choice between
 the two «group of declarations» checks goes by coder's pass over the whole graph with both on every named
 Structure.
+
+## An owner's places through an entry (25 Dec; mac-opus's question; D for the consequences; nothing run)
+
+His finding: `order` of the group `pair` writes `calls`, an input of `run`, which hands `@(pair\order)` to C. Called
+directly, `order` writes run's own place. Called by C through an entry, «the entry makes the places as for a
+foreign owner, and the write goes to the cell of the graph»: run's `calls` stays 0, silently. The two general
+signatures (Calls\Body, Calls\Host) have had such entries; any other is refused (`method_ref_hidden`, 15).
+
+The book: 17.2 «The active frame of `outer` supplies the place. A write updates it immediately … In the absence of
+an active owner the usual value source rules apply»; 17.3 «Writing an own place changes that place … Writing an
+explicit graph path changes the graph. These operations remain distinct»; the author, 25 Dec: «…чтобы запись ушла
+в граф, нужно сделать явное присваивание через "\"».
+
+Ruled:
+1. A bare name never writes the graph's cell. With no active owner the name has a place of the call's own, filled
+   by the usual sources (17.3.2) — fifth's per-call rule. An entry that hands the graph's cell is a fault, the
+   general signatures included.
+2. Called back by C while the owner is active, the book wants the active frame's place, and the entry cannot find
+   it: REFUSED, 15, for every hidden place read or written (`method_ref_hidden`, as today).
+3. The general signatures are the entry of a new lane, where no owner can be active: the entry stays and hands
+   per-call places.
+Before the binding of the general ones changes: the count of who leans on a bare write reaching the graph through
+such an entry (the methods, which write, who reads the cell after); each is mended by an explicit path. What lifts
+2 one day: a record of the Thread's frame, set while the owner is active, for owners that have an address-taken
+method needing their places — a slice of its own, not now.

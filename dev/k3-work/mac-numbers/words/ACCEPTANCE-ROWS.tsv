@@ -1,0 +1,1 @@
+big_numeral_without_place	../programs/big_numeral_without_place.lm2	BigNumeral\run	refused:11 a whole number past the widest machine TYPE has a TYPE only as a bigint, in a program that writes `bigint`: write it into a bigint place in BigNumeral\run	a whole number past 2^64 with no typed place: the words of the refusal

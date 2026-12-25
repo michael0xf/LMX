@@ -1,0 +1,7 @@
+# a whole number past 2^64 with no bigint anywhere: refused by its own words
+BigNumeral:
+    return: int
+    run:
+        if: 123456789012345678901234567890 != 123456789012345678901234567890
+            return: 1
+        return: 0

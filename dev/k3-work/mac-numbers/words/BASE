@@ -1,0 +1,1 @@
+6487dcdc4 (213). Take the one change of kernel-3/kernel/walk.lm2 (the six lines at operand_integer, after it lay over 214 which holds slice2), kernel-3/programs/big_numeral_without_place.lm2 and the row.

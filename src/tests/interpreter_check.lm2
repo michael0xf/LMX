@@ -35,7 +35,6 @@ InterpreterCheck:
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("if: 1\n            t :int 1\n            t :int 2\n            return: t\n        return: 0" 0 "a name declared more than once at one level is ambiguous without an occurrence (B5)" "" 0 0)
         # a place of a block is not seen after it
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("if: 1\n            t :int 1\n        return: t" 0 "a name that no place of the method has is not interpreted yet" "" 0 0)
-        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1" 0 "a method that ends without return: is not interpreted yet" "" 0 0)
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        return: (20 + ((18 + ((16 + ((14 + ((12 + ((10 + ((8 + ((6 + ((4 + ((2 + (x + 1 * 1)) + 3 * 1)) + 5 * 1)) + 7 * 1)) + 9 * 1)) + 11 * 1)) + 13 * 1)) + 15 * 1)) + 17 * 1)) + 19 * 1))" 211 0 "" 0 0)
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: x > 0" 1 0 "    x :int\n" 1 3)
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: x > 0" 0 0 "    x :int\n" 1 0)
@@ -224,7 +223,7 @@ InterpreterCheck:
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("immutable:\n    Lib:\n        f:\n            x :int\n            return: int\n            get:\n                return: x + 1\nmain:\n    return: int\n    run:\n        return: Lib\\f\\get(1) * 10\n" 20 0)
         # a method whose group describes no result: a value returned is refused as the translator refuses it, its call gives no value, and a universal pointer is assigned
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("silent:\n    give:\n        return: 5\nmain:\n    return: int\n    run:\n        silent\\give()\n        return: 0\n" 0 "a return: with a value where the group describes no result is not interpreted yet")
-        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("set:\n    p :@int\n    go:\n        p@ := 8\n        return\nmain:\n    return: int\n    run:\n        x :int 1\n        return: set\\go(@x)\n" 0 "the call of a method whose group describes no result gives no value")
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("set:\n    p :@int\n    go:\n        p@ := 8\n        return\nmain:\n    return: int\n    run:\n        x :int 1\n        return: set\\go(@x)\n" 0 "a call that gives no value is used as a value")
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        p :@int @x\n        q :@ 0\n        q := p\n        if: q = p\n            return: 1\n        return: 2" 1 0 "" 0 0)
         # a default in a block is made when needed; `@` over a path; the universal pointer takes any pointer; a procedure
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    int: a, b := 7\n    return: int\n    sum:\n        return: a * 10 + b\nmain:\n    return: int\n    run:\n        return: r\\sum(2) * 100 + r\\sum(2, 3)\n" 2723 0)

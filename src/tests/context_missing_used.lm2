@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# a `context:` place with no value and no caller that has it: the read stops the program by words where it is reached, never gives rubbish
+Library:
+    x :int 10
+    Reader:
+        return: int
+        fromCaller:
+            context: x :int
+            return: x
+
+ContextMissingUsed:
+    import: @layout
+    return: int
+    run:
+        return: Library\Reader\fromCaller()

@@ -34,6 +34,7 @@ immutable:
                 arena\binds := 0U
                 arena\prototyped := 0
                 arena\memo := 0
+                arena\listed := 0
                 arena\allocated := 0U
                 arena\collected := 0U
                 arena\kernel_end := 0U
@@ -235,6 +236,11 @@ immutable:
                 if: arena\memo != 0
                     Memory\address\free(arena\memo)
                     arena\memo := 0
+                if: arena\listed != 0
+                    seen :@KernelSeen (cast: (@KernelSeen) arena\listed)
+                    Memory\address\free((cast: (@) seen\pairs))
+                    Memory\address\free(arena\listed)
+                    arena\listed := 0
                 if: arena\scratch != 0
                     # a scratch has no context or scratch of its own: an index and its two chains of chunks are all it holds
                     Arena\pages\release(arena\scratch\pages)

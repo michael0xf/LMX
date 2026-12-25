@@ -356,6 +356,12 @@ immutable:
             prototyped :@
             # the answers Printer arena_place field remembers (KernelCellMemo, a fixed table); no other code reads it, and dropping it changes no answer; 0: none
             memo :@
+            # the values that the walk of a Thread's graph has put on its lists (kernel/reparent.lm2), in the walk's own scratch arena (KernelSeen); 0: none
+            listed :@
+        # the pairs (list, value) of a walk's lists, by address: linear probing in 2 * room words, at least a quarter of the places empty
+        KernelSeen:
+            pairs :@@
+            room :size_t, used :size_t
         # The chunks of an arena by the 4 KiB pages their bytes cover, built and read by its one user: linear probing,
         # at least half of the slots empty
         # one remembered answer of Printer arena_place field: the slot and everything the answer was read from, and the answer (kernel/printer.lm2)
@@ -1246,6 +1252,10 @@ immutable:
             ctx_edges :@size_t
             ctx_edges_count :size_t
             ctx_edges_room :size_t
+            # the `context:` places with no value of the code being written, whose names are asked at each statement
+            ctx_blank :@@
+            ctx_blank_count :size_t
+            ctx_blank_room :size_t
             piece_skips :@@
             piece_skip_count :size_t
             piece_skip_room :size_t

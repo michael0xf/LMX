@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+
+# a `context:` place with no value and no caller that has it, whose use is not reached: the program runs
+Library:
+    x :int 10
+    Reader:
+        flag :int
+        return: int
+        fromCaller:
+            context: x :int
+            if: flag != 0
+                return: x
+            return: 7
+
+ContextMissingUnused:
+    import: @layout
+    return: int
+    run:
+        return: Library\Reader\fromCaller(0)

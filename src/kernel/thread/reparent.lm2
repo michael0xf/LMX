@@ -12,22 +12,52 @@ immutable:
             items :@KernelLmx
             value :@
             return: int
-            items_value:
-                items :@KernelLmx
-                value :@
-                return: int
-                contains:
-                    slots :@@ (cast: (@@) items\storage)
-                    index :size_t 0U
-                    while: index < length(items)
-                        if: slots[index] = value
-                            return: 1
-                        index += 1U
-                    return: 0
-                ---
+            # 1 where the pair (items, value) is noted now, 0 where it was noted before, -1 where memory is short: the lists are read in their order, and what
+            # stands on them is asked here by address, not by a search of the list
+            noted:
+                seen :@KernelSeen (cast: (@KernelSeen) arena\listed)
+                if: seen = 0
+                    seen := (cast: (@KernelSeen) Memory\count_size\allocate(1U sizeof(KernelSeen)))
+                    if: seen = 0
+                        return: -1
+                    arena\listed := (cast: (@) seen)
+                if: (seen\used + 1U) * 4U > seen\room * 3U
+                    wider :size_t 64U
+                    if: seen\room != 0U
+                        wider := seen\room * 2U
+                    grown :@@ (cast: (@@) Memory\count_size\allocate(wider * 2U sizeof(@)))
+                    if: grown = 0
+                        return: -1
+                    old :size_t 0U
+                    while: old < seen\room
+                        if: seen\pairs[old * 2U + 1U] != 0
+                            into :size_t (Names\address_to_size_t\hash(seen\pairs[old * 2U + 1U]) ^ Names\address_to_size_t\hash(seen\pairs[old * 2U])) & (wider - 1U)
+                            while: grown[into * 2U + 1U] != 0
+                                into := (into + 1U) & (wider - 1U)
+                            grown[into * 2U] := seen\pairs[old * 2U]
+                            grown[into * 2U + 1U] := seen\pairs[old * 2U + 1U]
+                        old += 1U
+                    Memory\address\free((cast: (@) seen\pairs))
+                    seen\pairs := grown
+                    seen\room := wider
+                at :size_t (Names\address_to_size_t\hash(value) ^ Names\address_to_size_t\hash((cast: (@) items))) & (seen\room - 1U)
+                while: seen\pairs[at * 2U + 1U] != 0
+                    if: seen\pairs[at * 2U + 1U] = value && seen\pairs[at * 2U] = (cast: (@) items)
+                        return: 0
+                    at := (at + 1U) & (seen\room - 1U)
+                seen\pairs[at * 2U] := (cast: (@) items)
+                seen\pairs[at * 2U + 1U] := value
+                seen\used += 1U
+                return: 1
+            ---
             append:
-                if: value = 0 || items_value\contains(items value) != 0
+                if: value = 0
                     return: status\ok
+                added :int arena_items_value\noted(arena items value)
+                if: added = 0
+                    return: status\ok
+                if: added < 0
+                    return: status\invalid
                 index :size_t length(items)
                 if: Arrays\arena_item_count\resize(arena, items, index + 1U) != 0
                     return: status\invalid
@@ -237,6 +267,8 @@ immutable:
                             if: Retention\arena_value\type(home value) != 0
                                 return: status\ok
                             owner :@KernelArena context_item_value\find(context subject value)
+                            # an owner in neither chain, or memory of no arena (an object of C, a literal): the walk asks that a move loses no guarantee of an owner's lifetime
+                            # (LMX_semantics 15.7.2), and the former chain gave none here, so the move takes nothing away. The kernel keeps no list of all arenas to tell the two apart
                             if: owner = 0
                                 if: (state\external)@ = 0
                                     return: status\ok
@@ -287,7 +319,9 @@ immutable:
                                 ---
                             if: type\family = Types\arena_to_ref_lmx\structure(home) || type\family = Types\arena_to_ref_lmx\characters(home)
                                 item :@KernelLmx (cast: (@KernelLmx) value)
-                                if: context_subject_todo_value_place\follow(context, subject, todo, (cast: (@byte) parent(item)), (cast: (@@) @(item\parent))) != 0
+                                # a `parent` that holds the root record of the record's own arena says «the arena's own, no lexical parent» (the kernel makes its names, types and tables so):
+                                # the record is the arena itself and no thing of the graph, and it is not followed
+                                if: (cast: (@byte) parent(item)) != (cast: (@byte) home\root) && context_subject_todo_value_place\follow(context, subject, todo, (cast: (@byte) parent(item)), (cast: (@@) @(item\parent))) != 0
                                     return: status\invalid
                                 width :size_t sizeof(@)
                                 element :@KernelLmx Types\arena_to_ref_lmx\pointer(home)

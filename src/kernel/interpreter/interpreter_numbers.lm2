@@ -218,7 +218,7 @@ immutable:
                 whole_of_any :int (cast: (int) (big != 0 && value\floating = 0 && value\type != 0 && Walk\arena_type_to_int\integral(arena value\type) != 0))
                 if: value\type = 0 || whole_of_any != 0
                     if: value\state != Static\states\known
-                        return: InterpreterNumbers\state_rule_to_int\refuse(state "the call of a method whose group describes no result gives no value")
+                        return: InterpreterNumbers\state_rule_to_int\refuse(state "a call that gives no value is used as a value")
                     if: big != 0 && value\floating != 0
                         return: InterpreterNumbers\state_rule_to_int\refuse(state "no row of the conversion table for these TYPEs: bigint")
                     # the digits, as the exact value has them

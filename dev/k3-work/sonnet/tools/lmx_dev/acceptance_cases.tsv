@@ -738,3 +738,5 @@ context_callback_same_name	context_callback_same_name.lm2	ContextCallbackSameNam
 context_by_address	context_by_address.lm2	ContextByAddress\run	refused:15 a form is not written yet: context_address	a method with a context input is not reached by its address: told, not a wrong value
 refused_context_generic	refused_context_generic.lm2	RefusedContextGeneric\run	refused:15 a context place of a generic TYPE is not handed on through a method that does not see the TYPE at the name x	a context place of a generic TYPE through a method that does not see it is refused by words
 context_two_in_group	context_two_in_group.lm2	ContextTwoInGroup\run	21	two callers of one group, one writing through context: and one with a plain place that only reads
+context_missing_used	context_missing_used.lm2	ContextMissingUsed\run	16	a context: place that no caller gives stops the program where it is read
+context_missing_unused	context_missing_unused.lm2	ContextMissingUnused\run	7	a context: place that no caller gives and no reached statement uses

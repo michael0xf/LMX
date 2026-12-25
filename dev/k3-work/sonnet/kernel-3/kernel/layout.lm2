@@ -1238,6 +1238,10 @@ immutable:
             ctx_edges :@size_t
             ctx_edges_count :size_t
             ctx_edges_room :size_t
+            # the `context:` places with no value of the code being written, whose names are asked at each statement
+            ctx_blank :@@
+            ctx_blank_count :size_t
+            ctx_blank_room :size_t
             piece_skips :@@
             piece_skip_count :size_t
             piece_skip_room :size_t

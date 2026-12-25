@@ -1,0 +1,22 @@
+# «пакет пишется всегда с точкой и следовательно ничего затенять не может!» (the author, 25 December): a place named `toy` is the place, `toy.decimal` is the package
+DotShadow:
+    import: @layout
+    by_input:
+        toy :int
+        return: int
+        asked:
+            return: toy.decimal\half\of(20) + toy
+    by_local:
+        x :int
+        return: int
+        asked:
+            toy :int 100
+            return: toy.decimal\half\of(x) + toy
+    return: int
+    run:
+        if: by_input\asked(3) != 13
+            return: 1
+        if: by_local\asked(8) != 104
+            return: 2
+        return: 0
+end: DotShadow

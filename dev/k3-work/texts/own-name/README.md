@@ -8,6 +8,8 @@ It was a hidden input too many, never one too few: a wrong refusal, or a needles
 
 **The case**: `own_name_hides`: a comparer with an input `left` beside a group `left`. Before: «method_ref_hidden order». After: 0.
 
+**A package is written with the dot and nothing hides it** (the author, 25 December, LMX_blog/2026-12-25-package-with-the-dot-is-never-hidden.md). Tried over this change, `dotted/`: a place `toy` beside `toy.decimal\half`, an input and a local (`dot_shadow`: 0 compiled, 0 interpreted), and a call `box.inner\raise(…)` inside the package `box` from a method with an input `box`, where the called method needs a place of the package (`dot_inside`: 12 compiled, with this change and without it). opus's own case, package_dot_shadow, is not on main yet and was not run.
+
 **The kernel's ready C moves**, and it is to be shown: twelve methods lose a hidden input, none gains one, and nothing but them, their calls, their rows and the shapes of the rows changes; the text of the graph is the same.
 
 | Methods | Lose |

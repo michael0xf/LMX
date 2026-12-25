@@ -1,0 +1,9 @@
+# the call stands inside the package, in a method with an input of the package's name; the called method needs a place of the package
+DotInside:
+    import: @layout
+    return: int
+    run:
+        if: box.outer\asked(3) != 53
+            return: 1
+        return: box.outer\raised(5)
+end: DotInside

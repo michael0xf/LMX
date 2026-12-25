@@ -1,0 +1,20 @@
+box:
+    import: @layout
+    base :int 40
+    inner:
+        x :int
+        return: int
+        half:
+            return: x / 2 + base
+        raise:
+            base := base + x
+            return: base
+    outer:
+        box :int
+        return: int
+        asked:
+            return: box.inner\half(20) + box
+        raised:
+            base := 1
+            return: box.inner\raise(box) + base
+end: box

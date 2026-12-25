@@ -234,7 +234,9 @@ class BindingAliasRefreshTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
         entries, text = fixture()
         routes, owners = adapters.binding_routes(entries, {})
-        policy = 'C99DefaultBindings:\n    @: choice0 := ("math\\\\sqrt";"math\\\\sdl\\\\sqrt")\n'
+        # The one deliberate difference from the real cut: the default choice names cephes, not sdl,
+        # so the public math\sqrt line must be rewritten by the refresh (fable_pc's ruling, 25 December).
+        policy = 'C99DefaultBindings:\n    @: choice0 := ("math\\\\sqrt";"math\\\\cephes\\\\sqrt")\n'
         files = {"bindings/math.lm2": text.encode(), "bindings/defaults.lmx": policy.encode(),
                  "bindings/native/test.lmx": b"NativeFacts:\n    []char: retained \"original\"\n",
                  "bindings/help/test.md": b"# Existing help\n"}
@@ -266,6 +268,9 @@ class BindingAliasRefreshTests(unittest.TestCase):
         self.assertIn("    SDL_double_x :: math.sdl\\case\\double\\x\n"
                       "    sqrt :@SDL_double_x @(math.sdl\\case\\double\\x\\sqrt)\n", source)
         self.assertIn("cephes_sqrt :@math.cephes\\cephes_double_x @(math.cephes\\case\\double\\x\\sqrt)\n", source)
+        # The one deliberate difference shows: the public sqrt now routes to cephes, not to sdl.
+        self.assertIn("sqrt :@math.cephes\\cephes_double_x math.cephes_sqrt\n", source)
+        self.assertNotIn("sqrt :@math.sdl\\SDL_double_x math.sdl_sqrt\n", source)
         current = json.loads(gzip.decompress(after[refresh.INDEX]))
         locations = adapters.source_locations(source, "bindings/math.lm2")
         for eid, row in current["entries"].items():

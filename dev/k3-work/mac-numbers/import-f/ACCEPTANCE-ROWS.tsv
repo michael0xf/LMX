@@ -7,3 +7,5 @@ import_at_above	import_at_above.lm2	ImportAtAbove\run	0	an import written above 
 import_at_below	import_at_below.lm2	ImportAtBelow\run	refused:15 A call of a method reached through a path is not written yet. which in ImportAtBelow\user\run	an import written below has not acted: its names do not supply a source above it
 import_at_beside	import_at_beside.lm2	ImportAtBeside\run	refused:15 A call of a method reached through a path is not written yet. which in ImportAtBeside\user\run	the two sources of one line are read before the import acts
 interpreter_import_order	interpreter_import_order.lm2	InterpreterImportOrder\run	0	the lines of `import` on one level, by the interpreter: above has acted, below and beside have not
+import_at_outer	import_at_outer.lm2	ImportAtOuter\run	0	an outer level's import supplies the source of an inner one
+import_at_outer_type	import_at_outer_type.lm2	ImportAtOuterType\run	0	a TYPE through such an import hides the root's Structure of the name

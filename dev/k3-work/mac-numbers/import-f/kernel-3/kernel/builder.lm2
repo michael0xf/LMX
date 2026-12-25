@@ -215,10 +215,30 @@ immutable:
                 marks :size_t 0U
                 word :@KernelLmx Builder\arena_slot_depth_to_ref_lmx\pointed(arena cells + 1U @marks)
                 # a name of the C door, `c.pthread_attr_t`, is no name of the lexical tree: no Structure bears it, and the declaration waits for none
-                if: word = 0 || marks = 0U || CDoor\arena_name_to_int\door(arena word) != 0
+                if: word = 0 || marks = 0U
                     return: 0
                 zero :@KernelLmx Names\arena_slot\lookup(arena cells + 2U)
                 if: zero = 0 || Printer\arena_name\composite(arena zero) != 0 || length(zero) != 1U || ((cast: (@char) zero\storage))[0] != '0'
+                    return: 0
+                # a field of DATA whose TYPE is a pointer to a TYPE of C (`x :@c.FILE 0`) holds a bare pointer, a record like `:@ 0`; a local of a method keeps its TYPE of C
+                if: CDoor\arena_name_to_int\door(arena word) != 0
+                    above :@KernelLmx structure
+                    while: above != 0 && above\parent != 0
+                        held_above :@ (cast: (@) above)
+                        if: UnitDeclarations\arena_slot_to_int\is_method(arena @held_above) != 0 && Builder\arena_level_to_int\holds_method(arena above) = 0
+                            return: 0
+                        above := above\parent
+                    bare :@KernelLmx Types\arena_to_ref_lmx\pointer(arena)
+                    if: marks > 1U
+                        bare := Builder\arena_type_count\pointers(arena bare marks - 1U 0)
+                    if: bare = 0
+                        return: 1
+                    held_bare :@byte Admission\arena_type_literal_negate\record(arena bare (cast: (@byte) cells[2]) 0)
+                    if: held_bare = 0
+                        return: 0
+                    slot@ := held_bare
+                    if: Names\arena_slot_record\rename(arena slot declared) != 0
+                        return: 1
                     return: 0
                 target :@KernelLmx 0
                 level :@KernelLmx structure
@@ -839,7 +859,8 @@ immutable:
                 if: told != 1
                     return: 0
                 return: higher
-            # the same for the builder's pass, which keeps no lists: the levels below the root are read, the root is asked by the name alone in one pass
+            # the same for the builder's pass, which keeps no lists: the levels below the root are read, the root is asked by the name alone in one pass. An outer level is asked in
+            # full, its own `import:` cells too (15.3.2), as F asks it: a source that the pass missed would let it bind a TYPE to a Structure further up that the import hides
             unlisted:
                 here :@KernelLmx level
                 while: here\parent != 0
@@ -856,11 +877,23 @@ immutable:
                         through :@KernelLmx Builder\arena_operand_above_to_ref_lmx\imported(arena level operand name levels @earlier)
                         if: earlier != 0U
                             return: through
+                    else:
+                        Builder\arena_import_name_to_int\brings(arena here 0 name @found @matches @reason)
+                        if: matches != 0U
+                            if: matches = 1U && reason = 0
+                                return: found
+                            return: 0
                     here := here\parent
                 root_slot :@@ Walk\arena_named_to_ref_ref\found(arena here name)
                 if: root_slot != 0 && Records\value\type_of((cast: (@byte) root_slot@)) = Types\arena_to_ref_lmx\structure(arena)
                     return: (cast: (@KernelLmx) root_slot@)
                 if: here != level
+                    brought :@KernelLmx 0
+                    count :size_t 0U
+                    why :int 0
+                    Builder\arena_import_name_to_int\brings(arena here 0 name @brought @count @why)
+                    if: count = 1U && why = 0
+                        return: brought
                     return: 0
                 above :size_t 0U
                 return: Builder\arena_operand_above_to_ref_lmx\imported(arena level operand name levels @above)

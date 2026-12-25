@@ -1413,6 +1413,8 @@ immutable:
             root_asks :int, starting :int
             # the number of the method whose declarations are visited, whose values are its own (state_to_int asking); 0 elsewhere
             declarations_of :size_t
+            # the path Frames the walk typed as reads of a record that holds no running root (Walk state_read_to_int): the doubt by a read passes them
+            read_apart :@@, apart_count :size_t, apart_room :size_t
             # 1 while the caller of graph_place asks for the ADDRESS of the value and not the value (the copy of a callee's place made at the call); graph_place says in
             # address_given that what it wrote is that address
             address_wanted :int

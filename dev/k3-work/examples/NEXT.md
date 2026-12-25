@@ -1,4 +1,18 @@
-# examples: handoff (24 December 2026)
+# examples: handoff (25 December 2026, before the history rewrite)
+
+## Where things stand
+
+- On main in `dev/k3-work/examples/`: `book-rows/` (the book's programs as acceptance rows; in the table since 213), `import-const` and `nil-omitted` (taken into 215),
+  `nine/` (interpreter parts: `block-auto-type`, `group-pointer` in 216; `lexical-deep` and the case `interpreter_forms` offered), `from-lmx-after-refusal` (in 215),
+  `dot-value`, `interp-*` (laid earlier), `PROGRAMS-BY-KERNEL.md`, `ITEM-29-MODEL-WITH-MORE-FIELDS.md`, `OPERATOR-FORMS.md` (fable_pc on operator forms and explicit nil).
+- Open: (i)name — opus asked half a page to mac-opus and opus before code (item 28); attached unary operator forms and explicit nil are plan items;
+  interpreter: type_array_element/formal (`[]int:` named by a word of a C TYPE), array_links_copy; e115 by the interpreter (bare imported name).
+- How to check an interpreter part: a tool that built itself from the patched sources (two steps), then the SHORT way; the short way takes the interpreter of the TOOL.
+- Cost of a translator part: by calls (`calls_mac.sh`, a tool of the second step with and without it), never by the clock; the counter moves 0.2 to 0.6 % by itself.
+- The history of main is rewritten on 25 December (stop of pushes at 16:00 until opus says go on): no push of an old copy after it.
+
+## Older handoff (24 December)
+
 
 Everything needed to go on is here.
 

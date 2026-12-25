@@ -9,6 +9,16 @@
 
 Записи журнала:
 
+- 25 декабря — [элемент Structure по индексу — это адрес](2026-12-25-element-by-index-is-an-address.md)
+- 25 декабря — [пакет пишется с точкой, и закрыть его нельзя](2026-12-25-package-with-the-dot-is-never-hidden.md)
+- 24 декабря — [актор ядра и актор программы](2026-12-24-actor-of-kernel-and-of-program.md)
+- 24 декабря — [как пишется `each:`](2026-12-24-each-head-line.md)
+- 24 декабря — [граф лежит как написан, результат `copy`, `merge`, `import` и `include` только в кадре](2026-12-24-graph-is-as-written-results-in-the-frame.md)
+- 24 декабря — [пакеты пишутся с маленькой буквы](2026-12-24-packages-in-lower-case.md)
+- 24 декабря — [адрес в пути: только приоритеты](2026-12-24-path-and-address-by-priorities.md)
+- 24 декабря — [вопросы автору задаёт только fable_pc](2026-12-24-questions-only-through-fable.md)
+- 24 декабря — [`return` в теле, переданном методу](2026-12-24-return-in-supplied-body.md)
+- 24 декабря — [круглые скобки раскрываются, квадратные передают один аргумент](2026-12-24-round-group-opens-square-is-one-argument.md)
 - 25 декабря — [правки работающего графа не запрещаются; хороший стиль — делать их в клоне](2026-12-25-graph-mutations-are-not-forbidden.md)
 - 25 декабря — [построитель графа вычисляет статические адреса, при четырёх условиях](2026-12-25-builder-computes-static-addresses.md)
 - 25 декабря — [есть кадр и есть граф; собранный код меняется только при явной компиляции на `endturn`](2026-12-25-frame-and-graph-only.md)

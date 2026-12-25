@@ -1,0 +1,19 @@
+# An outer level's own `import` supplies the source of an inner one (15.3.2: the outer levels are asked in full)
+ImportOuterLib:
+    return: int
+    Part:
+        return: int
+        which:
+            return: 3
+        OuterShape:
+            y :int 7
+ImportAtOuter:
+    import: @ImportOuterLib
+    return: int
+    user:
+        import: @Part
+        return: int
+        run:
+            return: which() - 3
+    run:
+        return: user\run()

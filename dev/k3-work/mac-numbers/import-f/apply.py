@@ -242,7 +242,8 @@ SOURCE = '''        arena_operand_owner_to_ref_lmx:
                 if: told != 1
                     return: 0
                 return: higher
-            # the same for the builder's pass, which keeps no lists: the levels below the root are read, the root is asked by the name alone in one pass
+            # the same for the builder's pass, which keeps no lists: the levels below the root are read, the root is asked by the name alone in one pass. An outer level is asked in
+            # full, its own `import:` cells too (15.3.2), as F asks it: a source that the pass missed would let it bind a TYPE to a Structure further up that the import hides
             unlisted:
                 here :@KernelLmx level
                 while: here\\parent != 0
@@ -259,11 +260,23 @@ SOURCE = '''        arena_operand_owner_to_ref_lmx:
                         through :@KernelLmx Builder\\arena_operand_above_to_ref_lmx\\imported(arena level operand name levels @earlier)
                         if: earlier != 0U
                             return: through
+                    else:
+                        Builder\\arena_import_name_to_int\\brings(arena here 0 name @found @matches @reason)
+                        if: matches != 0U
+                            if: matches = 1U && reason = 0
+                                return: found
+                            return: 0
                     here := here\\parent
                 root_slot :@@ Walk\\arena_named_to_ref_ref\\found(arena here name)
                 if: root_slot != 0 && Records\\value\\type_of((cast: (@byte) root_slot@)) = Types\\arena_to_ref_lmx\\structure(arena)
                     return: (cast: (@KernelLmx) root_slot@)
                 if: here != level
+                    brought :@KernelLmx 0
+                    count :size_t 0U
+                    why :int 0
+                    Builder\\arena_import_name_to_int\\brings(arena here 0 name @brought @count @why)
+                    if: count = 1U && why = 0
+                        return: brought
                     return: 0
                 above :size_t 0U
                 return: Builder\\arena_operand_above_to_ref_lmx\\imported(arena level operand name levels @above)

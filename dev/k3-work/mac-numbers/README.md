@@ -86,6 +86,8 @@ The kernel names no field, local, method or Structure by a word that has become 
 
 ## The source of an `import` is an address (`import-f/`, over coder's F)
 One function answers it for F, the builder and the translator: `Builder\arena_operand_owner_to_ref_lmx\source`. `apply.py KERNEL` lays the edit over a kernel folder (it stops if a block it replaces is not there). The first word is a package with the dot, else the nearest declaration back and up; at the operand's own level the declarations, then what the imports written ABOVE its line expose (semantics 15.3.2); each word after `\` is a Structure of the one before. A program's bare `@K` does not reach a kernel Structure without the dot.
+An outer level is asked in full, its own `import:` too, by the builder's pass as well (`import_at_outer*`): without that the pass bound `p :@T 0` to the root's `T` that the import hides.
+NOT WRITTEN: an `import:` statement in a method's body, with any source (`import_at_outer_body.lm2`, no row: «A call of a callable reached by a step is not written yet in this position. import»).
 A call of a name that no import supplies is refused by the translator as «A call of a method reached through a path is not written yet», not as an undeclared name.
 
 ## wwm (waits for import and include on F)

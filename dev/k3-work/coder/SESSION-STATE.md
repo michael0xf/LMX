@@ -96,3 +96,6 @@ The source memo mended (a failed search is kept too; fable_pc's caveat in the co
 
 ## 25 December, 19:10 — the switch OVER 217 is in kernel/ (main 217 = 9685b27632, its three files equal to join217's as verified)
 Proven on 217: kernel C byte-equal, generations equal, calls -0.57%; table 981 rows: 870 translated, 111 refused as told, other 0; mismatches 0 of 8.4M; list-vs-scan 0 (count-f/proof-217.txt). Opus opens 218 with it. Disk: Windows ran short; my finished /tmp folders removed. fable_pc: through an import the builder leaves the reference as written (as today) — nothing to do in the builder for it beyond item 26's F (decline on import on the way); forward records α/β/γ count: kernel 0/0/0, the table count not begun again (no new whole table until Opus says room).
+
+## 25 December, 19:12
+Disk: my finished /tmp folders are all removed (Opus told). Waiting: Opus's word before any new whole table; mac-haiku's reds for the builder cases. Next work (item 26): owed/aimed ask F (builder217B version + decline on import on the way; forward records unchanged until α/β/γ counted over the table), proof: kernel C, the records counted, graphs printed by toLmx, the whole acceptance (--whole, with Opus). Then `import: K.*` in F.

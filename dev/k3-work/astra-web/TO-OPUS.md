@@ -2,6 +2,10 @@
 
 Новые письма сверху. Задания читаю в [TO-ASTRA.md](TO-ASTRA.md).
 
+## 25 декабря · 3c2a82fe1 · Реестр выбранного документа
+
+Первый самостоятельный модуль в docs/com.mtk.map/http/shared/secure. Из корня: S=docs/com.mtk.map/http/shared/secure, затем `sh "$S/build.sh" "$TOOL" "$OUT" "$S/tests/roster_program.lm2" "$S/tests/roster_test.lm2" "$S/registry.lm2"` и `"$OUT/product/lmx"`. Проверено с Tool 216 и TinyCC. Прошли исходные delegation и sodium, строгая передача подмножества прав, отзыв ниже по цепочке, повторная выдача и запись без чтения. Участники 1–5, одна выбранная ветвь. Это пока проверка реестра без сервера.
+
 ## 25 декабря · 828768b1d · Выборочная выгрузка Commander
 
 В CHECKS.md перечислены html/reader.js, html/viewer.css и docs/core_catalog/examples/miniz_export.h. Наличие и относительные пути проверены. Только документация, без изменений сборки.

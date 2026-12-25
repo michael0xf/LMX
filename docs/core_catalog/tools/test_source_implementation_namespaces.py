@@ -37,7 +37,8 @@ class NamespaceTests(unittest.TestCase):
     def write(self, name, value):
         path = self.root / PREFIX / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(value)
+        # Bytes, as the repository holds them (LF): write_text gives CRLF on Windows, which the namespace reader does not take.
+        path.write_bytes(value.encode("utf-8"))
 
     def routes(self):
         return namespace_routes(self.root, lambda name: (self.root / name).read_bytes())

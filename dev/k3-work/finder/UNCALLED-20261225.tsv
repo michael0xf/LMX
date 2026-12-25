@@ -1,307 +1,1343 @@
-# UNCALLED METHODS, main 8665615e2 (kernel-3 kernel). Methods = labels at indent 8 under a capital module at indent 4 (1990 in 98 modules; methods under sub-structures are not enumerated).
-# A reference: `Module\method` or `Module.method` (also with the doubled backslash of generated C text) or a quoted name "method" in kernel code; KERNEL = referenced in the kernel (tool modules excluded), TOOL-ONLY = only tool.lm2, graph_tool.lm2, catalogue.lm2, TESTS-ONLY = only tests or programs, NOWHERE = none.
-# counts: total 1990; KERNEL 1562; TOOL-ONLY 104; TESTS-ONLY 75; NOWHERE 249
-# book_word: the method name appears as a whole word in html/LMX_semantics.en.md, html/LMX_grammar.en.md or docs/spec (a promise of the books, marked not dead; no check of meaning). commit = the commit that wrote the declaration line (git blame, HEAD).
-class	file	module	method	lines	commit	date	commit_subject	refs	book_word
-NOWHERE	builder.lm2	Builder	arena_head_status_to_int	635-641	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	builder.lm2	Builder	text_char_used_to_size_t	643-652	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	builder.lm2	Builder	text_word_used_to_size_t	654-668	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	builder.lm2	Builder	text_number_used_to_size_t	670-689	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	builder.lm2	Builder	arena_head_status_template_to_ref_lmx	691-695	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	builder.lm2	Builder	arena_square_to_int	1063-1066	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	callback.lm2	Callback	packet_to_ref_CallbackFields	42-49	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	cdoor_records.lm2	CDoorRecords	stdout	10-12	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	cdoor_records.lm2	CDoorRecords	stderr	14-16	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	child.lm2	Child	status	4-4	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/CORE.md;docs/spec/L2_spec_en.md
-NOWHERE	clock.lm2	Clock	start	24-32	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	collection.lm2	Collection	set_value_to_size_t	508-518	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	collection.lm2	Collection	state_chunk	569-583	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	collection.lm2	Collection	state_index	606-615	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	collection.lm2	Collection	state_address_count	617-627	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	collection.lm2	Collection	state_address	629-666	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	collection.lm2	Collection	state_value_ref_byte_to_int	690-807	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	collection.lm2	Collection	state_item_width	809-826	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	conversion_index.lm2	ConversionIndex	head_index	127-128	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	conversion_index.lm2	ConversionIndex	arena_head_index_row	130-133	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	conversion_index.lm2	ConversionIndex	head_to_size_t	135-136	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	deliver.lm2	Deliver	postman	183-222	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	deliver.lm2	Deliver	arena_lexical_result	242-253	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	executor.lm2	Executor	bit	263-268	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_address_name	518-527	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_target_offset_name	529-542	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_target_storage_offset_name	544-557	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_target_offset_name	592-604	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_target_storage_offset_name	606-618	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_address_name	620-628	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_schar_name	655-663	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_uchar_name	665-673	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_short_name	675-683	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_ushort_name	685-693	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_int_name	695-703	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_uint_name	705-713	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_long_name	715-723	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_ulong_name	725-733	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_longlong_name	735-743	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_ulonglong_name	745-753	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_size_t_name	755-763	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_ptrdiff_t_name	765-773	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_intptr_t_name	775-783	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_uintptr_t_name	785-793	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_wchar_t_name	795-803	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_int8_t_name	805-813	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_uint8_t_name	815-823	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_int16_t_name	825-833	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_uint16_t_name	835-843	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_int32_t_name	845-853	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_uint32_t_name	855-863	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_int64_t_name	865-873	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_uint64_t_name	875-883	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_b0_b1_b2_b3_name	885-903	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_b0_b1_b2_b3_b4_b5_b6_b7_name	905-927	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_type_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15_name	929-959	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_number_index_address	1069-1073	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_number_index_target_offset	1075-1079	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_put.lm2	GraphPut	put_number_index_target_offset_storage	1081-1085	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	graph_transfer.lm2	GraphTransfer	sets_value	58-71	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_cname.lm2	L1CName	buffer_start	14-25	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_cname.lm2	L1CName	grow	27-42	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_cname.lm2	L1CName	bytes	44-56	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_cname.lm2	L1CName	word	58-63	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_cname.lm2	L1CName	digit_table	65-71	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_cname.lm2	L1CName	hex16	88-103	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_cname.lm2	L1CName	readable	105-123	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		docs/spec/CORE_SEQUENCES_REGEX.en.md;docs/spec/TYPE_DECLARATION_FORMS.md;docs/spec/kernel-implementation.en.md
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	rule	31-67	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	refusal	69-80	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/BRACKET_SUBPARSER.en.md;docs/spec/CORE.md
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	owner	82-96	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	buffer_start	98-110	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	grow	112-127	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	bytes	129-141	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	text_put	143-148	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	ident_put	150-183	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	word	185-210	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	absence	212-225	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/ARRAY_EXPRESSIONS.en.md;docs/spec/ARRAY_STORAGE.en.md
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	modifier	227-246	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;html/LMX_grammar.en.md;docs/spec/ARRAY_EXPRESSIONS.en.md
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	params	379-399	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	fields	401-416	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;html/LMX_grammar.en.md;docs/spec/ARRAY_EXPRESSIONS.en.md
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	struct_name	418-425	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	struct_forward	427-439	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	struct_def	441-456	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	fnptr_def	458-500	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	type_alias	502-532	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	digit_table	534-539	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	decimal_put	541-555	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	enum_value	557-587	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	enum_def	589-633	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	signature	683-729	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;html/LMX_grammar.en.md;docs/spec/ARROW_EXAMPLES.md
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	prototype_def	746-795	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_decl.lm2	L1EmitDecl	prototypes	797-815	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		docs/spec/CORE.md;docs/spec/patterns/LMX_Fn_Receivers/CORE_STANDARD_OBJECTS_CONTRACT.md;docs/spec/patterns/LMX_Fn_Receivers/CORE_STANDARD_OBJECTS_TZ.md
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	refusal	108-119	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/BRACKET_SUBPARSER.en.md;docs/spec/CORE.md
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	buffer_start	121-133	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	grow	135-149	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	bytes	151-162	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	word	164-170	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	operator_list	172-183	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	push	185-212	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	frame_close	214-239	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	push_operation	241-256	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	operation_write	258-300	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	place_sign	302-315	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	operation_infix	317-334	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	operand_done	336-348	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	operand_begin	350-361	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	ident_operand	363-412	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	tls_place	414-424	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	call_name	426-447	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	quoted_literal	467-477	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	quoted_text	479-493	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	quoted_bytes	495-526	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	byte_spelled	528-545	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	literal_number	547-563	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	spelled_number	565-598	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	exact_number	600-639	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	floating_number	641-694	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	integer_suffix	696-713	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	digits	715-876	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_grammar.en.md;docs/spec/CORE_FUNCTIONS.md;docs/spec/CORE_SEQUENCES_REGEX.en.md
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	cast_value_here	902-907	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	job_ops_up	1040-1044	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	one	1046-1312	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	type_text	1314-1357	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	type_base	1359-1376	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	type_cells	1378-1389	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	named_cell	1391-1404	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	sys_call	1406-1419	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	sys_form	1421-1452	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	type_argument	1454-1470	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	sys_write	1472-1505	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	sizeof_form	1507-1537	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_expr.lm2	L1EmitExpr	frame_run	1539-1565	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_fn.lm2	L1EmitFn	rule	38-55	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_fn.lm2	L1EmitFn	refusal	57-70	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/BRACKET_SUBPARSER.en.md;docs/spec/CORE.md
-NOWHERE	l1_emit_fn.lm2	L1EmitFn	collision	72-112	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/LMX_semantics.en.md;docs/spec/patterns/LMX_Fn_Receivers/SEQUENCES_IMPLEMENTATION.md
-NOWHERE	l1_emit_fn.lm2	L1EmitFn	buffer_start	114-125	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_fn.lm2	L1EmitFn	grow	127-141	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_fn.lm2	L1EmitFn	bytes	143-154	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_fn.lm2	L1EmitFn	word	156-161	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_fn.lm2	L1EmitFn	bytes_equal	163-174	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_fn.lm2	L1EmitFn	remember	176-190	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/patterns/05_observer_comparison.en.md;docs/spec/patterns/05_observer_comparison.md
-NOWHERE	l1_emit_fn.lm2	L1EmitFn	method_text	192-227	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_fn.lm2	L1EmitFn	prototype_of	229-259	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_fn.lm2	L1EmitFn	listed	282-296	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/CORE.md;docs/spec/LMX_semantics.en.md
-NOWHERE	l1_emit_fn.lm2	L1EmitFn	exported_by	298-309	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_fn.lm2	L1EmitFn	in_parent	311-326	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_fn.lm2	L1EmitFn	stacked	328-336	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_fn.lm2	L1EmitFn	pushing	338-361	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_fn.lm2	L1EmitFn	return_child	363-380	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_fn.lm2	L1EmitFn	twin	610-627	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_fn.lm2	L1EmitFn	holder_wanted	629-645	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_header.lm2	L1EmitHeader	buffer_start	37-49	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_header.lm2	L1EmitHeader	refuse	51-61	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/LMX_semantics.en.md;docs/spec/README.md
-NOWHERE	l1_emit_header.lm2	L1EmitHeader	grow	63-78	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_header.lm2	L1EmitHeader	say	94-99	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_header.lm2	L1EmitHeader	put	101-111	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_header.lm2	L1EmitHeader	hexdigit	113-120	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_header.lm2	L1EmitHeader	escaped	122-141	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		docs/spec/L2_spec_en.md;docs/spec/LMX_semantics.en.md;docs/spec/implementation-notes.en.md
-NOWHERE	l1_emit_header.lm2	L1EmitHeader	dependency	143-181	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/L2_L3_CODING_INSTRUCTION.md;docs/spec/L2_spec_en.md
-NOWHERE	l1_emit_header.lm2	L1EmitHeader	cycle	183-191	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_header.lm2	L1EmitHeader	named	193-206	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_header.lm2	L1EmitHeader	parts	208-425	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	refusal	90-100	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/BRACKET_SUBPARSER.en.md;docs/spec/CORE.md
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	buffer_start	102-113	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	grow	115-129	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	bytes	131-142	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	word	144-149	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	spaces	151-159	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;html/LMX_grammar.en.md;docs/spec/BRACKET_SUBPARSER.en.md
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	name_is	172-188	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	step	190-201	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	square_head	217-233	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	assign_at	235-248	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	call_at	250-271	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	prefix	273-351	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;html/LMX_grammar.en.md;docs/spec/ARRAY_EXPRESSIONS.en.md
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	assign_statement	353-399	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	declared_head	401-408	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	nameless_target	410-423	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	local_at	441-531	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	call_statement	533-583	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	bare_word	585-596	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	control_target	598-616	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	control_equal	618-626	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	control_context_check	628-641	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	control_record	643-678	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	control_finish	680-701	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	empty_operand	703-719	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	statement_at	721-829	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	push_frame	831-857	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	block_open	859-893	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	else_follows	895-913	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	else_open	915-940	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	operation_statement	942-956	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_graph.lm2	L1Graph	control_declared	562-571	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_graph.lm2	L1Graph	control_same	573-583	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_graph.lm2	L1Graph	control_rooted	585-601	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_path.lm2	L1Path	holding	18-30	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/ARRAY_STORAGE.en.md;docs/spec/CORE.md
-NOWHERE	l1_path.lm2	L1Path	refusal	32-42	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/BRACKET_SUBPARSER.en.md;docs/spec/CORE.md
-NOWHERE	l1_receivers.lm2	L1Receivers	rule	20-38	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_receivers.lm2	L1Receivers	refusal	40-50	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/BRACKET_SUBPARSER.en.md;docs/spec/CORE.md
-NOWHERE	l1_receivers.lm2	L1Receivers	buffer_start	52-64	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_receivers.lm2	L1Receivers	grow	66-81	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_receivers.lm2	L1Receivers	say	97-102	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_receivers.lm2	L1Receivers	member	104-121	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;html/LMX_grammar.en.md;docs/spec/CORE_FUNCTIONS.md
-NOWHERE	l1_receivers.lm2	L1Receivers	first	123-135	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_receivers.lm2	L1Receivers	scalar_check	156-204	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_receivers.lm2	L1Receivers	tls_fields	260-278	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	l1_unit.lm2	L1Unit	join	292-320	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	lower_text.lm2	LowerOut	text_text_start_bytes_indent_to_int	171-174	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	manager.lm2	Manager	item_to_size_t	113-120	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	manager.lm2	Manager	item_now	122-150	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	memory.lm2	Memory	orders	13-13	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/CORE_SEQUENCES_REGEX.en.md;docs/spec/LMX_semantics_guide.en.md
-NOWHERE	message.lm2	Message	arena_graph_view_description_count	89-140	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	modifiers.lm2	Modifiers	arena_head_children	92-107	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	numbers.lm2	Numbers	buffer_count_value_to_int	1082-1089	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	operand.lm2	Operand	arena_slot_to_lmx	18-21	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	operand.lm2	Operand	arena_data_name_to_int	23-26	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	operand.lm2	Operand	row_to_int	28-30	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	operand.lm2	Operand	left_right_allowed_to_int	43-55	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	orphan.lm2	Orphan	ledger_to_ref_OrphanFields	26-32	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	post.lm2	Post	arena_target_to_int	298-314	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	post.lm2	Post	arena_target	452-459	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	post.lm2	Post	cursor_fields_to_int	554-574	d91c2a7328c9ba038f11fd7ac377cd06b2b671ee	2026-12-23	kernel-3: sys.translate(@S) asked by a running program; the letter that was chosen is the letter that is taken		
-NOWHERE	records.lm2	Records	owner_index_to_ref_ref	237-245	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	records.lm2	Records	arena_value_source	389-393	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	reparent.lm2	Reparent	arena_items_value	10-66	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	retention.lm2	Retention	scratch_records_value_description_count	75-104	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	retention.lm2	Retention	scratch_owner_records_value	106-117	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	running_lane.lm2	RunningLane	payload	56-89	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/ARRAY_STORAGE.en.md;docs/spec/ARRAY_STORAGE.ru.md
-NOWHERE	scan.lm2	Scan	region	379-379	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;html/LMX_grammar.en.md;docs/spec/ARRAY_EXPRESSIONS.en.md
-NOWHERE	scan.lm2	Scan	token	381-386	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	scan.lm2	Scan	stage	388-388	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	scan.lm2	Scan	kind	390-390	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	scan.lm2	Scan	dash	397-400	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	service.lm2	Service	service_index	102-105	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	service.lm2	Service	service_address_to_size_t	107-139	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	static.lm2	Static	arena_type_result_to_int	577-581	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	thread.lm2	Thread	arena_item_graph_mail_schedule_view	228-260	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	thread.lm2	Thread	activation	743-747	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;html/LMX_grammar.en.md;docs/spec/ARRAY_STORAGE.en.md
-NOWHERE	thread.lm2	Thread	arena_graph	873-887	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	thread_mail.lm2	ThreadMail	payload	141-141	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/ARRAY_STORAGE.en.md;docs/spec/ARRAY_STORAGE.ru.md
-NOWHERE	tool.lm2	Tool	arena_launch	73-106	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	tool.lm2	Tool	arena_recipe_sources_program_product	637-883	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	types.lm2	Types	arena_word_lmx_to_int	737-753	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	unit.lm2	Unit	state_root_to_int	570-580	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	unit_check.lm2	UnitCheck	text_count_to_int	9-12	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	unit_text.lm2	UnitText	unit_start_to_int	11-14	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	walk.lm2	Walk	state_route_to_int	4436-4449	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
-NOWHERE	walk.lm2	Walk	state_places_local	5965-5976	75ae908aacf3e5179682600d143de1270ab675bb	2026-12-23	kernel-3: THE INTERPRETER HAS POINTERS: `@x`, `p@`, writes through them, each address looked at once in the Th		
-NOWHERE	exchange.lm2	Exchange	arena_to_ulong	119-130	420db36901241f6c5171e6fdba879d9f6add19b0	2026-12-24	kernel-3: every part of `post:` that the book names; decimal compares, and stands beside an int; the interpret		
-
-TESTS-ONLY by module	module	count							
-TESTS-ONLY-COUNT	Deliver	8							
-TESTS-ONLY-COUNT	Executor	5							
-TESTS-ONLY-COUNT	ExecutorMail	5							
-TESTS-ONLY-COUNT	Names	4							
-TESTS-ONLY-COUNT	Orphan	4							
-TESTS-ONLY-COUNT	GraphTool	3							
-TESTS-ONLY-COUNT	ThreadMail	3							
-TESTS-ONLY-COUNT	Arrays	2							
-TESTS-ONLY-COUNT	Calls	2							
-TESTS-ONLY-COUNT	L1EmitFn	2							
-TESTS-ONLY-COUNT	L1Graph	2							
-TESTS-ONLY-COUNT	Manager	2							
-TESTS-ONLY-COUNT	ParserService	2							
-TESTS-ONLY-COUNT	Records	2							
-TESTS-ONLY-COUNT	Reparent	2							
-TESTS-ONLY-COUNT	Service	2							
-TESTS-ONLY-COUNT	Static	2							
-TESTS-ONLY-COUNT	Tables	2							
-TESTS-ONLY-COUNT	Thread	2							
-TESTS-ONLY-COUNT	Builder	1							
-TESTS-ONLY-COUNT	Callback	1							
-TESTS-ONLY-COUNT	Child	1							
-TESTS-ONLY-COUNT	Clock	1							
-TESTS-ONLY-COUNT	L1EmitStmt	1							
-TESTS-ONLY-COUNT	L1Headers	1							
-TESTS-ONLY-COUNT	L1Platform	1							
-TESTS-ONLY-COUNT	L1Receivers	1							
-TESTS-ONLY-COUNT	L1Text	1							
-TESTS-ONLY-COUNT	Memory	1							
-TESTS-ONLY-COUNT	Modifiers	1							
-TESTS-ONLY-COUNT	NativeRows	1							
-TESTS-ONLY-COUNT	Platform	1							
-TESTS-ONLY-COUNT	Post	1							
-TESTS-ONLY-COUNT	Retention	1							
-TESTS-ONLY-COUNT	Splice	1							
-TESTS-ONLY-COUNT	Tool	1							
-TESTS-ONLY-COUNT	Types	1							
-TESTS-ONLY-COUNT	Writer	1							
-
-TOOL-ONLY by module	module	count							
-TOOL-ONLY-COUNT	GraphTool	49							
-TOOL-ONLY-COUNT	GraphPut	19							
-TOOL-ONLY-COUNT	Tool	14							
-TOOL-ONLY-COUNT	Catalogue	13							
-TOOL-ONLY-COUNT	Platform	2							
-TOOL-ONLY-COUNT	Recipe	2							
-TOOL-ONLY-COUNT	Arrays	1							
-TOOL-ONLY-COUNT	Interpreter	1							
-TOOL-ONLY-COUNT	Schedule	1							
-TOOL-ONLY-COUNT	Splice	1							
-TOOL-ONLY-COUNT	Translator	1							
+# UNCALLED METHODS, NEW HEAD, main 009f6d816 (kernel-3 kernel); judge: lmx-dev/seed/linux/lmx.c (`/*@ definition l_Module_group_method_hash*/`, 2894 definitions)
+# methods = leaf labels with code under a capital module (indent 4): 3126 in 98 modules; DEFINED in the seed (reached by the tool's own walk): 1788
+# NOT DEFINED (rows below, for mac-haiku): NOTDEF-NOWHERE 96; NOTDEF-TESTS-ONLY 61; NOTDEF-TOOL-ONLY 63; NOTDEF-KERNEL 1118 (referenced by the kernel text but not reached by the tool's walk).
+# refs: KERNEL / TOOL / TEST / PROGRAM = occurrences of Module then a path segment equal to the method name, or Module.name; TEXT = quoted name in kernel code. word_in_tests_programs = whole-word count of the short name in tests and programs (any form). commit/date = git blame of the declaration line (only for NOWHERE and TESTS-ONLY rows).
+class	file	module	group	method	lines	refs	word_in_tests_programs	commit	date
+NOTDEF-NOWHERE	admission.lm2	Admission	arena_type_literal_negate	pointer_string	85-101		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	admission.lm2	Admission	arena_type_literal_negate	array_string	103-110		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	admission.lm2	Admission	arena_value_name	step	593-596		345	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	arrays.lm2	Arrays	offset_levels_axes_to_ref_lmx	computed	313-325		89	5fed73496ea183cda76fcee5829828f66c86eabc	2026-12-24
+NOTDEF-NOWHERE	arrays.lm2	Arrays	admitted_destination_source_to_int	asked	524-533		298	539cefe6e927e610194a982f165c2d186d116f2c	2026-12-23
+NOTDEF-NOWHERE	arrays.lm2	Arrays	block_destination_source_to_int	copied	564-568		103	d91c2a7328c9ba038f11fd7ac377cd06b2b671ee	2026-12-23
+NOTDEF-NOWHERE	arrays.lm2	Arrays	source_to_ref_lmx	copied	633-637		103	97f9f1ea9c5f776ce2f2c06a7a01822d1ca25daa	2026-12-23
+NOTDEF-NOWHERE	builder.lm2	Builder		arena_head_status_to_int	635-641		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	builder.lm2	Builder	text_char_used_to_size_t	put	648-652		505	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	builder.lm2	Builder		arena_head_status_template_to_ref_lmx	691-695		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	builder.lm2	Builder	arena_slot_to_ref_lmx	plain	719-737		167	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	builder.lm2	Builder		arena_square_to_int	1063-1066		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	callback.lm2	Callback	packet_to_ref_CallbackFields	fields	45-49		1147	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	collection.lm2	Collection	arena_thread\state_thread\state_ask	handlers	59-65		11	c3282ae20b2bfc754d5f06d93f310e8e6f39082e	2026-12-24
+NOTDEF-NOWHERE	collection.lm2	Collection	arena_thread\state_thread\state_arena	waiting	72-86		31	c3282ae20b2bfc754d5f06d93f310e8e6f39082e	2026-12-24
+NOTDEF-NOWHERE	collection.lm2	Collection	arena_thread\state\state_head_to_int	named	178-208		479	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	collection.lm2	Collection	arena_thread\state\state_head_to_int	associations	210-240		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	collection.lm2	Collection	arena_thread\state\state_head_to_int	reserves	242-273		3	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	collection.lm2	Collection	arena_thread\state\state_head	owned	279-297		28	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	collection.lm2	Collection	state_value_ref_byte_to_int	shallow	739-769		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	collection.lm2	Collection	state_value_ref_byte_to_int	scan	771-807		12	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	conversion_index.lm2	ConversionIndex		head_to_size_t	135-136		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	deliver.lm2	Deliver	postman_destination_to_ref_lmx	next	28-36		209	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	exchange.lm2	Exchange	arena_to_ulong	nearest	123-130		11	420db36901241f6c5171e6fdba879d9f6add19b0	2026-12-24
+NOTDEF-NOWHERE	executor.lm2	Executor	opener_chunk_size_turn_limit_close_limit\parent_arena_arena	allocation	34-59		13	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	executor.lm2	Executor	item_to_int\item_deadline	stages	300-345		2	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	executor_mail.lm2	ExecutorMail	item_out_err_code\arena_graph_sender\arena_item	valid	200-209		22	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	executor_mail.lm2	ExecutorMail	item_out_err_code\arena_graph_sender	exit	211-230		268	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	graph_put.lm2	GraphPut	put_name	null	501-503		29	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	graph_put.lm2	GraphPut	put_type_name	null	514-516		29	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	graph_put.lm2	GraphPut	put_type_target_offset_name	pointer	536-542		579	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	graph_put.lm2	GraphPut	put_type_target_storage_offset_name	pointer	551-557		579	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	graph_put.lm2	GraphPut	put_target_offset_name	pointer	598-604		579	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	graph_put.lm2	GraphPut	put_target_storage_offset_name	pointer	612-618		579	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	graph_put.lm2	GraphPut		put_number_index_address	1069-1073		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	graph_put.lm2	GraphPut		put_number_index_target_offset	1075-1079		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	graph_put.lm2	GraphPut		put_number_index_target_offset_storage	1081-1085		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	graph_transfer.lm2	GraphTransfer	scratch_source_destination_eternal_roots\scratch_view_eternal_roots	expand	88-105		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	graph_transfer.lm2	GraphTransfer	context_value\context_source_value_description_bytes	append	296-325		2	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	interpreter.lm2	Interpreter	state_slot_to_int	called_for_value	4218-4222		0	d68226d635f95d521123f1e63c07a7212edeb492	2026-12-25
+NOTDEF-NOWHERE	interpreter.lm2	Interpreter	state_slot_to_int	zero_blocked	5017-5042		0	c9e72137e9f648803a6f6f2a5842b195defada09	2026-12-25
+NOTDEF-NOWHERE	interpreter.lm2	Interpreter	state_block_to_ref_lmx	untyped	6137-6144		0	4bc257d233db832394576574fd6402e195bd62e2	2026-12-24
+NOTDEF-NOWHERE	interpreter.lm2	Interpreter	state_slot_name_word_to_int	opaque	7804-7823		2	c9e72137e9f648803a6f6f2a5842b195defada09	2026-12-25
+NOTDEF-NOWHERE	l1_text.lm2	L1Text	sink\grow	ensure	316-327		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	literal.lm2	Literal	arena_type_text_count_negate	place	425-443		929	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	literal.lm2	Literal	arena_text_count\sign_fence	series	472-513		3	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	lower_text.lm2	LowerOut		text_text_start_bytes_indent_to_int	171-174		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	manager.lm2	Manager	item_schedule\item_owner	bind	61-70		57	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	manager.lm2	Manager	item_to_size_t	count	116-120		1072	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	message.lm2	Message	arena_graph_view_description_count	create	96-140		513	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	numbers.lm2	Numbers		buffer_count_value_to_int	1082-1089		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	operand.lm2	Operand		arena_slot_to_lmx	18-21		4	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	operand.lm2	Operand		arena_data_name_to_int	23-26		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	operand.lm2	Operand		row_to_int	28-30		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	operand.lm2	Operand	left_right_allowed_to_int	usage	48-55		5	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	orphan.lm2	Orphan	ledger_to_ref_OrphanFields	fields	29-32		1147	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	ownership.lm2	Ownership	destination_source_to_int\destination_source	append_chains	13-24		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	ownership.lm2	Ownership	destination_source_to_int\destination_source	append_reserves	26-38		0	539cefe6e927e610194a982f165c2d186d116f2c	2026-12-23
+NOTDEF-NOWHERE	process_deadline.lm2	ProcessDeadline	payload\returned	expire	74-76		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	process_deadline.lm2	ProcessDeadline	payload	watch	78-97		25	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	reader.lm2	Reader	state_run_first_indent_stop_end_to_int	level_of	1361-1390		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	reader.lm2	Reader	state_at_stop_to_int	another_value	1656-1675		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	records.lm2	Records	place_source_bytes_to_ref	taken	342-344		318	c9e72137e9f648803a6f6f2a5842b195defada09	2026-12-25
+NOTDEF-NOWHERE	records.lm2	Records		arena_value_source	389-393		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	reparent.lm2	Reparent	home_moved_view_proposed_external_prepare\scratch_moved_proposed_home_view_external	create	116-139		513	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	reparent.lm2	Reparent	home_moved_view_proposed_external_prepare\env\context_subject\context_subject_todo_value_place\context_item_value	find	172-191		190	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	reparent.lm2	Reparent	home_moved_view_proposed_external_prepare\env\context_subject\context_subject_todo_value_place	follow	260-294		28	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	reparent.lm2	Reparent	home_moved_view_proposed_external_prepare\env\context_subject	scan	296-354		12	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	reparent.lm2	Reparent	home_moved_view_proposed_external_prepare\env\context_arena_transfer	build	361-399		92	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	reparent.lm2	Reparent	home_moved_view_proposed_external_prepare\env\context_arena_transfer	publish	401-436		7	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	retention.lm2	Retention	scratch_records_value_description_count	append	82-104		2	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	retention.lm2	Retention	arena_branch\arena_records	memory	255-269		67	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	scan.lm2	Scan	text_end_index_start_to_size_t\signs_sign	among	50-56		43	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	scan.lm2	Scan	text_start_end_index_count_to_int\sign	fence_line	429-439		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	service.lm2	Service		service_index	102-105		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	service.lm2	Service	service_address_to_size_t\left_right	order	114-119		62	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	service.lm2	Service	arena_service_target_target_arena	place	182-191		929	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	static.lm2	Static		arena_type_result_to_int	577-581		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	static.lm2	Static	arena_code_left_right_result_to_int	typed	776-798		165	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	static.lm2	Static	arena_code_left_right_result_to_int	logical	800-821		2	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	static.lm2	Static	code_left_right_result_to_int	ordered	1339-1369		2	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	thread.lm2	Thread	item_to_ref_lmx	next	138-148		209	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	thread.lm2	Thread	arena_graph_limit_view\arena_item	scheduler_open	191-201		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	thread.lm2	Thread	item_now_deadline\item_deadline	publish	635-642		7	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	types.lm2	Types	arena_to_int\arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type_expression_size\item_family_bytes_alignment_target	fill	222-247		44	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	types.lm2	Types	arena_to_int\spelled_description	put	582-586		505	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	types.lm2	Types	arena_type_negative_magnitude_to_ref_byte	stored	1184-1198		32	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	types.lm2	Types	arena_family_bytes_alignment_target_shape_requirements_template_rank\item_to_int	matches	1796-1804		72	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	types.lm2	Types	arena_family_bytes_alignment_target_shape_requirements_template_rank\arena_source_parent	preserve	1810-1834		1	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	unit.lm2	Unit		state_root_to_int	570-580		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	unit.lm2	Unit	state_holder_key_to_int	modules	1348-1415		25	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	unit_check.lm2	UnitCheck		text_count_to_int	9-12		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	unit_text.lm2	UnitText		unit_start_to_int	11-14		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	walk.lm2	Walk	state_array_convert_to_int	source_text	1655-1660		0	73681a12ef662fe186c0f756107435ebe64e1f0b	2026-12-23
+NOTDEF-NOWHERE	walk.lm2	Walk	state_route_to_int	routed	4443-4449		0	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-NOWHERE	walk.lm2	Walk	state_handler_word_serial_indent_text_to_int	standing	23001-23008		0	2e15fd470ec8ff4ce331b85e46e39d5c7e1ee864	2026-12-24
+NOTDEF-TESTS-ONLY	arena.lm2	Arena	arena_address	held_address	576-576	TEST:11	11	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	arrays.lm2	Arrays	arena_destination_source	assign	128-144	TEST:3	13	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	callback.lm2	Callback	packet	enter	54-67	TEST:6	33	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	callback.lm2	Callback	packet	read	69-74	TEST:7	1055	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	callback.lm2	Callback	packet	publish_sync	76-93	TEST:4	4	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	callback.lm2	Callback	packet	release	95-117	TEST:5	372	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	calls.lm2	Calls	rows_count_number	find	41-46	TEST:7	190	2716ce89323abf187d08832a4d8a01737b9b50ad	2026-12-24
+NOTDEF-TESTS-ONLY	child.lm2	Child	source_arena_child_arena_graph_eternal_roots_limit	create	11-29	TEST:2	513	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	child.lm2	Child	parent_arena_child_arena_message	attach	208-211	TEST:3	20	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	clock.lm2	Clock	start_now	between	19-22	TEST:2	58	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	deliver.lm2	Deliver	postman_destination_to_ref_lmx	child	18-26	TEST:2	483	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	deliver.lm2	Deliver	service_to_ref_DeliverServiceFields	fields	121-124	TEST:1	1147	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	deliver.lm2	Deliver	service_address	find	151-155	TEST:1	190	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	deliver.lm2	Deliver	service_to_int	turn	177-181	TEST:3	396	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	deliver.lm2	Deliver	postman	turn	186-222	TEST:3	396	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	executor.lm2	Executor	item_entry_ticks_now	step	187-202	TEST:7	345	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	executor.lm2	Executor	item_now	renew	208-212	TEST:3	4	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	executor_mail.lm2	ExecutorMail	item_code_output_output_count_error_error_count	send	153-171	TEST:3	8	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	graph_tool.lm2	GraphTool	refusal_to_ref_char	word	34-53	TEST:3	404	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	graph_tool.lm2	GraphTool	arena_left_arena_right	alike	2405-2439	TEST:3	41	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	l1_emit_fn.lm2	L1EmitFn		c_name_of	261-265	TEST:3	3	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	l1_emit_fn.lm2	L1EmitFn		function_text	267-280	TEST:4	4	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	l1_graph.lm2	L1Graph	read	source	129-130	TEST:83	944	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	l1_headers.lm2	L1Headers	walk	unit	779-902	TEST:4	163	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	l1_receivers.lm2	L1Receivers		include_unit_text	211-228	TEST:3	3	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	l1_text.lm2	L1Text	sink	ident_job	419-424	TEST:3	3	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	l1_text.lm2	L1Text	sink	c99_job	426-431	TEST:1	1	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	manager.lm2	Manager	item_to_int	init	37-42	TEST:1	6	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	modifiers.lm2	Modifiers	head_address	contains	53-54	TEST:4	24	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	modifiers.lm2	Modifiers	arena_head_address	remove	79-90	TEST:1	39	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	names.lm2	Names	arena_stride_to_int	verify	757-789	TEST:5	6	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	orphan.lm2	Orphan	arena_owner	create	13-24	TEST:5	513	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	orphan.lm2	Orphan	ledger_to_size_t	count	37-49	TEST:10	1072	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	orphan.lm2	Orphan	ledger_to_size_t	reclaimed	51-55	TEST:5	7	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	orphan.lm2	Orphan	ledger_child_now_limit	adopt	61-101	TEST:8	8	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	parser_service.lm2	ParserService	arena_text_count	read	207-211	TEST:1	1055	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	parser_service.lm2	ParserService	arena_text_count	asked	213-214	TEST:1	298	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	post.lm2	Post	box_to_size_t	staged	507-511	TEST:4	6	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	reparent.lm2	Reparent	child_proposed	prepare	88-90	TEST:6	37	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	reparent.lm2	Reparent	child	prepare	525-527	TEST:6	37	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	reparent.lm2	Reparent	arena_item_view	prepare	536-536	TEST:6	37	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	retention.lm2	Retention	arena_branch	check	271-282	TEST:10	521	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	running_work.lm2	RunningWork	item	result	69-75	TEST:1	943	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	scan.lm2	Scan	character	is_hex_digit	14-15	TEST:1	1	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	service.lm2	Service	service_to_int	release	82-91	TEST:7	372	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	service.lm2	Service	service_to_size_t	count	96-100	TEST:30	1072	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	service.lm2	Service	arena_service_target_target_arena	register	193-197	TEST:15	30	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	service.lm2	Service	service_address_letter_letter_arena\letter_arena_to_int	release	292-295	TEST:7	372	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	splice.lm2	Splice	text_count_to_size_t	counted	268-274	TEST:1	205	1af02713a7e1a8d80db444ad29a8db6c4ef77301	2026-12-23
+NOTDEF-TESTS-ONLY	static.lm2	Static	arena_type_operand_result_to_int	converted	589-608	TEST:1	6	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	static.lm2	Static	arena_condition_first_second_result_to_int	chosen	616-647	TEST:2	35	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	static.lm2	Static	arena_code_operand_result_to_int	unary	656-673	TEST:1	14	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	static.lm2	Static	arena_code_left_right_result_to_int	binary	759-774	TEST:2	60	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	tables.lm2	Tables	reference_to_ref	bridge	166-170	TEST:1	6	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	text.lm2	Text	value	is_field_separator	18-19	TEST:1	1	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	text.lm2	Text	value	is_quoted_token_boundary	21-21	TEST:1	1	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	thread.lm2	Thread	arena_graph_limit_view\arena_item	children_open	180-189	TEST:1	2	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	thread.lm2	Thread	child_parent	move	440-463	TEST:5	45	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	thread_mail.lm2	ThreadMail	arena_item_model_admit_result	select	98-139	TEST:7	37	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	types.lm2	Types	arena_type_to_int	shared	1030-1040	TEST:1	84	1523b296347b696170adbda328670eac96de0b2a	2026-12-23
+NOTDEF-TESTS-ONLY	types.lm2	Types	arena_type_index_check	verify	1726-1759	TEST:1	6	36bebe6b5380aa535ad8744310bf6f3c2a98d8de	2026-12-23
+NOTDEF-TOOL-ONLY	catalogue.lm2	Catalogue	arena_number_document_text	refusal	188-205	TOOL:1	191		
+NOTDEF-TOOL-ONLY	catalogue.lm2	Catalogue	arena_number_structure_text	rows	214-311	TEST:1,TOOL:1	187		
+NOTDEF-TOOL-ONLY	graph_put.lm2	GraphPut	put	release	57-64	TOOL:1	372		
+NOTDEF-TOOL-ONLY	graph_put.lm2	GraphPut	put	close	66-72	TOOL:1	282		
+NOTDEF-TOOL-ONLY	graph_put.lm2	GraphPut	put_above	met	220-224	TOOL:1	30		
+NOTDEF-TOOL-ONLY	graph_put.lm2	GraphPut	put_above	under	226-229	TOOL:1	136		
+NOTDEF-TOOL-ONLY	graph_put.lm2	GraphPut	put_int_type_count_name	origin	402-414	TOOL:1	3		
+NOTDEF-TOOL-ONLY	graph_put.lm2	GraphPut	put_int_type_count_name	apart	416-421	TOOL:1	71		
+NOTDEF-TOOL-ONLY	graph_put.lm2	GraphPut	put_name_text	words	429-468	TOOL:2	405		
+NOTDEF-TOOL-ONLY	graph_put.lm2	GraphPut	put_name	word	475-477	TOOL:1	404		
+NOTDEF-TOOL-ONLY	graph_put.lm2	GraphPut	put_name	words	479-499	TOOL:2	405		
+NOTDEF-TOOL-ONLY	graph_put.lm2	GraphPut	put_type_name	empty	511-512	TOOL:1	87		
+NOTDEF-TOOL-ONLY	graph_put.lm2	GraphPut	put_chars_count	spelling	565-570	TOOL:1	124		
+NOTDEF-TOOL-ONLY	graph_put.lm2	GraphPut	put_cell_name	bind	649-653	TOOL:1	57		
+NOTDEF-TOOL-ONLY	graph_put.lm2	GraphPut	put_number_count_chars	piece	1011-1021	TOOL:1	80		
+NOTDEF-TOOL-ONLY	graph_put.lm2	GraphPut	put_number_count_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15	bytes	1029-1062	TOOL:1	503		
+NOTDEF-TOOL-ONLY	graph_put.lm2	GraphPut		put_number_index	1064-1067	TOOL:1	0		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_release	close	58-83	TOOL:3	282		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	arena_item	kind	91-177	TEST:8,TOOL:20	454		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	arena_item_type	family	184-188	TOOL:13	213		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	kind	command	195-242	TOOL:3	0		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	command	spelled	248-293	TOOL:1	76		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	text_longlong	signed	300-306	TOOL:4	70		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	text_bytes_count	escaped	339-344	TOOL:4	13		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	text_bytes_count	shown	346-373	TOOL:3	63		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	text_bytes_count	listed	375-385	TOOL:1	54		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	text_int	given	392-397	TOOL:4	257		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	arena_lmx	held	487-498	TEST:1,TOOL:3	468		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_types	pointed	503-512	TOOL:3	36		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_types	premade	514-523	TOOL:1	0		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_type_text	expression	571-592	TOOL:2	140		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_text_name	written	610-617	TOOL:14	1161		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_under	place	626-636	TOOL:4	929		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_apart	taken	644-652	TOOL:9	318		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_number	named	660-675	TOOL:7	479		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_cell	numbered	703-708	TOOL:8	8		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_open	close	740-751	TOOL:3	282		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_method	next	758-776	TOOL:3	209		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_size_t	queue	783-797	TOOL:2	10		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_int_size_t	met	924-930	TOOL:2	30		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_index_count_size_t	floating	938-979	TOOL:1	62		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_size_t_int_pointed	held	1039-1088	TEST:1,TOOL:3	468		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_leaf	words	1095-1122	TOOL:1	405		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_leaf	taken	1124-1166	TOOL:9	318		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_word	first	1174-1194	TOOL:2	1175		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_size_t_int	written	1281-1288	TOOL:14	1161		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_int	cell	1470-1476	TOOL:2	389		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_pointed	resolve	1486-1503	TOOL:2	6		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_address	meet	1511-1530	TOOL:3	20		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_lmx_object	made	1612-1651	TOOL:1	465		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_byte	lonely	1659-1671	TOOL:2	0		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_byte_record	lonely	1678-1687	TOOL:2	0		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	state_root	head	1748-1776	TOOL:3	478		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	arena_pairs_left_right	same	2106-2130	TOOL:6	797		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	arena_pairs_left_right	target	2132-2141	TEST:2,TOOL:4	588		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	arena_pairs_left_right	axes	2143-2166	TOOL:1	87		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	arena_pairs_left_right	pair	2168-2183	TOOL:8	317		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	arena_pairs_object_object	objects	2192-2209	TOOL:1	1		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	arena_pairs_object_object	named	2211-2233	TOOL:7	479		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	arena_pairs_object_object	parents	2235-2249	TOOL:2	1		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	arena_pairs_object_object	storage	2268-2293	TOOL:1	940		
+NOTDEF-TOOL-ONLY	graph_tool.lm2	GraphTool	arena_pairs_address_address	pointed	2302-2339	TOOL:3	36		
+NOTDEF-TOOL-ONLY	interpreter.lm2	Interpreter	arena_root_tests_to_int	checked	7829-7853	TEST:4,TOOL:1	93		
+NOTDEF-KERNEL	admission.lm2	Admission	arena_type_literal_negate\record	else	29-41	TEXT:3	707		
+NOTDEF-KERNEL	admission.lm2	Admission	arena_type_literal_negate\record	else	43-63	TEXT:3	707		
+NOTDEF-KERNEL	admission.lm2	Admission	arena_type_literal_negate	address	69-83	TEXT:2	808		
+NOTDEF-KERNEL	admission.lm2	Admission	arena_type_written_number\record	else	164-181	TEXT:3	707		
+NOTDEF-KERNEL	admission.lm2	Admission	walk_square\elements	else	312-317	TEXT:3	707		
+NOTDEF-KERNEL	admission.lm2	Admission	walk_square\elements	else	319-335	TEXT:3	707		
+NOTDEF-KERNEL	admission.lm2	Admission	walk_depth_count\closed	else	370-377	TEXT:3	707		
+NOTDEF-KERNEL	admission.lm2	Admission	arena_type_count_storage	defaulted	479-490	KERNEL:1,TEST:1	1		
+NOTDEF-KERNEL	admission.lm2	Admission	arena_value_name_to_ref_byte	negated	615-624	KERNEL:2	23		
+NOTDEF-KERNEL	admission.lm2	Admission	arena_into_from_to_int\admitted	int	647-676	TEXT:33	13785		
+NOTDEF-KERNEL	arena.lm2	Arena	arena_count_alignment_owner_behind\allocate\else	else	146-153	TEXT:3	707		
+NOTDEF-KERNEL	arena.lm2	Arena	arena_count_alignment_owner_behind\allocate\else	else	155-156	TEXT:3	707		
+NOTDEF-KERNEL	arena.lm2	Arena	arena_count_alignment_owner_behind\allocate\else	else	161-166	TEXT:3	707		
+NOTDEF-KERNEL	arena.lm2	Arena	arena_count_alignment_owner_behind\chunk\take	size_t	192-205	TEXT:18	2579		
+NOTDEF-KERNEL	arena.lm2	Arena	chunk_address_to_ref_KernelOwned\find	else	348-356	TEXT:3	707		
+NOTDEF-KERNEL	arena.lm2	Arena	arena_to_ref_KernelPages\index	size_t	434-441	TEXT:18	2579		
+NOTDEF-KERNEL	arena.lm2	Arena	arena_to_ref_KernelPages\index	else	443-474	TEXT:3	707		
+NOTDEF-KERNEL	arena.lm2	Arena	head_address_count_to_ref_KernelChunk	find	481-494	KERNEL:8	190		
+NOTDEF-KERNEL	arena.lm2	Arena	arena_address_count_to_ref_KernelChunk	probe	501-525	KERNEL:4,TEST:11	134		
+NOTDEF-KERNEL	arena.lm2	Arena	arena_address_to_ref_KernelOwned	read	554-563	KERNEL:6,TEST:5,TOOL:4	1055		
+NOTDEF-KERNEL	arrays.lm2	Arrays	arena_description_product_unknown\read	else	29-38	TEXT:3	707		
+NOTDEF-KERNEL	arrays.lm2	Arrays	arena_description_product_unknown\read	else	40-54	TEXT:3	707		
+NOTDEF-KERNEL	arrays.lm2	Arrays	arena_description_parent_count_source\create	size_t	97-122	TEXT:18	2579		
+NOTDEF-KERNEL	arrays.lm2	Arrays	arena_item_result\read	else	161-163	TEXT:3	707		
+NOTDEF-KERNEL	arrays.lm2	Arrays	arena_item_capacity_count\put	else	285-307	TEXT:3	707		
+NOTDEF-KERNEL	arrays.lm2	Arrays	structure_instances_axes_count_to_ref_lmx\array\else	else	402-414	TEXT:3	707		
+NOTDEF-KERNEL	arrays.lm2	Arrays	structure_fields_destination_source_to_int\copy	else	436-441	TEXT:3	707		
+NOTDEF-KERNEL	arrays.lm2	Arrays	duplicate_fields_owner_to_ref_lmx\made	else	475-485	TEXT:3	707		
+NOTDEF-KERNEL	arrays.lm2	Arrays	sized_destination_source_to_int	sized	539-557	KERNEL:1	23		
+NOTDEF-KERNEL	arrays.lm2	Arrays	sized_count_destination_to_int	sized	574-589	KERNEL:1	23		
+NOTDEF-KERNEL	arrays.lm2	Arrays	elements_destination_source_to_int\copy	else	618-628	TEXT:3	707		
+NOTDEF-KERNEL	arrays.lm2	Arrays	structure_levels_axes_count_to_ref_lmx	array	647-664	KERNEL:2,TEST:1,TEXT:5	138		
+NOTDEF-KERNEL	arrays.lm2	Arrays	offset_levels_axes_count_to_ref_lmx	array	671-690	KERNEL:2,TEST:1,TEXT:5	138		
+NOTDEF-KERNEL	builder.lm2	Builder	arena_root_from\graph	else	73-92	TEXT:3	707		
+NOTDEF-KERNEL	builder.lm2	Builder	arena_root_from\graph	else	94-118	TEXT:3	707		
+NOTDEF-KERNEL	builder.lm2	Builder	arena_root_bytes_count_refusal	continued	133-172	KERNEL:1,TEST:2,TOOL:2	8		
+NOTDEF-KERNEL	builder.lm2	Builder	arena_structure_at_to_int\owed	else	254-269	TEXT:3	707		
+NOTDEF-KERNEL	builder.lm2	Builder	arena_level_name_to_ref_lmx	upward	386-392	KERNEL:8	6		
+NOTDEF-KERNEL	builder.lm2	Builder	arena_level_slot_name_to_int\exposed	else	433-453	TEXT:3	707		
+NOTDEF-KERNEL	builder.lm2	Builder	arena_head_status_to_ref_lmx\classify\else	else	539-553	TEXT:3	707		
+NOTDEF-KERNEL	builder.lm2	Builder	arena_head_status_to_ref_lmx\classify\else\else	else	572-585	TEXT:3	707		
+NOTDEF-KERNEL	builder.lm2	Builder	arena_head_status_to_ref_lmx\classify\else\else	else	587-587	TEXT:3	707		
+NOTDEF-KERNEL	builder.lm2	Builder	arena_head_status_to_ref_lmx\classify\else	else	589-633	TEXT:3	707		
+NOTDEF-KERNEL	builder.lm2	Builder	text_word_used_to_size_t	write	659-668	TEXT:1	538		
+NOTDEF-KERNEL	builder.lm2	Builder	text_number_used_to_size_t	write	674-689	TEXT:1	538		
+NOTDEF-KERNEL	builder.lm2	Builder	arena_slot_depth_to_ref_lmx	pointed	745-762	KERNEL:5	36		
+NOTDEF-KERNEL	builder.lm2	Builder	arena_square_names\walk\else	else	1024-1024	TEXT:3	707		
+NOTDEF-KERNEL	builder.lm2	Builder	arena_square_names\walk\else\else	else	1030-1030	TEXT:3	707		
+NOTDEF-KERNEL	builder.lm2	Builder	arena_square_names\walk\else\else	else	1035-1061	TEXT:3	707		
+NOTDEF-KERNEL	builder.lm2	Builder	arena_type_written_number\record	else	1166-1186	TEXT:3	707		
+NOTDEF-KERNEL	builder.lm2	Builder	arena_place_named_declared_to_ref_lmx	head_known	1441-1477	KERNEL:2	0		
+NOTDEF-KERNEL	builder.lm2	Builder	arena_structure_index_status_to_int\settled\else	else	1545-1576	TEXT:3	707		
+NOTDEF-KERNEL	builder.lm2	Builder	arena_value_name_negate	literal_value	1586-1610	KERNEL:1	0		
+NOTDEF-KERNEL	cdoor_records.lm2	CDoorRecords	stdout	value	12-12	TEXT:3	7387		
+NOTDEF-KERNEL	cdoor_records.lm2	CDoorRecords	stderr	value	16-16	TEXT:3	7387		
+NOTDEF-KERNEL	callback.lm2	Callback		arguments	8-9	KERNEL:1	129		
+NOTDEF-KERNEL	calls.lm2	Calls		thunk_data	10-15	KERNEL:1	4		
+NOTDEF-KERNEL	calls.lm2	Calls		body_data	17-20	KERNEL:2	0		
+NOTDEF-KERNEL	calls.lm2	Calls		host_data	22-24	KERNEL:2	0		
+NOTDEF-KERNEL	catalogue.lm2	Catalogue	number_path_text\told	else	55-73	TEXT:3	707		
+NOTDEF-KERNEL	catalogue.lm2	Catalogue	page_field\append	else	96-100	TEXT:3	707		
+NOTDEF-KERNEL	catalogue.lm2	Catalogue	crc32\hash	else	419-432	TEXT:3	707		
+NOTDEF-KERNEL	child.lm2	Child	parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve	else	66-72	TEXT:3	707		
+NOTDEF-KERNEL	child.lm2	Child	parent_arena	publish	138-145	KERNEL:1,TEST:3	7		
+NOTDEF-KERNEL	child.lm2	Child	parent_arena_child_arena_message	attachable	192-199	KERNEL:1,TEST:5	5		
+NOTDEF-KERNEL	child.lm2	Child	parent_arena_child_arena_message	hand	201-206	KERNEL:1,TEST:1	43		
+NOTDEF-KERNEL	clock.lm2	Clock	size_t	half	12-14	KERNEL:1,TEST:1	110		
+NOTDEF-KERNEL	clock.lm2	Clock	deadline_now_to_int	passed	46-47	KERNEL:1,TEST:6	86		
+NOTDEF-KERNEL	clock.lm2	Clock	deadline_now_to_size_t	milliseconds	52-54	KERNEL:1,TEST:2	36		
+NOTDEF-KERNEL	collection.lm2	Collection	arena_thread\state_thread\state_box	mark	91-109	KERNEL:1,TEXT:1	113		
+NOTDEF-KERNEL	collection.lm2	Collection	arena_thread\state_thread	mark	111-169	KERNEL:1,TEXT:1	113		
+NOTDEF-KERNEL	collection.lm2	Collection	arena_thread\state\state_head\associations	else	311-319	TEXT:3	707		
+NOTDEF-KERNEL	collection.lm2	Collection	arena_thread\state\state_head\associations	else	321-326	TEXT:3	707		
+NOTDEF-KERNEL	collection.lm2	Collection	arena_thread\state\state_head\reserves	else	338-343	TEXT:3	707		
+NOTDEF-KERNEL	collection.lm2	Collection	arena_thread\state\finish	else	400-401	TEXT:3	707		
+NOTDEF-KERNEL	collection.lm2	Collection	arena_thread\state\finish	else	403-408	TEXT:3	707		
+NOTDEF-KERNEL	collection.lm2	Collection	arena_thread\state\finish	else	410-415	TEXT:3	707		
+NOTDEF-KERNEL	collection.lm2	Collection	arena_handed_count_scratch	reach	456-472	KERNEL:1,TEST:2	17		
+NOTDEF-KERNEL	collection.lm2	Collection	state_value_ref_byte_to_int\state_item_family\scan	else	725-737	TEXT:3	707		
+NOTDEF-KERNEL	common_table.lm2	CommonTable	arena_left_right_to_ref_lmx	find	40-50	KERNEL:4,TEST:7	190		
+NOTDEF-KERNEL	conversion_index.lm2	ConversionIndex	arena_head_index_key_value\add	else	29-36	TEXT:3	707		
+NOTDEF-KERNEL	conversion_index.lm2	ConversionIndex	head_index_key\find	else	53-56	TEXT:3	707		
+NOTDEF-KERNEL	conversion_index.lm2	ConversionIndex	arena_head_index_count	fill	114-125	KERNEL:2	44		
+NOTDEF-KERNEL	conversion_table.lm2	ConversionTable	add	row	20-21	KERNEL:1,TEST:9,TEXT:5	576		
+NOTDEF-KERNEL	conversion_table.lm2	ConversionTable	arena_from_to_forbidden	stored	32-38	KERNEL:5	32		
+NOTDEF-KERNEL	conversion_table.lm2	ConversionTable	arena_source_target_forbidden_to_int	stored	46-71	KERNEL:5	32		
+NOTDEF-KERNEL	deliver.lm2	Deliver	arena_postman_letter_destination_donor	send	55-63	KERNEL:4	8		
+NOTDEF-KERNEL	deliver.lm2	Deliver	service_letter_donor	post	161-172	TEST:3,TEXT:2	131		
+NOTDEF-KERNEL	deliver.lm2	Deliver	arena_lexical_result	run	247-253	TEXT:4	4066		
+NOTDEF-KERNEL	source_document.lm2	Document	document_code_line_column_message	set_diagnostic	48-62	KERNEL:2	0		
+NOTDEF-KERNEL	source_document.lm2	Document	text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice	size_t	113-130	TEXT:18	2579		
+NOTDEF-KERNEL	door.lm2	Door		answered	12-28	KERNEL:1	38		
+NOTDEF-KERNEL	door.lm2	Door	state_value_record\tell	else	110-113	TEXT:3	707		
+NOTDEF-KERNEL	door.lm2	Door	lmx_to_int\given	else	146-149	TEXT:3	707		
+NOTDEF-KERNEL	door.lm2	Door	arena_name_group_method\ran	else	445-450	TEXT:3	707		
+NOTDEF-KERNEL	door.lm2	Door	state_name_value\said\else	else	475-475	TEXT:3	707		
+NOTDEF-KERNEL	door.lm2	Door	state_name_value\said\else	else	477-481	TEXT:3	707		
+NOTDEF-KERNEL	door.lm2	Door	arena_name_record_words_line_column	document	522-588	KERNEL:10,TEXT:1	495		
+NOTDEF-KERNEL	exchange.lm2	Exchange	arena_box_to_ref_ExchangeWait	due	87-105	KERNEL:1	14		
+NOTDEF-KERNEL	exchange.lm2	Exchange	arena_kind_wait_path_inputs_value	payload	230-245	KERNEL:5	63		
+NOTDEF-KERNEL	exchange.lm2	Exchange	ask_text	name	270-279	TEST:6,TEXT:7	1273		
+NOTDEF-KERNEL	exchange.lm2	Exchange	source_destination_value_to_ref_byte	carried	396-409	KERNEL:4	47		
+NOTDEF-KERNEL	exchange.lm2	Exchange	arena_donor_container_to_ref_lmx	names	499-521	KERNEL:1	275		
+NOTDEF-KERNEL	exchange.lm2	Exchange	arena_method_handles_to_int	covered	543-569	KERNEL:1	0		
+NOTDEF-KERNEL	exchange.lm2	Exchange	ask_scarce_to_ref_ExchangeAsk\twins\else	else	771-786	TEXT:3	707		
+NOTDEF-KERNEL	exchange.lm2	Exchange	arena_number\taken	else	817-819	TEXT:3	707		
+NOTDEF-KERNEL	exchange.lm2	Exchange	arena_method_to_int	returns_address	904-929	KERNEL:1	0		
+NOTDEF-KERNEL	exchange.lm2	Exchange	arena_method_inputs_value_words_thrown	called	954-982	KERNEL:4	119		
+NOTDEF-KERNEL	exchange.lm2	Exchange	arena_asker_wait_name_handles	failed	1033-1083	KERNEL:1	4442		
+NOTDEF-KERNEL	exchange.lm2	Exchange	arena_from_to_wait_words	refused	1092-1104	KERNEL:20,TEST:4,TEXT:1	665		
+NOTDEF-KERNEL	exchange.lm2	Exchange	arena_state_value_to_ref_byte	travelled	1113-1128	KERNEL:4	0		
+NOTDEF-KERNEL	exchange.lm2	Exchange	arena_donor_values_to_ref_lmx\thrown	else	1155-1164	TEXT:3	707		
+NOTDEF-KERNEL	exchange.lm2	Exchange	arena_from_to_payload_donor\posted	else	1214-1217	TEXT:3	707		
+NOTDEF-KERNEL	exchange.lm2	Exchange	arena_item_success\boundary	else	1253-1269	TEXT:3	707		
+NOTDEF-KERNEL	exchange.lm2	Exchange	arena_item_success\boundary	else	1271-1272	TEXT:3	707		
+NOTDEF-KERNEL	exchange.lm2	Exchange	arena_item_success\boundary	else	1274-1289	TEXT:3	707		
+NOTDEF-KERNEL	exchange.lm2	Exchange	arena_handler_word_to_int	declares	1422-1434	KERNEL:4	64		
+NOTDEF-KERNEL	execution_roots.lm2	ExecutionRoots	arena_token\release	else	40-46	TEXT:3	707		
+NOTDEF-KERNEL	executor.lm2	Executor	item_to_ref_ExecutorFields	fields	19-24	KERNEL:5,TEST:15	1147		
+NOTDEF-KERNEL	executor.lm2	Executor	opener_chunk_size_turn_limit_close_limit	open	61-135	TEST:16,TEXT:2	496		
+NOTDEF-KERNEL	executor.lm2	Executor	root_end	done	142-149	KERNEL:1,TEST:2	100		
+NOTDEF-KERNEL	executor.lm2	Executor	root_end	running	151-154	KERNEL:1	67		
+NOTDEF-KERNEL	executor.lm2	Executor	root_end	success	156-161	KERNEL:1,TEXT:3	54		
+NOTDEF-KERNEL	executor.lm2	Executor	root_end	body	163-168	KERNEL:1	565		
+NOTDEF-KERNEL	executor.lm2	Executor	thread_to_ref_lmx	entry	173-179	KERNEL:5	122		
+NOTDEF-KERNEL	executor.lm2	Executor	item_entry	run	218-239	TEST:8,TEXT:4	4066		
+NOTDEF-KERNEL	executor.lm2	Executor	fields	releasable	244-261	KERNEL:2	2		
+NOTDEF-KERNEL	executor.lm2	Executor	item_to_int	preflight	275-292	KERNEL:1	16		
+NOTDEF-KERNEL	executor.lm2	Executor	item_to_int	close	347-429	KERNEL:1,TEST:36	282		
+NOTDEF-KERNEL	executor_mail.lm2	ExecutorMail	item_argc_argv	post	99-123	TEST:2,TEXT:2	131		
+NOTDEF-KERNEL	executor_mail.lm2	ExecutorMail	item_out_err_code\arena_graph_sender\arena_item_count	structure	187-194	TEXT:1	595		
+NOTDEF-KERNEL	executor_mail.lm2	ExecutorMail	item_out_err_code\payload_out_err	write	236-247	TEXT:1	538		
+NOTDEF-KERNEL	executor_mail.lm2	ExecutorMail	item_out_err_code\take	int	265-277	TEXT:33	13785		
+NOTDEF-KERNEL	executor_mail.lm2	ExecutorMail	item_out_err_code\take\else	else	286-291	TEXT:3	707		
+NOTDEF-KERNEL	fold.lm2	Fold	list_values_slot_operand_to_int	folded	62-117	KERNEL:3	59		
+NOTDEF-KERNEL	fold.lm2	Fold	list_values_slot_operand_to_int\computed	else	138-171	TEXT:3	707		
+NOTDEF-KERNEL	fold.lm2	Fold	list_values_slot_operand_to_int\chosen	else	237-254	TEXT:3	707		
+NOTDEF-KERNEL	fold.lm2	Fold	list_values_slot_operand_to_int	armed	256-274	KERNEL:2	16		
+NOTDEF-KERNEL	graph.lm2	Graph	arena_owner_index_value	put	35-44	KERNEL:2,TEST:54	505		
+NOTDEF-KERNEL	graph.lm2	Graph	arena_source_source_index_destination_destination_index_count	copy_slots	53-73	KERNEL:3,TEST:2	6		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	arena_held_cells_depth	put	30-51	KERNEL:7,TOOL:4	505		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put	settle	74-82	KERNEL:7	2		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_number_to_ref_lmx	object	89-93	KERNEL:3,TOOL:1	15		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_number	enter	100-107	KERNEL:4,TOOL:1	33		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	arena_held_index	type	115-198	KERNEL:36,TEXT:14,TOOL:1	473		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_int	parent	205-213	KERNEL:9,TEXT:2	667		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_object	number	236-243	KERNEL:3,TEXT:1	819		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_object\place	else	259-264	TEXT:3	707		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_object	enter	266-273	KERNEL:4,TOOL:1	33		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_object_text	name	281-294	KERNEL:1,TEXT:7	1273		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_object_text	cell	296-309	KERNEL:46	389		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_count_parent	make	318-331	KERNEL:7,TEXT:1	188		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_count_name	open	339-352	TEXT:2	496		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_count_name	kept	354-361	TEXT:1	193		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_count_name	shaped	370-383	TEXT:1	1		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_count_name	kept	385-392	TEXT:1	193		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_address_name	foreign	525-527	TEXT:6	35		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_chars_count_name	text	579-590	TEXT:1,TOOL:1	2974		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_address_name	foreign	626-628	TEXT:6	35		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_target	again	635-642	TEXT:2,TOOL:1	163		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_schar_name	write	662-663	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_uchar_name	write	672-673	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_short_name	write	682-683	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_ushort_name	write	692-693	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_int_name	write	702-703	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_uint_name	write	712-713	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_long_name	write	722-723	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_ulong_name	write	732-733	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_longlong_name	write	742-743	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_ulonglong_name	write	752-753	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_size_t_name	write	762-763	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_ptrdiff_t_name	write	772-773	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_intptr_t_name	write	782-783	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_uintptr_t_name	write	792-793	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_wchar_t_name	write	802-803	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_int8_t_name	write	812-813	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_uint8_t_name	write	822-823	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_int16_t_name	write	832-833	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_uint16_t_name	write	842-843	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_int32_t_name	write	852-853	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_uint32_t_name	write	862-863	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_int64_t_name	write	872-873	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_uint64_t_name	write	882-883	TEXT:1	538		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_b0_b1_b2_b3_name	real4	892-903	TEXT:1	0		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_b0_b1_b2_b3_b4_b5_b6_b7_name	real8	912-927	TEXT:1	0		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15_name	real16	936-959	TEXT:1	0		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_type_count_capacity_reserved_name	array	970-988	TEXT:5,TOOL:1	138		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	put_number_count	zero	995-1003	TEXT:6,TOOL:1	136		
+NOTDEF-KERNEL	graph_put.lm2	GraphPut	arena_axes_size_t_size_t_int\axis	else	1100-1102	TEXT:3	707		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	text_address_width_int	value	315-330	TEXT:3,TOOL:4	7387		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_type\index	else	428-437	TEXT:3	707		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_type\index\else\else	else	449-458	TEXT:3	707		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_type\index	else	460-478	TEXT:3	707		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_types_to_ref_lmx	targets	530-563	TEXT:1,TOOL:1	16		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	text_end	end	598-600	TEXT:2,TOOL:25	455		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_number	shaped	677-683	TEXT:1,TOOL:1	1		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_parent	number	691-696	TEXT:1,TOOL:9	819		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_open	open	715-738	TEXT:2,TOOL:3	496		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_size_t\elements	else	829-877	TEXT:3	707		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_size_t_size_t_size_t\element	else	900-917	TEXT:3	707		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_command_width_size_t	scalar	988-1031	TEXT:5,TOOL:1	59		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_word	row	1196-1240	TEXT:5,TOOL:1	576		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	structure_kind	number	1247-1248	TEXT:1,TOOL:9	819		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_text_index\head	else	1262-1274	TEXT:3	707		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_size_t_int	structure	1290-1307	TEXT:1,TOOL:1	595		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_size_t_int	kept	1309-1321	TEXT:1,TOOL:5	193		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_size_t_int	characters	1323-1409	TEXT:1,TOOL:1	101		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_size_t_int\record	else	1434-1462	TEXT:3	707		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_lmx\chain\else	else	1561-1569	TEXT:3	707		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_lmx\chain\else	else	1571-1589	TEXT:3	707		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_lmx	kept	1591-1603	TEXT:1,TOOL:5	193		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state\fill\else	else	1731-1742	TEXT:3	707		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	arena_structure_name_bound_out_refused	write	1790-1801	TEST:5,TEXT:1	538		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	arena_structure_name_bound_out_refused_targets_found\emitted\else\else\else	else	1890-1900	TEXT:3	707		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	arena_structure_name_bound_out_refused_targets_found\emitted\else\else	else	1902-1936	TEXT:3	707		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_out\tail	else	1958-2028	TEXT:3	707		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_held\held	else	2065-2092	TEXT:3	707		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	state_held\held	else	2094-2097	TEXT:3	707		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	arena_pairs_object_object\cells	else	2262-2266	TEXT:3	707		
+NOTDEF-KERNEL	graph_tool.lm2	GraphTool	arena_pairs_address_address	record	2341-2389	TEXT:1,TOOL:4	402		
+NOTDEF-KERNEL	graph_transfer.lm2	GraphTransfer	arena_address_object_offset_to_int	referred	45-56	KERNEL:1	1		
+NOTDEF-KERNEL	graph_transfer.lm2	GraphTransfer	scratch_source_destination_eternal_roots	create	107-138	KERNEL:1	513		
+NOTDEF-KERNEL	graph_transfer.lm2	GraphTransfer	context_description\localize	else	238-242	TEXT:3	707		
+NOTDEF-KERNEL	graph_transfer.lm2	GraphTransfer	context_value\copy	else	478-516	TEXT:3	707		
+NOTDEF-KERNEL	graph_transfer.lm2	GraphTransfer	context_structure\linked	else	576-584	TEXT:3	707		
+NOTDEF-KERNEL	graph_transfer.lm2	GraphTransfer	context_cell\named	else	598-606	TEXT:3	707		
+NOTDEF-KERNEL	graph_transfer.lm2	GraphTransfer	env\context_source_destination\repair	else	631-633	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	frame_name_to_ref_InterpreterLink	bound	116-123	KERNEL:5	85		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	frame_found_to_ref_InterpreterFrame	linked	129-141	KERNEL:3	17		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_frame_name_link_to_int	seen	149-175	KERNEL:3	146		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_holder_to_int_context	supplied	181-204	KERNEL:3	5		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_position_to_int	from_caller	211-254	KERNEL:1	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_head_to_int	opened	261-273	KERNEL:1	26		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_label_declaring_to_int	chosen	282-315	KERNEL:1	35		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	arena_holder_name_to_ref_ref	contexted	322-336	KERNEL:3	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_name_to_ref_ref	visible	353-363	KERNEL:25	7		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_name_to_ref_ref	member_above	365-386	KERNEL:2	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_name_to_ref_ref	declared_in_graph	388-400	KERNEL:8	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_name_to_ref_ref	written_above	402-422	KERNEL:5	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_name_index_to_ref_ref	occurrence	429-457	KERNEL:5	63		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_name_to_int	written_here	485-497	KERNEL:1	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_to_ref_InterpreterFrame	active	503-507	KERNEL:2	17		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_to_ref_InterpreterFrame	owning	509-517	KERNEL:1	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	structure_name_to_ref_lmx	field	524-538	KERNEL:3	757		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_base_name_to_ref_lmx\pointed	else	575-608	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_base_step_to_ref_ref	occurrence	615-624	KERNEL:5	63		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_word_to_ref_ref	operand	686-702	KERNEL:3,TEXT:1	82		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_from_found_to_int\needed	else	722-732	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_from_found_to_int	empty	734-744	KERNEL:1	87		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_from_found_to_int	written	760-773	KERNEL:10	1161		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_type_to_ref_lmx_record	described	781-791	KERNEL:12	28		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_type_to_ref_lmx_record	signature	793-798	KERNEL:8	26		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_type_to_ref_lmx_record	standing	800-804	KERNEL:6	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_type_to_ref_lmx_record	registered	806-828	KERNEL:15	14		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_holder_place_type_itself_to_int\walked	else	850-909	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_callee_actuals_labels_to_int\handed\else	else	987-1003	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_callee_actuals_labels_to_int\handed\else\else	else	1010-1031	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_callee_actuals_labels_to_int\handed\else\else\else	else	1041-1063	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_holder_last_to_int\called	else	1077-1089	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_ref_lmx_aimed\named	else	1109-1130	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_holder_to_size_t	standing	1137-1148	KERNEL:6	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_type_to_size_t	alignment	1165-1187	KERNEL:1	14		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_owner_name_offset_type_to_int	whole	1197-1203	KERNEL:8,TEXT:1	144		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_owner_name_offset_type_to_int	field	1205-1242	KERNEL:3	757		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_holder_to_int\based	else	1472-1502	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_holder_to_int	declared_address	1504-1556	KERNEL:1	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_holder_to_int\reached\else	else	1604-1639	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_holder_to_ref_lmx	headed	1646-1660	KERNEL:2	27		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_type_name_to_int\bare\else	else	1696-1698	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_type_name_to_int\bare\else	else	1700-1718	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_name_record_to_int\declare	else	1738-1793	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_value_type_to_int\converted\else	else	1837-1839	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_value_type_to_int\converted	else	1841-1857	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_value_type_to_int	placed	1859-1860	KERNEL:5	13		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_value_type_to_int	whole	1862-1879	KERNEL:8,TEXT:1	144		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_value_type_to_int\truncated	else	1892-1895	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_sign_left_right_result_to_int	applied	1902-1935	KERNEL:3	5		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_sign_left_right_result_to_int\computed_floating\else	else	1993-2036	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_name_to_ref_lmx	modeled	2105-2113	KERNEL:15	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_type_type_to_int	passes	2120-2179	KERNEL:5	15		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_word_to_ref_lmx\by_path\else	else	2244-2258	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_bytes_count_above_to_ref_lmx\pathed	else	2286-2319	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_ref_lmx	based_address	2326-2349	KERNEL:1	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_ref_lmx	structured	2351-2378	KERNEL:2	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_ref_lmx	instance_at	2380-2393	KERNEL:3	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_ref_lmx\resulting	else	2404-2433	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_ref_lmx\told	else	2492-2509	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_ref_lmx	of_element	2511-2541	KERNEL:1	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_ref_lmx	spelled	2543-2555	KERNEL:8	76		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_type_record_value_to_int\loaded\else	else	2634-2641	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_type_record_value_to_int	stored	2643-2707	KERNEL:13	32		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_record_value_to_int	loaded	2714-2714	KERNEL:40	8		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_record_value_to_int	stored	2716-2717	KERNEL:13	32		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_type_slot_object_to_int\given	else	2784-2797	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_value_object_to_int	handed	2805-2814	KERNEL:7	23		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_type_to_ref_lmx	instanced	2828-2840	KERNEL:5	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_type_model_count_to_ref_lmx	instances	2865-2901	KERNEL:2	7		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_model_parent_to_ref_lmx\cloned	else	2924-2932	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_record_to_int	instanced	2939-2961	KERNEL:5	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_type_source_count_to_ref_byte	filled	2984-3008	KERNEL:14	22		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_type_slot_to_int	written	3016-3022	KERNEL:10	1161		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_type_slot_to_int	listed	3024-3053	KERNEL:8	54		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_type_model_slot_to_int\listed	else	3084-3088	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_type_model_slot_to_int\listed	else	3090-3098	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_type_slot_name_count_to_int	counted	3107-3154	KERNEL:1	205		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_destination_source_to_int\assigned	else	3204-3240	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_address_type_to_int	followed	3398-3403	KERNEL:5	18		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_code_left_right_to_int\moved	else	3465-3475	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_code_left_right_to_int\compared	else	3515-3518	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_code_left_right_to_int\compared\else\else\else	else	3529-3539	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_ref_byte	written_text	3546-3557	KERNEL:1	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_ref_byte	arrayed	3559-3573	KERNEL:12	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int	literal_list	3612-3625	KERNEL:1	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int	postcondition	3642-3643	KERNEL:3	2		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\performed	else	3718-3723	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int	behind_group	3737-3745	KERNEL:5	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int	moved_under	3807-3829	KERNEL:1	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int	after_group	3866-3897	KERNEL:1	8		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\element\else	else	4050-4078	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\computed	else	4287-4332	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\conditioned	else	4347-4375	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\conditioned	else	4377-4387	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\operated\else	else	4456-4460	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\called	else	4582-4624	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\typed_of	else	4634-4647	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\sized	else	4669-4685	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\sized\else	else	4696-4733	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int	written_divisor	4776-4791	KERNEL:1	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\sized_expression	else	4808-4822	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\sized_expression	else	4824-4834	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\casted\else	else	4893-4901	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\declared_of	else	4993-5015	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\blocked\else\else\else\else	else	5094-5102	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int	aimed_at_by	5171-5193	KERNEL:2	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\pathed	else	5323-5334	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\pathed\else	else	5340-5360	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\grouped\else\else	else	5413-5415	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\grouped\else\else	else	5417-5434	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\grouped\else\else\else\else	else	5449-5455	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\assigned	else	5593-5599	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\stepped	else	5646-5666	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\stepped	else	5668-5669	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\stepped\else	else	5675-5687	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_to_int\answered	else	5814-5846	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_frame_to_int	entered_block	5852-5853	KERNEL:3	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_frame_to_int	left_block	5855-5864	KERNEL:3	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_structure_to_int	until_whole	5871-5887	KERNEL:1	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_structure_to_int	walked	5889-5895	KERNEL:11	141		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_structure_to_int\statements	else	5956-5989	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_container_to_int\filled	else	6010-6023	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_container_to_int\filled	else	6025-6033	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_structure_name_at_to_ref_lmx	handler	6042-6058	KERNEL:1	117		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_label_to_size_t	inputs	6066-6066	KERNEL:7	40		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_label_to_size_t	position	6068-6071	KERNEL:1	101		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_holder_label_seen_to_int\met\else	else	6098-6117	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_block_to_ref_lmx	modified	6146-6153	KERNEL:5	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_block_to_ref_lmx\kind	else	6201-6210	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_same_from_count_to_int	described	6221-6241	KERNEL:12	28		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_to_ref_lmx	result_came	6248-6266	KERNEL:1	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_holder_same_from_count_present_taken_result_to_int	filled	6279-6333	KERNEL:14	22		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_holder_type_to_int\arrays\else	else	6359-6375	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_kind_same_position_from_count_to_int\filled	else	6394-6429	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_same_position_from_count_to_int\filled	else	6456-6473	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_same_position_from_count_to_int\computed_source\else	else	6504-6545	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_name_value_to_int	of_caller	6554-6597	KERNEL:1	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_frame_method_to_int	at_call	6604-6668	KERNEL:1	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_name_seen_to_int	overwrites	6677-6687	KERNEL:1	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_name_seen_to_int	reads	6689-6766	KERNEL:6	253		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_position_to_int	typed_by_input	6774-6789	KERNEL:2	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_position_to_ref_lmx	input_array	6797-6818	KERNEL:1	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_code_slot_to_ref_ref	kept	6825-6849	KERNEL:1,TEXT:1	193		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_code_group_to_int	bare_inputs	6856-6867	KERNEL:1	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_label_marker_to_int	named_in_a_block	6894-6914	KERNEL:2	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_label_marker_to_int\is_type	else	6934-6949	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_label_to_int\placed	else	6970-6981	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_slot_label_to_int	nearer	6990-7002	KERNEL:2	12		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_method_to_int	started	7009-7062	KERNEL:2,TEST:1	35		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_method_to_ref_InterpreterHead	found	7096-7146	KERNEL:1	282		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	arena_group_method_named_to_ulonglong	printed	7154-7160	KERNEL:4	232		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	arena_code_deep_named_sum_to_ulonglong\added	else	7177-7186	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	arena_holder_label_kind_to_ref_ref\sourced	else	7248-7251	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_method_code_head_to_int	gathered	7262-7354	KERNEL:2	1		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_method_from_count_to_int	by_row	7414-7516	KERNEL:1	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_group_method_from_count_to_int	entered	7518-7576	KERNEL:2	8		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	arena_place_to_ref_lmx	labelled	7583-7592	KERNEL:2	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	arena_group_method_arguments_result_rule_to_int\run	else	7682-7693	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	arena_group_method_arguments_result_rule_to_int\run\else	else	7702-7705	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	arena_group_method_arguments_result_rule_to_int\run\else	else	7707-7752	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_word_to_int	zero_of	7759-7771	KERNEL:2	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	state_slot_name_word_to_int	zero_placed	7779-7802	KERNEL:2	0		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	arena_root_tests_asker_to_ref_lmx	started	7859-7887	KERNEL:2,TEST:1	35		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	arena_service_letter\answer	else	8037-8040	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	arena_service_letter\answer\else	else	8050-8076	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	arena_service_letter\answer\else	else	8078-8096	TEXT:3	707		
+NOTDEF-KERNEL	interpreter.lm2	Interpreter	arena_service_letter\answer	else	8098-8105	TEXT:3	707		
+NOTDEF-KERNEL	interpreter_numbers.lm2	InterpreterNumbers	arena_type_to_ref_char	module	15-22	KERNEL:7	31		
+NOTDEF-KERNEL	interpreter_numbers.lm2	InterpreterNumbers	state_rule_to_int	refuse	29-31	KERNEL:11	23		
+NOTDEF-KERNEL	interpreter_numbers.lm2	InterpreterNumbers	state_module_group_method	called	65-85	KERNEL:5	119		
+NOTDEF-KERNEL	interpreter_numbers.lm2	InterpreterNumbers	state_type_floating_left_right_result_to_int\powered\else	else	127-134	TEXT:3	707		
+NOTDEF-KERNEL	interpreter_numbers.lm2	InterpreterNumbers	state_type_floating_left_right_result_to_int\powered	else	136-150	TEXT:3	707		
+NOTDEF-KERNEL	interpreter_numbers.lm2	InterpreterNumbers	state_type_floating_left_right_result_to_int\powered\else	else	155-165	TEXT:3	707		
+NOTDEF-KERNEL	interpreter_numbers.lm2	InterpreterNumbers	arena_value_words_words_to_ref_char	chosen	173-176	KERNEL:7	35		
+NOTDEF-KERNEL	interpreter_numbers.lm2	InterpreterNumbers	state_slot_value_to_int	whole	184-206	KERNEL:1,TEXT:1	144		
+NOTDEF-KERNEL	interpreter_numbers.lm2	InterpreterNumbers	state_type_value_to_int	placed	214-267	KERNEL:5	13		
+NOTDEF-KERNEL	interpreter_numbers.lm2	InterpreterNumbers	type_cell_value_to_int	held	275-285	KERNEL:5	468		
+NOTDEF-KERNEL	interpreter_numbers.lm2	InterpreterNumbers	state_type_record_value_to_int	stored	294-299	KERNEL:1	32		
+NOTDEF-KERNEL	interpreter_numbers.lm2	InterpreterNumbers	state_sign_left_right_result_to_int\applied	else	329-408	TEXT:3	707		
+NOTDEF-KERNEL	interpreter_numbers.lm2	InterpreterNumbers	state_root_to_int	reached	415-433	KERNEL:1	89		
+NOTDEF-KERNEL	interpreter_numbers.lm2	InterpreterNumbers	state_root_module_pairs_count_to_int	kept	443-464	KERNEL:2,TEXT:1	193		
+NOTDEF-KERNEL	interpreter_post.lm2	InterpreterPost	state_group_slot_to_int	declares	64-71	KERNEL:1	64		
+NOTDEF-KERNEL	interpreter_post.lm2	InterpreterPost	arena_graph_to_int\main	else	93-98	TEXT:3	707		
+NOTDEF-KERNEL	interpreter_post.lm2	InterpreterPost	state_actuals_to_int	told	150-175	KERNEL:1	76		
+NOTDEF-KERNEL	interpreter_post.lm2	InterpreterPost	parts_wait_to_int\left	else	240-244	TEXT:3	707		
+NOTDEF-KERNEL	interpreter_post.lm2	InterpreterPost	parts_wait_to_int	dropped	246-251	KERNEL:1	13		
+NOTDEF-KERNEL	interpreter_post.lm2	InterpreterPost	state_limits_wait_to_int\limited	else	276-284	TEXT:3	707		
+NOTDEF-KERNEL	interpreter_post.lm2	InterpreterPost	state_part_wait_to_int	rows	293-305	KERNEL:2	187		
+NOTDEF-KERNEL	interpreter_post.lm2	InterpreterPost	state_slot_wait_asking_to_int\row	else	340-354	TEXT:3	707		
+NOTDEF-KERNEL	interpreter_post.lm2	InterpreterPost	state_slot_wait_asking_to_int\row	else	356-370	TEXT:3	707		
+NOTDEF-KERNEL	interpreter_post.lm2	InterpreterPost	state_slot_wait_asking_to_int\row\else	else	375-381	TEXT:3	707		
+NOTDEF-KERNEL	interpreter_post.lm2	InterpreterPost	state_ask_to_int\filled\else	else	425-435	TEXT:3	707		
+NOTDEF-KERNEL	l1_cname.lm2	L1CName	readable\write	else	117-123	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_decl.lm2	L1EmitDecl	declaration\write	else	351-371	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_decl.lm2	L1EmitDecl	declaration\write	else	373-377	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_decl.lm2	L1EmitDecl	enum_def\write	size_t	600-633	TEXT:18	2579		
+NOTDEF-KERNEL	l1_emit_decl.lm2	L1EmitDecl		struct_forward_text	822-825	KERNEL:1,TEST:1	1		
+NOTDEF-KERNEL	l1_emit_expr.lm2	L1EmitExpr	operation_write\write	else	291-300	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_expr.lm2	L1EmitExpr	operation_infix\infix\else	else	328-334	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_expr.lm2	L1EmitExpr	ident_operand\write\else	else	400-412	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_expr.lm2	L1EmitExpr	arena_list_chars_count_to_int	celled	456-465	KERNEL:4	0		
+NOTDEF-KERNEL	l1_emit_expr.lm2	L1EmitExpr	quoted_text\write	else	489-493	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_expr.lm2	L1EmitExpr	exact_number\write\else	else	635-639	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_expr.lm2	L1EmitExpr	floating_number\write\else	else	668-694	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_expr.lm2	L1EmitExpr	digits\write\else	else	737-798	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_expr.lm2	L1EmitExpr	digits\write\else\else	else	806-829	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_expr.lm2	L1EmitExpr	digits\write\else	else	831-867	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_expr.lm2	L1EmitExpr	digits\write	else	869-876	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_expr.lm2	L1EmitExpr	atom\classify	else	941-1038	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_expr.lm2	L1EmitExpr	one\step\else	else	1186-1245	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_expr.lm2	L1EmitExpr	one\step\else	else	1252-1312	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_expr.lm2	L1EmitExpr	type_text\write\else\else	else	1342-1357	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_expr.lm2	L1EmitExpr	frame_run\run\else	else	1558-1565	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_fn.lm2	L1EmitFn	collision\report	size_t	90-112	TEXT:18	2579		
+NOTDEF-KERNEL	l1_emit_fn.lm2	L1EmitFn	prototype_of\text	size_t	241-259	TEXT:18	2579		
+NOTDEF-KERNEL	l1_emit_fn.lm2	L1EmitFn	pushing\children	else	355-361	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_fn.lm2	L1EmitFn	unit_text	else	468-508	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_fn.lm2	L1EmitFn	unit_text	else	510-600	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_fn.lm2	L1EmitFn	unit_text	else	602-608	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_header.lm2	L1EmitHeader	escaped\run\else	else	135-141	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_stmt.lm2	L1EmitStmt		size_t	14-39	TEXT:18	2579		
+NOTDEF-KERNEL	l1_emit_stmt.lm2	L1EmitStmt	prefix\write\else\else\else\else\else	else	332-341	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_stmt.lm2	L1EmitStmt	prefix\write\else\else\else\else	else	343-351	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_stmt.lm2	L1EmitStmt	assign_statement\run	else	373-399	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_stmt.lm2	L1EmitStmt	local_at\write\else	else	483-490	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_stmt.lm2	L1EmitStmt	local_at\write	else	492-519	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_stmt.lm2	L1EmitStmt	local_at\write	else	521-531	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_stmt.lm2	L1EmitStmt	statement_at\run	else	777-796	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_stmt.lm2	L1EmitStmt	statement_at\run	else	798-817	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_stmt.lm2	L1EmitStmt	statement_at\run	size_t	819-829	TEXT:18	2579		
+NOTDEF-KERNEL	l1_emit_stmt.lm2	L1EmitStmt	block_open\run	else	882-893	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_stmt.lm2	L1EmitStmt	block_text	else	981-984	TEXT:3	707		
+NOTDEF-KERNEL	l1_emit_stmt.lm2	L1EmitStmt	block_text\else\else\else	else	1013-1034	TEXT:3	707		
+NOTDEF-KERNEL	l1_graph.lm2	L1Graph	last_active\plus_one	size_t	192-202	TEXT:18	2579		
+NOTDEF-KERNEL	l1_headers.lm2	L1Headers	under\found	else	56-62	TEXT:3	707		
+NOTDEF-KERNEL	l1_headers.lm2	L1Headers	cells\nth	size_t	72-83	TEXT:18	2579		
+NOTDEF-KERNEL	l1_headers.lm2	L1Headers	arena_registry_word_count	tls_field	105-115	KERNEL:3	0		
+NOTDEF-KERNEL	l1_headers.lm2	L1Headers	check\item\else	else	599-640	TEXT:3	707		
+NOTDEF-KERNEL	l1_headers.lm2	L1Headers	words\elements\of	else	730-740	TEXT:3	707		
+NOTDEF-KERNEL	l1_headers.lm2	L1Headers	cycles\message\run	else	936-943	TEXT:3	707		
+NOTDEF-KERNEL	l1_headers.lm2	L1Headers	cycles\message\run	else	945-951	TEXT:3	707		
+NOTDEF-KERNEL	l1_headers.lm2	L1Headers	cycles\message\run	else	953-960	TEXT:3	707		
+NOTDEF-KERNEL	l1_platform.lm2	L1Platform	byte_at	value	24-26	KERNEL:10,TEXT:3,TOOL:2	7387		
+NOTDEF-KERNEL	l1_state.lm2	L1State	imports\push	entry	116-132	KERNEL:5,TEST:10	122		
+NOTDEF-KERNEL	l1_state.lm2	L1State	imports\found	entry	141-156	KERNEL:5,TEST:10	122		
+NOTDEF-KERNEL	l1_state.lm2	L1State	imports\pop	entry	161-171	KERNEL:5,TEST:10	122		
+NOTDEF-KERNEL	l1_state.lm2	L1State	imports\reset	entry	176-185	KERNEL:5,TEST:10	122		
+NOTDEF-KERNEL	l1_state.lm2	L1State	imports\resolve	bare	194-223	KERNEL:1,TEST:4	111		
+NOTDEF-KERNEL	l1_state.lm2	L1State	methods\find	get	232-243	KERNEL:3,TEST:3	100		
+NOTDEF-KERNEL	l1_state.lm2	L1State	methods\add	run	252-268	KERNEL:1,TEST:5,TEXT:4	4066		
+NOTDEF-KERNEL	l1_state.lm2	L1State	methods\child	get	276-293	KERNEL:3,TEST:3	100		
+NOTDEF-KERNEL	l1_state.lm2	L1State	methods\register	run	301-326	KERNEL:1,TEST:5,TEXT:4	4066		
+NOTDEF-KERNEL	l1_text.lm2	L1Text	paths\is_bare	test	190-200	KERNEL:2,TEST:13,TEXT:1	161		
+NOTDEF-KERNEL	l1_text.lm2	L1Text	paths\is_lm1	test	206-211	KERNEL:2,TEST:13,TEXT:1	161		
+NOTDEF-KERNEL	l1_text.lm2	L1Text	paths\is_h_lm1	test	217-222	KERNEL:2,TEST:13,TEXT:1	161		
+NOTDEF-KERNEL	l1_text.lm2	L1Text	paths\ieq_prefix	test	228-243	KERNEL:2,TEST:13,TEXT:1	161		
+NOTDEF-KERNEL	l1_text.lm2	L1Text	paths\norm\walk	size_t	252-293	TEXT:18	2579		
+NOTDEF-KERNEL	l1_text.lm2	L1Text	sink\buffer_start	begin	303-311	TEXT:1	15		
+NOTDEF-KERNEL	l1_text.lm2	L1Text	sink\bytes	add	333-340	TEXT:6	2185		
+NOTDEF-KERNEL	l1_text.lm2	L1Text	sink\char_add	add	345-351	TEXT:6	2185		
+NOTDEF-KERNEL	l1_text.lm2	L1Text	sink\text	add	356-358	TEXT:6	2185		
+NOTDEF-KERNEL	l1_text.lm2	L1Text	sink\ident	write	364-379	TEXT:1	538		
+NOTDEF-KERNEL	l1_text.lm2	L1Text	sink\c99\write\else\else\else\else\else	else	412-417	TEXT:3	707		
+NOTDEF-KERNEL	l1_unit.lm2	L1Unit	arena_methods_statics_to_ref_char\tables	else	239-256	TEXT:3	707		
+NOTDEF-KERNEL	l1_unit.lm2	L1Unit	arena_cell_to_ref_lmx	table_element	263-274	KERNEL:2	0		
+NOTDEF-KERNEL	l1_unit.lm2	L1Unit	join\text	size_t	303-320	TEXT:18	2579		
+NOTDEF-KERNEL	literal.lm2	Literal	text_count_precision_value\floating\else	else	93-104	TEXT:3	707		
+NOTDEF-KERNEL	literal.lm2	Literal	text_count_radix_value_suffix\integer	else	121-158	TEXT:3	707		
+NOTDEF-KERNEL	literal.lm2	Literal	text_count_universal\character\else	else	181-188	TEXT:3	707		
+NOTDEF-KERNEL	literal.lm2	Literal	text_count_units\wide\else	else	218-230	TEXT:3	707		
+NOTDEF-KERNEL	literal.lm2	Literal	arena_literal_text_count\floating\else	else	346-353	TEXT:3	707		
+NOTDEF-KERNEL	literal.lm2	Literal	arena_type_text_count_negate\written\else	else	419-423	TEXT:3	707		
+NOTDEF-KERNEL	literal.lm2	Literal	arena_text_count\ordinary	else	538-547	TEXT:3	707		
+NOTDEF-KERNEL	manager.lm2	Manager	item_schedule	add	72-80	KERNEL:1,TEXT:6	2185		
+NOTDEF-KERNEL	memory.lm2	Memory	text_end_precision_to_double\read	else	100-137	TEXT:3	707		
+NOTDEF-KERNEL	memory.lm2	Memory	text_end_precision_to_double\read	else	139-186	TEXT:3	707		
+NOTDEF-KERNEL	memory.lm2	Memory	text_end_precision_to_double\read\else	else	193-209	TEXT:3	707		
+NOTDEF-KERNEL	memory.lm2	Memory	text_end_precision_to_double\read	else	211-222	TEXT:3	707		
+NOTDEF-KERNEL	memory.lm2	Memory	text_mantissa_scale_to_int\base_ten	else	394-445	TEXT:3	707		
+NOTDEF-KERNEL	memory.lm2	Memory	text_mantissa_scale_to_int\hexadecimal	else	462-530	TEXT:3	707		
+NOTDEF-KERNEL	modifiers.lm2	Modifiers	arena_os_target_name_to_ref_lmx	branch	16-32	KERNEL:5	180		
+NOTDEF-KERNEL	modifiers.lm2	Modifiers	arena_holder_name_to_int	framed	40-47	KERNEL:2	0		
+NOTDEF-KERNEL	modifiers.lm2	Modifiers	arena_head_address	add	61-77	KERNEL:1,TEST:2,TEXT:6	2185		
+NOTDEF-KERNEL	modifiers.lm2	Modifiers	arena_head_children	mark	98-107	TEXT:1	113		
+NOTDEF-KERNEL	modifiers.lm2	Modifiers	arena_owner_types_count_found_to_int	branch	153-182	KERNEL:5	180		
+NOTDEF-KERNEL	names.lm2	Names	chain_attach\rewrite	else	235-240	TEXT:3	707		
+NOTDEF-KERNEL	names.lm2	Names	arena_slots_to_ref_name_index	create	473-484	KERNEL:1	513		
+NOTDEF-KERNEL	names.lm2	Names	arena_slots_to_ref_name_index	create_pairs	486-497	KERNEL:3	0		
+NOTDEF-KERNEL	names.lm2	Names	name_index_address\find	else	566-572	TEXT:3	707		
+NOTDEF-KERNEL	names.lm2	Names	name_index_text\find	else	590-596	TEXT:3	707		
+NOTDEF-KERNEL	names.lm2	Names	arena_row_to_int\put	else	702-707	TEXT:3	707		
+NOTDEF-KERNEL	names.lm2	Names	arena_row_to_int\put	else	709-712	TEXT:3	707		
+NOTDEF-KERNEL	names.lm2	Names	arena_row_to_int\spelling	else	720-724	TEXT:3	707		
+NOTDEF-KERNEL	native_rows.lm2	NativeRows	arena_base_bytes_count_from_to_found_met\reached	else	40-58	TEXT:3	707		
+NOTDEF-KERNEL	native_rows.lm2	NativeRows	arena_base_from_to_word_names_modules_count_to_int\listed	else	81-90	TEXT:3	707		
+NOTDEF-KERNEL	native_rows.lm2	NativeRows	arena_root_from_to_to_int\bound	else	147-183	TEXT:3	707		
+NOTDEF-KERNEL	native_rows.lm2	NativeRows	source_destination_from_to_to_int	carried	193-213	KERNEL:2	47		
+NOTDEF-KERNEL	native_rows.lm2	NativeRows	arena_root_bytes_count_number\installed	else	258-265	TEXT:3	707		
+NOTDEF-KERNEL	native_rows.lm2	NativeRows	state_slot_char_char_to_int\c_made	else	392-416	TEXT:3	707		
+NOTDEF-KERNEL	native_rows.lm2	NativeRows	state_slot_char_char_to_int\c_made	else	418-467	TEXT:3	707		
+NOTDEF-KERNEL	native_rows.lm2	NativeRows	state_slot_char_char_to_int\c_made\else\else\else	else	488-488	TEXT:3	707		
+NOTDEF-KERNEL	native_rows.lm2	NativeRows	state_slot_char_char_to_int\c_made\else\else\else	else	490-503	TEXT:3	707		
+NOTDEF-KERNEL	native_rows.lm2	NativeRows	state_slot_char_char_to_int	c_read	505-519	KERNEL:1	0		
+NOTDEF-KERNEL	native_thunks.lm2	NativeThunks	arena_structure_to_size_t\taken	else	183-185	TEXT:3	707		
+NOTDEF-KERNEL	native_thunks.lm2	NativeThunks	text_bytes_count_to_int	fnptr	248-259	KERNEL:1,TEXT:10	7		
+NOTDEF-KERNEL	native_thunks.lm2	NativeThunks	text_bytes_count_to_count	line	267-277	KERNEL:1,TEXT:1	3556		
+NOTDEF-KERNEL	native_thunks.lm2	NativeThunks	text_count_to_int\printed	else	327-344	TEXT:3	707		
+NOTDEF-KERNEL	native_thunks.lm2	NativeThunks	text_count_to_int\c_rows\else	else	408-446	TEXT:3	707		
+NOTDEF-KERNEL	native_thunks.lm2	NativeThunks	text_bytes_count_number_to_int\thunk	else	543-553	TEXT:3	707		
+NOTDEF-KERNEL	native_thunks.lm2	NativeThunks	text_bytes_count_number_to_int\thunk	else	555-561	TEXT:3	707		
+NOTDEF-KERNEL	native_thunks.lm2	NativeThunks	text_bytes_count_number_to_int\thunk	else	563-570	TEXT:3	707		
+NOTDEF-KERNEL	native_thunks.lm2	NativeThunks	text_bytes_count_number_to_int\c_thunk	else	621-630	TEXT:3	707		
+NOTDEF-KERNEL	native_thunks.lm2	NativeThunks	text_bytes_count_number_to_int\c_thunk	else	632-656	TEXT:3	707		
+NOTDEF-KERNEL	native_thunks.lm2	NativeThunks	text_bytes_count_text_to_int	indented	663-672	KERNEL:1	4		
+NOTDEF-KERNEL	native_thunks.lm2	NativeThunks	text_bytes_count_stars_to_int	typed	681-688	KERNEL:8	165		
+NOTDEF-KERNEL	numbers.lm2	Numbers	arena_text_count_to_ref_byte\automatic	else	103-124	TEXT:3	707		
+NOTDEF-KERNEL	numbers.lm2	Numbers	arena_negative_magnitude_to_ref_byte	automatic	134-141	KERNEL:3,TEST:1	7		
+NOTDEF-KERNEL	numbers.lm2	Numbers	arena_type_text_count_to_ref_byte	encoded	177-183	KERNEL:2	2		
+NOTDEF-KERNEL	numbers.lm2	Numbers	arena_type_text_count_scratch_to_ref_byte\made	else	208-266	TEXT:3	707		
+NOTDEF-KERNEL	numbers.lm2	Numbers	arena_type_text_count_scratch_to_ref_byte\made\ulonglong\else	else	285-293	TEXT:3	707		
+NOTDEF-KERNEL	numbers.lm2	Numbers	record_text_scratch_to_int\written\else	else	378-396	TEXT:3	707		
+NOTDEF-KERNEL	numbers.lm2	Numbers	record_text_scratch_to_int\written	else	398-414	TEXT:3	707		
+NOTDEF-KERNEL	numbers.lm2	Numbers	record_text_scratch_to_int\written	else	416-439	TEXT:3	707		
+NOTDEF-KERNEL	numbers.lm2	Numbers	arena_bigint_text_count_to_ref_byte\encoded\else	else	531-555	TEXT:3	707		
+NOTDEF-KERNEL	numbers.lm2	Numbers	arena_record_buffer_count_to_int\name	else	699-720	TEXT:3	707		
+NOTDEF-KERNEL	numbers.lm2	Numbers	arena_record_buffer_count_to_int\name	else	722-733	TEXT:3	707		
+NOTDEF-KERNEL	numbers.lm2	Numbers	text_count_exact_to_int\hexadecimal	else	896-910	TEXT:3	707		
+NOTDEF-KERNEL	numbers.lm2	Numbers	buffer_count_to_int\exact	else	976-1005	TEXT:3	707		
+NOTDEF-KERNEL	numbers.lm2	Numbers	buffer_count_to_int\exact	else	1007-1013	TEXT:3	707		
+NOTDEF-KERNEL	numbers.lm2	Numbers	buffer_count_to_int\hexadecimal	else	1029-1048	TEXT:3	707		
+NOTDEF-KERNEL	numbers.lm2	Numbers	buffer_count_to_int\hexadecimal\else	else	1057-1080	TEXT:3	707		
+NOTDEF-KERNEL	numbers.lm2	Numbers	limbs_count_factor_to_size_t	multiply	1097-1110	KERNEL:6,TEXT:6	4		
+NOTDEF-KERNEL	numbers.lm2	Numbers	limbs_count_value_to_size_t\subtract	else	1149-1156	TEXT:3	707		
+NOTDEF-KERNEL	numbers.lm2	Numbers	limbs_count_text_to_size_t	written	1164-1177	KERNEL:4	1161		
+NOTDEF-KERNEL	numbers.lm2	Numbers	text_length_text_length_to_int	compare	1186-1198	KERNEL:2	252		
+NOTDEF-KERNEL	numbers.lm2	Numbers	value_mantissa_power_to_int	taken	1206-1243	KERNEL:2	318		
+NOTDEF-KERNEL	numbers.lm2	Numbers	buffer_count_bits_value_to_int\shortest\else	else	1374-1392	TEXT:3	707		
+NOTDEF-KERNEL	numbers.lm2	Numbers	buffer_count_digits_to_int\general\else	else	1440-1449	TEXT:3	707		
+NOTDEF-KERNEL	numbers.lm2	Numbers	buffer_count_digits_to_int\general\else	else	1451-1465	TEXT:3	707		
+NOTDEF-KERNEL	numbers.lm2	Numbers	arena_type_negative_coefficient_exponent_to_int	place	1532-1557	KERNEL:1	929		
+NOTDEF-KERNEL	operations.lm2	Operations	arena_signs_count_to_ref_list	open	47-73	KERNEL:8,TEST:1,TEXT:2,TOOL:1	496		
+NOTDEF-KERNEL	operations.lm2	Operations	list_to_ref_operand\take	else	85-89	TEXT:3	707		
+NOTDEF-KERNEL	operations.lm2	Operations	arena_name_kind_left_right_answer_to_int\unbounded	else	213-225	TEXT:3	707		
+NOTDEF-KERNEL	operations.lm2	Operations	arena_name_kind_use_left_right_answer_to_int	typed	238-252	KERNEL:6	165		
+NOTDEF-KERNEL	operations.lm2	Operations	arena_name_kind_use_left_right_answer_to_int\infix\else	else	321-386	TEXT:3	707		
+NOTDEF-KERNEL	operations.lm2	Operations	arena_name_kind_use_left_right_answer_to_int\conditional	else	474-490	TEXT:3	707		
+NOTDEF-KERNEL	operations.lm2	Operations	arena_signs_count_text_uses_priority_rightward_threshold_to_int	rows	501-525	KERNEL:24	187		
+NOTDEF-KERNEL	operations.lm2	Operations	list_to_int\extend	else	658-664	TEXT:3	707		
+NOTDEF-KERNEL	operations.lm2	Operations	list_node_index_to_int	appended	728-740	KERNEL:2	2		
+NOTDEF-KERNEL	operations.lm2	Operations	list_node_to_int\modified	else	779-784	TEXT:3	707		
+NOTDEF-KERNEL	operations.lm2	Operations	list_node_to_int\wrap	else	794-803	TEXT:3	707		
+NOTDEF-KERNEL	operations.lm2	Operations	list_priority_rightward_suffix_to_int\ascend	else	888-899	TEXT:3	707		
+NOTDEF-KERNEL	operations.lm2	Operations	list_slot_to_size_t	computed_step	907-925	KERNEL:5,TEST:1	1		
+NOTDEF-KERNEL	operations.lm2	Operations	list_name_count_to_ref_lmx	make	949-955	KERNEL:12,TEXT:1	188		
+NOTDEF-KERNEL	operations.lm2	Operations	list_item_to_int\place	else	976-985	TEXT:3	707		
+NOTDEF-KERNEL	operations.lm2	Operations	list_name_to_int\prefix	else	1029-1043	TEXT:3	707		
+NOTDEF-KERNEL	operations.lm2	Operations	list_name_to_int\infix	else	1083-1108	TEXT:3	707		
+NOTDEF-KERNEL	orphan.lm2	Orphan	owner_now\maintain	else	176-195	TEXT:3	707		
+NOTDEF-KERNEL	ownership.lm2	Ownership	destination_source_to_int	preflight	40-57	KERNEL:2,TEST:2	16		
+NOTDEF-KERNEL	ownership.lm2	Ownership	destination_source_to_int\splice	else	100-106	TEXT:3	707		
+NOTDEF-KERNEL	ownership.lm2	Ownership	destination_source_to_int\splice	else	108-146	TEXT:3	707		
+NOTDEF-KERNEL	ownership.lm2	Ownership	destination_source_to_int	attach	148-151	KERNEL:5,TEST:15	20		
+NOTDEF-KERNEL	ownership.lm2	Ownership	destination_source_handed_count_to_int	attach	158-191	KERNEL:5,TEST:15	20		
+NOTDEF-KERNEL	ownership.lm2	Ownership	destination_source_scratch_plan_handed_count_to_int	words	213-250	KERNEL:1	405		
+NOTDEF-KERNEL	ownership.lm2	Ownership	destination_source_scratch_plan_slot_to_int	word	257-264	KERNEL:5	404		
+NOTDEF-KERNEL	ownership.lm2	Ownership	destination_source_scratch_plan_value_to_int	record	271-302	KERNEL:1,TEXT:1	402		
+NOTDEF-KERNEL	ownership.lm2	Ownership	destination_source_scratch_plan_to_int	pairs	309-347	KERNEL:1	20		
+NOTDEF-KERNEL	ownership.lm2	Ownership	destination_source_scratch_plan_to_int\apply	else	360-375	TEXT:3	707		
+NOTDEF-KERNEL	ownership.lm2	Ownership	destination_source_scratch_plan_to_int\apply	else	377-387	TEXT:3	707		
+NOTDEF-KERNEL	parser_service.lm2	ParserService	arena_thread	start	40-59	KERNEL:1,TEST:23	256		
+NOTDEF-KERNEL	parser_service.lm2	ParserService	arena_lexical_result	serve	67-75	KERNEL:1	1		
+NOTDEF-KERNEL	parser_service.lm2	ParserService	arena_service_letter	answer	83-100	KERNEL:1,TEXT:1	416		
+NOTDEF-KERNEL	parser_service.lm2	ParserService	arena_service_request_home\reply	else	125-142	TEXT:3	707		
+NOTDEF-KERNEL	parser_service.lm2	ParserService	arena_service_graph_number_home\written	else	162-167	TEXT:3	707		
+NOTDEF-KERNEL	parser_service.lm2	ParserService	arena_service_number_count	headed	176-182	KERNEL:2	27		
+NOTDEF-KERNEL	parser_service.lm2	ParserService	payload_count	whole	189-198	KERNEL:2,TEXT:1	144		
+NOTDEF-KERNEL	parser_service.lm2	ParserService	arena_structure	written	221-226	KERNEL:1,TEST:1	1161		
+NOTDEF-KERNEL	parser_service.lm2	ParserService	arena_text_graph_count_kind\exchanged	else	252-267	TEXT:3	707		
+NOTDEF-KERNEL	parser_service.lm2	ParserService	arena_asker_service_number\awaited	else	300-303	TEXT:3	707		
+NOTDEF-KERNEL	parser_service.lm2	ParserService	letter_asker_service	payload	309-319	KERNEL:1	63		
+NOTDEF-KERNEL	platform.lm2	Platform		uint	75-76	TEXT:15	1085		
+NOTDEF-KERNEL	post.lm2	Post	box_to_int\publish	else	272-279	TEXT:3	707		
+NOTDEF-KERNEL	post.lm2	Post	arena_box_target_donor\accept	else	349-357	TEXT:3	707		
+NOTDEF-KERNEL	post.lm2	Post	arena_box_target\stage	else	445-450	TEXT:3	707		
+NOTDEF-KERNEL	post.lm2	Post	arena_fields_index_to_ref_lmx\take_locked	size_t	654-671	TEXT:18	2579		
+NOTDEF-KERNEL	post.lm2	Post	arena_fields_index_to_ref_lmx\take_locked	else	673-676	TEXT:3	707		
+NOTDEF-KERNEL	post.lm2	Post	source_arena_cursor_destination_arena_destination\source_arena_source_destination_arena_destination_index\send	size_t	756-773	TEXT:18	2579		
+NOTDEF-KERNEL	post.lm2	Post	source_arena_cursor_destination_arena_destination\source_arena_source_destination_arena_destination_index\send	else	775-778	TEXT:3	707		
+NOTDEF-KERNEL	post.lm2	Post	source_arena_cursor_destination_arena_destination	send	780-789	KERNEL:1	8		
+NOTDEF-KERNEL	post.lm2	Post	box_queue_to_size_t	call	795-801	KERNEL:1,TEXT:1	478		
+NOTDEF-KERNEL	printer.lm2	Printer	arena_record_part_to_ref_lmx	text	52-77	KERNEL:11,TEXT:1	2974		
+NOTDEF-KERNEL	printer.lm2	Printer	state_place_column\comment	else	166-196	TEXT:3	707		
+NOTDEF-KERNEL	printer.lm2	Printer	state_value\literal	else	375-436	TEXT:3	707		
+NOTDEF-KERNEL	printer.lm2	Printer	state_value\literal\else	else	444-460	TEXT:3	707		
+NOTDEF-KERNEL	printer.lm2	Printer	state_place_type\scalar	else	507-536	TEXT:3	707		
+NOTDEF-KERNEL	printer.lm2	Printer	state_place_type_hex\floating	int	546-550	TEXT:33	13785		
+NOTDEF-KERNEL	printer.lm2	Printer	state_place_type_hex\floating\else	else	555-558	TEXT:3	707		
+NOTDEF-KERNEL	printer.lm2	Printer	state_place_type_hex\floating	else	560-580	TEXT:3	707		
+NOTDEF-KERNEL	printer.lm2	Printer	state_array\elements\size_t	else	608-613	TEXT:3	707		
+NOTDEF-KERNEL	printer.lm2	Printer	state_array\elements	else	615-647	TEXT:3	707		
+NOTDEF-KERNEL	printer.lm2	Printer	arena_place\field\else	else	917-957	TEXT:3	707		
+NOTDEF-KERNEL	printer.lm2	Printer	arena_place	callable	968-984	KERNEL:2	6		
+NOTDEF-KERNEL	printer.lm2	Printer	arena_type	callable	999-1012	KERNEL:2	6		
+NOTDEF-KERNEL	printer.lm2	Printer	arena_name	callable	1021-1028	KERNEL:2	6		
+NOTDEF-KERNEL	process_deadline.lm2	ProcessDeadline	arena_deadline	arm	10-43	KERNEL:1,TEST:5	114		
+NOTDEF-KERNEL	process_deadline.lm2	ProcessDeadline	item	disarm	48-67	KERNEL:1,TEST:9	32		
+NOTDEF-KERNEL	reader.lm2	Reader	state_list_to_int\close	else	290-299	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_expression_end_to_int	expression_done	389-395	KERNEL:4	0		
+NOTDEF-KERNEL	reader.lm2	Reader	state_start_end_count_to_int	fence_line	425-428	KERNEL:5	0		
+NOTDEF-KERNEL	reader.lm2	Reader	state_first_to_size_t	closing_fence	436-452	KERNEL:4	0		
+NOTDEF-KERNEL	reader.lm2	Reader	state_first_to_size_t	opening_fence	454-471	KERNEL:1	0		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_closer_to_ref_char	block_value	482-522	KERNEL:2	0		
+NOTDEF-KERNEL	reader.lm2	Reader	state_run_first_to_int	fenced_line	531-565	KERNEL:1	0		
+NOTDEF-KERNEL	reader.lm2	Reader	state_run_level_first_to_int	stand	573-583	KERNEL:2	38		
+NOTDEF-KERNEL	reader.lm2	Reader	state_square_to_int\close	else	620-658	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_square_to_int\close	else	660-671	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_list_part_to_int\part\else	else	708-774	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_kind_head_level_to_ref_list	push	853-870	KERNEL:20	13		
+NOTDEF-KERNEL	reader.lm2	Reader	state_list_text_count_to_int	comment	915-922	KERNEL:14,TEXT:1	69		
+NOTDEF-KERNEL	reader.lm2	Reader	state_leading_item_to_size_t	position	995-1009	KERNEL:1	101		
+NOTDEF-KERNEL	reader.lm2	Reader	state_width_to_size_t\start	else	1025-1028	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_level_dots_to_size_t	dots_count	1036-1044	KERNEL:3	0		
+NOTDEF-KERNEL	reader.lm2	Reader	state_block_indent_to_size_t	above	1134-1155	KERNEL:1	64		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_first_indent_stop_end_to_int\look	else	1180-1201	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_run_limit_level_first_fenced_to_int\place\else\else	else	1244-1250	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_run_limit_level_first_fenced_to_int\place	else	1252-1256	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_run_first_indent_stop_end_to_int\item\else	else	1497-1501	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_run_first_indent_stop_end_to_int\item	else	1503-1544	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_run_first_indent_stop_end_to_int\item	else	1546-1567	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_stop_to_int\open\else	else	1969-2010	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_stop_to_int\shut	else	2054-2066	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_stop_to_int\sign	else	2194-2201	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_stop_to_int\sign\else	else	2222-2267	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_stop_to_int\computed	else	2280-2313	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_stop_to_int\address	else	2435-2448	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_stop_to_int\quoted	else	2612-2632	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_stop_to_int\piece	else	2723-2759	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_stop_past_spelled_to_int\operand	else	2941-2955	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_stop_past_spelled_to_int	suffixed	2957-2965	KERNEL:4	1		
+NOTDEF-KERNEL	reader.lm2	Reader	state_value_size_mask_to_int\written\else\else	else	3048-3060	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_stop_to_size_t	bounded_end	3101-3121	KERNEL:1	0		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_stop_to_size_t	quoted_end	3148-3168	KERNEL:5	0		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_stop_to_size_t	computed_end	3170-3203	KERNEL:3	0		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_stop_squares_marks_groups_base_to_size_t	chain	3247-3304	KERNEL:3	46		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_past_colon_to_ref_lmx\parts\else\else	else	3423-3430	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_open_closed_to_int	attach	3615-3657	KERNEL:1	20		
+NOTDEF-KERNEL	reader.lm2	Reader	text_index_stop_to_int	left_operand	3666-3673	KERNEL:1	0		
+NOTDEF-KERNEL	reader.lm2	Reader	text_index_stop_to_int	glued_before	3675-3681	KERNEL:5	0		
+NOTDEF-KERNEL	reader.lm2	Reader	text_index_stop_to_int	glued_after	3683-3693	KERNEL:4	0		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_past_to_int\marks	else	3829-3834	TEXT:3	707		
+NOTDEF-KERNEL	reader.lm2	Reader	state_at_past_to_int\bracketed	else	4002-4020	TEXT:3	707		
+NOTDEF-KERNEL	records.lm2	Records	arena_description_bytes_alignment_source\write	size_t	28-44	TEXT:18	2579		
+NOTDEF-KERNEL	records.lm2	Records	arena_description_place_source_count\put	size_t	54-58	TEXT:18	2579		
+NOTDEF-KERNEL	records.lm2	Records	place_source_count_bytes_held	put	65-76	KERNEL:2,TEST:2	505		
+NOTDEF-KERNEL	records.lm2	Records	arena_association\row	size_t	134-168	TEXT:18	2579		
+NOTDEF-KERNEL	records.lm2	Records	arena_description_parent_count\create	else	186-220	TEXT:3	707		
+NOTDEF-KERNEL	records.lm2	Records	owner_index_to_ref_ref	address	241-245	TEXT:2	808		
+NOTDEF-KERNEL	records.lm2	Records	cell_to_ref_lmx	declared_type	250-262	TEXT:2	0		
+NOTDEF-KERNEL	records.lm2	Records	arena_list_child_to_size_t	position	416-425	KERNEL:7	101		
+NOTDEF-KERNEL	reparent.lm2	Reparent	home_moved_view_proposed_external_prepare\env\context_subject\context_subject_todo_value_place\owner_subject_moved_proposed\contains	else	163-166	TEXT:3	707		
+NOTDEF-KERNEL	reparent.lm2	Reparent	home_moved_view_proposed_external_prepare\env	subjects	438-464	KERNEL:2	0		
+NOTDEF-KERNEL	reparent.lm2	Reparent	home_moved_view_proposed_external_prepare\env	perform	466-490	KERNEL:1	0		
+NOTDEF-KERNEL	reparent.lm2	Reparent	home_moved_view_proposed_external_prepare\run	else	513-517	TEXT:3	707		
+NOTDEF-KERNEL	retention.lm2	Retention	scratch_owner_records_value	record	111-117	TEXT:1	402		
+NOTDEF-KERNEL	retention.lm2	Retention	scratch_owner_branch\scratch_owner_records_pointers_target\admit	else	137-146	TEXT:3	707		
+NOTDEF-KERNEL	retention.lm2	Retention	scratch_owner_branch\collect	else	202-218	TEXT:3	707		
+NOTDEF-KERNEL	running_work.lm2	RunningWork		arguments	8-9	KERNEL:1	129		
+NOTDEF-KERNEL	runtime_records.lm2	RuntimeRecords	arena_parent_count	create_shape	11-17	KERNEL:46,TEST:1,TEXT:1	1		
+NOTDEF-KERNEL	runtime_records.lm2	RuntimeRecords	arena_parent_count	create_array	19-29	KERNEL:26,TEST:7,TOOL:1	7		
+NOTDEF-KERNEL	runtime_records.lm2	RuntimeRecords	arena_value_to_ref_ref	make	35-36	KERNEL:188,TEST:25,TEXT:1	188		
+NOTDEF-KERNEL	runtime_records.lm2	RuntimeRecords	arena_value_to_ref_size_t	make	42-43	KERNEL:188,TEST:25,TEXT:1	188		
+NOTDEF-KERNEL	runtime_records.lm2	RuntimeRecords	arena_int_to_ref_byte	record	51-52	KERNEL:4,TEXT:1	402		
+NOTDEF-KERNEL	runtime_records.lm2	RuntimeRecords	arena_uint_to_ref_byte	record	60-61	KERNEL:4,TEXT:1	402		
+NOTDEF-KERNEL	runtime_records.lm2	RuntimeRecords	arena_ulong_to_ref_byte	record	69-70	KERNEL:4,TEXT:1	402		
+NOTDEF-KERNEL	runtime_records.lm2	RuntimeRecords	arena_size_t_to_ref_byte	record	78-79	KERNEL:4,TEXT:1	402		
+NOTDEF-KERNEL	runtime_records.lm2	RuntimeRecords	arena_value_to_ref_int	make	85-86	KERNEL:188,TEST:25,TEXT:1	188		
+NOTDEF-KERNEL	runtime_records.lm2	RuntimeRecords	arena_value_to_ref_uint	make	92-93	KERNEL:188,TEST:25,TEXT:1	188		
+NOTDEF-KERNEL	runtime_records.lm2	RuntimeRecords	arena_value_to_ref_ulong	make	99-100	KERNEL:188,TEST:25,TEXT:1	188		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_to_size_t	scan_registry_compact_atom_piece	26-43	KERNEL:8,TEST:1	1		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_to_size_t	scan_c_char_token	58-61	KERNEL:1,TEST:1	1		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_to_size_t	scan_c_prefixed_quote_token	63-69	KERNEL:1,TEST:1	1		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_to_size_t	exact_end	71-83	KERNEL:3	0		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_to_size_t	scan_compact_atom_piece	85-120	KERNEL:7,TEST:2	2		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_to_size_t	find_physical_line_end	122-126	KERNEL:12	0		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_to_size_t	quote_run	128-131	KERNEL:5	0		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_to_size_t	count_line_breaks	133-142	KERNEL:2	0		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_to_size_t	trimmed_end	144-149	KERNEL:4	0		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_to_size_t\mark_end	size_t	153-172	TEXT:18	2579		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_to_size_t	glued_mark_end	174-186	KERNEL:2	0		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_to_size_t\protected_end	else	223-237	TEXT:3	707		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_to_size_t\fence_block_end	size_t	243-249	TEXT:18	2579		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_to_size_t\fence_block_end\else	else	262-269	TEXT:3	707		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_to_int	starts_c_prefixed_quote	275-275	KERNEL:6,TEST:1	1		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_to_int	line_rest_is_horizontal_space	277-283	KERNEL:1	0		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_to_int	comment_at	285-289	KERNEL:10	0		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_to_int	inner_dot	291-294	KERNEL:2	0		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_to_int	number_at	296-299	KERNEL:16	0		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_out_end	scan_number_token	309-328	KERNEL:2,TEST:1	1		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_start_out_end	find_multiline_quote_end	330-350	KERNEL:4	0		
+NOTDEF-KERNEL	scan.lm2	Scan	text_end_index_quote_index\scan_c_quoted_token	else	366-377	TEXT:3	707		
+NOTDEF-KERNEL	scan.lm2	Scan	text_index_to_int	index_is_line_start	414-415	KERNEL:1	0		
+NOTDEF-KERNEL	scan.lm2	Scan	text_start_end_index_count_to_int	match_block_string_fence_line	422-422	KERNEL:3	0		
+NOTDEF-KERNEL	scan.lm2	Scan	text_start_end_index_count_to_int	match_raw_comment_fence_line	424-424	KERNEL:3	0		
+NOTDEF-KERNEL	schedule.lm2	Schedule	item_to_ref_ScheduleFields	fields	39-44	KERNEL:23,TEST:11	1147		
+NOTDEF-KERNEL	service.lm2	Service	service_to_ref_ServiceFields	fields	21-24	KERNEL:2,TEST:3	1147		
+NOTDEF-KERNEL	service.lm2	Service	service_to_int	open	74-80	TEST:2,TEXT:2	496		
+NOTDEF-KERNEL	service.lm2	Service	service_address_to_size_t\lower	else	136-139	TEXT:3	707		
+NOTDEF-KERNEL	service.lm2	Service	arena_service_target_target_arena	registrable	171-180	KERNEL:1,TEST:4	4		
+NOTDEF-KERNEL	service.lm2	Service	arena_service_target_target_arena_to_ref_lmx	prepare	206-225	KERNEL:2	37		
+NOTDEF-KERNEL	service.lm2	Service	service_target_value_to_int	set_state	245-250	KERNEL:2	0		
+NOTDEF-KERNEL	service.lm2	Service	service_address_letter_letter_arena	post	297-313	KERNEL:1,TEST:2,TEXT:2	131		
+NOTDEF-KERNEL	settle.lm2	Settle	item_arena_deadline\one_level	else	56-80	TEXT:3	707		
+NOTDEF-KERNEL	settle.lm2	Settle	parent_parent_arena_child_now\one	else	130-152	TEXT:3	707		
+NOTDEF-KERNEL	settle.lm2	Settle	parent_parent_arena_child_now\one	else	154-156	TEXT:3	707		
+NOTDEF-KERNEL	settle.lm2	Settle	item_arena_now\children\else	else	184-189	TEXT:3	707		
+NOTDEF-KERNEL	splice.lm2	Splice	kind_name_count_graph_to_ref_char	lined	58-68	KERNEL:1	0		
+NOTDEF-KERNEL	splice.lm2	Splice	text_count_start_word_to_int	begins	76-80	KERNEL:5	15		
+NOTDEF-KERNEL	splice.lm2	Splice	text_table_count_name_length_to_size_t	found	90-97	KERNEL:1	282		
+NOTDEF-KERNEL	splice.lm2	Splice	text_count_items_to_ref_char	headline	139-150	KERNEL:1,TOOL:1	0		
+NOTDEF-KERNEL	splice.lm2	Splice	arena_root_text_count_items_to_ref_lmx	joined	227-249	KERNEL:1	31		
+NOTDEF-KERNEL	splice.lm2	Splice	text_count_start_to_size_t_item	item	257-261	KERNEL:6,TOOL:1	525		
+NOTDEF-KERNEL	splice.lm2	Splice	left_count_right_count_items_to_int	same	284-297	KERNEL:1	797		
+NOTDEF-KERNEL	splice.lm2	Splice	arena_root_text_size_table_count_to_int\held	else	377-383	TEXT:3	707		
+NOTDEF-KERNEL	splice.lm2	Splice	arena_root_text_size_table_count_to_int\held	else	385-389	TEXT:3	707		
+NOTDEF-KERNEL	splice.lm2	Splice	arena_root_text_size_table_count_to_int\held	else	391-410	TEXT:3	707		
+NOTDEF-KERNEL	splice.lm2	Splice	arena_root_text_size_table_count_to_int\held	else	412-421	TEXT:3	707		
+NOTDEF-KERNEL	splice.lm2	Splice	text_count_table_to_int\pieces	else	472-480	TEXT:3	707		
+NOTDEF-KERNEL	splice.lm2	Splice	text_table_count_name_length_to_int	defines	531-538	KERNEL:1	1		
+NOTDEF-KERNEL	splice.lm2	Splice	text_table_count_name_length_to_int	tables	540-547	KERNEL:1	19		
+NOTDEF-KERNEL	splice.lm2	Splice	text_table_count_part_length_to_int	holds	557-571	KERNEL:1	336		
+NOTDEF-KERNEL	splice.lm2	Splice	taken_count_product_count_out_to_int	join	596-651	KERNEL:1,TEST:3	23		
+NOTDEF-KERNEL	square_parts.lm2	SquareParts	arena_square_to_size_t	index_count	19-26	KERNEL:4,TEST:4	4		
+NOTDEF-KERNEL	static.lm2	Static	arena_left_right_to_ref_lmx	arithmetic	132-133	KERNEL:12,TEST:3	55		
+NOTDEF-KERNEL	static.lm2	Static	arena_left_right_platform_to_ref_lmx\arithmetic	int	146-183	TEXT:33	13785		
+NOTDEF-KERNEL	static.lm2	Static	arena_type_platform_to_size_t	bytes	248-266	KERNEL:7	503		
+NOTDEF-KERNEL	static.lm2	Static	arena_type_negative_magnitude_to_int	fits	323-339	KERNEL:6,TEST:1	6		
+NOTDEF-KERNEL	static.lm2	Static	arena_type_negative_magnitude_to_ulonglong	bits	349-353	KERNEL:12,TEST:1	89		
+NOTDEF-KERNEL	static.lm2	Static	arena_negative_magnitude_to_ref_lmx	holding	362-372	KERNEL:13	3		
+NOTDEF-KERNEL	static.lm2	Static	arena_type_bits_to_ulonglong\extended	ulonglong	382-388	TEXT:19	758		
+NOTDEF-KERNEL	static.lm2	Static	arena_type_bits_result_to_int\stored	ulonglong	399-407	TEXT:19	758		
+NOTDEF-KERNEL	static.lm2	Static	left_right_result_to_int\sum\else	else	424-429	TEXT:3	707		
+NOTDEF-KERNEL	static.lm2	Static	left_right_result_to_int	difference	431-438	KERNEL:1	23		
+NOTDEF-KERNEL	static.lm2	Static	left_right_result_to_int\raised	ulonglong	451-464	TEXT:19	758		
+NOTDEF-KERNEL	static.lm2	Static	arena_record_result_to_int	literal	531-548	KERNEL:3,TEXT:1	217		
+NOTDEF-KERNEL	static.lm2	Static	arena_code_operand_result_to_int\exact	else	698-708	TEXT:3	707		
+NOTDEF-KERNEL	static.lm2	Static	arena_code_operand_result_to_int\wrapped	ulonglong	724-733	TEXT:19	758		
+NOTDEF-KERNEL	static.lm2	Static	arena_code_left_right_to_ref_lmx	made	742-748	KERNEL:2	465		
+NOTDEF-KERNEL	static.lm2	Static	arena_code_left_right_result_to_int	exact	823-841	KERNEL:2	106		
+NOTDEF-KERNEL	static.lm2	Static	arena_code_left_right_result_to_int\exact_arithmetic	ulonglong	865-891	TEXT:19	758		
+NOTDEF-KERNEL	static.lm2	Static	arena_code_left_right_result_to_int\exact_shift	else	904-914	TEXT:3	707		
+NOTDEF-KERNEL	static.lm2	Static	arena_code_left_right_result_to_int	wrapped	916-932	KERNEL:4	5		
+NOTDEF-KERNEL	static.lm2	Static	arena_code_left_right_result_to_int\wrapped_arithmetic\ulonglong	ulonglong	951-972	TEXT:19	758		
+NOTDEF-KERNEL	static.lm2	Static	arena_code_left_right_result_to_int\wrapped_arithmetic\ulonglong\ulonglong\else	longlong	986-989	TEXT:17	2344		
+NOTDEF-KERNEL	static.lm2	Static	arena_code_left_right_result_to_int\wrapped_arithmetic\ulonglong\ulonglong\else	else	991-991	TEXT:3	707		
+NOTDEF-KERNEL	static.lm2	Static	arena_code_left_right_result_to_int\wrapped_arithmetic\ulonglong\else	else	996-1000	TEXT:3	707		
+NOTDEF-KERNEL	static.lm2	Static	arena_code_left_right_result_to_int\wrapped_shift	ulonglong	1003-1011	TEXT:19	758		
+NOTDEF-KERNEL	static.lm2	Static	arena_code_left_right_result_to_int\wrapped_shift\else	else	1017-1021	TEXT:3	707		
+NOTDEF-KERNEL	static.lm2	Static	arena_code_left_right_result_to_int\wrapped_compared\ulonglong	longlong	1032-1037	TEXT:17	2344		
+NOTDEF-KERNEL	static.lm2	Static	arena_code_left_right_result_to_int\wrapped_compared	else	1039-1046	TEXT:3	707		
+NOTDEF-KERNEL	static.lm2	Static	arena_sign_left_right_result_to_int\applied	else	1091-1100	TEXT:3	707		
+NOTDEF-KERNEL	static.lm2	Static	arena_sign_left_right_result_to_int\applied\else	else	1105-1132	TEXT:3	707		
+NOTDEF-KERNEL	static.lm2	Static	arena_sign_left_right_result_to_int\floating	else	1149-1154	TEXT:3	707		
+NOTDEF-KERNEL	static.lm2	Static	code_left_right_result_to_int	floating	1207-1237	KERNEL:1	62		
+NOTDEF-KERNEL	static.lm2	Static	code_left_right_result_to_int\sum\else	else	1260-1268	TEXT:3	707		
+NOTDEF-KERNEL	stub.lm2	Stub	again\turn	else	89-106	TEXT:3	707		
+NOTDEF-KERNEL	stub.lm2	Stub	program_bytes_count\name	else	157-165	TEXT:3	707		
+NOTDEF-KERNEL	stub.lm2	Stub	program_to_ref_lmx\read\else	else	247-253	TEXT:3	707		
+NOTDEF-KERNEL	tables.lm2	Tables	arena_key\native_row	else	66-71	TEXT:3	707		
+NOTDEF-KERNEL	text.lm2	Text	source_byte_count_index	line_break_width_at	55-66	KERNEL:16,TEST:3	3		
+NOTDEF-KERNEL	text.lm2	Text	text_byte_count_index	starts_multiline_quote	72-85	KERNEL:6,TEST:3	3		
+NOTDEF-KERNEL	thread.lm2	Thread	arena_item_graph_mail_schedule_view	bind	233-260	KERNEL:1,TEST:4	57		
+NOTDEF-KERNEL	thread.lm2	Thread	arena_parent_child_to_ref_lmx	prepare	416-419	KERNEL:1,TEST:1	37		
+NOTDEF-KERNEL	thread.lm2	Thread	work_to_int	again	495-499	KERNEL:1,TEXT:2	163		
+NOTDEF-KERNEL	thread.lm2	Thread	item_now\poll_children	else	699-707	TEXT:3	707		
+NOTDEF-KERNEL	thread.lm2	Thread	item_entry_now	turn	763-775	KERNEL:1,TEST:8	396		
+NOTDEF-KERNEL	thread.lm2	Thread	item_entry	bind	893-900	KERNEL:1,TEST:4	57		
+NOTDEF-KERNEL	thread.lm2	Thread	item_entry\dispatch	int	946-950	TEXT:33	13785		
+NOTDEF-KERNEL	thread_mail.lm2	ThreadMail	arena_item_target_donor_queue	accept	10-21	KERNEL:7,TEST:10	88		
+NOTDEF-KERNEL	thread_mail.lm2	ThreadMail	item_queue_to_size_t	count	45-49	KERNEL:1,TEST:24	1072		
+NOTDEF-KERNEL	thread_mail.lm2	ThreadMail		admission	87-90	KERNEL:1	11		
+NOTDEF-KERNEL	tool.lm2	Tool	path	name	53-57	TEXT:7	1273		
+NOTDEF-KERNEL	tool.lm2	Tool	arena_index_line_out_out_to_int\locate	else	333-342	TEXT:3	707		
+NOTDEF-KERNEL	tool.lm2	Tool	arena_node_text_to_int\path	else	404-411	TEXT:3	707		
+NOTDEF-KERNEL	tool.lm2	Tool	arena_components_folder_path_whole_index_root\read	else	477-501	TEXT:3	707		
+NOTDEF-KERNEL	tool.lm2	Tool	arena_components_folder_path_whole_index_root\read	else	503-533	TEXT:3	707		
+NOTDEF-KERNEL	tool.lm2	Tool	arena_recipe_sources_program_product\translate\else	else	731-733	TEXT:3	707		
+NOTDEF-KERNEL	tool.lm2	Tool	arena_recipe_sources_program_product\translate	else	735-865	TEXT:3	707		
+NOTDEF-KERNEL	tool.lm2	Tool	arena_recipe_sources_program_product\translate	else	867-883	TEXT:3	707		
+NOTDEF-KERNEL	translator.lm2	Translator	arena_parent_rule_node	diagnostic	31-44	KERNEL:3	6		
+NOTDEF-KERNEL	translator.lm2	Translator	arena_phase_errors_declarations_methods_to_ref_lmx\answer	else	80-139	TEXT:3	707		
+NOTDEF-KERNEL	translator.lm2	Translator	arena_made_declarations_methods_to_ref_lmx	compiled	150-238	KERNEL:2	45		
+NOTDEF-KERNEL	translator.lm2	Translator	arena_made_errors_declarations_methods_to_ref_lmx\attempt\else	else	285-292	TEXT:3	707		
+NOTDEF-KERNEL	translator.lm2	Translator	arena_made_errors_declarations_methods_to_ref_lmx\attempt\else	else	294-304	TEXT:3	707		
+NOTDEF-KERNEL	translator.lm2	Translator	arena_bytes_count_name_out_out_to_int	read	370-398	KERNEL:5	1055		
+NOTDEF-KERNEL	translator.lm2	Translator	arena_made_rule_node_to_ref_lmx	refused	406-416	KERNEL:6,TEXT:1	665		
+NOTDEF-KERNEL	translator.lm2	Translator	arena_made_rule_node_to_ref_lmx	faulted	418-431	KERNEL:2	0		
+NOTDEF-KERNEL	translator.lm2	Translator	arena_array_array_to_ref_lmx	joined	438-452	KERNEL:1	31		
+NOTDEF-KERNEL	translator.lm2	Translator	arena_errors_kind_to_int\stamp	else	466-474	TEXT:3	707		
+NOTDEF-KERNEL	translator.lm2	Translator	arena_structure_to_ref_lmx	selected	480-499	KERNEL:1	36		
+NOTDEF-KERNEL	translator.lm2	Translator	arena_entries_to_ref_lmx	translate	505-505	TEXT:1	55		
+NOTDEF-KERNEL	translator.lm2	Translator	arena_entries_to_ref_lmx	compile	507-510	KERNEL:1,TOOL:1	69		
+NOTDEF-KERNEL	translator.lm2	Translator	arena_entries_size_t_to_ref_lmx	compile	517-518	KERNEL:1,TOOL:1	69		
+NOTDEF-KERNEL	translator.lm2	Translator	arena_entries_phase_to_ref_lmx\run	else	570-583	TEXT:3	707		
+NOTDEF-KERNEL	turn.lm2	Turn	current_to_ref_int	success	8-13	TEXT:3	54		
+NOTDEF-KERNEL	turn.lm2	Turn	item_now_body_status\finish\else	else	61-76	TEXT:3	707		
+NOTDEF-KERNEL	types.lm2	Types	arena_item_family_bytes_alignment_target_axes\link	else	658-665	TEXT:3	707		
+NOTDEF-KERNEL	types.lm2	Types	arena_word_lmx_to_int	test	741-753	TEXT:1	161		
+NOTDEF-KERNEL	types.lm2	Types	arena_type_to_ref_lmx	template_name	784-796	KERNEL:1,TEST:2	2		
+NOTDEF-KERNEL	types.lm2	Types	arena_type_to_ref_lmx\internal_name	size_t	848-860	TEXT:18	2579		
+NOTDEF-KERNEL	types.lm2	Types	arena_type_to_ref_lmx\internal_name\else	else	920-943	TEXT:3	707		
+NOTDEF-KERNEL	types.lm2	Types	arena_type_to_ref_lmx\internal_name	size_t	945-1022	TEXT:18	2579		
+NOTDEF-KERNEL	types.lm2	Types	arena_record_to_int\integer	ulonglong	1132-1142	TEXT:19	758		
+NOTDEF-KERNEL	types.lm2	Types	arena_type_negative_magnitude_to_ref_byte\written	else	1166-1172	TEXT:3	707		
+NOTDEF-KERNEL	types.lm2	Types	arena_type_negative_magnitude_to_ref_byte	kept	1174-1182	KERNEL:4,TEST:22,TEXT:1	193		
+NOTDEF-KERNEL	types.lm2	Types	arena_type_record_negate\admitted	else	1239-1291	TEXT:3	707		
+NOTDEF-KERNEL	types.lm2	Types	arena_type_record_negate\negative_magnitude	written	1307-1316	KERNEL:6,TEST:1	1161		
+NOTDEF-KERNEL	types.lm2	Types	arena_type_record_negate\floating	written	1321-1333	KERNEL:6,TEST:1	1161		
+NOTDEF-KERNEL	types.lm2	Types	arena_type_record_negate\number	written	1338-1356	KERNEL:6,TEST:1	1161		
+NOTDEF-KERNEL	types.lm2	Types	arena_to_ref_lmx	bigint_class	1550-1551	KERNEL:1	0		
+NOTDEF-KERNEL	types.lm2	Types	arena_type_index_older\joined	else	1712-1719	TEXT:3	707		
+NOTDEF-KERNEL	types.lm2	Types	arena_family_bytes_alignment_target_shape_requirements_template_rank\left_right	equal	1772-1789	TEXT:5	123		
+NOTDEF-KERNEL	types.lm2	Types	arena_family_bytes_alignment_target_shape_requirements_template_rank\find	else	1848-1856	TEXT:3	707		
+NOTDEF-KERNEL	types.lm2	Types	arena_family_bytes_alignment_target_shape_requirements_template_rank\find	else	1858-1869	TEXT:3	707		
+NOTDEF-KERNEL	types.lm2	Types	arena_family_bytes_alignment_target_shape_requirements_template_rank\made_here	else	1884-1890	TEXT:3	707		
+NOTDEF-KERNEL	unit.lm2	Unit	arena_entries_methods_tests_lines_to_ref_state\ready\else	else	85-108	TEXT:3	707		
+NOTDEF-KERNEL	unit.lm2	Unit	arena_entries_methods_tests_lines_to_ref_state\ready	else	110-146	TEXT:3	707		
+NOTDEF-KERNEL	unit.lm2	Unit	arena_entries_methods_declarations_to_ref_state	walked	163-188	KERNEL:2	141		
+NOTDEF-KERNEL	unit.lm2	Unit	arena_entries_declarations_methods_errors_to_int\write\else	else	259-374	TEXT:3	707		
+NOTDEF-KERNEL	unit.lm2	Unit	arena_entries_declarations_methods_errors_to_int\write	else	376-393	TEXT:3	707		
+NOTDEF-KERNEL	unit.lm2	Unit	arena_state_slot_to_ref_lmx	method_of	512-521	KERNEL:10	0		
+NOTDEF-KERNEL	unit.lm2	Unit	state_root_key_to_int\from	else	708-970	TEXT:3	707		
+NOTDEF-KERNEL	unit.lm2	Unit	arena_node_branch_to_ref_lmx\variant	else	1044-1048	TEXT:3	707		
+NOTDEF-KERNEL	unit.lm2	Unit	arena_holder_name_to_ref_lmx	cell_of	1056-1064	KERNEL:5	10		
+NOTDEF-KERNEL	unit.lm2	Unit	state_sinks_wanted_out_to_int	gathered	1118-1155	KERNEL:2	1		
+NOTDEF-KERNEL	unit.lm2	Unit	state_holder_key_to_int	groups	1417-1436	KERNEL:1	17		
+NOTDEF-KERNEL	unit.lm2	Unit	state_holder_key_to_int\data	else	1500-1506	TEXT:3	707		
+NOTDEF-KERNEL	unit.lm2	Unit	state_holder_key_to_int\methods	else	1533-1549	TEXT:3	707		
+NOTDEF-KERNEL	unit.lm2	Unit	state_holder_to_int	depth	1556-1563	TEXT:23	261		
+NOTDEF-KERNEL	unit.lm2	Unit	state_slot_to_int	nested	1661-1676	KERNEL:1	132		
+NOTDEF-KERNEL	unit.lm2	Unit	state_slot_key_to_int\declared	else	1856-1861	TEXT:3	707		
+NOTDEF-KERNEL	unit.lm2	Unit	state_slot_key_to_int\root\else	else	1897-1904	TEXT:3	707		
+NOTDEF-KERNEL	unit.lm2	Unit	state_slot_key_to_int\root\else\else	else	1925-1950	TEXT:3	707		
+NOTDEF-KERNEL	unit.lm2	Unit	state_slot_key_to_int\block	else	2036-2037	TEXT:3	707		
+NOTDEF-KERNEL	unit.lm2	Unit	state_slot_key_to_int\block\else	else	2067-2093	TEXT:3	707		
+NOTDEF-KERNEL	unit_check.lm2	UnitCheck	text_count_first_width_to_int\find\else	else	98-110	TEXT:3	707		
+NOTDEF-KERNEL	unit_check.lm2	UnitCheck	text_count_first_width_to_int\find\else	else	112-116	TEXT:3	707		
+NOTDEF-KERNEL	unit_declarations.lm2	UnitDeclarations	arena_record_out_to_int\scalar	else	30-52	TEXT:3	707		
+NOTDEF-KERNEL	unit_declarations.lm2	UnitDeclarations	arena_holder_out_to_int	records	61-139	KERNEL:1,TEST:1	72		
+NOTDEF-KERNEL	unit_declarations.lm2	UnitDeclarations	arena_holder_out_to_int	lines	141-163	KERNEL:5	124		
+NOTDEF-KERNEL	unit_declarations.lm2	UnitDeclarations	text_above_out_to_int	indented	171-180	KERNEL:1	4		
+NOTDEF-KERNEL	unit_declarations.lm2	UnitDeclarations	arena_groups_count_word_to_int	branch_written	189-205	KERNEL:1	0		
+NOTDEF-KERNEL	unit_declarations.lm2	UnitDeclarations	arena_groups_count_word_out_to_int	branch_lines	214-243	KERNEL:2	0		
+NOTDEF-KERNEL	unit_declarations.lm2	UnitDeclarations	arena_module_groups_count_target_out_to_int	includes	254-305	KERNEL:1	0		
+NOTDEF-KERNEL	unit_declarations.lm2	UnitDeclarations	arena_module_groups_count_target_out_to_int	registries	307-338	KERNEL:1	2		
+NOTDEF-KERNEL	unit_declarations.lm2	UnitDeclarations	arena_holder_to_int	holds_methods	344-352	KERNEL:2	0		
+NOTDEF-KERNEL	unit_declarations.lm2	UnitDeclarations	arena_holder_to_int	holds_prototypes	354-362	KERNEL:1	0		
+NOTDEF-KERNEL	unit_declarations.lm2	UnitDeclarations	arena_groups_count_to_int	targets_known	370-388	KERNEL:1	0		
+NOTDEF-KERNEL	unit_declarations.lm2	UnitDeclarations	arena_groups_count_to_ref_lmx\mixed\else	else	419-427	TEXT:3	707		
+NOTDEF-KERNEL	unit_declarations.lm2	UnitDeclarations	arena_slot_to_int	is_data	434-449	KERNEL:4	0		
+NOTDEF-KERNEL	unit_declarations.lm2	UnitDeclarations	arena_slot_to_int	is_prototype_line	451-464	KERNEL:2	0		
+NOTDEF-KERNEL	unit_declarations.lm2	UnitDeclarations	arena_slot_to_int	is_method	466-492	KERNEL:10	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_copy_source_to_int\gives	else	358-378	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_holder_cell_to_int\listed\else\else\else	else	765-783	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_holder_cell_to_int\listed\else	else	785-821	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_to_ref_lmx	written_digits	828-859	KERNEL:4	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_structure_name_to_ref_byte	ready	895-905	KERNEL:1	39		
+NOTDEF-KERNEL	walk.lm2	Walk	state_modified_to_int\groups_only	else	1061-1069	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_step_modified_to_int	passed_over	1098-1118	KERNEL:2	0		
+NOTDEF-KERNEL	walk.lm2	Walk	arena_rooted_slots_to_size_t\put	else	1213-1218	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	arena_named_to_ref_ref\found	else	1240-1247	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_array_lengths_to_int\admits	else	1478-1482	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_array_lengths_to_int\shaped	else	1530-1548	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_array_lengths_to_int\shaped	else	1550-1557	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_array_lengths_to_int\shaped	else	1559-1569	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_array_text_to_int\copied	else	2018-2124	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_at_to_ref_ref\going_on	else	2209-2221	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_many_text_to_int\assigned	else	2628-2668	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_many_text_to_int\assigned	else	2670-2677	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_many_size_text_to_int\held	else	2838-2853	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_occurrences_to_ref_lmx	one_type	2989-3007	KERNEL:2	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_counted_to_int\pointed	else	3131-3180	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_reads_to_int\cell	else	3363-3408	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_node_name_to_int_reads\given	else	3482-3487	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_node_name_to_int_reads	reaches	3489-3501	KERNEL:2	26		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_to_int_surely\cell	else	3624-3636	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_to_int_surely\cell	else	3638-3644	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_array_inputs_text_to_int	copies	3818-3881	KERNEL:1	25		
+NOTDEF-KERNEL	walk.lm2	Walk	state_unset_to_int\cell	else	3953-3981	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_unset_to_int\cell\else	else	3996-4035	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_unset_to_int\cell\else	else	4037-4050	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_unset_to_int\cell\else	else	4052-4073	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_unset_to_int\cell\else\else	else	4093-4167	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_data_to_ref_lmx\node	else	4327-4363	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_data_to_ref_lmx\node	else	4365-4374	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_type_indent_text_to_int	returned	4651-4660	KERNEL:5	180		
+NOTDEF-KERNEL	walk.lm2	Walk	state_decimal_to_int\met\else	else	4677-4679	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_formal_to_ref_lmx\declared	else	4691-4701	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_into_value_text_to_int	c_taken	4711-4736	KERNEL:1	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_into_value_text_to_int	opening	4738-4836	KERNEL:8	9		
+NOTDEF-KERNEL	walk.lm2	Walk	state_record_to_int	undeclared_pointer	4935-4943	KERNEL:1	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_type_word_to_int	names_nothing	4975-4994	KERNEL:2	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_word_to_int\declared_anywhere	else	5124-5130	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_part_to_ref_ref	call_part	5310-5321	KERNEL:4	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_container_cell_into_to_int	visit	5634-5655	KERNEL:6	1		
+NOTDEF-KERNEL	walk.lm2	Walk	state_index_to_int\fill	else	5798-5801	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_places_names_scan\scan	else	6123-6127	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_places_view_gate\gate	else	6199-6202	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_places_view_build\build	else	6224-6224	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_places_view_build\build\else	else	6229-6239	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_known_cell_block_into_to_int	hit	6412-6423	KERNEL:2	13		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_limit_into_to_int\headed	else	6485-6493	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_limit_into_to_int\headed	else	6495-6508	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_container_cell_size_to_int	before	6520-6522	KERNEL:19	473		
+NOTDEF-KERNEL	walk.lm2	Walk	state_container_cell_size_to_int	answer	6524-6539	KERNEL:1,TEXT:1	416		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int	expression	6552-6575	KERNEL:54	140		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int\array_local\else	else	6854-7053	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int\array_local	else	7055-7086	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int\array_local	else	7088-7096	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int\array_local\else\else	else	7202-7227	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int	array_block	7229-7281	KERNEL:1	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int	polled	7283-7322	KERNEL:1	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int	statement_told	7350-7389	KERNEL:1	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int\statement_once\else	else	7667-7674	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int\statement_once\else	else	7676-7836	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int\statement_once	else	7838-8025	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int\block_declares	else	8072-8097	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int\view	else	8129-8148	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int	declaration	8150-8347	KERNEL:3,TEXT:6	137		
+NOTDEF-KERNEL	walk.lm2	Walk	state_head_text_to_int\shown	else	8400-8404	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_text_to_int\written_type	else	8550-8562	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_holder_text_to_int\own	else	8688-8711	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_holder_text_to_int\own	else	8713-8718	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_holder_text_to_int\own	else	8720-8729	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_holder_text_to_int\own\else	else	8737-8739	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_holder_text_to_int\own	else	8741-8743	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_holder_text_to_int\own	else	8745-8821	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_holder_text_to_int\aliases\else	else	8921-8939	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_holder_text_to_int	result_type	8941-8996	KERNEL:1	17		
+NOTDEF-KERNEL	walk.lm2	Walk	state_cell_size_name_to_int	context_source	9110-9149	KERNEL:1	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_table_to_int\open	else	9288-9296	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_table_to_int\scan\else	else	9441-9452	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_table_to_int\scan\else	else	9459-9469	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_made_to_int\reached	else	9608-9616	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_entry_text_to_int\block	else	9718-9786	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_holder_size_text_size_to_int\context_taken	else	9877-9886	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_node_text_text_size_size_to_int\context_lines	else	9958-9965	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_name_node_size_to_int	supplied_above	10009-10081	KERNEL:1	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_name_node_size_to_int	declares_here	10083-10094	KERNEL:1	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_name_node_size_to_int\calls	else	10122-10124	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_name_node_size_to_int\calls	else	10126-10136	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_node_size_size_to_int_reach	from	10166-10223	KERNEL:2,TEXT:25	489		
+NOTDEF-KERNEL	walk.lm2	Walk	state_node_size_size_to_int_reach\calls	else	10286-10306	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_node_ref_size_size_to_int_path\taken	else	10329-10338	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_node_text_size_to_int_generic	unseen	10346-10357	KERNEL:2	3		
+NOTDEF-KERNEL	walk.lm2	Walk	state_holder_name_to_int_context	own_in_all	10364-10377	KERNEL:1	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_name_size_text_to_int_blank	check	10487-10495	KERNEL:1	521		
+NOTDEF-KERNEL	walk.lm2	Walk	state_node_name_size_to_int_mention	mentioned	10503-10523	KERNEL:2	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_node_size_text_to_int_context	pick	10572-10609	KERNEL:2	308		
+NOTDEF-KERNEL	walk.lm2	Walk	state_type_text_to_int_class\written\else\else	else	10796-10800	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_char_char_to_int	c_compared	10940-10961	KERNEL:1	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_to_int\frame_address	else	10994-11016	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_to_int\source_names	else	11058-11080	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_to_int\decimal_literal	else	11463-11483	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_out_to_int\indexed	else	12073-12105	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_out_to_int\path\else	else	12483-12497	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_out_to_int\infix	else	12531-12552	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_out_to_int\infix\else	else	12569-12579	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_name_to_ref_lmx\exposed\else	else	12758-12768	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_name_to_ref_lmx\exposed	else	12770-12824	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_node_name_to_int_piece	unlooped	12872-12893	KERNEL:2	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_size_to_int_piece	returns	12944-12965	KERNEL:2	256		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_to_int_piece_thrown	leaving	13034-13048	KERNEL:2	11		
+NOTDEF-KERNEL	walk.lm2	Walk	state_word_name_callee_serial_to_int_piece\carried	else	13216-13248	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_size_indent_text_to_int_piece	raised	13256-13287	KERNEL:1	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_size_to_int_piece	calls_widened	13294-13306	KERNEL:1	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_size_text_to_int_piece	marked	13314-13341	KERNEL:1	42		
+NOTDEF-KERNEL	walk.lm2	Walk	state_text_text_text_size_int_to_int_piece\hoisted	else	13447-13474	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_text_text_text_size_int_to_int_piece\hoisted	else	13476-13488	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_text_size_text_to_int_piece	indented	13496-13508	KERNEL:4	4		
+NOTDEF-KERNEL	walk.lm2	Walk	state_text_size_size_size_to_int_piece	logical	13518-13533	KERNEL:1	2		
+NOTDEF-KERNEL	walk.lm2	Walk	state_name_indent_text_to_int_piece\called	else	13609-13619	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_to_int_piece_catches\collect	else	13658-13662	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int_piece\statement	else	13910-13976	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int_piece\statement\else	else	13982-14000	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int_piece\statement	else	14002-14030	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_to_ref_ref_piece	declaration	14036-14047	KERNEL:3,TEXT:6	137		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int_piece_block\block\else	else	14184-14200	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int_piece_block\block\else	else	14202-14255	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_to_int_piece\names	else	14343-14361	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_group_name_to_int_piece	handed	14369-14372	KERNEL:2	23		
+NOTDEF-KERNEL	walk.lm2	Walk	state_holder_name_to_ref_lmx\level	else	14570-14594	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_holder_at_to_int\import_cell	else	14657-14661	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_holder_import_to_int	import_here	14670-14678	KERNEL:1	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_auto_call_to_ref_lmx	from_caller	14804-14823	KERNEL:1	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_shared_text_to_int	description	14852-14871	KERNEL:1	60		
+NOTDEF-KERNEL	walk.lm2	Walk	state_type_read_to_int\value	else	14909-14919	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_type_text_to_int\described	else	14996-15022	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_name_to_ref_lmx	structure_typed	15283-15300	KERNEL:3	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_name_to_ref_lmx\path	else	15550-15559	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_name_to_ref_lmx\aliased\else	else	15667-15676	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_indent_size_name_to_int\no_memory	else	15762-15772	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_leaving_to_ref_lmx	system_name	15863-15873	KERNEL:3	9		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int_cells	returned	15916-15976	KERNEL:5	180		
+NOTDEF-KERNEL	walk.lm2	Walk	state_text_text_text_to_ref_lmx\library	else	16126-16137	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_text_text_text_to_ref_lmx\library	else	16139-16153	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_head_out_to_int\at_of\else	else	16616-16622	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_step_out_to_int	counted_number	16661-16682	KERNEL:1,TEST:1	1		
+NOTDEF-KERNEL	walk.lm2	Walk	state_step_out_to_int\computed	else	16761-16811	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_step_out_to_int\advance\else	else	16956-17028	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_step_out_to_int\advance\else\else	else	17117-17135	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_step_out_to_int\advance\else\else	else	17137-17147	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_step_out_to_int\advance\else	else	17149-17179	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_step_out_to_int\indexed	else	17206-17226	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_origin_to_ref_lmx\head	else	17315-17322	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_operands_which_assign_to_ref_lmx\type	else	17400-17402	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_operands_which_assign_to_ref_lmx\type	else	17404-17407	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_head_place_source_kind_to_int	added	17434-17471	KERNEL:4	18		
+NOTDEF-KERNEL	walk.lm2	Walk	state_met_text_to_int\spot	else	17599-17623	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_met_text_to_int\spot	else	17625-17630	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_array_cell_to_int\kind	else	17674-17694	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	text_count_whole_to_int\numeral	else	17840-17845	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_operands_name_text_to_int\two	else	17949-17960	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_operand_name_text_to_int	before	17969-17980	KERNEL:19	473		
+NOTDEF-KERNEL	walk.lm2	Walk	state_operand_name_text_to_int	after	17982-17989	KERNEL:1	368		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_text_to_int\open_text	else	18133-18169	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_text_to_int\square	else	18285-18297	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_text_to_int\two_axes	else	18345-18357	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_text_to_int\plain\else\else	else	18547-18584	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_text_to_int\plain\else\else\else	else	18589-18632	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_text_to_int\through_call	else	18830-18853	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_text_to_int\array_size\else	else	19043-19051	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_text_to_int\array_size	else	19053-19065	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_text_to_int\input_named	else	19263-19271	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_text_to_int	initial_of_cell	19325-19388	KERNEL:1	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_text_to_int\hidden	else	19566-19578	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_text_to_int\hidden	else	19580-19644	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_text_to_int	immutable_address	19665-19682	KERNEL:1	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_text_to_int\path	else	19848-19923	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_binding_text_to_int\bind_write	else	20510-20691	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_binding_text_to_int\bind_write\else\else	else	20806-20808	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_binding_text_to_int\bind_write\else	else	20810-20827	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_owner_text_to_int\pointed_field	else	20946-20967	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_owner_leaf_text_to_int\graph_place\else	else	21163-21192	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_method_faults_to_int\read_list\else	else	21400-21406	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_method_name_number_to_ref_lmx	carried	21607-21627	KERNEL:5	47		
+NOTDEF-KERNEL	walk.lm2	Walk	state_method_name_number_to_ref_lmx\thrown	else	21648-21667	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_group_values_to_int\gathered	else	21700-21712	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_group_text_to_int_values	formals	21720-21730	KERNEL:1	47		
+NOTDEF-KERNEL	walk.lm2	Walk	state_word_first_second_text_to_int	numbered	21740-21743	KERNEL:6	8		
+NOTDEF-KERNEL	walk.lm2	Walk	state_callee_given_text_to_int\values_passed	else	21800-21806	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_name_taker_callee_serial_indent_text_to_int\delivered	else	21893-21928	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_body_ordinal_indent_text_to_int	places	21938-21956	KERNEL:1	199		
+NOTDEF-KERNEL	walk.lm2	Walk	state_name_given_indent_text_to_int	stored	21966-21996	KERNEL:1	32		
+NOTDEF-KERNEL	walk.lm2	Walk	state_root_slot_unsure_indent_text_to_int\taken_out	else	22073-22110	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_root_slot_unsure_indent_text_to_int	statement_calls	22112-22137	KERNEL:1	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_name_cell_to_ref_lmx	primitive	22145-22167	KERNEL:3	8		
+NOTDEF-KERNEL	walk.lm2	Walk	state_node_kernel_to_int	of_the_kernel	22173-22188	KERNEL:2	0		
+NOTDEF-KERNEL	walk.lm2	Walk	state_owner_text_text_to_int\graph_owner	else	22390-22399	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_name_to_int\asked_otherwise	else	22415-22429	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_literal_to_int\actual	else	22507-22546	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_from_value_type_indent_text_to_int\asked\else	else	22702-22716	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int_faults	thrown	22725-22776	KERNEL:4	16		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int_faults	caught	22778-22832	KERNEL:1	12		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int_faults	listing	22834-22841	KERNEL:1	23		
+NOTDEF-KERNEL	walk.lm2	Walk	arena_holder_parts_wanted_to_int	read	22850-22880	KERNEL:2	1055		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_indent_text_to_int_post	posted	22888-22936	KERNEL:1	33		
+NOTDEF-KERNEL	walk.lm2	Walk	state_handler_word_serial_indent_text_to_int\limited	else	22990-22999	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_handler_word_serial_indent_text_to_int	bound	23010-23030	KERNEL:2	85		
+NOTDEF-KERNEL	walk.lm2	Walk	state_word_number_indent_text_to_int	ask	23060-23062	KERNEL:6,TEXT:1	277		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_serial_answer_indent_text_to_int\row\else	else	23258-23275	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_serial_answer_indent_text_to_int\row\else	else	23277-23300	TEXT:3	707		
+NOTDEF-KERNEL	walk.lm2	Walk	state_slot_serial_answer_indent_text_to_int\row\else	else	23314-23318	TEXT:3	707		
+NOTDEF-KERNEL	walk_text.lm2	WalkText	arena_structure_slot_to_lmx\member	size_t	265-281	TEXT:18	2579		
+NOTDEF-KERNEL	walk_text.lm2	WalkText	arena_lmx_size_t_to_lmx	numbered	288-301	KERNEL:1	8		
+NOTDEF-KERNEL	writer.lm2	Writer	arena_list\write	else	214-229	TEXT:3	707		
+NOTDEF-KERNEL	writer.lm2	Writer	state\leaf	else	428-431	TEXT:3	707		
+NOTDEF-KERNEL	writer.lm2	Writer	state\end	else	458-469	TEXT:3	707		
+NOTDEF-KERNEL	writer.lm2	Writer	state_structure_child_to_ref_lmx	named	636-657	KERNEL:2	479		
+NOTDEF-KERNEL	writer.lm2	Writer	state_holder_slot_target_mention_to_int\pathed\else	else	750-783	TEXT:3	707		
+NOTDEF-KERNEL	writer.lm2	Writer	state_holder_slot_target_mention_to_int\pathed\else	else	785-801	TEXT:3	707		
+NOTDEF-KERNEL	writer.lm2	Writer	state_form\push\else\else\else	else	888-903	TEXT:3	707		
+NOTDEF-KERNEL	writer.lm2	Writer	form\open	else	963-973	TEXT:3	707		
+NOTDEF-KERNEL	writer.lm2	Writer	form\open	else	975-978	TEXT:3	707		
+NOTDEF-KERNEL	writer.lm2	Writer	form\open	else	980-1004	TEXT:3	707		
+NOTDEF-KERNEL	writer.lm2	Writer	state_node_name\matrix	else	1277-1279	TEXT:3	707		
+NOTDEF-KERNEL	writer.lm2	Writer	state_name\spelled	else	1360-1364	TEXT:3	707		
+NOTDEF-KERNEL	writer.lm2	Writer	state_name\spelled\else	else	1380-1382	TEXT:3	707		
+NOTDEF-KERNEL	writer.lm2	Writer	arena_node_use_row_to_int\gives\else	else	1856-1858	TEXT:3	707		
+NOTDEF-KERNEL	writer.lm2	Writer	arena_node_use_row_stopped_to_int	takes	1871-1893	KERNEL:3	240		
+NOTDEF-KERNEL	writer.lm2	Writer	arena_place_place_stopped_to_int\whole\else	else	1962-1968	TEXT:3	707		

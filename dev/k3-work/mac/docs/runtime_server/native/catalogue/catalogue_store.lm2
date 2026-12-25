@@ -7,7 +7,7 @@ include: "<time.h>"
 include: "<limits.h>"
 include: "<unistd.h>"
 
-# THE CATALOGUE OF ONE APPLICATION FOR AN AGENT (work_plan item 20; the conditions of fable_pc of 25 December, dev/k3-work/mac/CATALOGUE.md): the rows its translation
+# THE CATALOGUE OF ONE APPLICATION FOR AN AGENT (work_plan item 20; its conditions stand in README.md beside this file): the rows its translation
 # wrote (product/lmx.rows, kernel/catalogue.lm2) into build.sqlite, the working tables of tools/lmx_dev/catalogue.py, by the package `sqlite`. It is run in the folder of
 # the build: src/ is the input tree of the application, product/lmx.rows the rows.
 #
@@ -222,7 +222,7 @@ CatalogueStore:
             method :@ Sqlite.db_text_to_ref\prepare(db "insert into method(number,path,named) values(?1,?2,?3)")
             call :@ Sqlite.db_text_to_ref\prepare(db "insert into call(caller,callee) values(?1,?2)")
             name :@ Sqlite.db_text_to_ref\prepare(db "insert into binding(module,holder,method,name,level,idx,named) values(?1,?2,?3,?4,?5,?6,?7)")
-            ended :@ Sqlite.db_text_to_ref\prepare(db "insert into ended(outcome,errors,unwritten) values(?1,?2,?3)")
+            ended :@ Sqlite.db_text_to_ref\prepare(db "insert into ended(outcome,errors,unwritten,methods,calls) values(?1,?2,?3,?4,?5)")
             unknown :@ Sqlite.db_text_to_ref\prepare(db "insert into unknown(word) values(?1)")
             if: frame = 0 || source = 0 || filed = 0 || counted = 0 || method = 0 || call = 0 || name = 0 || ended = 0 || unknown = 0
                 return: 1
@@ -287,7 +287,7 @@ CatalogueStore:
                     bad := CatalogueStore\put\number(call 1 0 c.strtoll(f[1] 0 10)) | CatalogueStore\put\number(call 2 0 c.strtoll(f[2] 0 10)) | CatalogueStore\stepped\write(call)
                     continue
                 if: kind = 'R' && count = 6
-                    bad := CatalogueStore\put\number(ended 1 0 c.strtoll(f[1] 0 10)) | CatalogueStore\put\number(ended 2 0 c.strtoll(f[2] 0 10)) | CatalogueStore\put\number(ended 3 0 c.strtoll(f[3] 0 10)) | CatalogueStore\stepped\write(ended)
+                    bad := CatalogueStore\put\number(ended 1 0 c.strtoll(f[1] 0 10)) | CatalogueStore\put\number(ended 2 0 c.strtoll(f[2] 0 10)) | CatalogueStore\put\number(ended 3 0 c.strtoll(f[3] 0 10)) | CatalogueStore\put\number(ended 4 0 c.strtoll(f[4] 0 10)) | CatalogueStore\put\number(ended 5 0 c.strtoll(f[5] 0 10)) | CatalogueStore\stepped\write(ended)
                     continue
                 if: kind = 'E' && count = 2
                     word :@char CatalogueStore\text\kept(f[1] n[1])
@@ -430,7 +430,7 @@ CatalogueStore:
             db :@ Sqlite.path_to_ref\open(":memory:")
             if: db = 0
                 return: CatalogueStore\said\line("no base in memory" 3)
-            private :@char "create table cell(file integer, id integer, idx integer, number integer, name text); create table source(number integer unique, hash text, length integer, path text); create table filed(number integer unique, code integer); create table cells(file integer); create table method(number integer primary key, path text, named integer); create table call(caller integer, callee integer); create table binding(module text, holder text, method text, name text, level integer, idx integer, named integer); create table ended(outcome integer, errors integer, unwritten integer); create table unknown(word text); create table listing(path text); create table stood(number integer primary key, relative text, hash text, length integer); create table recipe(path text, hash text, length integer)"
+            private :@char "create table cell(file integer, id integer, idx integer, number integer, name text); create table source(number integer unique, hash text, length integer, path text); create table filed(number integer unique, code integer); create table cells(file integer); create table method(number integer primary key, path text, named integer); create table call(caller integer, callee integer); create table binding(module text, holder text, method text, name text, level integer, idx integer, named integer); create table ended(outcome integer, errors integer, unwritten integer, methods integer, calls integer); create table unknown(word text); create table listing(path text); create table stood(number integer primary key, relative text, hash text, length integer); create table recipe(path text, hash text, length integer)"
             if: CatalogueStore\db\run(db private) != 0 || CatalogueStore\db\run(db "begin") != 0 || CatalogueStore\rows\read(db text size) != 0
                 return: CatalogueStore\said\line("the rows are not read" 4)
             # every file of the rows is a source under this folder, read as the walk read it
@@ -471,7 +471,7 @@ CatalogueStore:
                     return: CatalogueStore\said\line("the recipe is not written" 4)
                 Sqlite.statement_to_int\finalize(put)
             # the gate of a public base: the walk whole, every file read, every path an input of the application
-            gate :@ Sqlite.db_text_to_ref\prepare(db "select (select count(*) from ended)=1 and (select outcome=0 and errors=0 and unwritten=0 from ended) and (select count(*) from unknown)=0 and (select count(*) from stood)>0 and (select count(*) from filed)=(select count(*) from stood) and (select count(*) from filed where code<>0)=0 and (select count(*) from (select relative as path from stood union select path from listing union select path from recipe) where not (path in ('src/program.lm2','src/recipe.lm2') or (path glob 'src/modules/[A-Za-z_]*.lm2' and substr(path,13,length(path)-16) not glob '*[^A-Za-z0-9_]*')))=0")
+            gate :@ Sqlite.db_text_to_ref\prepare(db "select (select count(*) from ended)=1 and (select outcome=0 and errors=0 and unwritten=0 and methods=(select count(*) from method) and calls=(select count(*) from call) from ended) and (select count(*) from unknown)=0 and (select count(*) from stood)>0 and (select count(*) from filed)=(select count(*) from stood) and (select count(*) from filed where code<>0)=0 and (select count(*) from (select relative as path from stood union select path from listing union select path from recipe) where not (path in ('src/program.lm2','src/recipe.lm2') or (path glob 'src/modules/[A-Za-z_]*.lm2' and substr(path,13,length(path)-16) not glob '*[^A-Za-z0-9_]*')))=0")
             if: gate = 0 || Sqlite.statement_to_int\step(gate) != Sqlite.code\row() || Sqlite.statement_column_to_int\column(gate 0) != 1
                 return: CatalogueStore\said\line("no complete, current walk over the public inputs" 6)
             Sqlite.statement_to_int\finalize(gate)

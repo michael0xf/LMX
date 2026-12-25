@@ -1,0 +1,20 @@
+Send:
+    value :int
+    run:
+        throws: Lost
+        throw: Lost(value)
+Probe:
+    return: int
+    run:
+        attempts :int 0
+        seen :int 0
+        retryable:
+            attempts += 1
+            if: attempts = 1
+                Send\run(17)
+            catch:
+                number :int
+                Lost:
+                    seen := number
+                    retry
+        return: seen

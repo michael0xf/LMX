@@ -1,0 +1,13 @@
+Probe:
+    return: int
+    run:
+        balance :int 40
+        attempts :int 0
+        retryable:
+            attempts += 1
+            balance -= 3
+            if: attempts = 1
+                if: 0
+                    balance += 3
+                retry
+        return: balance

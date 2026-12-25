@@ -1,0 +1,15 @@
+Light:
+    case:
+        int:
+            return: int
+            white:
+                return: 9
+        double:
+            return: int
+            white:
+                return: 4
+Probe:
+    return: int
+    run:
+        x :int 1
+        return: Light\(choose(type(x)))\black()

@@ -1,0 +1,14 @@
+Light:
+    case:
+        int:
+            return: int
+            white:
+                return: 9
+        double:
+            return: int
+            white:
+                return: 4
+Probe:
+    return: int
+    run:
+        return: Light\case\int\white()

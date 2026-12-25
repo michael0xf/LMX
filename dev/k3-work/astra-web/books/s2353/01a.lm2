@@ -1,0 +1,7 @@
+Group:
+    x :int 5
+    y :int 5
+Probe:
+    return: int
+    run:
+        return: (cast: (int) sys.indexof(@(Group\x) @Group))

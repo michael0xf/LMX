@@ -1,0 +1,13 @@
+One:
+    n :int 7
+Group:
+    a :int 2
+    b :int 1
+    c :lmx @One
+    d :int 8
+    e :int 9
+    f :lmx @One
+Probe:
+    return: int
+    run:
+        return: (cast: (int) sys.indexof(@One 0 @Group))

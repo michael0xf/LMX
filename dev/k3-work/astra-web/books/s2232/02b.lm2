@@ -1,0 +1,9 @@
+Probe:
+    return: int
+    run:
+        number :int 7
+        ptr :@int @number
+        same :@int @ptr@
+        result :int @number@
+        same@ := 11
+        return: result

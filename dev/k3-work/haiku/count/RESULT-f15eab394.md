@@ -1,5 +1,9 @@
 # The interpreted count of all 675 rows of f15eab394 (haiku, 24 December 2026)
 
+**Superseded, faults of the harness:** pass 1 (this page) had faults of the count's harness (LMX_LIBRARIES not set: 51 of its 63 not-run rows;
+the arena's platforms, the turns after sys.endturn, the marks of the tool's read, and the pages of the tree were not as the product's main sets
+them). Pass 2 is written in its own page (see `count/RESULT-f15eab394-pass2.md` once it exists). The numbers below are kept as pass 1 gave them.
+
 Run: one process per row (`pop-all`), the shared tool at COMMIT f15eab394 (generation 1), the kernel of f15eab394 (102 files), the mended
 wrapper (`count/wrapper/acceptance_run.lm2`), two lanes of 17 batches of 40 rows through the WSL room. The work folder is outside the repository
 (`/tmp/k3-haiku-count-f15eab394`); the classification is in `classified-f15eab394.tsv` and `.md` beside this file.

@@ -1,0 +1,7 @@
+Probe:
+    g_text:
+        int: a b
+        return: int
+        text:
+            return: a + (cast: (int) Memory\text\measure("xy"))
+Probe\g_text\text(0, 0)

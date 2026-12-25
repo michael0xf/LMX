@@ -1,0 +1,164 @@
+# Counts of the interpreted count : 675 rows of 675
+
+- value same: 279
+- ended: 5
+- note: 342
+- different: 1
+- refused by the build: 24
+- not a value row: 2
+- hang: 4
+- not run: 18
+- crash: 0
+
+## Note words, most frequent first
+
+- 38 x `a call of what is not one method of the program is not interpreted yet`
+- 21 x `a place of this TYPE is not interpreted yet: @KernelLmx`
+- 18 x `a place of this TYPE is not interpreted yet`
+- 18 x `a place of this TYPE is not interpreted yet: c.decContext`
+- 16 x `a read of a place that holds no value`
+- 14 x `a call of what is not one method of the program is not interpreted yet: Platform.text_code\line`
+- 12 x `a value that is no number is not interpreted yet`
+- 11 x `a path that names no one value is not interpreted yet`
+- 9 x `a call of what is not one method of the program is not interpreted yet: c.snprintf`
+- 8 x `a path whose Structure is not found is not interpreted yet`
+- 8 x `a name that no place of the method has is not interpreted yet`
+- 8 x `a method whose group describes no integer result is not interpreted yet`
+- 7 x `a value that is no Array where an Array is wanted is not interpreted yet`
+- 7 x `a statement of this form is not interpreted yet`
+- 6 x `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read`
+- 6 x `a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet`
+- 6 x `a place of this TYPE is not interpreted yet: @`
+- 6 x `the library of this method is not among the components of the build (packages: numbers): Decimal`
+- 6 x `an expression of this form is not interpreted yet`
+- 5 x `a pointer place takes a pointer of its TYPE or 0`
+- 5 x `a group of several expressions has no one value`
+- 5 x `a write into a place of this TYPE is not interpreted yet`
+- 5 x `a place of this TYPE is not interpreted yet: int`
+- 5 x `an assignment of this form is not interpreted yet`
+- 4 x ` the running program holds no machine code of a method whose address is taken as `@`: run `
+- 3 x `a write to what is no place of an activation is not interpreted yet`
+- 3 x `a failure that no caller handles left the method that was started`
+- 3 x `a call of what is not one method of the program is not interpreted yet: choose`
+- 3 x `an operation of this sign is not interpreted yet`
+- 3 x `an operation of this sign on a floating value is not interpreted yet`
+- 2 x `a call of what is not one method of the program is not interpreted yet: sys.alignof`
+- 2 x `an address of this form is not interpreted yet`
+- 2 x `a method that ends without return: is not interpreted yet`
+- 2 x `an operation with no value`
+- 2 x `an assignment between Arrays of different TYPEs is not interpreted yet`
+- 2 x `an index of this form is not interpreted yet`
+- 2 x `a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strstr)`
+- 2 x `more arguments than the method has inputs`
+- 2 x `a call of what is not one method of the program is not interpreted yet: sys.thread (also: me\EndsSeen\ends\at_once, asked\ends\at_once, sys.endturn)`
+- 2 x `a call of what is not one method of the program is not interpreted yet: c.printf`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.memcpy (also: c.memset)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read (also: Pair\arena_left_right_rules\equal, ParserStreamCheck\arena_reference_count\from_bytes_to\unescaped, Pair\arena_int_int_size_size\kind, sys.toLmx, Pair\arena_int_lmx\known, Pair\arena_root_failing\shown, Pair\arena_census_size_size_label\kinds)`
+- 1 x `a place of this TYPE is not interpreted yet: c.pthread_mutex_t`
+- 1 x `a call of what is not one method of the program is not interpreted yet: sys.fromLmx (also: GraphDump\arena_structure\print, sys.toLmx)`
+- 1 x ` the running program holds no machine code of a method whose address is taken as `@`: serve `
+- 1 x `a call of what is not one method of the program is not interpreted yet: DefinitionCollisionCheck\run (also: L1EmitFnCheck\run)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.fprintf`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.strcmp`
+- 1 x `a path through a pointer to no Structure is not interpreted yet`
+- 1 x `a call of what is not one method of the program is not interpreted yet: PrototypeResult\atomics\run`
+- 1 x ` the running program holds no machine code of a method whose address is taken as `@`: begin `
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.lmx_undeclared_probe`
+- 1 x `a place of this TYPE is not interpreted yet: double`
+- 1 x `a place of this TYPE is not interpreted yet: @@`
+- 1 x `an assignment between Arrays of several axes of different TYPEs is not interpreted yet`
+- 1 x ` the running program holds no machine code of a method whose address is taken as `@`: owner_read `
+- 1 x `a place of this TYPE is not interpreted yet: @longlong`
+- 1 x `a place of this TYPE is not interpreted yet: X`
+- 1 x `a list of lists as the value of an Array is not interpreted yet`
+- 1 x `a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strcmp)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.labs`
+- 1 x `a declared value is named before it is computed at the call`
+- 1 x `a call of what is not one method of the program is not interpreted yet: sys.fromLmx`
+- 1 x `a place of this TYPE is not interpreted yet: 0`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.isdigit`
+- 1 x `a call of what is not one method of the program is not interpreted yet: Platform.text_code\line (also: Memory.left_right_count\compare)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: Thread.ref_lmx\current`
+- 1 x `a call of what is not one method of the program is not interpreted yet: sumPtr`
+- 1 x `a path of one step to what the graph does not declare is not interpreted yet`
+- 1 x `a call of what is not one method of the program is not interpreted yet: sumPtr (also: Platform.text_code\line)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: L1EmitHeaderCheck\file\copy, c.strstr)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.memcpy (also: c.strlen, HexReaderCheck\library\differs, c.printf)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: L1Platform\path_is_absolute\run (also: L1Platform\replace_file\run)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strstr, c.strcmp)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.getrusage`
+- 1 x `no row of the conversion table for these TYPEs: decimal`
+- 1 x `a place of this TYPE is not interpreted yet: @Thread`
+- 1 x `a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made`
+- 1 x `no row for this sign and these TYPEs: decimal`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.fflush`
+- 1 x `a call of what is not one method of the program is not interpreted yet: Decimal\decimal_to_text\write (also: c.strcmp)`
+- 1 x `a value that is no integer is not interpreted yet`
+- 1 x `a place of this TYPE is not interpreted yet: Holder`
+- 1 x `a place of this TYPE is not interpreted yet: @c.sqlite3`
+- 1 x `a place of this TYPE is not interpreted yet: Ge`
+- 1 x `a declaration of this form is not interpreted yet`
+- 1 x `a call of what is not one method of the program is not interpreted yet: Sodium\start\init (also: c.sodium_hex2bin, c.crypto_onetimeauth_poly1305, c.sodium_bin2hex, c.strcmp, c.crypto_core_hchacha20, c.crypto_aead_xchacha20poly1305_ietf_encrypt, c.crypto_generichash, c.crypto_pwhash, c.crypto_pwhash_alg_argon2id13, c.crypto_pwhash_str_verify, c.sodium_malloc, c.sodium_mprotect_readonly, c.sodium_mprotect_readwrite, c.sodium_free)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.printf (also: c.fprintf, c.snprintf, c.fflush, c.strtol, c.strcmp, c.strstr)`
+- 1 x `a return: of this form is not interpreted yet`
+- 1 x `a call of what is not one method of the program is not interpreted yet: n`
+- 1 x `a place of this TYPE is not interpreted yet: Foo`
+- 1 x `a sizeof of a division or a remainder by what is not a written number other than zero is not interpreted yet`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.strtof (also: c.memcmp)`
+
+## Rows that are not value same or note
+
+- refused_test_zero (TestZero\run) expected refused:16 the check of the build positive returned 0: the build stops: refused by the build: value 0, expected refused:16 the check of the build positive returned 0: the build stops
+- refused_test_no_input (TestNoInput\run) expected refused:17 more arguments than the method has inputs: refused by the build: value 3, expected refused:17 more arguments than the method has inputs
+- refused_test_of_requirement (TestOfRequirement\run) expected refused:16: refused by the build: value -3, expected refused:16
+- layout_scalar_wrong (LayoutScalarWrong\run) expected cc:refused: refused by the build: value 0, expected cc:refused
+- graph_copy_bytes (GraphCopyMake\run) expected two:graph_copy_run.lm2:GraphCopyRun\run:0: not a value row: value 0, expected two:graph_copy_run.lm2:GraphCopyRun\run:0
+- start_by_path (HolderField\run) expected path:0: not a value row: value 0, expected path:0
+- registry_mixed (RegistryMixed\run) expected refused:15 a registry that holds a method beside a declaration line in immutable\prototype: refused by the build: value 0, expected refused:15 a registry that holds a method beside a declaration line in immutable\prototype
+- refused_test_throws (CheckThrows\run) expected refused:16 the check of the build positive threw Halt: the build stops: refused by the build: value 3, expected refused:16 the check of the build positive threw Halt: the build stops
+- refused_test_returns_two (CheckTwo\run) expected refused:16 the check of the build positive returned 2: the build stops: refused by the build: value 3, expected refused:16 the check of the build positive returned 2: the build stops
+- refused_test_returns_minus (CheckMinus\run) expected refused:16 the check of the build positive returned -1: the build stops: refused by the build: value 3, expected refused:16 the check of the build positive returned -1: the build stops
+- refused_test_requirement_two (RequirementTwo\run) expected refused:16: refused by the build: value 3, expected refused:16
+- refused_test_requirement_minus (RequirementMinus\run) expected refused:16: refused by the build: value 3, expected refused:16
+- refused_test_second (CheckSecond\run) expected refused:16 the check of the build second returned 2: the build stops: refused by the build: value 3, expected refused:16 the check of the build second returned 2: the build stops
+- refused_test_override (CheckPositive\run) expected refused:16 the check of the build positive returned 0: the build stops: refused by the build: value 0, expected refused:16 the check of the build positive returned 0: the build stops
+- refused_test_two_calls (CheckPositive\run) expected refused:16 the check of the build positive returned 0: the build stops: refused by the build: value 0, expected refused:16 the check of the build positive returned 0: the build stops
+- running_endless (RunningEndless\run) expected 0: ended: flow 8 (unnamed)
+- running_continue (RunningContinue\run) expected 0: ended: flow 8 (unnamed)
+- running_nested (RunningNested\run) expected 0: ended: flow 8 (unnamed)
+- running_operation (RunningOperation\run) expected 0: ended: flow 8 (unnamed)
+- axes_64_declared (LimAxes64\run) expected refused:11 an Array has more axes than a size can count in LimAxes64\run: refused by the build: value 0, expected refused:11 an Array has more axes than a size can count in LimAxes64\run
+- lexer (LexerCheck\run) expected 0: hang: no outcome line within 300 s
+- array_literal_call_and (ArrayLiteralCallAnd\run) expected refused:15 an Array actual that is no named Array in ArrayLiteralCallAnd\run: refused by the build: value 0, expected refused:15 an Array actual that is no named Array in ArrayLiteralCallAnd\run
+- root_dot_seven (-) expected 7: not run: the root is not interpreted yet
+- kw_dot (KwDot\run) expected refused:11: refused by the build: value 0, expected refused:11
+- kw_dot_compound (KwDotCompound\run) expected refused:11: refused by the build: value 0, expected refused:11
+- kernel_lines (KernelLinesCheck\run) expected 0: hang: no outcome line within 300 s
+- root_lines (-) expected 57: not run: the root is not interpreted yet
+- root_loops (-) expected 53: not run: the root is not interpreted yet
+- root_locals (-) expected 56: not run: the root is not interpreted yet
+- root_arrays (-) expected 24: not run: the root is not interpreted yet
+- root_return (-) expected 0: not run: the root is not interpreted yet
+- root_turns (-) expected 35: not run: the root is not interpreted yet
+- root_for (-) expected 7: not run: the root is not interpreted yet
+- root_until (-) expected 7: not run: the root is not interpreted yet
+- post_main_fails (PostMainFails\turn) expected 0: hang: no outcome line within 300 s
+- bare_call (BareCall\run) expected refused:11 the name is not declared Platform in BareCall\run: refused by the build: value 0, expected refused:11 the name is not declared Platform in BareCall\run
+- bare_path (BarePath\run) expected refused:11 the name is not declared Exchange in BarePath\run: refused by the build: value 0, expected refused:11 the name is not declared Exchange in BarePath\run
+- bare_type (BareType\run) expected refused:11 the TYPE of the place names nothing Exchange in BareType\run: refused by the build: value 0, expected refused:11 the TYPE of the place names nothing Exchange in BareType\run
+- array_pointer_refused (ArrayPointerRefused\run) expected refused:11 an Array place takes an Array value, not a pointer to one in ArrayPointerRefused\run: refused by the build: value 0, expected refused:11 an Array place takes an Array value, not a pointer to one in ArrayPointerRefused\run
+- walk_check (WalkCheck\run) expected 0: hang: no outcome line within 300 s
+- interpreter_decimal (-) expected 0: not run: the root is not interpreted yet
+- interpreter_decimal_refused (-) expected 0: not run: the root is not interpreted yet
+- interpreter_decimal_no_package (-) expected 0: not run: the root is not interpreted yet
+- sqlite_purchases (-) expected 0: not run: the root is not interpreted yet
+- sqlite_examples (-) expected 0: not run: the root is not interpreted yet
+- sqlite_two_threads (-) expected 0: not run: the root is not interpreted yet
+- bigint_into_int (BigintIntoInt\run) expected refused:11: refused by the build: value 0, expected refused:11
+- interpreter_bare (InterpreterBare\run) expected 0: different: value 3, expected 0
+- sqlite_backup_busy (-) expected 0: not run: the root is not interpreted yet
+- test_expression (CheckExpression\run) expected refused:15 a form is not written yet: test in CheckExpression\run: refused by the build: value 3, expected refused:15 a form is not written yet: test in CheckExpression\run
+- root_each (-) expected 7: not run: the root is not interpreted yet
+- test_unreadable (CheckUnreadable\run) expected refused:15 a form is not written yet: test in CheckUnreadable\run: refused by the build: value 3, expected refused:15 a form is not written yet: test in CheckUnreadable\run
+- interpreter_stopped (InterpreterStopped\run) expected 0: ended: flow 8 (unnamed)
+- refused_eq (RefusedEq\run) expected refused:9: not run: the tool's read refuses the sources: code 9

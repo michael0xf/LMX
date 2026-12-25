@@ -1,0 +1,29 @@
+Probe:
+    g_plain:
+        int: a b
+        return: int
+        plain:
+            return: a * b + a - b
+    ---
+    g_call:
+        int: a b
+        return: int
+        call:
+            return: Probe\g_plain\plain(a, b) + 1
+    ---
+    g_float:
+        int: a b
+        return: int
+        flt:
+            x :double 1.5
+            return: a
+    ---
+    g_ok:
+        int: a b
+        return: int
+        ok:
+            return: a + b
+Probe\g_plain\plain(0, 0)
+Probe\g_call\call(0, 0)
+Probe\g_float\flt(0, 0)
+Probe\g_ok\ok(0, 0)

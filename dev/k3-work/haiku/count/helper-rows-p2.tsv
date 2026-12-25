@@ -1,0 +1,19 @@
+case	test_file	entry	first_refusal
+platform_file	platform_file.lm2	PlatformFileCheck\run	a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read
+nested_whole	nested_whole.lm2	NestedWhole\run	a path that names no one value is not interpreted yet
+const_table_call	const_table_call.lm2	ConstTableCallCheck\run	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strstr)
+const_table_refused	const_table_refused.lm2	ConstTableRefusedCheck\run	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strcmp)
+const_table_sum	const_table_sum.lm2	ConstTableSumCheck\run	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strstr)
+nested_count	nested_count.lm2	NestedCount\run	a path that names no one value is not interpreted yet
+book_e067	book_e067.lm2	E067\run	a path that names no one value is not interpreted yet
+book_g023	book_g023.lm2	G023\run	a path that names no one value is not interpreted yet
+root_int_block	root_int_block.lm2	RootIntBlock\run	a path that names no one value is not interpreted yet
+root_int_write	root_int_write.lm2	RootIntWrite\run	a path that names no one value is not interpreted yet
+at_group_input	at_group_input.lm2	AtGroupInput\run	a path that names no one value is not interpreted yet
+l1_platform	l1_platform.lm2	L1PlatformCheck\run	a call of what is not one method of the program is not interpreted yet: L1Platform\path_is_absolute\run (also: L1Platform\replace_file\run)
+l1_unit	l1_unit.lm2	L1UnitCheck\run	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strstr, c.strcmp)
+definition_collision_check	definition_collision_check.lm2	DefinitionCollisionCheck\run	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made
+root_block_length	root_block_length.lm2	RootBlockLength\run	a path that names no one value is not interpreted yet
+root_field_copy	../programs/root_field_copy.lm2	RootFieldCopy\run	a path that names no one value is not interpreted yet
+refused_index_scalar	refused_index_scalar.lm2	RefusedIndex\run	a path that names no one value is not interpreted yet
+counted_calls	counted_calls.lm2	CountedCalls\run	a path that names no one value is not interpreted yet

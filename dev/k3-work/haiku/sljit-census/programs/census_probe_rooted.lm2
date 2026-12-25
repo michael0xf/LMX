@@ -1,0 +1,22 @@
+Probe:
+    g_bits:
+        int: a b
+        return: int
+        bits:
+            return: a < b ? ((+a & 037) << 2) | (b & 0x3) : (~a ^ b) >> 2
+    ---
+    g_plain:
+        int: a b
+        return: int
+        plain:
+            return: a * b + a - b
+    ---
+    g_local:
+        int: a b
+        return: int
+        local:
+            c :int a
+            return: c + b
+Probe\g_bits\bits(0, 0)
+Probe\g_plain\plain(0, 0)
+Probe\g_local\local(0, 0)

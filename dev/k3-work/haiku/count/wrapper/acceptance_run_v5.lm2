@@ -1,0 +1,277 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# The acceptance cases through the interpreter, one process for a list of cases (mac-haiku, for mac-sonnet's table of the forms the interpreter does
+# not execute yet). The launch values after the name of the program are quintuples: the case name, the recipe of the case (components: kernel test),
+# the folder of its sources (the folders kernel and test), the program file of the case (one root line: the entry), and the entry (`Group\method`, or a
+# nested method `Group\sub\method`). Each case runs in an arena of its own, released after the case, and its graph is the kernel with the case's file as
+# ONE graph: the components are read the way the tool reads them (Tool\arena_components_folder_path_whole_index_root\read, as
+# lmx-dev/kernel-3/tests/catalogue_calls.lm2 reads them). The entry is walked from the root of that graph by its names, and the method is run with no
+# arguments by Interpreter\arena_group_method_arguments_result_rule_to_int\run, as lmx-dev/kernel-3/tests/interpreter_check.lm2 runs a program.
+# The argument lists are those of kernel 8355c3dd6 and on: the read with its folders, the run with named and payload given as 0. The wrapper of
+# the kernels before it is the 12-argument one of commit 2930d4975.
+# Before each case the process prints `begin <case>` and flushes; after it, one outcome line, flushed as well:
+#   RESULT <case> value state=S negative=N magnitude=M   the method returned; the value is known where S is 1 (Static\states\known)
+#   RESULT <case> refused WORDS                          the interpreter refused the method; WORDS are the rule's own words, verbatim
+#   RESULT <case> flow F                                 another flow of the interpreter (0 next, 2 refused with no words, 3 memory, 4 broken,
+#                                                        5 continued, 6 thrown, 7 leaving)
+#   NOT-RUN <case> REASON                                the wrapper cannot take the case: the recipe or the sources cannot be read, or a name of
+#                                                        the entry is not in the graph
+# The driver (dev/k3-work/mac-haiku/acceptance/run_cases.py) counts a case that is open when the process ends as a crash, and one that passes its
+# time as a hang, and starts the process again from the next case.
+AcceptanceRun:
+    import: @layout
+    return: int
+    launched:
+        record :@KernelLmx
+        return: int
+        run:
+            if: record = 0
+                return: 1
+            settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) record\storage)
+            arguments :@KernelLmx settings\mainArgs
+            if: arguments = 0 || length(arguments) < 6U
+                Platform\text\line("usage: quintuples of the case name, its recipe, its sources folder, its program file and its entry (Group\\method)")
+                return: 1
+            words :@@ (cast: (@@) arguments\storage)
+            at :size_t 1U
+            while: at + 4U < length(arguments)
+                case_name :@char Tool\word\text((cast: (@KernelLmx) words[at]))
+                recipe_path :@char Tool\word\text((cast: (@KernelLmx) words[at + 1U]))
+                sources_folder :@char Tool\word\text((cast: (@KernelLmx) words[at + 2U]))
+                program_path :@char Tool\word\text((cast: (@KernelLmx) words[at + 3U]))
+                entry :@char Tool\word\text((cast: (@KernelLmx) words[at + 4U]))
+                if: case_name = 0 || recipe_path = 0 || sources_folder = 0 || program_path = 0 || entry = 0
+                    Platform\text\line("the launch values could not be made into text")
+                    return: 1
+                c.printf("begin %s\n" case_name)
+                c.fflush(c.NULL)
+                # the arena of the case comes from a canonical arena that holds the descriptions of TYPES (Message\chunk_size\open, as the started
+                # program does in kernel/stub.lm2): an arena that holds TYPES takes no letter, so the case arena is not made by Arena\chunk_size\create
+                described :@KernelArena Message\chunk_size\open(65536U)
+                own :@KernelArena 0
+                if: described != 0
+                    own := Message\canonical_chunk_size\open(described 1048576U)
+                if: own = 0
+                    if: described != 0
+                        Ownership\arena\release(described)
+                    c.printf("NOT-RUN %s no arena for the case\n" case_name)
+                else:
+                    whole :@LowerText LowerOut\to_ref_text\new()
+                    index :@LowerText LowerOut\to_ref_text\new()
+                    kept :int 0
+                    if: whole = 0 || index = 0
+                        c.printf("NOT-RUN %s no memory for the text of the sources\n" case_name)
+                    else:
+                        # a program may make another Thread current and be refused before it gives the old one back (mac-opus, 24 December): the next case
+                        # must begin on the Thread that was current before this one, so the current one is taken and given back around the case
+                        own_thread :@KernelLmx Thread\ref_lmx\current()
+                        kept := AcceptanceRun\case_one\run(own whole index case_name recipe_path sources_folder program_path entry)
+                        Thread\item\make_current(own_thread)
+                    # a Thread of the case that still works keeps its arena and its texts: nothing is given back under it
+                    if: kept = 0
+                        LowerOut\text_to_int\release(whole)
+                        LowerOut\text_to_int\release(index)
+                        Arena\arena\release(own)
+                        Ownership\arena\release(described)
+                c.fflush(c.NULL)
+                Memory\address\free(case_name)
+                Memory\address\free(recipe_path)
+                Memory\address\free(sources_folder)
+                Memory\address\free(program_path)
+                Memory\address\free(entry)
+                at := at + 5U
+            if: at < length(arguments)
+                Platform\text\line("the launch values do not come in quintuples")
+                return: 1
+            return: 0
+        ---
+    # one case in the arena and the text buffers it is given: exactly one outcome line is printed for it; the caller releases both afterwards
+    case_one:
+        arena :@KernelArena
+        whole :@LowerText
+        index :@LowerText
+        case_name :@char
+        recipe_path :@char
+        sources_folder :@char
+        program_path :@char
+        entry :@char
+        return: int
+        run:
+            # the parser's `serve` is an address that compiled code is given (parser_service.lm2:50); the translator writes only the methods that a program
+            # reaches, so the wrapper takes the address: its graph then holds the machine code, and the rows that run the parser stop at no missing form
+            # (mac-opus, 24 December)
+            reached :@Calls\Body @(ParserService\arena_lexical_result\serve)
+            if: reached = 0
+                c.printf("NOT-RUN %s the parser's serve has no address\n" case_name)
+                return: 0
+            count :size_t 0U
+            recipe_text :@char Platform\path_out_count\read(recipe_path @count)
+            if: recipe_text = 0
+                c.printf("NOT-RUN %s the recipe cannot be read: %s\n" case_name recipe_path)
+                return: 0
+            refusal :@P0Document 0
+            recipe :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena recipe_text count @refusal)
+            if: recipe = 0
+                c.printf("NOT-RUN %s the recipe is refused: %s\n" case_name recipe_path)
+                return: 0
+            components :@KernelLmx Recipe\arena_root\components(arena recipe)
+            if: components = 0
+                c.printf("NOT-RUN %s the recipe names no components\n" case_name)
+                return: 0
+            root_read :@ 0
+            settled :size_t 0U
+            before :size_t 0U
+            # the read as the tool has it (tool.lm2:689): the components, then the packages of the recipe (`packages: numbers`; 0 for a row without
+            # them), then the folders (0 here), the sources, onto 0, the three outputs
+            packages :@KernelLmx Recipe\arena_root\packages(arena recipe)
+            read_code :int Tool\arena_components_folder_path_whole_index_root\read(arena arena components packages 0 sources_folder program_path whole index 0 0 @settled @before @root_read)
+            if: read_code != 0
+                c.printf("NOT-RUN %s the tool's read refuses the sources: code %d\n" case_name read_code)
+                return: 0
+            root :@KernelLmx (cast: (@KernelLmx) root_read)
+            # CURE (mac-opus, 24 December; the count over 203): the translator writes only the methods a program reaches, so a kernel method
+            # that this program never calls has no machine code in it; the references below make the wrapper reach them (never taken)
+            if: root_read = 0
+                Platform\text_code\line("" 0)
+                Platform\code\exit(70)
+            # THE MARKS OF THE TOOL'S READ (haiku, pass 3; Opus's order from 201): the tool set the kernel's and the system's items of the root it read
+            # (tool.lm2:459-464). The product's main clears the system mark once it has bound the native rows (kernel/stub.lm2: system_items :=
+            # arena\system_end; arena\system_end := 0U); the count clears both, so the test's own text is a program's and the kernel's names are seen
+            arena\system_end := 0U
+            arena\kernel_end := 0U
+            NativeRows\arena_root_from_to_to_int\bound(arena root 0U length(root) length(root))
+            if: root = 0
+                c.printf("NOT-RUN %s the tool's read gives no graph\n" case_name)
+                return: 0
+            # the last `\` of the entry divides the names of the group from the name of the method
+            sep :size_t 0U
+            has :int 0
+            at :size_t 0U
+            while: entry[at] != 0
+                if: entry[at] = '\\'
+                    sep := at
+                    has := 1
+                at := at + 1U
+            prefix :@char 0
+            name :@char entry
+            if: has != 0
+                prefix := (cast: (@char) Memory\count_size\allocate(sep + 1U, 1U))
+                if: prefix = 0
+                    c.printf("NOT-RUN %s no memory for the entry\n" case_name)
+                    return: 0
+                Memory\destination_source_count\copy(prefix entry sep)
+                name := entry + sep + 1U
+            group :@KernelLmx root
+            if: has != 0
+                group := AcceptanceRun\holder_path\method(arena root prefix)
+            # the entry `-`: the program is its own root, and the interpreter does not run a root as the turn of a Thread (a gap of the interpreter; by the
+            # author's word of 24 December R0 is an actor like any other): the row stays not run, on a line of its own (Opus, 24 December)
+            if: has = 0 && entry[0] = '-' && entry[1] = 0
+                c.printf("NOT-RUN %s the root is not interpreted yet\n" case_name)
+                return: 0
+            method :@KernelLmx 0
+            if: group != 0
+                method := AcceptanceRun\holder_path\method(arena group name)
+            if: has != 0 && group = 0
+                c.printf("NOT-RUN %s no group %s in the graph\n" case_name prefix)
+                return: 0
+            if: method = 0 && has != 0
+                c.printf("NOT-RUN %s no method %s under %s in the graph\n" case_name name prefix)
+                return: 0
+            if: method = 0
+                c.printf("NOT-RUN %s no method %s at the top of the graph\n" case_name name)
+                return: 0
+            answer :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: answer = 0
+                c.printf("NOT-RUN %s no memory for the result\n" case_name)
+                return: 0
+            said :@char 0
+            left :int 0
+            # THE PLATFORMS OF THE PROGRAM (haiku, pass 3): the product's main says them to its arena (the recipe names none: every); the count gave none,
+            # and PlatformsAsked read 0 platforms and answered 1 (kernel/stub.lm2 says canonical\platforms := arena\platforms)
+            platform_canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+            arena\platforms := Static\platforms\every
+            platform_canonical\platforms := Static\platforms\every
+            # THE TURN OF THE CASE: as the started program does (kernel/stub.lm2, begin and finish), the case runs in a Thread of its own,
+            # made on the case's arena with the case's graph as its root, and that Thread is the current one while the method runs: a `post:`
+            # or `sys.thread` is refused outside a turn of a Thread of the arena it acts in (kernel/interpreter_post.lm2)
+            turn :@KernelLmx Thread\arena_graph_limit\create(arena root 3600000U)
+            if: turn = 0
+                c.printf("NOT-RUN %s no Thread for the turn of the case\n" case_name)
+                return: 0
+            if: Thread\item_to_int\enter(turn) != Thread\status\ok
+                c.printf("NOT-RUN %s the turn of the case does not begin\n" case_name)
+                return: 0
+            # named and payload are given as 0 here: an omitted default is read from the program's graph (found by mac-opus)
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 answer @said 0 0)
+            # THE NEXT TURNS (haiku, pass 3): after a turn that sys.endturn() ended, the product's main asks Stub\again\turn: 1 where the root gets its
+            # next turn, at its entry (kernel/stub.lm2); the count gave one turn only, so the letters of the case's Thread were refused as ended
+            again_turns :int 0
+            while: flow = Interpreter\flows\ended && again_turns < 1000 && Stub\again\turn(turn) != 0
+                again_turns := again_turns + 1
+                flow := Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 answer @said 0 0)
+            # THE EXIT OF A SUCCESSFUL PROGRAM (haiku, pass 3): a turn that ends with `success` set ends the program with exit 0 (kernel/stub.lm2:
+            # `again` answers 0 where success is set, and finish answers the exit: the book 15.9). The count gave the flow of the turn only.
+            if: flow = Interpreter\flows\ended
+                turn_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(turn)
+                if: turn_fields != 0 && Memory\flag\load(turn_fields\success) != 0
+                    flow := Interpreter\flows\returned
+                    answer\state := Static\states\known
+                    answer\negative := 0
+                    answer\magnitude := 0ULL
+            # the end of the turn, as the program's finish (kernel/stub.lm2): a document that came too late is refused; the Thread is left;
+            # the Threads it started are settled and closed before the arena goes; where one still works, the arena is kept (launched)
+            Door\arena_to_size_t\ended(arena)
+            if: arena\exchange != 0
+                turned :@Exchange\Turned (cast: (@Exchange\Turned) arena\exchange)
+                turned(turn, 2)
+            Thread\item_to_int\leave(turn)
+            if: Settle\item_arena_deadline\one_level(turn arena Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena turn) != 0
+                left := 1
+            if: flow = Interpreter\flows\returned
+                c.printf("RESULT %s value state=%d negative=%d magnitude=%llu\n" case_name answer\state answer\negative answer\magnitude)
+            if: flow = Interpreter\flows\refused && said != 0
+                c.printf("RESULT %s refused %s\n" case_name said)
+            if: flow != Interpreter\flows\returned && (flow != Interpreter\flows\refused || said = 0)
+                c.printf("RESULT %s flow %d\n" case_name flow)
+            if: left != 0
+                c.printf("THREAD-LEFT %s a Thread of the case still works: its arena is kept\n" case_name)
+            return: left
+        ---
+    holder_path:
+        arena :@KernelArena
+        holder :@KernelLmx
+        path :@char
+        return: @KernelLmx
+        # the method that the names of `path`, joined by `\`, name under `holder`, each a named Structure of the one before (as
+        # lmx-dev/kernel-3/tests/catalogue_calls.lm2 finds them); a modifier is not a name of a path, its Structures are searched as the holder's own.
+        # 0 where there is none
+        method:
+            length_of :size_t 0U
+            while: path[length_of] != 0 && path[length_of] != '\\'
+                length_of := length_of + 1U
+            part :@char (cast: (@char) Memory\count_size\allocate(length_of + 1U, 1U))
+            if: part = 0
+                return: 0
+            Memory\destination_source_count\copy(part path length_of)
+            cells :@@ (cast: (@@) holder\storage)
+            found :@KernelLmx 0
+            i :size_t 0U
+            while: i < length(holder) && found = 0
+                if: Printer\arena_place\field(arena cells + i) = Printer\field\frame
+                    name :@KernelLmx Names\arena_slot\lookup(arena cells + i)
+                    child :@KernelLmx (cast: (@KernelLmx) cells[i])
+                    if: name != 0 && Printer\arena_name_word\equals(arena name part) != 0
+                        if: path[length_of] = 0
+                            found := child
+                        else:
+                            found := AcceptanceRun\holder_path\method(arena child path + length_of + 1U)
+                    if: found = 0 && name != 0 && Modifiers\arena_name_to_int\modifier(arena name) != 0
+                        found := AcceptanceRun\holder_path\method(arena child path)
+                i := i + 1U
+            Memory\address\free(part)
+            return: found
+        ---
+    ---
+end: AcceptanceRun

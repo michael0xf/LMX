@@ -1,0 +1,9 @@
+# package-override.tsv (haiku, 24 December 2026; mac-opus's list for the count over 203): the rows whose note does not name their package, while the
+# wrapper's recipe needs it (their refusal: `the library of this method is not among the components of the build (packages: numbers)`).
+# One row a line: case, package. case_one.sh uses it only where the note names no package.
+native_rows_call	numbers
+decimal_place_refused	numbers
+decimal_case_array	numbers
+decimal_from_int	numbers
+decimal_int_sign	numbers
+decimal_bare_operands	numbers

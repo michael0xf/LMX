@@ -9,7 +9,9 @@
 #
 # The kinds (value and expected):
 #   value same      a known value equal to the expected exit (the expected exit is a number, and it is the value)
-#   different       a known value not equal to the expected exit, or any known value where the table expects a refusal, an abort or another form
+#   different       a known value not equal to the expected exit, a number (haiku, 24 December, pass 2: nothing else is `different`)
+#   refused by the build   the table expects a refusal of the build or of the translator (refused:NN, cc:refused): the interpreter is not asked
+#   not a value row        the table expects something that is no number (path:0: the case is run by a path, the count cannot ask it)
 #   ended           the run ended by its own will: flow 8 (Interpreter\flows\ended), printed by the wrapper as `RESULT <case> flow 8`
 #   note            refused by the interpreter (its words), a flow other than 8, or a value with no known state
 #   hang            no end within the time limit
@@ -23,7 +25,10 @@ import re
 import sys
 from collections import Counter
 
-KINDS = ("value same", "ended", "note", "different", "hang", "not run", "crash")
+KINDS = ("value same", "ended", "note", "different", "refused by the build", "not a value row", "hang", "not run", "crash")
+# the expected exits that are not a number: the build or the translator must refuse the row (the interpreter is not asked), or the row is run by a
+# path (haiku, 24 December, opus's point 3): `different` is then a wrong value and nothing else
+REFUSED_BY_BUILD = ("refused:", "cc:refused")
 
 
 def read_table(path):
@@ -69,9 +74,14 @@ def classify(outcome, words, expected):
     """the kind of one outcome of run_cases.py, given the expected exit of the row"""
     if outcome == "same" or outcome == "different":
         value = int(words)
-        if re.fullmatch(r"-?\d+", expected or "") and value == int(expected):
-            return "value same", value, ""
-        return "different", value, f"value {value}, expected {expected}"
+        exp = expected or ""
+        if re.fullmatch(r"-?\d+", exp):
+            if value == int(exp):
+                return "value same", value, ""
+            return "different", value, f"value {value}, expected {exp}"
+        if exp.startswith(REFUSED_BY_BUILD):
+            return "refused by the build", value, f"value {value}, expected {exp}"
+        return "not a value row", value, f"value {value}, expected {exp}"
     if outcome == "note":
         if re.match(r"flow 8\b", words):
             return "ended", None, words

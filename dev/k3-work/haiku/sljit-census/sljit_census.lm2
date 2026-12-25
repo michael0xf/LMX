@@ -1,0 +1,208 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# SLJIT census (haiku, 24 December 2026; sonnet's request of the same day). The program reads the LMX text of the file that the environment
+# variable LMX_CENSUS_PROGRAM names, reads it the way the acceptance does (sys.fromLmx, sys.translate, sys.fromLmx of the L1 text), and walks
+# every method of the L1 graph that belongs to the program: a definition that holds a `return` cell is a method group; its body cells (frames
+# other than `return`) are the methods, given with the group to SljitEmit\method\compile. Nothing is run: the machine code is made and freed.
+# Other definitions are walked for the method groups they hold. One line per method:
+#   <path> written                 the emitter wrote the method
+#   <path> fault <N>               the emitter did not (15 a form not written, 16 the library refused)
+# A method that gets 15 has a line before its result, `form <name> kind <K>`: the L1 name of the innermost form that gave 15 first, and its cell
+# kind; `form (method)` where the refusal belongs to the method itself (its formals, its result type or its block).
+# The L1 graph keeps only the definitions that the program's root calls reach: the file must name each method in a root call (a line at column
+# 0), as the acceptance's program does. The first line of the table is the measure: the emitter is reached by the test road (the L1 text read
+# a second time), not by the road of the running application.
+SljitCensus:
+    import: @layout
+    join:
+        path :@char
+        name :@char
+        return: @char
+        built:
+            buffer :@char (cast: (@char) Memory\count_size\allocate(1024U, 1U))
+            if: buffer = 0
+                return: 0
+            c.snprintf(buffer 1024U "%s\\%s" path name)
+            return: buffer
+    ---
+    has:
+        node :@KernelLmx
+        word :@char
+        return: int
+        scan:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) node\storage)
+            at :size_t 0U
+            while: at < length(node)
+                slot :@@ (cells + at)
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: name != 0
+                    text :@char Tool\word\text(name)
+                    if: c.strcmp(text word) = 0
+                        return: 1
+                at := at + 1U
+            return: 0
+    ---
+    report:
+        group :@KernelLmx
+        body :@KernelLmx
+        path :@char
+        return: int
+        method:
+            fault :int 0
+            code :@ SljitEmit\method\compile(group, body, @fault)
+            if: code = 0
+                c.printf("%s fault %d\n" path fault)
+            else:
+                c.printf("%s written\n" path)
+                c.sljit_free_code(code, 0)
+            return: 0
+    ---
+    tally:
+        node :@KernelLmx
+        return: int
+        records:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) node\storage)
+            at :size_t 0U
+            total :int 0
+            while: at < length(node)
+                slot :@@ (cells + at)
+                if: Printer\arena_place\field(arena slot) = Printer\field\record
+                    total := total + 1
+                at := at + 1U
+            return: total
+    ---
+    walk:
+        node :@KernelLmx
+        path :@char
+        list :int
+        return: int
+        children:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) node\storage)
+            at :size_t 0U
+            while: at < length(node)
+                slot :@@ (cells + at)
+                field :int Printer\arena_place\field(arena slot)
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: name != 0 && field = Printer\field\frame
+                    child :@KernelLmx (cast: (@KernelLmx) slot@)
+                    child_name :@char Tool\word\text(name)
+                    child_path :@char SljitCensus\join\built(path, child_name)
+                    if: child_path != 0
+                        if: SljitCensus\has\scan(child, "return") != 0
+                            cells_of_child :@@ (cast: (@@) child\storage)
+                            inner :size_t 0U
+                            while: inner < length(child)
+                                body_slot :@@ (cells_of_child + inner)
+                                body_field :int Printer\arena_place\field(arena body_slot)
+                                body_name :@KernelLmx Names\arena_slot\lookup(arena body_slot)
+                                if: body_name != 0 && body_field = Printer\field\frame
+                                    body_text :@char Tool\word\text(body_name)
+                                    if: c.strcmp(body_text "return") != 0
+                                        body :@KernelLmx (cast: (@KernelLmx) body_slot@)
+                                        method_path :@char SljitCensus\join\built(child_path, body_text)
+                                        if: method_path != 0
+                                            if: list = 0
+                                                SljitCensus\report\method(child, body, method_path)
+                                            else:
+                                                # the listing: each body frame of a method group with its cell count (a formal declaration
+                                                # `int: a b` is a frame of two cells too; the reader tells them apart by the name of the TYPE)
+                                                c.printf("frame %s %s %d\n" child_path body_text (cast: (int) length(body)))
+                                            Memory\address\free(method_path)
+                                inner := inner + 1U
+                        else:
+                            SljitCensus\walk\children(child, child_path, list)
+                        Memory\address\free(child_path)
+                at := at + 1U
+            return: 0
+    ---
+    show:
+        node :@KernelLmx
+        label :@char
+        return: int
+        level:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) node\storage)
+            at :size_t 0U
+            c.printf("%s: %d cells\n" label (cast: (int) length(node)))
+            while: at < length(node)
+                slot :@@ (cells + at)
+                field :int Printer\arena_place\field(arena slot)
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: name = 0
+                    c.printf("  (no name) kind %d\n" field)
+                else:
+                    shown :@char Tool\word\text(name)
+                    c.printf("  %s kind %d\n" shown field)
+                at := at + 1U
+            return: 0
+    ---
+    return: int
+    run:
+        path :@char Platform\name\environment("LMX_CENSUS_PROGRAM")
+        if: path = 0
+            c.printf("no LMX_CENSUS_PROGRAM: the census needs the program file it names\n")
+            return: 2
+        count :size_t 0U
+        text :@char Platform\path_out_count\read(path @count)
+        if: text = 0
+            c.printf("cannot read the program %s\n" path)
+            return: 3
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena text count))
+        graph :@KernelLmx sys.fromLmx(arena source)
+        if: graph = 0
+            c.printf("refused: the text is not read as LMX\n")
+            return: 4
+        listing :@char Platform\name\environment("LMX_CENSUS_LIST")
+        if: listing != 0
+            # the listing mode: the methods of the program's own graph, as `method <path> <formals>`, for the root calls of the table's cases
+            list_cells :@@ (cast: (@@) graph\storage)
+            list_at :size_t 0U
+            while: list_at < length(graph)
+                list_slot :@@ (list_cells + list_at)
+                list_field :int Printer\arena_place\field(arena list_slot)
+                list_name :@KernelLmx Names\arena_slot\lookup(arena list_slot)
+                if: list_name != 0 && list_field = Printer\field\frame
+                    list_top :@KernelLmx (cast: (@KernelLmx) list_slot@)
+                    list_top_name :@char Tool\word\text(list_name)
+                    SljitCensus\walk\children(list_top, list_top_name, 1)
+                list_at := list_at + 1U
+            return: 0
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            c.printf("refused: sys.translate gave no graph\n")
+            return: 5
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U || answer\l1 = 0
+            c.printf("refused: sys.translate has errors\n")
+            return: 5
+        lowered :@KernelLmx sys.fromLmx(arena answer\l1)
+        if: lowered = 0
+            c.printf("refused: the L1 text is not read\n")
+            return: 6
+        dump :@char Platform\name\environment("LMX_CENSUS_DUMP")
+        if: dump != 0
+            SljitCensus\show\level(graph "graph")
+            SljitCensus\show\level(lowered "lowered")
+            return: 0
+        c.printf("мера: эмиттер достигнут тестовой дорогой (L1 текстом, прочитан второй раз), это не дорога работающего приложения\n")
+        c.printf("program %s\n" path)
+        cells :@@ (cast: (@@) graph\storage)
+        at :size_t 0U
+        while: at < length(graph)
+            slot :@@ (cells + at)
+            field :int Printer\arena_place\field(arena slot)
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name != 0 && field = Printer\field\frame
+                top_name :@char Tool\word\text(name)
+                top :@KernelLmx SljitEmit\node_word\named(lowered top_name)
+                if: top != 0
+                    SljitCensus\walk\children(top, top_name, 0)
+            at := at + 1U
+        return: 0
+end: SljitCensus

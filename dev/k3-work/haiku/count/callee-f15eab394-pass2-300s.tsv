@@ -1,0 +1,676 @@
+case	entry	kind	first_refusal	named_word	nocall	printed_line	row_index
+base	DraftChecks\run	value same			N	RESULT base value state=1 negative=0 magnitude=0	0
+physical	PhysicalCheck\run	note	a call of what is not one method of the program is not interpreted yet: sys.alignof	sys.alignof	Y	RESULT physical refused a call of what is not one method of the program is not interpreted yet	1
+parser_set	ParserSetCheck\run	note	a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read	TestFile\root_path_out_count\read	Y	RESULT parser_set refused a call of what is not one method of the program is not interpreted yet	10
+local_array_init	LocalArrayInit\run	value same			N	RESULT local_array_init value state=1 negative=0 magnitude=0	100
+postfix_update	PostfixUpdate\run	value same			N	RESULT postfix_update value state=1 negative=0 magnitude=0	101
+walk_random_gen	WalkRandomGen\run1	value same			N	RESULT walk_random_gen value state=1 negative=0 magnitude=0	102
+walk_random_s1	WalkRandomCheck1\run	value same			N	RESULT walk_random_s1 value state=1 negative=0 magnitude=0	103
+walk_random_s2	WalkRandomCheck2\run	value same			N	RESULT walk_random_s2 value state=1 negative=0 magnitude=0	104
+walk_random_s3	WalkRandomCheck3\run	value same			N	RESULT walk_random_s3 value state=1 negative=0 magnitude=0	105
+walk_random_c1	WalkRandomCheck11\run	value same			N	RESULT walk_random_c1 value state=1 negative=0 magnitude=0	106
+walk_random_c2	WalkRandomCheck12\run	value same			N	RESULT walk_random_c2 value state=1 negative=0 magnitude=0	107
+walk_random_c3	WalkRandomCheck13\run	value same			N	RESULT walk_random_c3 value state=1 negative=0 magnitude=0	108
+walk_random_s1_negative_control	WalkRandomCheck1\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT walk_random_s1_negative_control refused a call of what is not one method of the program is not interpreted yet	109
+parser_service	ParserServiceCheck\run	note	a place of this TYPE is not interpreted yet		N	RESULT parser_service refused a place of this TYPE is not interpreted yet	11
+walk_random_s2_negative_control	WalkRandomCheck2\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT walk_random_s2_negative_control refused a call of what is not one method of the program is not interpreted yet	110
+walk_random_s3_negative_control	WalkRandomCheck3\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT walk_random_s3_negative_control refused a call of what is not one method of the program is not interpreted yet	111
+walk_random_c1_negative_control	WalkRandomCheck11\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT walk_random_c1_negative_control refused a call of what is not one method of the program is not interpreted yet	112
+walk_random_c2_negative_control	WalkRandomCheck12\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT walk_random_c2_negative_control refused a call of what is not one method of the program is not interpreted yet	113
+walk_random_c3_negative_control	WalkRandomCheck13\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT walk_random_c3_negative_control refused a call of what is not one method of the program is not interpreted yet	114
+walk_random_s1_branch_control	WalkRandomCheck1\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT walk_random_s1_branch_control refused a call of what is not one method of the program is not interpreted yet	115
+walk_random_s2_branch_control	WalkRandomCheck2\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT walk_random_s2_branch_control refused a call of what is not one method of the program is not interpreted yet	116
+walk_random_s3_branch_control	WalkRandomCheck3\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT walk_random_s3_branch_control refused a call of what is not one method of the program is not interpreted yet	117
+walk_random_c1_branch_control	WalkRandomCheck11\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT walk_random_c1_branch_control refused a call of what is not one method of the program is not interpreted yet	118
+walk_random_c2_branch_control	WalkRandomCheck12\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT walk_random_c2_branch_control refused a call of what is not one method of the program is not interpreted yet	119
+parser_parallel	ParserParallel\run	value same			N	RESULT parser_parallel value state=1 negative=0 magnitude=0	12
+walk_random_c3_branch_control	WalkRandomCheck13\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT walk_random_c3_branch_control refused a call of what is not one method of the program is not interpreted yet	120
+pointer_field	PointerField\run	value same			N	RESULT pointer_field value state=1 negative=0 magnitude=0	121
+pointer_field_zero	PointerFieldZero\run	value same			N	RESULT pointer_field_zero value state=1 negative=0 magnitude=0	122
+held_bytes	HeldBytesCheck\all\run	value same			N	RESULT held_bytes value state=1 negative=0 magnitude=0	123
+float_printer	FloatPrinterCheck\all\run	note	a call of what is not one method of the program is not interpreted yet: c.memcpy (also: c.memset)	c.memset)	Y	RESULT float_printer refused a call of what is not one method of the program is not interpreted yet	124
+walk_v3_hand9	WalkV3Hand9\run	value same			N	RESULT walk_v3_hand9 value state=1 negative=0 magnitude=0	125
+walk_v3_hand9_negative_control	WalkV3Hand9Control\run	value same			N	RESULT walk_v3_hand9_negative_control value state=1 negative=0 magnitude=1	126
+walk_v3_refused_p2_pointer	WalkV3RefusedP2Pointer\run	value same			N	RESULT walk_v3_refused_p2_pointer value state=1 negative=0 magnitude=0	127
+walk_v3_p5_slots	WalkV3P5Slots\run	value same			N	RESULT walk_v3_p5_slots value state=1 negative=0 magnitude=0	128
+walk_v3_p5_slots_negative_control	WalkV3P5SlotsControl\run	value same			N	RESULT walk_v3_p5_slots_negative_control value state=1 negative=0 magnitude=1	129
+printer	PrinterCheck\run	note	a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read (also: Pair\arena_left_right_rules\equal, ParserStreamCheck\arena_reference_count\from_bytes_to\unescaped, Pair\arena_int_int_size_size\kind, sys.toLmx, Pair\arena_int_lmx\known, Pair\arena_root_failing\shown, Pair\arena_census_size_size_label\kinds)	Pair\arena_left_right_rules\equal, ParserStreamCheck\arena_reference_count\from_bytes_to\unescaped, Pair\arena_int_int_size_size\kind, sys.toLmx, Pair\arena_int_lmx\known, Pair\arena_root_failing\shown, Pair\arena_census_size_size_label\kinds)	Y	RESULT printer refused a call of what is not one method of the program is not interpreted yet	13
+walk_v3_s1	WalkV3Check1\run	value same			N	RESULT walk_v3_s1 value state=1 negative=0 magnitude=0	130
+walk_v3_s1_negative_control	WalkV3Check1Control\run	value same			N	RESULT walk_v3_s1_negative_control value state=1 negative=0 magnitude=1	131
+walk_v3_s2	WalkV3Check2\run	value same			N	RESULT walk_v3_s2 value state=1 negative=0 magnitude=0	132
+walk_v3_s2_negative_control	WalkV3Check2Control\run	value same			N	RESULT walk_v3_s2_negative_control value state=1 negative=0 magnitude=1	133
+walk_v3_s3	WalkV3Check3\run	value same			N	RESULT walk_v3_s3 value state=1 negative=0 magnitude=0	134
+walk_v3_s3_negative_control	WalkV3Check3Control\run	value same			N	RESULT walk_v3_s3_negative_control value state=1 negative=0 magnitude=1	135
+walk_random_gen3	WalkV3Gen\run1	value same			N	RESULT walk_random_gen3 value state=1 negative=0 magnitude=0	136
+routed_places	RoutedPlaces\run	value same			N	RESULT routed_places value state=1 negative=0 magnitude=0	137
+zeroed_object	ZeroedObjectCheck\check\run	note	a place of this TYPE is not interpreted yet: c.pthread_mutex_t	c.pthread_mutex_t	N	RESULT zeroed_object refused a place of this TYPE is not interpreted yet: c.pthread_mutex_t	138
+data_rows	DataRows\run	value same			N	RESULT data_rows value state=1 negative=0 magnitude=0	139
+parser_random	ParserRandomCheck\run	note	a call of what is not one method of the program is not interpreted yet: sys.fromLmx (also: GraphDump\arena_structure\print, sys.toLmx)	GraphDump\arena_structure\print, sys.toLmx)	Y	RESULT parser_random refused a call of what is not one method of the program is not interpreted yet	14
+pointer_deref_field	PointerDerefField\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT pointer_deref_field refused a call of what is not one method of the program is not interpreted yet	140
+interpreter_check	InterpreterCheck\run	note	the running program holds no machine code of a method whose address is taken as `@`: serve	serve	N	RESULT interpreter_check refused the running program holds no machine code of a method whose address is taken as `@`: serve	141
+walk_v3_p1_explicit	WalkV3P1Explicit\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT walk_v3_p1_explicit refused a call of what is not one method of the program is not interpreted yet	142
+walk_v3_p1_explicit_negative_control	WalkV3P1ExplicitControl\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT walk_v3_p1_explicit_negative_control refused a call of what is not one method of the program is not interpreted yet	143
+holder_field	HolderField\run	value same			N	RESULT holder_field value state=1 negative=0 magnitude=0	144
+signed_numbers	SignedNumbersCheck\check\run	note	a value that is no number is not interpreted yet		N	RESULT signed_numbers refused a value that is no number is not interpreted yet	145
+modified_name	ModifiedName\run	value same			N	RESULT modified_name value state=1 negative=0 magnitude=0	146
+step_names_modifier	StepNamesModifier\run	value same			N	RESULT step_names_modifier value state=1 negative=0 magnitude=0	147
+modified_row_direct	ModifiedRowDirect\run	value same			N	RESULT modified_row_direct value state=1 negative=0 magnitude=0	148
+immutable_read	ImmutableRead\run	value same			N	RESULT immutable_read value state=1 negative=0 magnitude=0	149
+static_rules	StaticRulesCheck\run	value same			N	RESULT static_rules value state=1 negative=0 magnitude=0	15
+refused_test_zero	TestZero\run	refused by the build			N	RESULT refused_test_zero value state=1 negative=0 magnitude=0	150
+refused_test_no_input	TestNoInput\run	refused by the build			N	RESULT refused_test_no_input value state=1 negative=0 magnitude=3	151
+returned_cell	ReturnedCellCheck\run	value same			N	RESULT returned_cell value state=1 negative=0 magnitude=0	152
+test_in_data	CheckRefused\run	value same			N	RESULT test_in_data value state=1 negative=0 magnitude=3	153
+collision_assertions	CollisionAssertions\run	note	a call of what is not one method of the program is not interpreted yet: DefinitionCollisionCheck\run (also: L1EmitFnCheck\run)	L1EmitFnCheck\run)	Y	RESULT collision_assertions refused a call of what is not one method of the program is not interpreted yet	154
+deliver_letter	DeliverLetterCheck\run	value same			N	RESULT deliver_letter value state=1 negative=0 magnitude=0	155
+enter_array_probe	EnterArrayProbe\run	value same			N	RESULT enter_array_probe value state=1 negative=0 magnitude=0	156
+enter_probe	EnterProbe\run	value same			N	RESULT enter_probe value state=1 negative=0 magnitude=0	157
+losses_return_element	LossesReturnElement\run	value same			N	RESULT losses_return_element value state=1 negative=0 magnitude=0	158
+losses	Losses\run	value same			N	RESULT losses value state=1 negative=0 magnitude=0	159
+graph_tables	GraphTablesCheck\run	value same			N	RESULT graph_tables value state=1 negative=0 magnitude=0	16
+recipe	RecipeCheck\run	value same			N	RESULT recipe value state=1 negative=0 magnitude=0	160
+squares	SquaresCheck\run	value same			N	RESULT squares value state=1 negative=0 magnitude=0	161
+thread_methods	ThreadMethodsCheck\run	value same			N	RESULT thread_methods value state=1 negative=0 magnitude=0	162
+repair_graph	RepairGraphCheck\run	value same			N	RESULT repair_graph value state=1 negative=0 magnitude=0	163
+terra_arena_page_index	TerraArenaPageIndexCheck\run	value same			N	RESULT terra_arena_page_index value state=1 negative=0 magnitude=0	164
+returned_local	ReturnedLocalCheck\check\run	value same			N	RESULT returned_local value state=1 negative=0 magnitude=0	165
+losses_return_local	LossesReturnLocal\run	value same			N	RESULT losses_return_local value state=1 negative=0 magnitude=0	166
+losses_return_input	LossesReturnInput\run	value same			N	RESULT losses_return_input value state=1 negative=0 magnitude=0	167
+refused_test_of_requirement	TestOfRequirement\run	refused by the build			N	RESULT refused_test_of_requirement value state=1 negative=1 magnitude=3	168
+stack_left	StackLeftCheck\check\run	value same			N	RESULT stack_left value state=1 negative=0 magnitude=0	169
+arrays	ArrayCheck\run	value same			N	RESULT arrays value state=1 negative=0 magnitude=0	17
+returned_value	ReturnedValueCheck\check\run	note	an address of this form is not interpreted yet		N	RESULT returned_value refused an address of this form is not interpreted yet	170
+losses_return_expression	LossesReturnExpression\run	note	an address of this form is not interpreted yet		N	RESULT losses_return_expression refused an address of this form is not interpreted yet	171
+losses_return_local_array	LossesReturnLocalArray\run	note	a pointer place takes a pointer of its TYPE or 0		N	RESULT losses_return_local_array refused a pointer place takes a pointer of its TYPE or 0	172
+platform_file	PlatformFileCheck\run	note	a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read	TestFile\root_path_out_count\read	Y	RESULT platform_file refused a call of what is not one method of the program is not interpreted yet	173
+interpreter_random_s1	InterpreterRandomCheck\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT interpreter_random_s1 refused a call of what is not one method of the program is not interpreted yet	174
+interpreter_random_s2	InterpreterRandomCheck2\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT interpreter_random_s2 refused a call of what is not one method of the program is not interpreted yet	175
+interpreter_random_s3	InterpreterRandomCheck3\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT interpreter_random_s3 refused a call of what is not one method of the program is not interpreted yet	176
+losses_type_groups	LossesTypeGroups\run	value same			N	RESULT losses_type_groups value state=1 negative=0 magnitude=0	177
+layout_scalar	LayoutScalar\run	value same			N	RESULT layout_scalar value state=1 negative=0 magnitude=0	178
+layout_scalar_wrong	LayoutScalarWrong\run	refused by the build			N	RESULT layout_scalar_wrong value state=1 negative=0 magnitude=0	179
+mark_byte	MarkByteCheck\run	value same			N	RESULT mark_byte value state=1 negative=0 magnitude=0	18
+path_store	PathStore\run	value same			N	RESULT path_store value state=1 negative=0 magnitude=0	180
+walk_v3_p1_decl_paren	WalkV3P1DeclParen\run	value same			N	RESULT walk_v3_p1_decl_paren value state=1 negative=0 magnitude=0	181
+walk_v3_p1_decl_paren_negative_control	WalkV3P1DeclParenControl\run	value same			N	RESULT walk_v3_p1_decl_paren_negative_control value state=1 negative=0 magnitude=1	182
+path_into_literals	DfltPath\run	value same			N	RESULT path_into_literals value state=1 negative=0 magnitude=0	183
+path_group_address	PathGroupAddress\run	value same			N	RESULT path_group_address value state=1 negative=0 magnitude=0	184
+return_of_address	DfltCall\run	value same			N	RESULT return_of_address value state=1 negative=0 magnitude=0	185
+signs_table	SignsTable\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT signs_table refused a call of what is not one method of the program is not interpreted yet	186
+array_of_model_pointers	ArrayOfModelPointers\run	note	a path whose Structure is not found is not interpreted yet		N	RESULT array_of_model_pointers refused a path whose Structure is not found is not interpreted yet	187
+array_of_structures	ArrayOfStructures\run	value same			N	RESULT array_of_structures value state=1 negative=0 magnitude=0	188
+prefix_address_path	PrefixAddressPath\run	value same			N	RESULT prefix_address_path value state=1 negative=0 magnitude=0	189
+places	PlacesCheck\run	value same			N	RESULT places value state=1 negative=0 magnitude=0	19
+climbed_parent	ClimbedParent\run	value same			N	RESULT climbed_parent value state=1 negative=0 magnitude=0	190
+writer_marks	WriterMarksCheck\run	note	a call of what is not one method of the program is not interpreted yet: c.fprintf	c.fprintf	Y	RESULT writer_marks refused a call of what is not one method of the program is not interpreted yet	191
+family_types	TypesFamilyVL\run	note	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet		N	RESULT family_types refused a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet	192
+family_types_control	TypesFamilyVL\run	note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line	Platform.text_code\line	Y	RESULT family_types_control refused a call of what is not one method of the program is not interpreted yet	193
+layout_alias	LayoutAlias\run	value same			N	RESULT layout_alias value state=1 negative=0 magnitude=0	194
+branch_copy	BranchCopy\run	value same			N	RESULT branch_copy value state=1 negative=0 magnitude=0	195
+test_of_requirement	TestOfRequirement\run	value same			N	RESULT test_of_requirement value state=1 negative=0 magnitude=3	196
+pointer_part	PointerPart\run	note	a call of what is not one method of the program is not interpreted yet: c.strcmp	c.strcmp	Y	RESULT pointer_part refused a call of what is not one method of the program is not interpreted yet	197
+splice_check	SpliceCheck\check\run	value same			N	RESULT splice_check value state=1 negative=0 magnitude=0	198
+nested_same_name	NestedSameName\run	value same			N	RESULT nested_same_name value state=1 negative=0 magnitude=0	199
+names	NamesCheck\run	value same			N	RESULT names value state=1 negative=0 magnitude=0	2
+places_context	PlacesContextCheck\run	note	a name that no place of the method has is not interpreted yet		N	RESULT places_context refused a name that no place of the method has is not interpreted yet	20
+element_copy	ElementCopy\run	value same			N	RESULT element_copy value state=1 negative=0 magnitude=0	200
+int_family	IntFamily\run	note	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet		N	RESULT int_family refused a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet	201
+int_control	IntFamily\run	note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line	Platform.text_code\line	Y	RESULT int_control refused a call of what is not one method of the program is not interpreted yet	202
+pointer_family	PointerFamily\run	value same			N	RESULT pointer_family value state=1 negative=0 magnitude=0	203
+pointer_control	PointerFamily\run	note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line	Platform.text_code\line	Y	RESULT pointer_control refused a call of what is not one method of the program is not interpreted yet	204
+double_family	DoubleFamily\run	note	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet		N	RESULT double_family refused a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet	205
+double_control	DoubleFamily\run	note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line	Platform.text_code\line	Y	RESULT double_control refused a call of what is not one method of the program is not interpreted yet	206
+int_pow	Cell\run	note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line	Platform.text_code\line	Y	RESULT int_pow refused a call of what is not one method of the program is not interpreted yet	207
+element_list	ElementList\run	note	a value that is no number is not interpreted yet		N	RESULT element_list refused a value that is no number is not interpreted yet	208
+join_index	JoinIndexCheck\run	note	a call of what is not one method of the program is not interpreted yet: c.snprintf	c.snprintf	Y	RESULT join_index refused a call of what is not one method of the program is not interpreted yet	209
+places_graph	PlacesGraphCheck\run	value same			N	RESULT places_graph value state=1 negative=0 magnitude=0	21
+copy_address	CopyAddressCheck\run	value same			N	RESULT copy_address value state=1 negative=0 magnitude=0	210
+index_paths	IndexPaths\run	note	a path through a pointer to no Structure is not interpreted yet		N	RESULT index_paths refused a path through a pointer to no Structure is not interpreted yet	211
+array_assign	ArrayAssign\run	note	a value that is no Array where an Array is wanted is not interpreted yet		N	RESULT array_assign refused a value that is no Array where an Array is wanted is not interpreted yet	212
+graph_copy_bytes	GraphCopyMake\run	not a value row			N	RESULT graph_copy_bytes value state=1 negative=0 magnitude=0	213
+computed_default	ComputedDefault\run	value same			N	RESULT computed_default value state=1 negative=0 magnitude=0	214
+default_of_sibling	DefaultOfSibling\run	value same			N	RESULT default_of_sibling value state=1 negative=0 magnitude=0	215
+arrays_family	ArrayFamily\run	note	a value that is no Array where an Array is wanted is not interpreted yet		N	RESULT arrays_family refused a value that is no Array where an Array is wanted is not interpreted yet	216
+arrays_control	ArrayFamily\run	note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line	Platform.text_code\line	Y	RESULT arrays_control refused a call of what is not one method of the program is not interpreted yet	217
+arrays_growth_int_m07	Cell\run	note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line	Platform.text_code\line	Y	RESULT arrays_growth_int_m07 refused a call of what is not one method of the program is not interpreted yet	218
+arrays_growth_pointer_m14	Cell\run	note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line	Platform.text_code\line	Y	RESULT arrays_growth_pointer_m14 refused a call of what is not one method of the program is not interpreted yet	219
+mail	MailCheck\run	note	the running program holds no machine code of a method whose address is taken as `@`: run	run	N	RESULT mail refused the running program holds no machine code of a method whose address is taken as `@`: run	22
+arrays_growth_structure_m20	Cell\run	note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line	Platform.text_code\line	Y	RESULT arrays_growth_structure_m20 refused a call of what is not one method of the program is not interpreted yet	220
+prototype_result	PrototypeResult\run	note	a call of what is not one method of the program is not interpreted yet: PrototypeResult\atomics\run	PrototypeResult\atomics\run	Y	RESULT prototype_result refused a call of what is not one method of the program is not interpreted yet	221
+thread_stack	ThreadStackCheck\run	note	the running program holds no machine code of a method whose address is taken as `@`: begin	begin	N	RESULT thread_stack refused the running program holds no machine code of a method whose address is taken as `@`: begin	222
+start_by_path	HolderField\run	not a value row			N	RESULT start_by_path value state=1 negative=0 magnitude=0	223
+service_text	ServiceTextCheck\run	note	a place of this TYPE is not interpreted yet		N	RESULT service_text refused a place of this TYPE is not interpreted yet	224
+control_calls_family	ControlCalls\run	value same			N	RESULT control_calls_family value state=1 negative=0 magnitude=0	225
+control_calls_control	ControlCalls\run	note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line	Platform.text_code\line	Y	RESULT control_calls_control refused a call of what is not one method of the program is not interpreted yet	226
+char_array_text	CharArrayText\run	value same			N	RESULT char_array_text value state=1 negative=0 magnitude=0	227
+control_calls_c23	ControlCalls\run	note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line	Platform.text_code\line	Y	RESULT control_calls_c23 refused a call of what is not one method of the program is not interpreted yet	228
+control_calls_c24	ControlCalls\run	note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line	Platform.text_code\line	Y	RESULT control_calls_c24 refused a call of what is not one method of the program is not interpreted yet	229
+memory	MemoryCheck\run	value same			N	RESULT memory value state=1 negative=0 magnitude=0	23
+context_input	ContextInput\run	note	a write to what is no place of an activation is not interpreted yet		N	RESULT context_input refused a write to what is no place of an activation is not interpreted yet	230
+target_branches	TargetBranches\check\main	value same			N	RESULT target_branches value state=1 negative=0 magnitude=0	231
+registry_mixed	RegistryMixed\run	refused by the build			N	RESULT registry_mixed value state=1 negative=0 magnitude=0	232
+implicit_declaration	ImplicitDeclaration\run	note	a call of what is not one method of the program is not interpreted yet: c.lmx_undeclared_probe	c.lmx_undeclared_probe	Y	RESULT implicit_declaration refused a call of what is not one method of the program is not interpreted yet	233
+unread_default	UnreadDefault\run	value same			N	RESULT unread_default value state=1 negative=0 magnitude=0	234
+cast_places	CastPlaces\run	note	a pointer place takes a pointer of its TYPE or 0		N	RESULT cast_places refused a pointer place takes a pointer of its TYPE or 0	235
+lexical_path	LexicalPath\run	note	a method that ends without return: is not interpreted yet	is not interpreted yet	N	RESULT lexical_path refused a method that ends without return: is not interpreted yet	236
+choose_type	ChooseType\run	note	a value that is no number is not interpreted yet		N	RESULT choose_type refused a value that is no number is not interpreted yet	237
+fold_bases	FoldBases\run	value same			N	RESULT fold_bases value state=1 negative=0 magnitude=0	238
+left_out_unread	LeftOutUnread\run	value same			N	RESULT left_out_unread value state=1 negative=0 magnitude=0	239
+ownership	OwnershipCheck\run	note	the running program holds no machine code of a method whose address is taken as `@`: run	run	N	RESULT ownership refused the running program holds no machine code of a method whose address is taken as `@`: run	24
+array_declared_from_array	ArrayDeclaredFromArray\run	value same			N	RESULT array_declared_from_array value state=1 negative=0 magnitude=0	240
+signature_aliases	SignatureAliases\run	value same			N	RESULT signature_aliases value state=1 negative=0 magnitude=0	241
+end_without_value	EndWithoutValue\run	note	a method that ends without return: is not interpreted yet	is not interpreted yet	N	RESULT end_without_value refused a method that ends without return: is not interpreted yet	242
+left_out_from_frame	LeftOutFromFrame\run	value same			N	RESULT left_out_from_frame value state=1 negative=0 magnitude=0	243
+group_assign	GroupAssign\run	value same			N	RESULT group_assign value state=1 negative=0 magnitude=0	244
+group_structure	GroupStructure\run	note	a write to what is no place of an activation is not interpreted yet		N	RESULT group_structure refused a write to what is no place of an activation is not interpreted yet	245
+type_of_name	TypeOfName\run	note	a place of this TYPE is not interpreted yet: double	double	N	RESULT type_of_name refused a place of this TYPE is not interpreted yet: double	246
+number_to_pointer	NumberToPointer\run	note	a pointer place takes a pointer of its TYPE or 0		N	RESULT number_to_pointer refused a pointer place takes a pointer of its TYPE or 0	247
+sized_literals	SizedLiterals\run	value same			N	RESULT sized_literals value state=1 negative=0 magnitude=0	248
+lmx_places	LmxPlaces\run	note	a place of this TYPE is not interpreted yet: @@	@@	N	RESULT lmx_places refused a place of this TYPE is not interpreted yet: @@	249
+name_identity	NameIdentityCheck\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT name_identity refused a call of what is not one method of the program is not interpreted yet	25
+group_pointer	GroupPointer\run	note	a group of several expressions has no one value		N	RESULT group_pointer refused a group of several expressions has no one value	250
+throws_depth	ThrowsDepth\run	value same			N	RESULT throws_depth value state=1 negative=0 magnitude=0	251
+throws_depth_control	ThrowsDepth\run	value same			N	RESULT throws_depth_control value state=1 negative=0 magnitude=0	252
+throws_propagate	ThrowsPropagate\run	note	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet		N	RESULT throws_propagate refused a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet	253
+throws_propagate_control	ThrowsPropagateControl\run	note	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet		N	RESULT throws_propagate_control refused a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet	254
+catch_after_call	CatchAfterCall\run	value same			N	RESULT catch_after_call value state=1 negative=0 magnitude=0	255
+catch_after_call_control	CatchAfterCallControl\run	value same			N	RESULT catch_after_call_control value state=1 negative=0 magnitude=0	256
+catch_before_call	CatchBeforeCall\run	value same			N	RESULT catch_before_call value state=1 negative=0 magnitude=0	257
+catch_before_call_control	CatchBeforeCallControl\run	value same			N	RESULT catch_before_call_control value state=1 negative=0 magnitude=0	258
+catch_break	CatchBreak\run	value same			N	RESULT catch_break value state=1 negative=0 magnitude=0	259
+names_index	NamesIndexCheck\run	value same			N	RESULT names_index value state=1 negative=0 magnitude=0	26
+catch_break_control	CatchBreak\run	value same			N	RESULT catch_break_control value state=1 negative=0 magnitude=0	260
+catch_nested_blocks	CatchNestedBlocks\run	value same			N	RESULT catch_nested_blocks value state=1 negative=0 magnitude=0	261
+catch_nested_blocks_control	CatchNestedBlocks\run	value same			N	RESULT catch_nested_blocks_control value state=1 negative=0 magnitude=0	262
+catch_rethrow	CatchRethrow\run	value same			N	RESULT catch_rethrow value state=1 negative=0 magnitude=0	263
+catch_rethrow_control	CatchRethrow\run	value same			N	RESULT catch_rethrow_control value state=1 negative=0 magnitude=0	264
+context_type_block	ContextTypeBlock\run	note	a name that no place of the method has is not interpreted yet		N	RESULT context_type_block refused a name that no place of the method has is not interpreted yet	265
+number_in_record	NumberInRecord\run	value same			N	RESULT number_in_record value state=1 negative=0 magnitude=0	266
+unset_then_written	UnsetThenWritten\run	note	a read of a place that holds no value		N	RESULT unset_then_written refused a read of a place that holds no value	267
+conversion_rule	ConversionRuleCheck\run	value same			N	RESULT conversion_rule value state=1 negative=0 magnitude=0	268
+group_occurrence	GroupOccurrence\run	note	a group of several expressions has no one value		N	RESULT group_occurrence refused a group of several expressions has no one value	269
+child	ChildCheck\run	value same			N	RESULT child value state=1 negative=0 magnitude=0	27
+group_occurrence_written	GroupOccurrenceWritten\run	note	a group of several expressions has no one value		N	RESULT group_occurrence_written refused a group of several expressions has no one value	270
+fold_quotient	FoldQuotient\run	note	an operation with no value		N	RESULT fold_quotient refused an operation with no value	271
+long_numerals	LongNumerals\run	note	a value that is no number is not interpreted yet		N	RESULT long_numerals refused a value that is no number is not interpreted yet	272
+throws_value	ThrowsValue\run	value same			N	RESULT throws_value value state=1 negative=0 magnitude=0	273
+throws_value_control	ThrowsValueControl\run	value same			N	RESULT throws_value_control value state=1 negative=0 magnitude=0	274
+throws_value_taken	ThrowsValueTaken\run	value same			N	RESULT throws_value_taken value state=1 negative=0 magnitude=0	275
+throws_value_taken_control	ThrowsValueTakenControl\run	value same			N	RESULT throws_value_taken_control value state=1 negative=0 magnitude=0	276
+throws_value_two	ThrowsValueTwo\run	value same			N	RESULT throws_value_two value state=1 negative=0 magnitude=0	277
+throws_value_two_control	ThrowsValueTwoControl\run	value same			N	RESULT throws_value_two_control value state=1 negative=0 magnitude=0	278
+throws_value_before_exit	ThrowsValueBeforeExit\run	value same			N	RESULT throws_value_before_exit value state=1 negative=0 magnitude=0	279
+callback	CallbackCheck\check\run	note	the running program holds no machine code of a method whose address is taken as `@`: run	run	N	RESULT callback refused the running program holds no machine code of a method whose address is taken as `@`: run	28
+throws_value_before_exit_control	ThrowsValueBeforeExitControl\run	value same			N	RESULT throws_value_before_exit_control value state=1 negative=0 magnitude=0	280
+throws_value_depth	ThrowsValueDepth\run	value same			N	RESULT throws_value_depth value state=1 negative=0 magnitude=0	281
+throws_value_depth_control	ThrowsValueDepthControl\run	value same			N	RESULT throws_value_depth_control value state=1 negative=0 magnitude=0	282
+throws_value_rethrow	ThrowsValueRethrow\run	value same			N	RESULT throws_value_rethrow value state=1 negative=0 magnitude=0	283
+throws_value_rethrow_control	ThrowsValueRethrowControl\run	value same			N	RESULT throws_value_rethrow_control value state=1 negative=0 magnitude=0	284
+throws_value_shared	ThrowsValueShared\run	value same			N	RESULT throws_value_shared value state=1 negative=0 magnitude=0	285
+throws_value_shared_control	ThrowsValueSharedControl\run	value same			N	RESULT throws_value_shared_control value state=1 negative=0 magnitude=0	286
+throws_value_rethrow_nested	NestedThrowsValueRethrow\run	value same			N	RESULT throws_value_rethrow_nested value state=1 negative=0 magnitude=0	287
+throws_value_rethrow_control_nested	NestedThrowsValueRethrowControl\run	value same			N	RESULT throws_value_rethrow_control_nested value state=1 negative=0 magnitude=0	288
+throws_values	ThrowsValues\run	value same			N	RESULT throws_values value state=1 negative=0 magnitude=0	289
+running_message	RunningMessageCheck\run	value same			N	RESULT running_message value state=1 negative=0 magnitude=0	29
+c_type_result	CTypeResult\run	note	a method whose group describes no integer result is not interpreted yet		N	RESULT c_type_result refused a method whose group describes no integer result is not interpreted yet	290
+unset_shadowed	UnsetShadowed\run	value same			N	RESULT unset_shadowed value state=1 negative=0 magnitude=0	291
+builder_continue	BuilderContinueCheck\run	value same			N	RESULT builder_continue value state=1 negative=0 magnitude=0	292
+throws_in_sum	ThrowsInSum\run	value same			N	RESULT throws_in_sum value state=1 negative=0 magnitude=0	293
+throws_in_sum_control	ThrowsInSumControl\run	value same			N	RESULT throws_in_sum_control value state=1 negative=0 magnitude=0	294
+throws_in_argument	ThrowsInArgument\run	value same			N	RESULT throws_in_argument value state=1 negative=0 magnitude=0	295
+throws_in_argument_control	ThrowsInArgumentControl\run	value same			N	RESULT throws_in_argument_control value state=1 negative=0 magnitude=0	296
+throws_in_two	ThrowsInTwo\run	value same			N	RESULT throws_in_two value state=1 negative=0 magnitude=0	297
+throws_in_two_control	ThrowsInTwoControl\run	value same			N	RESULT throws_in_two_control value state=1 negative=0 magnitude=0	298
+throws_in_condition	ThrowsInCondition\run	value same			N	RESULT throws_in_condition value state=1 negative=0 magnitude=0	299
+conversions	ConversionCheck\run	value same			N	RESULT conversions value state=1 negative=0 magnitude=0	3
+thread_leave	ThreadLeaveCheck\run	value same			N	RESULT thread_leave value state=1 negative=0 magnitude=0	30
+throws_in_condition_control	ThrowsInConditionControl\run	value same			N	RESULT throws_in_condition_control value state=1 negative=0 magnitude=0	300
+call_result	CallResult\run	note	a method whose group describes no integer result is not interpreted yet		N	RESULT call_result refused a method whose group describes no integer result is not interpreted yet	301
+call_result_more	CallResultMore\run	note	a method whose group describes no integer result is not interpreted yet		N	RESULT call_result_more refused a method whose group describes no integer result is not interpreted yet	302
+context_type	ContextType\run	note	a method whose group describes no integer result is not interpreted yet		N	RESULT context_type refused a method whose group describes no integer result is not interpreted yet	303
+array_input	ArrayInput\run	note	a place of this TYPE is not interpreted yet		N	RESULT array_input refused a place of this TYPE is not interpreted yet	304
+group_arrays	GroupArrays\run	note	a write into a place of this TYPE is not interpreted yet		N	RESULT group_arrays refused a write into a place of this TYPE is not interpreted yet	305
+group_arrays_mixed	GroupArraysMixed\run	note	a write into a place of this TYPE is not interpreted yet		N	RESULT group_arrays_mixed refused a write into a place of this TYPE is not interpreted yet	306
+throws_chain	ThrowsChain\run	value same			N	RESULT throws_chain value state=1 negative=0 magnitude=0	307
+test_in_code	CheckInCode\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT test_in_code refused a call of what is not one method of the program is not interpreted yet	308
+refused_test_in_code	CheckInCodeZero\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT refused_test_in_code refused a call of what is not one method of the program is not interpreted yet	309
+collect_current	CollectCurrentCheck\run	value same			N	RESULT collect_current value state=1 negative=0 magnitude=0	31
+refused_test_throws	CheckThrows\run	refused by the build			N	RESULT refused_test_throws value state=1 negative=0 magnitude=3	310
+test_unknown_candidate	CheckUnknown\run	value same			N	RESULT test_unknown_candidate value state=1 negative=0 magnitude=3	311
+refused_test_returns_two	CheckTwo\run	refused by the build			N	RESULT refused_test_returns_two value state=1 negative=0 magnitude=3	312
+refused_test_returns_minus	CheckMinus\run	refused by the build			N	RESULT refused_test_returns_minus value state=1 negative=0 magnitude=3	313
+refused_test_requirement_two	RequirementTwo\run	refused by the build			N	RESULT refused_test_requirement_two value state=1 negative=0 magnitude=3	314
+refused_test_requirement_minus	RequirementMinus\run	refused by the build			N	RESULT refused_test_requirement_minus value state=1 negative=0 magnitude=3	315
+refused_test_second	CheckSecond\run	refused by the build			N	RESULT refused_test_second value state=1 negative=0 magnitude=3	316
+array_resized	ArrayResized\run	value same			N	RESULT array_resized value state=1 negative=0 magnitude=0	317
+array_flat_six	ArrayFlatSix\run	value same			N	RESULT array_flat_six value state=1 negative=0 magnitude=0	318
+array_run_length_same	ArrayRunLengthSame\run	value same			N	RESULT array_run_length_same value state=1 negative=0 magnitude=0	319
+forms	FormsCheck\run	value same			N	RESULT forms value state=1 negative=0 magnitude=0	32
+array_run_length_short	ArrayRunLengthShort\run	note	a failure that no caller handles left the method that was started		N	RESULT array_run_length_short refused a failure that no caller handles left the method that was started	320
+array_grown	ArrayGrown\run	value same			N	RESULT array_grown value state=1 negative=0 magnitude=0	321
+group_elements	GroupElements\run	value same			N	RESULT group_elements value state=1 negative=0 magnitude=0	322
+array_shape_parted	ArrayShapeParted\run	note	an assignment between Arrays of several axes of different TYPEs is not interpreted yet		N	RESULT array_shape_parted refused an assignment between Arrays of several axes of different TYPEs is not interpreted yet	323
+group_run_length	GroupRunLength\run	note	a write into a place of this TYPE is not interpreted yet		N	RESULT group_run_length refused a write into a place of this TYPE is not interpreted yet	324
+array_result	ArrayResult\run	value same			N	RESULT array_result value state=1 negative=0 magnitude=0	325
+unset_void_written	VoidWritesFirst\run	value same			N	RESULT unset_void_written value state=1 negative=0 magnitude=0	326
+unset_locals_63	UnsetLocals63\run	value same			N	RESULT unset_locals_63 value state=1 negative=0 magnitude=0	327
+unset_locals_64	UnsetLocals64\run	value same			N	RESULT unset_locals_64 value state=1 negative=0 magnitude=0	328
+unset_locals_65	UnsetLocals65\run	value same			N	RESULT unset_locals_65 value state=1 negative=0 magnitude=0	329
+thread	ThreadCheck\run	note	a place of this TYPE is not interpreted yet: int	int	N	RESULT thread refused a place of this TYPE is not interpreted yet: int	33
+unset_locals_96	UnsetLocals96\run	value same			N	RESULT unset_locals_96 value state=1 negative=0 magnitude=0	330
+refused_test_override	CheckPositive\run	refused by the build			N	RESULT refused_test_override value state=1 negative=0 magnitude=0	331
+test_override_rev	CheckPositive\run	value same			N	RESULT test_override_rev value state=1 negative=0 magnitude=3	332
+refused_test_two_calls	CheckPositive\run	refused by the build			N	RESULT refused_test_two_calls value state=1 negative=0 magnitude=0	333
+valued_path_read	ValuedPathRead\run	value same			N	RESULT valued_path_read value state=1 negative=0 magnitude=0	334
+endturn_deep	EndturnDeep\run	value same			N	RESULT endturn_deep value state=1 negative=0 magnitude=0	335
+endturn_past_catch	EndturnPastCatch\run	value same			N	RESULT endturn_past_catch value state=1 negative=0 magnitude=0	336
+endturn_not_reached	EndturnNotReached\run	value same			N	RESULT endturn_not_reached value state=1 negative=0 magnitude=9	337
+array_other_type	ArrayOtherType\run	note	an assignment between Arrays of different TYPEs is not interpreted yet		N	RESULT array_other_type refused an assignment between Arrays of different TYPEs is not interpreted yet	338
+running_endless	RunningEndless\run	ended			N	RESULT running_endless flow 8	339
+running	RunningCheck\run	note	the running program holds no machine code of a method whose address is taken as `@`: owner_read	owner_read	N	RESULT running refused the running program holds no machine code of a method whose address is taken as `@`: owner_read	34
+running_continue	RunningContinue\run	ended			N	RESULT running_continue flow 8	340
+running_nested	RunningNested\run	ended			N	RESULT running_nested flow 8	341
+running_operation	RunningOperation\run	ended			N	RESULT running_operation flow 8	342
+running_answer	RunningAnswer\run	value same			N	RESULT running_answer value state=1 negative=0 magnitude=0	343
+array_fill	ArrayFill\run	value same			N	RESULT array_fill value state=1 negative=0 magnitude=0	344
+array_block_copy	ArrayBlockCopy\run	value same			N	RESULT array_block_copy value state=1 negative=0 magnitude=0	345
+mail_admit_ends	MailAdmit\ends	value same			N	RESULT mail_admit_ends value state=1 negative=0 magnitude=0	346
+mail_admit_posts	MailAdmit\posts	value same			N	RESULT mail_admit_posts value state=1 negative=0 magnitude=0	347
+mail_admit_takes	MailAdmit\takes	value same			N	RESULT mail_admit_takes value state=1 negative=0 magnitude=0	348
+mail_admit_skips	MailAdmit\skips	value same			N	RESULT mail_admit_skips value state=1 negative=0 magnitude=0	349
+executor	ExecutorCheck\R0	note	a place of this TYPE is not interpreted yet: int	int	N	RESULT executor refused a place of this TYPE is not interpreted yet: int	35
+turn_lent	TurnLentCheck\run	note	a place of this TYPE is not interpreted yet		N	RESULT turn_lent refused a place of this TYPE is not interpreted yet	350
+translate_asked	TranslateAsked\run	note	a read of a place that holds no value		N	RESULT translate_asked refused a read of a place that holds no value	351
+array_longlong_from_long	ArrayLonglongFromLong\run	note	an assignment between Arrays of different TYPEs is not interpreted yet		N	RESULT array_longlong_from_long refused an assignment between Arrays of different TYPEs is not interpreted yet	352
+group_pointer_takes_array	GroupPointerTakesArray\run	note	a pointer place takes a pointer of its TYPE or 0		N	RESULT group_pointer_takes_array refused a pointer place takes a pointer of its TYPE or 0	353
+choose_uint_or_ulong	ChooseUintOrUlong\run	value same			N	RESULT choose_uint_or_ulong value state=1 negative=0 magnitude=0	354
+platforms_same	PlatformsSame\run	value same			N	RESULT platforms_same value state=1 negative=0 magnitude=0	355
+refused_pointer_long	RefusedPointerLong\run	note	a place of this TYPE is not interpreted yet: @longlong	@longlong	N	RESULT refused_pointer_long refused a place of this TYPE is not interpreted yet: @longlong	356
+omitted_under_shadow	ProbeOmittedUnderShadow\run	value same			N	RESULT omitted_under_shadow value state=1 negative=0 magnitude=0	357
+turn_lent_root	TurnLentRoot\run	note	a place of this TYPE is not interpreted yet: X	X	N	RESULT turn_lent_root refused a place of this TYPE is not interpreted yet: X	358
+platforms_operation	PlatformsOperation\run	value same			N	RESULT platforms_operation value state=1 negative=0 magnitude=0	359
+watchdog_past	WatchdogCheck\past\run	note	a place of this TYPE is not interpreted yet: @	@	N	RESULT watchdog_past refused a place of this TYPE is not interpreted yet: @	36
+choose_operation	ChooseOperation\run	note	a call of what is not one method of the program is not interpreted yet: choose	choose	Y	RESULT choose_operation refused a call of what is not one method of the program is not interpreted yet	360
+refused_choose_operation	RefusedChooseOperation\run	note	a call of what is not one method of the program is not interpreted yet: choose	choose	Y	RESULT refused_choose_operation refused a call of what is not one method of the program is not interpreted yet	361
+refused_automatic_operation	RefusedAutomaticOperation\run	note	a method whose group describes no integer result is not interpreted yet		N	RESULT refused_automatic_operation refused a method whose group describes no integer result is not interpreted yet	362
+dl_07_dyn_longer	DeclDynLonger\run	value same			N	RESULT dl_07_dyn_longer value state=1 negative=0 magnitude=0	363
+dl_08_dyn_shorter	DeclDynShorter\run	value same			N	RESULT dl_08_dyn_shorter value state=1 negative=0 magnitude=0	364
+dl_09_dyn_empty	DeclDynEmpty\run	value same			N	RESULT dl_09_dyn_empty value state=1 negative=0 magnitude=0	365
+dl_10_2d_open_six	DeclTwoDOpenSix\run	value same			N	RESULT dl_10_2d_open_six value state=1 negative=0 magnitude=0	366
+dl_13_2d_flat_six	DeclTwoDFlatSix\run	value same			N	RESULT dl_13_2d_flat_six value state=1 negative=0 magnitude=0	367
+in_08_2d_flat_six	InTwoDFlatSix\run	note	an index of this form is not interpreted yet		N	RESULT in_08_2d_flat_six refused an index of this form is not interpreted yet	368
+in_15_open_2d_from_six	InOpenSix\run	note	an index of this form is not interpreted yet		N	RESULT in_15_open_2d_from_six refused an index of this form is not interpreted yet	369
+watchdog_deferred	WatchdogCheck\deferred\run	note	a place of this TYPE is not interpreted yet: @	@	N	RESULT watchdog_deferred refused a place of this TYPE is not interpreted yet: @	37
+dl_12_2d_same	DeclTwoDSame\run	value same			N	RESULT dl_12_2d_same value state=1 negative=0 magnitude=0	370
+dl_17_dyn_assign_two	DeclDynAssignTwo\run	value same			N	RESULT dl_17_dyn_assign_two value state=1 negative=0 magnitude=0	371
+dl_18_dyn_assign_five	DeclDynAssignFive\run	value same			N	RESULT dl_18_dyn_assign_five value state=1 negative=0 magnitude=0	372
+in_07_2d_same	InTwoDSame\run	value same			N	RESULT in_07_2d_same value state=1 negative=0 magnitude=0	373
+decimal_sum	NumbersDecimalSum\check\run	note	a place of this TYPE is not interpreted yet: c.decContext	c.decContext	N	RESULT decimal_sum refused a place of this TYPE is not interpreted yet: c.decContext	374
+array_list_self	ArrayListSelf\run	note	a list of lists as the value of an Array is not interpreted yet		N	RESULT array_list_self refused a list of lists as the value of an Array is not interpreted yet	375
+sljit_int	SljitInt\run	note	a read of a place that holds no value		N	RESULT sljit_int refused a read of a place that holds no value	376
+nested_whole	NestedWhole\run	note	a path that names no one value is not interpreted yet		N	RESULT nested_whole refused a path that names no one value is not interpreted yet	377
+door_text	DoorTextCheck\run	value same			N	RESULT door_text value state=1 negative=0 magnitude=0	378
+platforms_asked	PlatformsAsked\run	note	a read of a place that holds no value		N	RESULT platforms_asked refused a read of a place that holds no value	379
+executor_mail	ExecutorMailCheck\run	note	a place of this TYPE is not interpreted yet		N	RESULT executor_mail refused a place of this TYPE is not interpreted yet	38
+const_table_call	ConstTableCallCheck\run	note	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strstr)	c.strstr)	Y	RESULT const_table_call refused a call of what is not one method of the program is not interpreted yet	380
+const_table_refused	ConstTableRefusedCheck\run	note	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strcmp)	c.strcmp)	Y	RESULT const_table_refused refused a call of what is not one method of the program is not interpreted yet	381
+const_table_sum	ConstTableSumCheck\run	note	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strstr)	c.strstr)	Y	RESULT const_table_sum refused a call of what is not one method of the program is not interpreted yet	382
+refused_rows_a	RefusedRowsA\run	note	a read of a place that holds no value		N	RESULT refused_rows_a refused a read of a place that holds no value	383
+refused_rows_b	RefusedRowsB\run	note	a read of a place that holds no value		N	RESULT refused_rows_b refused a read of a place that holds no value	384
+refused_rows_c	RefusedRowsC\run	note	a read of a place that holds no value		N	RESULT refused_rows_c refused a read of a place that holds no value	385
+refused_rows_d	RefusedRowsD\run	note	a read of a place that holds no value		N	RESULT refused_rows_d refused a read of a place that holds no value	386
+refused_rows_e	RefusedRowsE\run	note	a read of a place that holds no value		N	RESULT refused_rows_e refused a read of a place that holds no value	387
+refused_rows_f	RefusedRowsF\run	note	a read of a place that holds no value		N	RESULT refused_rows_f refused a read of a place that holds no value	388
+refused_rows_g	RefusedRowsG\run	note	a read of a place that holds no value		N	RESULT refused_rows_g refused a read of a place that holds no value	389
+deadline_expiry	RunningCheck\expired	note	a place of this TYPE is not interpreted yet: @	@	N	RESULT deadline_expiry refused a place of this TYPE is not interpreted yet: @	39
+native_row	NativeRowCheck\run	note	the running program holds no machine code of a method whose address is taken as `@`: run	run	N	RESULT native_row refused the running program holds no machine code of a method whose address is taken as `@`: run	390
+axes_63_declared	LimAxes63\run	value same			N	RESULT axes_63_declared value state=1 negative=0 magnitude=0	391
+axes_64_declared	LimAxes64\run	refused by the build			N	RESULT axes_64_declared value state=1 negative=0 magnitude=0	392
+overflow_declared	LimOverflow\run	note	a place of this TYPE is not interpreted yet		N	RESULT overflow_declared refused a place of this TYPE is not interpreted yet	393
+zero_last_declared	LimZeroLast\run	value same			N	RESULT zero_last_declared value state=1 negative=0 magnitude=0	394
+zero_first_declared	LimZeroFirst\run	value same			N	RESULT zero_first_declared value state=1 negative=0 magnitude=0	395
+at_limit_declared	LimAtLimit\run	note	a place of this TYPE is not interpreted yet		N	RESULT at_limit_declared refused a place of this TYPE is not interpreted yet	396
+over_limit_declared	LimOverLimit\run	note	a place of this TYPE is not interpreted yet		N	RESULT over_limit_declared refused a place of this TYPE is not interpreted yet	397
+zero_last_value	LimZeroLastValue\run	value same			N	RESULT zero_last_value value state=1 negative=0 magnitude=0	398
+zero_first_value	LimZeroFirstValue\run	value same			N	RESULT zero_first_value value state=1 negative=0 magnitude=0	399
+lexer	LexerCheck\run	hang			N		4
+c_call_one_actual	CDoorProbe\run	note	a call of what is not one method of the program is not interpreted yet: c.labs	c.labs	Y	RESULT c_call_one_actual refused a call of what is not one method of the program is not interpreted yet	40
+b4_array_input_emitter	B4\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT b4_array_input_emitter refused a call of what is not one method of the program is not interpreted yet	400
+c4_unit_reader_refused	C4\run	note	a place of this TYPE is not interpreted yet: int	int	N	RESULT c4_unit_reader_refused refused a place of this TYPE is not interpreted yet: int	401
+conversion_memory	ConversionMemoryCheck\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT conversion_memory refused a call of what is not one method of the program is not interpreted yet	402
+orphan_carry	OrphanCarryCheck\run	note	a place of this TYPE is not interpreted yet: @	@	N	RESULT orphan_carry refused a place of this TYPE is not interpreted yet: @	403
+orphan_print_after_adopt	OrphanPrintAfterAdoptCheck\run	note	a place of this TYPE is not interpreted yet: @	@	N	RESULT orphan_print_after_adopt refused a place of this TYPE is not interpreted yet: @	404
+p6_address_dump	P6AddressDump\run	value same			N	RESULT p6_address_dump value state=1 negative=0 magnitude=0	405
+immutable_frame_copy	ImmutableFrameCopy\run	value same			N	RESULT immutable_frame_copy value state=1 negative=0 magnitude=83	406
+group_fill	GroupFill\run	note	a write into a place of this TYPE is not interpreted yet		N	RESULT group_fill refused a write into a place of this TYPE is not interpreted yet	407
+nested_count	NestedCount\run	note	a path that names no one value is not interpreted yet		N	RESULT nested_count refused a path that names no one value is not interpreted yet	408
+mail_own_word	MailOwnWord\run	value same			N	RESULT mail_own_word value state=1 negative=0 magnitude=0	409
+l1_graph	L1GraphCheck\run	value same			N	RESULT l1_graph value state=1 negative=0 magnitude=0	41
+root_turns_three	RootTurnsThree\run	value same			N	RESULT root_turns_three value state=1 negative=0 magnitude=3	410
+success_write	SuccessWriteCheck\run	value same			N	RESULT success_write value state=1 negative=0 magnitude=0	411
+success_local	SuccessLocal\run	value same			N	RESULT success_local value state=1 negative=0 magnitude=5	412
+door_input	DoorInputCheck\run	value same			N	RESULT door_input value state=1 negative=0 magnitude=0	413
+signature_inline	SignatureInline\run	note	a declared value is named before it is computed at the call		N	RESULT signature_inline refused a declared value is named before it is computed at the call	414
+exchange	ExchangeCheck\run	value same			N	RESULT exchange value state=1 negative=0 magnitude=0	415
+sys_thread	SysThreadCheck\run	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT sys_thread refused a place of this TYPE is not interpreted yet: @KernelLmx	416
+sys_thread_two	SysThreadTwo\run	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT sys_thread_two refused a place of this TYPE is not interpreted yet: @KernelLmx	417
+native_rows_check	NativeRowsCheck\run	note	a call of what is not one method of the program is not interpreted yet: sys.fromLmx	sys.fromLmx	Y	RESULT native_rows_check refused a call of what is not one method of the program is not interpreted yet	418
+bell	BellCheck\run	value same			N	RESULT bell value state=1 negative=0 magnitude=0	419
+l1_text	L1TextCheck\run	value same			N	RESULT l1_text value state=1 negative=0 magnitude=0	42
+root_read	RootRead\run	value same			N	RESULT root_read value state=1 negative=0 magnitude=0	420
+root_write	RootWrite\run	value same			N	RESULT root_write value state=1 negative=0 magnitude=0	421
+root_hidden	RootHidden\run	value same			N	RESULT root_hidden value state=1 negative=0 magnitude=0	422
+keep_count	KeepCount\run	value same			N	RESULT keep_count value state=1 negative=0 magnitude=3	423
+keep_bare	KeepBare\run	value same			N	RESULT keep_bare value state=1 negative=0 magnitude=1	424
+book_e105	E105\run	value same			N	RESULT book_e105 value state=1 negative=0 magnitude=0	425
+post_form	PostForm\run	note	a name that no place of the method has is not interpreted yet		N	RESULT post_form refused a name that no place of the method has is not interpreted yet	426
+throws_copy_operator	ThrowsCopyCheck\run	value same			N	RESULT throws_copy_operator value state=1 negative=0 magnitude=21	427
+keep_outer	KeepOuter\run	value same			N	RESULT keep_outer value state=1 negative=0 magnitude=1	428
+array_literal	ArrayLiteral\run	note	a place of this TYPE is not interpreted yet: int	int	N	RESULT array_literal refused a place of this TYPE is not interpreted yet: int	429
+l1_state	L1StateCheck\run	value same			N	RESULT l1_state value state=1 negative=0 magnitude=0	43
+signature_literal	SignatureLiteral\run	note	a place of this TYPE is not interpreted yet: int	int	N	RESULT signature_literal refused a place of this TYPE is not interpreted yet: int	430
+required_supplied	RequiredSupplied\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT required_supplied refused a call of what is not one method of the program is not interpreted yet	431
+required_missing	RequiredMissing\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT required_missing refused a call of what is not one method of the program is not interpreted yet	432
+exchange_loop	ExchangeLoop\run	note	a place of this TYPE is not interpreted yet: 0	0	N	RESULT exchange_loop refused a place of this TYPE is not interpreted yet: 0	433
+common_table	CommonTableCheck\run	value same			N	RESULT common_table value state=1 negative=0 magnitude=0	434
+refused_no_common_type	RefusedNoCommonType\run	note	a place of this TYPE is not interpreted yet: c.decContext	c.decContext	N	RESULT refused_no_common_type refused a place of this TYPE is not interpreted yet: c.decContext	435
+root_once	RootOnce\run	value same			N	RESULT root_once value state=1 negative=0 magnitude=0	436
+root_slot	RootSlot\run	value same			N	RESULT root_slot value state=1 negative=0 magnitude=0	437
+two_threads	TwoThreads\turn	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT two_threads refused a place of this TYPE is not interpreted yet: @KernelLmx	438
+post_refused	PostRefused\run	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT post_refused refused a place of this TYPE is not interpreted yet: @KernelLmx	439
+l1_emit_expr	L1EmitExprCheck\run	value same			N	RESULT l1_emit_expr value state=1 negative=0 magnitude=0	44
+sljit_wide	SljitWide\run	note	a read of a place that holds no value		N	RESULT sljit_wide refused a read of a place that holds no value	440
+shared_ref_5	SharedRef5\run	value same			N	RESULT shared_ref_5 value state=1 negative=0 magnitude=0	441
+include_inside	Words\run	note	a call of what is not one method of the program is not interpreted yet: c.isdigit	c.isdigit	Y	RESULT include_inside refused a call of what is not one method of the program is not interpreted yet	442
+include_unreached	Words\run	value same			N	RESULT include_unreached value state=1 negative=0 magnitude=0	443
+own_service	OwnService\run	value same			N	RESULT own_service value state=1 negative=0 magnitude=0	444
+root_service	RootService\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT root_service refused a call of what is not one method of the program is not interpreted yet	445
+own_thread	OwnThread\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT own_thread refused a call of what is not one method of the program is not interpreted yet	446
+post_named	PostNamed\turn	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT post_named refused a place of this TYPE is not interpreted yet: @KernelLmx	447
+dot_call	DotCall\run	note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line (also: Memory.left_right_count\compare)	Memory.left_right_count\compare)	Y	RESULT dot_call refused a call of what is not one method of the program is not interpreted yet	448
+native_rows_call	NativeRowsCall\run	note	the library of this method is not among the components of the build (packages: numbers): Decimal	Decimal	N	RESULT native_rows_call refused the library of this method is not among the components of the build (packages: numbers): Decimal	449
+l1_emit_stmt	L1EmitStmtCheck\run	value same			N	RESULT l1_emit_stmt value state=1 negative=0 magnitude=0	45
+block_defaults	BlockDefaults\run	value same			N	RESULT block_defaults value state=1 negative=0 magnitude=0	450
+dot_own_thread	DotOwnThread\run	note	a call of what is not one method of the program is not interpreted yet: Thread.ref_lmx\current	Thread.ref_lmx\current	Y	RESULT dot_own_thread refused a call of what is not one method of the program is not interpreted yet	451
+post_values	PostValues\turn	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT post_values refused a place of this TYPE is not interpreted yet: @KernelLmx	452
+post_address_refused	PostAddress\turn	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT post_address_refused refused a place of this TYPE is not interpreted yet: @KernelLmx	453
+shared_ref_1	SharedRef1\run	value same			N	RESULT shared_ref_1 value state=1 negative=0 magnitude=0	454
+shared_ref_2	SharedRef2\run	value same			N	RESULT shared_ref_2 value state=1 negative=0 magnitude=0	455
+shared_ref_3	SharedRef3\run	value same			N	RESULT shared_ref_3 value state=1 negative=0 magnitude=0	456
+array_literal_call_and	ArrayLiteralCallAnd\run	refused by the build			N	RESULT array_literal_call_and value state=1 negative=0 magnitude=0	457
+array_literal_call_loop	ArrayLiteralCallLoop\run	note	a value that is no number is not interpreted yet		N	RESULT array_literal_call_loop refused a value that is no number is not interpreted yet	458
+type_of_array	TypeOfArray\run	value same			N	RESULT type_of_array value state=1 negative=0 magnitude=0	459
+l1_emit_decl	L1EmitDeclCheck\run	value same			N	RESULT l1_emit_decl value state=1 negative=0 magnitude=0	46
+platform_names	PlatformNames\run	value same			N	RESULT platform_names value state=1 negative=0 magnitude=0	460
+book_e067	E067\run	note	a path that names no one value is not interpreted yet		N	RESULT book_e067 refused a path that names no one value is not interpreted yet	461
+book_g023	G023\run	note	a path that names no one value is not interpreted yet		N	RESULT book_g023 refused a path that names no one value is not interpreted yet	462
+root_int_block	RootIntBlock\run	note	a path that names no one value is not interpreted yet		N	RESULT root_int_block refused a path that names no one value is not interpreted yet	463
+dot_import	DotImport\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT dot_import refused a call of what is not one method of the program is not interpreted yet	464
+root_int_write	RootIntWrite\run	note	a path that names no one value is not interpreted yet		N	RESULT root_int_write refused a path that names no one value is not interpreted yet	465
+post_undelivered	PostUndelivered\turn	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT post_undelivered refused a place of this TYPE is not interpreted yet: @KernelLmx	466
+post_result	PostResult\turn	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT post_result refused a place of this TYPE is not interpreted yet: @KernelLmx	467
+post_catch	PostCatch\turn	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT post_catch refused a place of this TYPE is not interpreted yet: @KernelLmx	468
+shared_ref_4	SharedRef4\run	value same			N	RESULT shared_ref_4 value state=1 negative=0 magnitude=0	469
+l1_emit_header	L1EmitHeaderCheck\run	value same			N	RESULT l1_emit_header value state=1 negative=0 magnitude=0	47
+root_call	SignatureRootCall\run	note	a call of what is not one method of the program is not interpreted yet: sumPtr	sumPtr	Y	RESULT root_call refused a call of what is not one method of the program is not interpreted yet	470
+root_call_write	SignatureRootCall\run	note	a path of one step to what the graph does not declare is not interpreted yet		N	RESULT root_call_write refused a path of one step to what the graph does not declare is not interpreted yet	471
+post_graphs	PostGraphs\turn	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT post_graphs refused a place of this TYPE is not interpreted yet: @KernelLmx	472
+book_e085	E085\run	note	a call of what is not one method of the program is not interpreted yet: sumPtr (also: Platform.text_code\line)	Platform.text_code\line)	Y	RESULT book_e085 refused a call of what is not one method of the program is not interpreted yet	473
+book_e087	E087\run	note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line	Platform.text_code\line	Y	RESULT book_e087 refused a call of what is not one method of the program is not interpreted yet	474
+decimal_signs	DecimalSigns\run	note	a place of this TYPE is not interpreted yet: c.decContext	c.decContext	N	RESULT decimal_signs refused a place of this TYPE is not interpreted yet: c.decContext	475
+decimal_ops	NumbersDecimalOps\run	note	a place of this TYPE is not interpreted yet: c.decContext	c.decContext	N	RESULT decimal_ops refused a place of this TYPE is not interpreted yet: c.decContext	476
+decimal_values	NumbersDecimalValues\run	note	a place of this TYPE is not interpreted yet: c.decContext	c.decContext	N	RESULT decimal_values refused a place of this TYPE is not interpreted yet: c.decContext	477
+decimal_compare	NumbersDecimalCompare\run	note	a place of this TYPE is not interpreted yet: c.decContext	c.decContext	N	RESULT decimal_compare refused a place of this TYPE is not interpreted yet: c.decContext	478
+power_check	NumbersPowerCheck\run	note	a value that is no number is not interpreted yet		N	RESULT power_check refused a value that is no number is not interpreted yet	479
+l1_receivers	L1ReceiversCheck\run	note	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: L1EmitHeaderCheck\file\copy, c.strstr)	L1EmitHeaderCheck\file\copy, c.strstr)	Y	RESULT l1_receivers refused a call of what is not one method of the program is not interpreted yet	48
+operator_branches	NumbersOperatorBranches\run	note	a place of this TYPE is not interpreted yet: c.decContext	c.decContext	N	RESULT operator_branches refused a place of this TYPE is not interpreted yet: c.decContext	480
+root_dot_seven	-	not run			N	NOT-RUN root_dot_seven the root is not interpreted yet	481
+post_timeout	PostTimeout\turn	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT post_timeout refused a place of this TYPE is not interpreted yet: @KernelLmx	482
+root_kernel_name	RootKernelName\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT root_kernel_name refused a call of what is not one method of the program is not interpreted yet	483
+decimal_compare_signs	DecimalCompareSigns\run	note	a place of this TYPE is not interpreted yet: c.decContext	c.decContext	N	RESULT decimal_compare_signs refused a place of this TYPE is not interpreted yet: c.decContext	484
+group_return_not_written	GroupReturnNotWritten\run	note	an assignment of this form is not interpreted yet		N	RESULT group_return_not_written refused an assignment of this form is not interpreted yet	485
+nil_not_written	NilNotWritten\run	note	more arguments than the method has inputs		N	RESULT nil_not_written refused more arguments than the method has inputs	486
+catalogue_calls_start	CatalogueCallsStart\run	value same			N	RESULT catalogue_calls_start value state=1 negative=0 magnitude=0	487
+rows_interpreted	RowsInterpreted\run	note	a name that no place of the method has is not interpreted yet		N	RESULT rows_interpreted refused a name that no place of the method has is not interpreted yet	488
+kw_dot	KwDot\run	refused by the build			N	RESULT kw_dot value state=1 negative=0 magnitude=0	489
+l1_emit_fn	L1EmitFnCheck\run	value same			N	RESULT l1_emit_fn value state=1 negative=0 magnitude=0	49
+kw_dot_compound	KwDotCompound\run	refused by the build			N	RESULT kw_dot_compound value state=1 negative=0 magnitude=0	490
+kw_bare	KwBare\run	note	a path whose Structure is not found is not interpreted yet		N	RESULT kw_bare refused a path whose Structure is not found is not interpreted yet	491
+kw_bare_compound	KwBareCompound\run	note	a path whose Structure is not found is not interpreted yet		N	RESULT kw_bare_compound refused a path whose Structure is not found is not interpreted yet	492
+at_group_input	AtGroupInput\run	note	a path that names no one value is not interpreted yet		N	RESULT at_group_input refused a path that names no one value is not interpreted yet	493
+lmx_field	LmxField\run	value same			N	RESULT lmx_field value state=1 negative=0 magnitude=0	494
+post_catch_values	PostCatchValues\turn	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT post_catch_values refused a place of this TYPE is not interpreted yet: @KernelLmx	495
+model_input	ModelGo\turn	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT model_input refused a place of this TYPE is not interpreted yet: @KernelLmx	496
+hex_reader	HexReaderCheck\run	note	a call of what is not one method of the program is not interpreted yet: c.memcpy (also: c.strlen, HexReaderCheck\library\differs, c.printf)	c.strlen, HexReaderCheck\library\differs, c.printf)	Y	RESULT hex_reader refused a call of what is not one method of the program is not interpreted yet	497
+decimal_beside_int	DecimalBesideInt\run	note	a place of this TYPE is not interpreted yet: c.decContext	c.decContext	N	RESULT decimal_beside_int refused a place of this TYPE is not interpreted yet: c.decContext	498
+choose_kept_type	ChooseKeptType\run	note	a call of what is not one method of the program is not interpreted yet: choose	choose	Y	RESULT choose_kept_type refused a call of what is not one method of the program is not interpreted yet	499
+literal_typed	LiteralTypedCheck\run	note	a value that is no number is not interpreted yet		N	RESULT literal_typed refused a value that is no number is not interpreted yet	5
+l1_platform	L1PlatformCheck\run	note	a call of what is not one method of the program is not interpreted yet: L1Platform\path_is_absolute\run (also: L1Platform\replace_file\run)	L1Platform\replace_file\run)	Y	RESULT l1_platform refused a call of what is not one method of the program is not interpreted yet	50
+sizeof_array	SizeofArray\run	value same			N	RESULT sizeof_array value state=1 negative=0 magnitude=0	500
+piece_call	PieceCall\run	note	an operation of this sign is not interpreted yet		N	RESULT piece_call refused an operation of this sign is not interpreted yet	501
+dot_os_member	DotOsMember\run	value same			N	RESULT dot_os_member value state=1 negative=0 magnitude=7	502
+book_example_103	E103\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT book_example_103 refused a call of what is not one method of the program is not interpreted yet	503
+type_array_element	TypeArrayElement\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT type_array_element refused a call of what is not one method of the program is not interpreted yet	504
+type_array_formal	TypeArrayFormal\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT type_array_formal refused a call of what is not one method of the program is not interpreted yet	505
+type_body_reads	TypeBodyReads\run	value same			N	RESULT type_body_reads value state=1 negative=0 magnitude=0	506
+type_formal_argument	TypeFormalArgument\run	value same			N	RESULT type_formal_argument value state=1 negative=0 magnitude=0	507
+type_formal_condition	TypeFormalCondition\run	value same			N	RESULT type_formal_condition value state=1 negative=0 magnitude=0	508
+type_formal_local	TypeFormalLocal\run	value same			N	RESULT type_formal_local value state=1 negative=0 magnitude=0	509
+l1_unit	L1UnitCheck\run	note	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strstr, c.strcmp)	c.strstr, c.strcmp)	Y	RESULT l1_unit refused a call of what is not one method of the program is not interpreted yet	51
+type_return_and_named	TypeReturnAndNamed\run	value same			N	RESULT type_return_and_named value state=1 negative=0 magnitude=0	510
+type_word_places	TypeWordPlaces\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT type_word_places refused a call of what is not one method of the program is not interpreted yet	511
+post_actual_fails	PostActualFails\turn	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT post_actual_fails refused a place of this TYPE is not interpreted yet: @KernelLmx	512
+post_interpreted	PostInterpreted\turn	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT post_interpreted refused a place of this TYPE is not interpreted yet: @KernelLmx	513
+linear_grouping	LinearGrouping\run	value same			N	RESULT linear_grouping value state=1 negative=0 magnitude=0	514
+root_book_e072	E072\run	note	a path whose Structure is not found is not interpreted yet		N	RESULT root_book_e072 refused a path whose Structure is not found is not interpreted yet	515
+root_through	RootThrough\run	note	a path whose Structure is not found is not interpreted yet		N	RESULT root_through refused a path whose Structure is not found is not interpreted yet	516
+type_word_names	TypeWordNames\run	value same			N	RESULT type_word_names value state=1 negative=0 magnitude=0	517
+post_open_wait	PostOpenWait\turn	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT post_open_wait refused a place of this TYPE is not interpreted yet: @KernelLmx	518
+memory_returned	MemoryReturned\run	note	a call of what is not one method of the program is not interpreted yet: c.getrusage	c.getrusage	Y	RESULT memory_returned refused a call of what is not one method of the program is not interpreted yet	519
+reader_check	ReaderCheck\run	note	a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read	TestFile\root_path_out_count\read	Y	RESULT reader_check refused a call of what is not one method of the program is not interpreted yet	52
+local_decimal	LocalDecimal\run	value same			N	RESULT local_decimal value state=1 negative=0 magnitude=0	520
+type_word_input	WordInput\run	value same			N	RESULT type_word_input value state=1 negative=0 magnitude=0	521
+path_through_root	PathThroughRoot\run	note	a path whose Structure is not found is not interpreted yet		N	RESULT path_through_root refused a path whose Structure is not found is not interpreted yet	522
+linear_own	LinearOwn\run	value same			N	RESULT linear_own value state=1 negative=0 magnitude=0	523
+root_through_own	RootThroughOwn\run	note	a path whose Structure is not found is not interpreted yet		N	RESULT root_through_own refused a path whose Structure is not found is not interpreted yet	524
+post_several	PostSeveral\turn	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT post_several refused a place of this TYPE is not interpreted yet: @KernelLmx	525
+decimal_places	DecimalPlaces\run	note	a place of this TYPE is not interpreted yet: c.decContext	c.decContext	N	RESULT decimal_places refused a place of this TYPE is not interpreted yet: c.decContext	526
+decimal_place_refused	DecimalPlaceRefused\run	note	the library of this method is not among the components of the build (packages: numbers): Decimal	Decimal	N	RESULT decimal_place_refused refused the library of this method is not among the components of the build (packages: numbers): Decimal	527
+decimal_case_array	DecimalCaseArray\run	note	the library of this method is not among the components of the build (packages: numbers): Decimal	Decimal	N	RESULT decimal_case_array refused the library of this method is not among the components of the build (packages: numbers): Decimal	528
+post_nine	PostNine\turn	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT post_nine refused a place of this TYPE is not interpreted yet: @KernelLmx	529
+kernel_lines	KernelLinesCheck\run	hang			N		53
+post_made_inside	PostMadeInside\turn	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT post_made_inside refused a place of this TYPE is not interpreted yet: @KernelLmx	530
+type_of_primitive	TypeOfPrimitive\run	note	a read of a place that holds no value		N	RESULT type_of_primitive refused a read of a place that holds no value	531
+root_lines	-	not run			N	NOT-RUN root_lines the root is not interpreted yet	532
+root_loops	-	not run			N	NOT-RUN root_loops the root is not interpreted yet	533
+root_locals	-	not run			N	NOT-RUN root_locals the root is not interpreted yet	534
+root_arrays	-	not run			N	NOT-RUN root_arrays the root is not interpreted yet	535
+root_return	-	not run			N	NOT-RUN root_return the root is not interpreted yet	536
+root_turns	-	not run			N	NOT-RUN root_turns the root is not interpreted yet	537
+root_for	-	not run			N	NOT-RUN root_for the root is not interpreted yet	538
+root_until	-	not run			N	NOT-RUN root_until the root is not interpreted yet	539
+fold	FoldCheck\run	value same			N	RESULT fold value state=1 negative=0 magnitude=0	54
+decimal_from_int	DecimalFromInt\run	note	the library of this method is not among the components of the build (packages: numbers): Decimal	Decimal	N	RESULT decimal_from_int refused the library of this method is not among the components of the build (packages: numbers): Decimal	540
+decimal_from_double_refused	DecimalFromDoubleRefused\run	note	no row of the conversion table for these TYPEs: decimal	decimal	N	RESULT decimal_from_double_refused refused no row of the conversion table for these TYPEs: decimal	541
+decimal_written_refused	DecimalWrittenRefused\run	note	a value that is no number is not interpreted yet		N	RESULT decimal_written_refused refused a value that is no number is not interpreted yet	542
+thread_names	ThreadNames\run	note	a place of this TYPE is not interpreted yet: @Thread	@Thread	N	RESULT thread_names refused a place of this TYPE is not interpreted yet: @Thread	543
+post_main	PostMain\turn	value same			N	RESULT post_main value state=1 negative=0 magnitude=0	544
+post_main_fails	PostMainFails\turn	hang			N		545
+decimal_int_sign	DecimalIntSign\run	note	the library of this method is not among the components of the build (packages: numbers): Decimal	Decimal	N	RESULT decimal_int_sign refused the library of this method is not among the components of the build (packages: numbers): Decimal	546
+power_signs	PowerSigns\run	note	an operation of this sign on a floating value is not interpreted yet		N	RESULT power_signs refused an operation of this sign on a floating value is not interpreted yet	547
+bare_call	BareCall\run	refused by the build			N	RESULT bare_call value state=1 negative=0 magnitude=0	548
+bare_path	BarePath\run	refused by the build			N	RESULT bare_path value state=1 negative=0 magnitude=0	549
+l1_two_routes	L1TwoRoutes\run	value same			N	RESULT l1_two_routes value state=1 negative=0 magnitude=0	55
+bare_type	BareType\run	refused by the build			N	RESULT bare_type value state=1 negative=0 magnitude=0	550
+layout_import	LayoutImport\run	value same			N	RESULT layout_import value state=1 negative=0 magnitude=0	551
+root_until_forms	RootUntil\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT root_until_forms refused a call of what is not one method of the program is not interpreted yet	552
+root_for_forms	RootFor\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT root_for_forms refused a call of what is not one method of the program is not interpreted yet	553
+root_until_none	RootNone\run	note	a statement of this form is not interpreted yet		N	RESULT root_until_none refused a statement of this form is not interpreted yet	554
+root_until_call	RootCall\run	note	a statement of this form is not interpreted yet		N	RESULT root_until_call refused a statement of this form is not interpreted yet	555
+bare_thread_path	BareThreadPath\run	note	a path whose Structure is not found is not interpreted yet		N	RESULT bare_thread_path refused a path whose Structure is not found is not interpreted yet	556
+power_fold	PowerFold\run	note	an operation of this sign on a floating value is not interpreted yet		N	RESULT power_fold refused an operation of this sign on a floating value is not interpreted yet	557
+power_fold_constants	PowerFoldConstants\run	value same			N	RESULT power_fold_constants value state=1 negative=0 magnitude=0	558
+power_real	PowerReal\run	note	an operation of this sign on a floating value is not interpreted yet		N	RESULT power_real refused an operation of this sign on a floating value is not interpreted yet	559
+definition_collision_check	DefinitionCollisionCheck\run	note	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made	PrinterCheck\arena_text\made	Y	RESULT definition_collision_check refused a call of what is not one method of the program is not interpreted yet	56
+root_until_fence	RootFence\run	note	a statement of this form is not interpreted yet		N	RESULT root_until_fence refused a statement of this form is not interpreted yet	560
+root_until_method	RootLoop\run	note	a statement of this form is not interpreted yet		N	RESULT root_until_method refused a statement of this form is not interpreted yet	561
+door_turns	DoorTurns\turn	value same			N	RESULT door_turns value state=1 negative=0 magnitude=0	562
+double_pow	Cell\run	note	an operation with no value		N	RESULT double_pow refused an operation with no value	563
+control_calls_c04	ControlCalls\run	note	a statement of this form is not interpreted yet		N	RESULT control_calls_c04 refused a statement of this form is not interpreted yet	564
+control_calls_c20	ControlCalls\run	note	a statement of this form is not interpreted yet		N	RESULT control_calls_c20 refused a statement of this form is not interpreted yet	565
+control_calls_c21	ControlCalls\run	note	a statement of this form is not interpreted yet		N	RESULT control_calls_c21 refused a statement of this form is not interpreted yet	566
+decimal_bare_operands	DecimalBareOperands\run	note	the library of this method is not among the components of the build (packages: numbers): Decimal	Decimal	N	RESULT decimal_bare_operands refused the library of this method is not among the components of the build (packages: numbers): Decimal	567
+power_exponent_refused	PowerExponentRefused\run	note	no row for this sign and these TYPEs: decimal	decimal	N	RESULT power_exponent_refused refused no row for this sign and these TYPEs: decimal	568
+catalogue_text	CatalogueText\run	value same			N	RESULT catalogue_text value state=1 negative=0 magnitude=0	569
+graph_tool_types	GraphToolTypes\check	note	a call of what is not one method of the program is not interpreted yet: c.fflush	c.fflush	Y	RESULT graph_tool_types refused a call of what is not one method of the program is not interpreted yet	57
+post_bare_number	PostBareNumber\turn	value same			N	RESULT post_bare_number value state=1 negative=0 magnitude=0	570
+post_ends_native	PostEndsNative\turn	note	a call of what is not one method of the program is not interpreted yet: sys.thread (also: me\EndsSeen\ends\at_once, asked\ends\at_once, sys.endturn)	me\EndsSeen\ends\at_once, asked\ends\at_once, sys.endturn)	Y	RESULT post_ends_native refused a call of what is not one method of the program is not interpreted yet	571
+post_ends_turn	PostEndsTurn\turn	note	a call of what is not one method of the program is not interpreted yet: sys.thread (also: me\EndsSeen\ends\at_once, asked\ends\at_once, sys.endturn)	me\EndsSeen\ends\at_once, asked\ends\at_once, sys.endturn)	Y	RESULT post_ends_turn refused a call of what is not one method of the program is not interpreted yet	572
+pointer_field_initial	PointerFieldInitial\run	value same			N	RESULT pointer_field_initial value state=1 negative=0 magnitude=0	573
+type_from_actual	TypeFromActual\run	note	a method whose group describes no integer result is not interpreted yet		N	RESULT type_from_actual refused a method whose group describes no integer result is not interpreted yet	574
+array_pointer	ArrayPointer\run	note	a value that is no Array where an Array is wanted is not interpreted yet		N	RESULT array_pointer refused a value that is no Array where an Array is wanted is not interpreted yet	575
+array_pointer_refused	ArrayPointerRefused\run	refused by the build			N	RESULT array_pointer_refused value state=1 negative=0 magnitude=0	576
+collect_waits	CollectWaits\run	value same			N	RESULT collect_waits value state=1 negative=0 magnitude=0	577
+array_links_copy	ArrayLinksCopy\run	note	a name that no place of the method has is not interpreted yet		N	RESULT array_links_copy refused a name that no place of the method has is not interpreted yet	578
+iterate_book	IterBookHeader\run	note	an expression of this form is not interpreted yet		N	RESULT iterate_book refused an expression of this form is not interpreted yet	579
+walk_check	WalkCheck\run	hang			N		58
+iterate_twice	IterTwiceHeader\run	note	an expression of this form is not interpreted yet		N	RESULT iterate_twice refused an expression of this form is not interpreted yet	580
+decimal_text	DecimalText\run	note	a call of what is not one method of the program is not interpreted yet: Decimal\decimal_to_text\write (also: c.strcmp)	c.strcmp)	Y	RESULT decimal_text refused a call of what is not one method of the program is not interpreted yet	581
+decimal_field	DecimalField\run	note	a place of this TYPE is not interpreted yet: c.decContext	c.decContext	N	RESULT decimal_field refused a place of this TYPE is not interpreted yet: c.decContext	582
+decimal_print	DecimalPrintCheck\run	value same			N	RESULT decimal_print value state=1 negative=0 magnitude=0	583
+interpreter_decimal	-	not run			N	NOT-RUN interpreter_decimal the root is not interpreted yet	584
+interpreter_decimal_refused	-	not run			N	NOT-RUN interpreter_decimal_refused the root is not interpreted yet	585
+interpreter_decimal_no_package	-	not run			N	NOT-RUN interpreter_decimal_no_package the root is not interpreted yet	586
+type_given_back	TypeGivenBack\run	note	a method whose group describes no integer result is not interpreted yet		N	RESULT type_given_back refused a method whose group describes no integer result is not interpreted yet	587
+made_reach	MadeReach\run	note	a place of this TYPE is not interpreted yet: @KernelLmx	@KernelLmx	N	RESULT made_reach refused a place of this TYPE is not interpreted yet: @KernelLmx	588
+array_pointer_null	ArrayPointerNull\run	note	a pointer place takes a pointer of its TYPE or 0		N	RESULT array_pointer_null refused a pointer place takes a pointer of its TYPE or 0	589
+extents	ExtentsCheck\run	value same			N	RESULT extents value state=1 negative=0 magnitude=0	59
+sizeof_pointed	SizeofPointed\run	note	a value that is no Array where an Array is wanted is not interpreted yet		N	RESULT sizeof_pointed refused a value that is no Array where an Array is wanted is not interpreted yet	590
+decimal_fold_quantum	FoldQuantum\run	note	a call of what is not one method of the program is not interpreted yet: c.printf	c.printf	Y	RESULT decimal_fold_quantum refused a call of what is not one method of the program is not interpreted yet	591
+decimal_field_minus	DecimalField\run	note	a place of this TYPE is not interpreted yet: c.decContext	c.decContext	N	RESULT decimal_field_minus refused a place of this TYPE is not interpreted yet: c.decContext	592
+root_block_length	RootBlockLength\run	note	a path that names no one value is not interpreted yet		N	RESULT root_block_length refused a path that names no one value is not interpreted yet	593
+interpreter_inputs	InterpreterInputs\run	value same			N	RESULT interpreter_inputs value state=1 negative=0 magnitude=0	594
+iterate_named	IterBookNamed\run	note	an expression of this form is not interpreted yet		N	RESULT iterate_named refused an expression of this form is not interpreted yet	595
+post_native_made	PostNativeMade\turn	value same			N	RESULT post_native_made value state=1 negative=0 magnitude=0	596
+type_of_value	TypeOfValue\run	value same			N	RESULT type_of_value value state=1 negative=0 magnitude=0	597
+interpreter_pointers	InterpreterPointers\run	note	a call of what is not one method of the program is not interpreted yet: c.snprintf	c.snprintf	Y	RESULT interpreter_pointers refused a call of what is not one method of the program is not interpreted yet	598
+root_list_call	RootList\run	note	a value that is no number is not interpreted yet		N	RESULT root_list_call refused a value that is no number is not interpreted yet	599
+p0_right_tail	P0RightTailCheck\run	value same			N	RESULT p0_right_tail value state=1 negative=0 magnitude=0	6
+skip_read	SkipRead\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT skip_read refused a call of what is not one method of the program is not interpreted yet	60
+root_place_formal	RootPlaceFormal\run	note	a value that is no integer is not interpreted yet		N	RESULT root_place_formal refused a value that is no integer is not interpreted yet	600
+root_place_local	RootPlaceLocal\run	note	a place of this TYPE is not interpreted yet: Holder	Holder	N	RESULT root_place_local refused a place of this TYPE is not interpreted yet: Holder	601
+sqlite_purchases	-	not run			N	NOT-RUN sqlite_purchases the root is not interpreted yet	602
+sqlite_examples	-	not run			N	NOT-RUN sqlite_examples the root is not interpreted yet	603
+sqlite_two_threads	-	not run			N	NOT-RUN sqlite_two_threads the root is not interpreted yet	604
+decimal_local	NumbersDecimalLocal\check\run	note	a place of this TYPE is not interpreted yet: c.decContext	c.decContext	N	RESULT decimal_local refused a place of this TYPE is not interpreted yet: c.decContext	605
+decimal_input	NumbersDecimalInput\check\run	note	a place of this TYPE is not interpreted yet: c.decContext	c.decContext	N	RESULT decimal_input refused a place of this TYPE is not interpreted yet: c.decContext	606
+decimal_result	NumbersDecimalResult\check\run	note	a place of this TYPE is not interpreted yet: c.decContext	c.decContext	N	RESULT decimal_result refused a place of this TYPE is not interpreted yet: c.decContext	607
+decimal_add	NumbersDecimalAdd\check\run	note	a place of this TYPE is not interpreted yet: c.decContext	c.decContext	N	RESULT decimal_add refused a place of this TYPE is not interpreted yet: c.decContext	608
+decimal_type_array	DecimalTypeArray\run	note	a place of this TYPE is not interpreted yet: c.decContext	c.decContext	N	RESULT decimal_type_array refused a place of this TYPE is not interpreted yet: c.decContext	609
+types_arenas	TypesArenas\run	value same			N	RESULT types_arenas value state=1 negative=0 magnitude=0	61
+decimal_type_keep	DecimalTypeKeep\run	note	a place of this TYPE is not interpreted yet: c.decContext	c.decContext	N	RESULT decimal_type_keep refused a place of this TYPE is not interpreted yet: c.decContext	610
+named_lookup	NamedLookupCheck\run	value same			N	RESULT named_lookup value state=1 negative=0 magnitude=0	611
+interpreter_records	InterpreterRecords\run	note	a call of what is not one method of the program is not interpreted yet: c.snprintf	c.snprintf	Y	RESULT interpreter_records refused a call of what is not one method of the program is not interpreted yet	612
+interpreter_signatures	InterpreterSignatures\run	value same			N	RESULT interpreter_signatures value state=1 negative=0 magnitude=0	613
+root_field_index	PArrField\run	note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line	Platform.text_code\line	Y	RESULT root_field_index refused a call of what is not one method of the program is not interpreted yet	614
+root_field_copy	RootFieldCopy\run	note	a path that names no one value is not interpreted yet		N	RESULT root_field_copy refused a path that names no one value is not interpreted yet	615
+type_written	TypeWritten\run	note	a name that no place of the method has is not interpreted yet		N	RESULT type_written refused a name that no place of the method has is not interpreted yet	616
+sqlite_methods	SqliteMethods\run	note	a place of this TYPE is not interpreted yet: @c.sqlite3	@c.sqlite3	N	RESULT sqlite_methods refused a place of this TYPE is not interpreted yet: @c.sqlite3	617
+bigint_print	BigintPrintCheck\run	value same			N	RESULT bigint_print value state=1 negative=0 magnitude=0	618
+bigint_method_local	BigintMethodLocal\run	note	a place of this TYPE is not interpreted yet		N	RESULT bigint_method_local refused a place of this TYPE is not interpreted yet	619
+test_uncalled	CheckStored\run	value same			N	RESULT test_uncalled value state=1 negative=0 magnitude=0	62
+bigint_into_int	BigintIntoInt\run	refused by the build			N	RESULT bigint_into_int value state=1 negative=0 magnitude=0	620
+bigint_into_pointer	BigintIntoPointer\run	note	a value that is no Array where an Array is wanted is not interpreted yet		N	RESULT bigint_into_pointer refused a value that is no Array where an Array is wanted is not interpreted yet	621
+type_block_of_structure	TypeBlockOfStructure\run	note	more arguments than the method has inputs		N	RESULT type_block_of_structure refused more arguments than the method has inputs	622
+root_cast_forms	RootCast\run	value same			N	RESULT root_cast_forms value state=1 negative=0 magnitude=0	623
+atoms_in_graph	Atoms\run	value same			N	RESULT atoms_in_graph value state=1 negative=0 magnitude=0	624
+interpreter_bare	InterpreterBare\run	different			N	RESULT interpreter_bare value state=1 negative=0 magnitude=3	625
+interpreter_sizes	InterpreterSizes\run	value same			N	RESULT interpreter_sizes value state=1 negative=0 magnitude=0	626
+interpreter_reach	InterpreterReach\run	note	a call of what is not one method of the program is not interpreted yet: c.snprintf	c.snprintf	Y	RESULT interpreter_reach refused a call of what is not one method of the program is not interpreted yet	627
+interpreter_zero	InterpreterZero\run	note	a call of what is not one method of the program is not interpreted yet: c.snprintf	c.snprintf	Y	RESULT interpreter_zero refused a call of what is not one method of the program is not interpreted yet	628
+sqlite_backup_busy	-	not run			N	NOT-RUN sqlite_backup_busy the root is not interpreted yet	629
+test_expression	CheckExpression\run	refused by the build			N	RESULT test_expression value state=1 negative=0 magnitude=3	63
+each_forms	EachForms\run	value same			N	RESULT each_forms value state=1 negative=0 magnitude=0	630
+each_by_value	EachByValue\run	note	a place of this TYPE is not interpreted yet: Ge	Ge	N	RESULT each_by_value refused a place of this TYPE is not interpreted yet: Ge	631
+root_each	-	not run			N	NOT-RUN root_each the root is not interpreted yet	632
+root_unresolved_dot	Try\run	note	a name that no place of the method has is not interpreted yet		N	RESULT root_unresolved_dot refused a name that no place of the method has is not interpreted yet	633
+root_unresolved_dot_known	Try\run	note	a name that no place of the method has is not interpreted yet		N	RESULT root_unresolved_dot_known refused a name that no place of the method has is not interpreted yet	634
+turn_lent_ground	TurnLentGroundCheck\run	note	a place of this TYPE is not interpreted yet		N	RESULT turn_lent_ground refused a place of this TYPE is not interpreted yet	635
+interpreter_steps	InterpreterSteps\run	note	a call of what is not one method of the program is not interpreted yet: c.snprintf	c.snprintf	Y	RESULT interpreter_steps refused a call of what is not one method of the program is not interpreted yet	636
+array_computed	ArrayComputed\run	note	a failure that no caller handles left the method that was started		N	RESULT array_computed refused a failure that no caller handles left the method that was started	637
+level_wide	LevelWide\run	note	a call of what is not one method of the program is not interpreted yet		Y	RESULT level_wide refused a call of what is not one method of the program is not interpreted yet	638
+interpreter_index	InterpreterIndex\run	note	a call of what is not one method of the program is not interpreted yet: sys.alignof	sys.alignof	Y	RESULT interpreter_index refused a call of what is not one method of the program is not interpreted yet	639
+test_unreadable	CheckUnreadable\run	refused by the build			N	RESULT test_unreadable value state=1 negative=0 magnitude=3	64
+interpreter_heads	InterpreterHeads\run	value same			N	RESULT interpreter_heads value state=1 negative=0 magnitude=0	640
+interpreter_sizeof	InterpreterSizeof\run	value same			N	RESULT interpreter_sizeof value state=1 negative=0 magnitude=0	641
+array_two_axes_index	ArrayTwoAxesIndex\run	note	a failure that no caller handles left the method that was started		N	RESULT array_two_axes_index refused a failure that no caller handles left the method that was started	642
+interpreter_through	InterpreterThrough\run	note	a call of what is not one method of the program is not interpreted yet: c.snprintf	c.snprintf	Y	RESULT interpreter_through refused a call of what is not one method of the program is not interpreted yet	643
+interpreter_kept	InterpreterKept\run	note	a call of what is not one method of the program is not interpreted yet: c.snprintf	c.snprintf	Y	RESULT interpreter_kept refused a call of what is not one method of the program is not interpreted yet	644
+os_native_rows	OsNativeRows\run	value same			N	RESULT os_native_rows value state=1 negative=0 magnitude=0	645
+root_e099	E099\run	note	an assignment of this form is not interpreted yet		N	RESULT root_e099 refused an assignment of this form is not interpreted yet	646
+root_group_count	GroupReturnB\run	note	an assignment of this form is not interpreted yet		N	RESULT root_group_count refused an assignment of this form is not interpreted yet	647
+root_group_next	GroupReturnE\run	note	a group of several expressions has no one value		N	RESULT root_group_next refused a group of several expressions has no one value	648
+root_group_swap	GroupReturnC\run	note	an assignment of this form is not interpreted yet		N	RESULT root_group_swap refused an assignment of this form is not interpreted yet	649
+test_data_group	CheckData\run	value same			N	RESULT test_data_group value state=1 negative=0 magnitude=0	65
+root_group_three	GroupReturnA\run	note	an assignment of this form is not interpreted yet		N	RESULT root_group_three refused an assignment of this form is not interpreted yet	650
+root_group_twice	GroupReturnD\run	note	a group of several expressions has no one value		N	RESULT root_group_twice refused a group of several expressions has no one value	651
+interpreter_owner	InterpreterOwner\run	note	a call of what is not one method of the program is not interpreted yet: c.printf	c.printf	Y	RESULT interpreter_owner refused a call of what is not one method of the program is not interpreted yet	652
+root_book_p_e099	P_E099_NOTHROWS\run	note	a value that is no Array where an Array is wanted is not interpreted yet		N	RESULT root_book_p_e099 refused a value that is no Array where an Array is wanted is not interpreted yet	653
+refused_named_group	RefusedNamedGroup\run	note	an operation of this sign is not interpreted yet		N	RESULT refused_named_group refused an operation of this sign is not interpreted yet	654
+interpreter_parent	InterpreterParent\run	note	a call of what is not one method of the program is not interpreted yet: c.snprintf	c.snprintf	Y	RESULT interpreter_parent refused a call of what is not one method of the program is not interpreted yet	655
+interpreter_stopped	InterpreterStopped\run	ended			N	RESULT interpreter_stopped flow 8	656
+refused_named_line	RefusedNamedLine\run	note	an operation of this sign is not interpreted yet		N	RESULT refused_named_line refused an operation of this sign is not interpreted yet	657
+bigint_signs	BigintSigns\run	note	a place of this TYPE is not interpreted yet		N	RESULT bigint_signs refused a place of this TYPE is not interpreted yet	658
+bigint_add_sub	BigintAddSub\run	note	a place of this TYPE is not interpreted yet		N	RESULT bigint_add_sub refused a place of this TYPE is not interpreted yet	659
+refused_two_values	RefusedTwo\run	note	a declaration of this form is not interpreted yet		N	RESULT refused_two_values refused a declaration of this form is not interpreted yet	66
+bigint_mul	BigintMul\run	note	a place of this TYPE is not interpreted yet		N	RESULT bigint_mul refused a place of this TYPE is not interpreted yet	660
+bigint_divide	BigintDivide\run	note	a place of this TYPE is not interpreted yet		N	RESULT bigint_divide refused a place of this TYPE is not interpreted yet	661
+bigint_compare	BigintCompare\run	note	a place of this TYPE is not interpreted yet		N	RESULT bigint_compare refused a place of this TYPE is not interpreted yet	662
+bigint_unary_place	BigintUnaryPlace\run	note	a place of this TYPE is not interpreted yet		N	RESULT bigint_unary_place refused a place of this TYPE is not interpreted yet	663
+bigint_int_beside	BigintIntBeside\run	note	a place of this TYPE is not interpreted yet		N	RESULT bigint_int_beside refused a place of this TYPE is not interpreted yet	664
+bigint_methods	BigintMethods\run	note	a method whose group describes no integer result is not interpreted yet		N	RESULT bigint_methods refused a method whose group describes no integer result is not interpreted yet	665
+bigint_power	BigintPower\run	note	a place of this TYPE is not interpreted yet		N	RESULT bigint_power refused a place of this TYPE is not interpreted yet	666
+sodium_vectors	SodiumVectors\run	note	a call of what is not one method of the program is not interpreted yet: Sodium\start\init (also: c.sodium_hex2bin, c.crypto_onetimeauth_poly1305, c.sodium_bin2hex, c.strcmp, c.crypto_core_hchacha20, c.crypto_aead_xchacha20poly1305_ietf_encrypt, c.crypto_generichash, c.crypto_pwhash, c.crypto_pwhash_alg_argon2id13, c.crypto_pwhash_str_verify, c.sodium_malloc, c.sodium_mprotect_readonly, c.sodium_mprotect_readwrite, c.sodium_free)	c.sodium_hex2bin, c.crypto_onetimeauth_poly1305, c.sodium_bin2hex, c.strcmp, c.crypto_core_hchacha20, c.crypto_aead_xchacha20poly1305_ietf_encrypt, c.crypto_generichash, c.crypto_pwhash, c.crypto_pwhash_alg_argon2id13, c.crypto_pwhash_str_verify, c.sodium_malloc, c.sodium_mprotect_readonly, c.sodium_mprotect_readwrite, c.sodium_free)	Y	RESULT sodium_vectors refused a call of what is not one method of the program is not interpreted yet	667
+array_three_axes	ArrayThreeAxes\run	value same			N	RESULT array_three_axes value state=1 negative=0 magnitude=0	668
+c_rows_forms	CRowsForms\run	note	a call of what is not one method of the program is not interpreted yet: c.printf (also: c.fprintf, c.snprintf, c.fflush, c.strtol, c.strcmp, c.strstr)	c.fprintf, c.snprintf, c.fflush, c.strtol, c.strcmp, c.strstr)	Y	RESULT c_rows_forms refused a call of what is not one method of the program is not interpreted yet	669
+refused_return_values	RefusedReturn\run	note	a return: of this form is not interpreted yet	of this form is not interpreted yet	N	RESULT refused_return_values refused a return: of this form is not interpreted yet	67
+iterate_square	IterateSquare\run	note	an expression of this form is not interpreted yet		N	RESULT iterate_square refused an expression of this form is not interpreted yet	670
+refused_iterate_line	RefusedIterateLine\run	note	an expression of this form is not interpreted yet		N	RESULT refused_iterate_line refused an expression of this form is not interpreted yet	671
+refused_iterate_seven	RefusedIterateSeven\run	note	an expression of this form is not interpreted yet		N	RESULT refused_iterate_seven refused an expression of this form is not interpreted yet	672
+owner_lent	OwnerLent\run	note	a read of a place that holds no value		N	RESULT owner_lent refused a read of a place that holds no value	673
+owner_given	OwnerGiven\run	note	a read of a place that holds no value		N	RESULT owner_given refused a read of a place that holds no value	674
+refused_call_scalar	RefusedCall\run	note	a call of what is not one method of the program is not interpreted yet: n	n	Y	RESULT refused_call_scalar refused a call of what is not one method of the program is not interpreted yet	68
+refused_index_scalar	RefusedIndex\run	note	a path that names no one value is not interpreted yet		N	RESULT refused_index_scalar refused a path that names no one value is not interpreted yet	69
+p0_square_terminal	P0SquareTerminalCheck\run	value same			N	RESULT p0_square_terminal value state=1 negative=0 magnitude=0	7
+refused_type_names_nothing	RefusedType\run	note	a place of this TYPE is not interpreted yet: Foo	Foo	N	RESULT refused_type_names_nothing refused a place of this TYPE is not interpreted yet: Foo	70
+named_through	NamedThrough\run	value same			N	RESULT named_through value state=1 negative=0 magnitude=0	71
+deep_pointer	DeepPointer\run	value same			N	RESULT deep_pointer value state=1 negative=0 magnitude=0	72
+refused_no_right	RefusedRight\run	note	a value that is no number is not interpreted yet		N	RESULT refused_no_right refused a value that is no number is not interpreted yet	73
+refused_no_left	RefusedLeft\run	note	a value that is no number is not interpreted yet		N	RESULT refused_no_left refused a value that is no number is not interpreted yet	74
+stored_no_operand	StoredMissing\run	value same			N	RESULT stored_no_operand value state=1 negative=0 magnitude=0	75
+absent_places	AbsentPlacesCheck\run	value same			N	RESULT absent_places value state=1 negative=0 magnitude=0	76
+absent_store	AbsentStore\run	note	a write into a place of this TYPE is not interpreted yet		N	RESULT absent_store refused a write into a place of this TYPE is not interpreted yet	77
+absent_step	AbsentStep\run	note	a read of a place that holds no value		N	RESULT absent_step refused a read of a place that holds no value	78
+c_words	CWords\run	value same			N	RESULT c_words value state=1 negative=0 magnitude=0	79
+builder_pair	BuilderPairCheck\run	note	a value that is no number is not interpreted yet		N	RESULT builder_pair refused a value that is no number is not interpreted yet	8
+shape_input	ShapeInput\run	value same			N	RESULT shape_input value state=1 negative=0 magnitude=0	80
+refused_no_left_statement	RefusedStatement\run	note	a write to what is no place of an activation is not interpreted yet		N	RESULT refused_no_left_statement refused a write to what is no place of an activation is not interpreted yet	81
+pair	Pair\run	note	a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read	TestFile\root_path_out_count\read	Y	RESULT pair refused a call of what is not one method of the program is not interpreted yet	82
+pointer_model	PointerModel\run	value same			N	RESULT pointer_model value state=1 negative=0 magnitude=0	83
+disabled_places	DisabledPlaces\run	value same			N	RESULT disabled_places value state=1 negative=0 magnitude=0	84
+occurrences	Occurrences\run	value same			N	RESULT occurrences value state=1 negative=0 magnitude=0	85
+doc_examples	DocExamplesCheck\run	note	a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read	TestFile\root_path_out_count\read	Y	RESULT doc_examples refused a call of what is not one method of the program is not interpreted yet	86
+counted_calls	CountedCalls\run	note	a path that names no one value is not interpreted yet		N	RESULT counted_calls refused a path that names no one value is not interpreted yet	87
+struct_occurrence	StructOccurrence\run	value same			N	RESULT struct_occurrence value state=1 negative=0 magnitude=0	88
+numbers_pairs	NumbersPairsCheck\run	value same			N	RESULT numbers_pairs value state=1 negative=0 magnitude=0	89
+parser_stream	ParserStreamCheck\run	note	a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read	TestFile\root_path_out_count\read	Y	RESULT parser_stream refused a call of what is not one method of the program is not interpreted yet	9
+pointer_return	PointerReturn\run	value same			N	RESULT pointer_return value state=1 negative=0 magnitude=0	90
+folded_field	FoldedField\run	value same			N	RESULT folded_field value state=1 negative=0 magnitude=0	91
+refused_eq	RefusedEq\run	not run			N	NOT-RUN refused_eq the tool's read refuses the sources: code 9	92
+view_slots	ViewSlots\run	note	a value that is no Array where an Array is wanted is not interpreted yet		N	RESULT view_slots refused a value that is no Array where an Array is wanted is not interpreted yet	93
+routed_actuals	RoutedActuals\run	value same			N	RESULT routed_actuals value state=1 negative=0 magnitude=0	94
+executor_close_deferred	ExecutorCheck\watchdog\run	note	a place of this TYPE is not interpreted yet: @	@	N	RESULT executor_close_deferred refused a place of this TYPE is not interpreted yet: @	95
+fold_random_gen	FoldRandomGen\run	value same			N	RESULT fold_random_gen value state=1 negative=0 magnitude=0	96
+fold_random	FoldRandomCheck\run	note	a sizeof of a division or a remainder by what is not a written number other than zero is not interpreted yet		N	RESULT fold_random refused a sizeof of a division or a remainder by what is not a written number other than zero is not interpreted yet	97
+float_midpoint	FloatMidpointCheck\all\run	note	a call of what is not one method of the program is not interpreted yet: c.strtof (also: c.memcmp)	c.memcmp)	Y	RESULT float_midpoint refused a call of what is not one method of the program is not interpreted yet	98
+conditional	Conditional\run	note	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet		N	RESULT conditional refused a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet	99

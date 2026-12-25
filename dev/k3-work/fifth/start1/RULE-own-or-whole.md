@@ -15,3 +15,11 @@ of the kernel that takes the running root as a value.
 Proof of the rule: speed's cut runs (468 alike) must hold every product the rule calls own; a product it calls own that aborts cut is a missed mark.
 Open for fable_pc: is the mark of point 2 lawful (a word at a method's head), or must it be found (the closure of the calls of the lookup methods
 Names\...\find on the root)?
+
+## The anchor, corrected by fable_pc (25 December, after the count in FOUND-COUNT.md)
+WHOLE = a step the translator writes into the kernel's cells (by number; a static address the builder makes into a kernel cell is the same), OR the
+closure of the program's methods (a method whose address is taken counts as called) reaches a HOLDER OF THE ROOT AS A VALUE: the taking of the running
+root (R0's own taking is the start's), an open climb by `parent` (counted apart), the root handed on (argument, letter, path from the root), `@(\)`.
+The guard by words stays.
+Beside it (fable_pc, from mac-opus): a method called from C inside a Thread of `sys.thread` is refused today because machine code reads the program's
+root; lifting it is machine code that reads from the actor's own Structure — the same change of base as a product's own-graph numbering. One design.

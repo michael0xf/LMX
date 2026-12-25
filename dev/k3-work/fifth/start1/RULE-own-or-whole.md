@@ -44,3 +44,8 @@ The property of a kernel method is found when the KERNEL is walked and written b
 graph); it travels with the C that walk made. No `free` in the mark of a held method means WHOLE; a tool whose C carries no such column walks the kernel.
 `Stub\again\turn` reads the Door's graph only when a door is set and `main` of an own product passes 0: LEANS ON THE NARROW DOUBT (a program that sets
 a door writes a pointer member of a kernel record and is whole) — do not loosen that doubt without seeing this.
+
+## Packages (fable_pc agreed, 25 December): NOT a doubt
+A package is what the program connected; its cells go into the product's own text, counted from kernel_end like the program's. The judge's cut kept them
+(it cuts kernel_end items only) and 464 ran alike. The 49 built with their packages' flags are judged by the acceptance; until a product of that kind has
+passed it, it is unjudged. (Coming: a package becomes one root cell, the author's rule; nothing may count how many cells a package has.)

@@ -96,11 +96,14 @@ immutable:
                     if: turned(thread, 0) != 0
                         if: Memory\flag\load(fields\success) != 0 || Thread\item_to_int\running(thread) = 0
                             return: 0
-                        Door\item_to_int\turned(thread)
+                        # a Door has a turn only where one is set (kernel/door.lm2 turned asks it first): read its method of the kernel's graph only then
+                        if: arena != 0 && arena\door != 0
+                            Door\item_to_int\turned(thread)
                         return: 1
                 # a document of an agent has a turn of its own as a letter has
-                if: Door\item_to_int\turned(thread) != 0
-                    return: 1
+                if: arena != 0 && arena\door != 0
+                    if: Door\item_to_int\turned(thread) != 0
+                        return: 1
                 # «на endturn он засыпает но не на долго» (the author, 17 December: LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md): look and sleep shortly; a letter that comes wakes it (the bell of the box)
                 Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (fields\mail)@) 1U)
                 return: 1

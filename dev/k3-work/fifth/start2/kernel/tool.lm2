@@ -818,7 +818,14 @@ immutable:
                     if: text = 0 || named = 0
                         Platform\text\line("tool: the graph of the program has no spelling in the base grammar (sys.toLmx refused it), or memory is short: no text of the program is written")
                         result := 13
-                    if: result = 0 && Platform\folder_name_bytes_count\write(product_folder named (cast: (@char) text\storage) length(text)) != 0
+                    # a product that starts by its own text keeps none of the kernel's items: the text from the item kernel_end on
+                    text_from :size_t 0U
+                    if: result = 0 && arena\own_product != 0
+                        item :size_t 0U
+                        while: item < arena\kernel_end && text_from < length(text)
+                            text_from := Splice\text_count_start_to_size_t_item\item((cast: (@char) text\storage) length(text) text_from)
+                            item := item + 1U
+                    if: result = 0 && Platform\folder_name_bytes_count\write(product_folder named (cast: (@char) text\storage) + text_from length(text) - text_from) != 0
                         result := 13
                 # the rows of the files, each read by itself as the producer of the catalogue reads it, behind those of the walk
                 if: result = 0 && catalogue != 0

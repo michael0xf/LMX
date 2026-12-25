@@ -41,6 +41,7 @@ immutable:
                 state\no_letters := letterless
                 state\flat := 1
                 state\holes := 1
+                state\own_start := arena\own_product
                 # the asker that gives no place for the checks has the walk refuse them: it can execute none
                 state\tests_wanted := 0
                 if: tests != 0
@@ -116,6 +117,9 @@ immutable:
                         outcome := 2
                 if: outcome = 0 && root != 0 && state\code_root = root && (arena\catalogue = 0 || arena\catalogue_whole = 0) && Splice\arena_root_text_size_table_count_to_int\held(arena root @(state\taken) @(state\taken_size) @(state\taken_table) @(state\taken_count) @(state\compared_text) unchanged) != 0
                     outcome := 2
+                if: outcome = 0 && state\taken_count != 0U && Splice\table_count_to_int\freed(state\taken_table state\taken_count) = 0
+                    # a C of an older tool says of no method that it is free of the kernel's graph: none is taken, and each is walked and judged
+                    state\taken_count := 0U
                 main_text :@LowerText 0
                 if: outcome = 0 && state\r0 != 0 && state\code_root = root
                     # THE ENTRY of the program is written BEFORE the walk writes the unit: its calls reach the methods of the stub (kernel/stub.lm2),
@@ -124,7 +128,9 @@ immutable:
                     if: main_text = 0
                         outcome := 2
                     if: outcome = 0
+                        state\starting := 1
                         outcome := Unit\arena_state_root_to_out\entry(arena state root main_text)
+                        state\starting := 0
                         if: outcome != 0 && length(state\refused) + length(state\unwritten) = 0U
                             outcome := 2
                         if: outcome != 0 && length(state\refused) + length(state\unwritten) != 0U
@@ -174,6 +180,16 @@ immutable:
                         outcome@ := 2
                     if: state\stub = 0 && length(state\refused) + length(state\unwritten) != 0U
                         outcome@ := 1
+                if: outcome@ = 0 && arena\own_candidate != 0 && arena\own_product = 0
+                    # the walk found that the product may start by its own text: it is written once more so
+                    arena\own_product := 1
+                    if: main_out@ != 0
+                        LowerOut\text_to_int\release(main_out@)
+                    LowerOut\text_to_int\release(key_out@)
+                    Walk\state_to_int\release(state)
+                    methods\used := methods_before
+                    declarations\used := declarations_before
+                    return: Unit\arena_entries_methods_declarations_to_ref_state\walked(arena entries methods declarations tests unchanged key_out root_out main_out outcome letterless)
                 if: outcome@ != 1 || state\letters = 0 || letterless != 0
                     # the catalogue is told of the walk that stands, once
                     if: walked_answer >= 0 && arena\catalogue != 0
@@ -212,6 +228,9 @@ immutable:
                 root :@KernelLmx 0
                 main_text :@LowerText 0
                 outcome :int 0
+                arena\own_product := 0
+                arena\own_candidate := 0
+                arena\free_names := 0
                 state :@WalkState Unit\arena_entries_methods_declarations_to_ref_state\walked(arena entries methods declarations tests unchanged @key @root @main_text @outcome 0)
                 if: state = 0
                     return: 2
@@ -458,12 +477,15 @@ immutable:
                     LowerOut\text_word_to_int\add(out "\n")
                 # how many cells of the root are the system's, said to the arena as the platforms are: the start binds the native rows of the kernel's paths before
                 # them and of the program's from them (kernel/native_rows.lm2)
-                if: arena\system_end != 0U
+                system_said :size_t arena\system_end
+                if: state\own_start != 0
+                    system_said := arena\system_end - arena\kernel_end
+                if: system_said != 0U
                     LowerOut\text_word_to_int\add(out "        arena\\system_end := ")
-                    LowerOut\text_number_to_int\write(out arena\system_end)
+                    LowerOut\text_number_to_int\write(out system_said)
                     LowerOut\text_word_to_int\add(out "U\n")
                 # how many of the graph's cells are the kernel's, said to its arena before the graph is read: its own root is made of them (kernel/stub.lm2 load)
-                if: arena\kernel_end != 0U
+                if: arena\kernel_end != 0U && state\own_start = 0
                     LowerOut\text_word_to_int\add(out "        arena\\kernel_end := ")
                     LowerOut\text_number_to_int\write(out arena\kernel_end)
                     LowerOut\text_word_to_int\add(out "U\n")
@@ -520,6 +542,48 @@ immutable:
                 return: 0
         ---
         # one diagnostic whose rule is a word, put into the Array of the refusals of the walk; 0, or 1 where memory is short
+        # the refusal of the address of the method `number`, which reads the graph: where an input left out by a call of it, or of a method it calls, is why, it is named
+        state_number_node_to_int:
+            state :@WalkState
+            number :size_t
+            node :@KernelLmx
+            return: int
+            note:
+                rule :@LowerText LowerOut\to_ref_text\new()
+                if: rule = 0
+                    return: 1
+                LowerOut\text_word_to_int\add(rule "the address of a method that reads the program graph is taken: it cannot be handed the pointer to the graph")
+                current :size_t number
+                found :int 0
+                steps :size_t 0U
+                while: found = 0 && current != 0U && steps < 64U
+                    steps := steps + 1U
+                    at :size_t 0U
+                    while: found = 0 && state\left_out != 0 && at < state\left_out\used
+                        read :size_t 0U
+                        while: at < state\left_out\used && state\left_out\bytes[at] >= '0' && state\left_out\bytes[at] <= '9'
+                            read := read * 10U + (cast: (size_t) (state\left_out\bytes[at] - '0'))
+                            at := at + 1U
+                        from :size_t at + 1U
+                        while: at < state\left_out\used && state\left_out\bytes[at] != '\n'
+                            at := at + 1U
+                        if: read = current && at > from
+                            found := 1
+                            LowerOut\text_word_to_int\add(rule "; it reads the graph for ")
+                            LowerOut\text_bytes_count_to_int\add(rule state\left_out\bytes + from at - from)
+                        at := at + 1U
+                    # not here: a method that it calls and that reads the graph
+                    next :size_t 0U
+                    e :size_t 0U
+                    while: found = 0 && next = 0U && e < state\call_count
+                        if: state\call_from[e] = current && state\call_to[e] != current && state\call_to[e] < state\reads_graph_room && state\reads_graph[state\call_to[e]] != 0
+                            next := state\call_to[e]
+                        e := e + 1U
+                    current := next
+                noted :int Unit\arena_refused_text_node_to_int\note(state\arena @(state\unwritten) rule node)
+                LowerOut\text_to_int\release(rule)
+                return: noted
+        ---
         arena_refused_word_node_to_int:
             arena :@KernelArena
             refused :@@KernelLmx
@@ -651,8 +715,11 @@ immutable:
                         state\callee := Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "item_to_ref_lmx" "graph")
                     if: state\callee != 0
                         LowerOut\text_word_to_int\add(r0made "    lm0_graph :@KernelLmx ")
+                        # the root's own taking of its graph is the start's: it asks nothing of the program
+                        state\starting := 1
                         if: Walk\state_slot_text_to_int\named_path(state 0 r0made) != 0
                             return: 1
+                        state\starting := 0
                         LowerOut\text_word_to_int\add(r0made "(thread)\n")
                     state\callee := 0
                     state\form := 0
@@ -896,6 +963,8 @@ immutable:
                         return: outcome
                 # the pointer to the graph is given to the methods that need it: the closure over the records, then the holes of each text are filled (the formal is the first one)
                 if: Unit\state_sinks_to_int\needs(state gnodes entry_kind groups gbound) != 0
+                    return: 1
+                if: Unit\state_asks_to_int\judged(state) != 0
                     return: 1
                 holed :size_t 0U
                 while: holed < groups
@@ -1303,7 +1372,7 @@ immutable:
                     after := owner_end + 1U
                     if: state\reads_graph[number] != 0
                         if: after >= text\used || text\bytes[after] != '('
-                            Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "the address of a method that reads the program graph is taken: it cannot be handed the pointer to the graph" (cast: (@KernelLmx) state\reach[number - 1U]))
+                            Unit\state_number_node_to_int\note(state number (cast: (@KernelLmx) state\reach[number - 1U]))
                             return: 1
                         # a call filled with the pointer in a text that has none was written where no method records it: refused here, not at the C compiler
                         if: has = 0
@@ -1700,6 +1769,60 @@ immutable:
         # of `errors`, and the walk goes on to collect the others; the stub stays a means of the shadow's test). The walk calls `refuse` where it met a form
         # it does not write; the state then holds the method, the form and the name wanted. A diagnostic is an ordinary Structure (the shape of a diagnostic
         # of sys, layout.lm2): its rule `a form is not written yet: <form> <name>` and its node, the method. 0, or 1 where memory is short
+        # WHO ASKS THE KERNEL'S GRAPH (share 3; fable_pc's rule, dev/k3-work/fifth/start1/RULE-own-or-whole.md): a method of the kernel where it reads the graph, reads a
+        # member `graph` or calls such a one; a method of the program where it steps into the kernel's cells by number, reads a member `graph`, writes a pointer member
+        # of a structure of the kernel or calls a method that asks. Of the kernel's that ask nothing the C names go to the marks; a product whose root and methods ask
+        # nothing may start by its own text; the cells of its packages go with its own. 0, or 1 where memory is short
+        state_asks_to_int:
+            state :@WalkState
+            return: int
+            judged:
+                arena :@KernelArena state\arena
+                count :size_t state\reach_count + 1U
+                asked :@char (cast: (@char) Memory\count_size\allocate(count 1U))
+                kernel :@char (cast: (@char) Memory\count_size\allocate(count 1U))
+                if: asked = 0 || kernel = 0
+                    return: 1
+                n :size_t 1U
+                while: n < count
+                    method :@KernelLmx (cast: (@KernelLmx) state\reach[n - 1U])
+                    kernel[n] := (cast: (char) Walk\state_node_root_to_int\kernel_cell(state method))
+                    if: (n < state\asks_room && state\asks[n] != 0) || (kernel[n] != 0 && n < state\reads_graph_room && state\reads_graph[n] != 0) || Walk\state_node_member_to_int\reads_graph(state method) != 0
+                        asked[n] := 1
+                    n := n + 1U
+                changed :int 1
+                while: changed != 0
+                    changed := 0
+                    e :size_t 0U
+                    while: e < state\call_count
+                        size_t: from := state\call_from[e], to := state\call_to[e]
+                        if: from != 0U && from < count && to < count && asked[to] != 0 && asked[from] = 0
+                            asked[from] := 1
+                            changed := 1
+                        e := e + 1U
+                own :int (cast: (int) (state\r0 != 0 && arena\kernel_end != 0U && arena\system_end >= arena\kernel_end && state\root_asks = 0))
+                if: own != 0 && Walk\state_node_member_to_int\reads_graph(state state\code_root) != 0
+                    own := 0
+                n := 1U
+                while: n < count
+                    if: asked[n] != 0 && (kernel[n] = 0 || (n < state\root_room && state\root_called[n] != 0))
+                        own := 0
+                    if: asked[n] = 0 && kernel[n] != 0
+                        made :@char Walk\state_node_to_ref_char\c_name(state (cast: (@KernelLmx) state\reach[n - 1U]))
+                        if: made = 0
+                            return: 1
+                        noted :@KernelLmx Names\arena_bytes_count\intern(arena made Memory\text\measure(made))
+                        Memory\address\free(made)
+                        if: arena\free_names = 0
+                            arena\free_names := (cast: (@) Collection\arena_set\create(arena))
+                        if: noted = 0 || arena\free_names = 0 || Collection\arena_set_value\add(arena (cast: (@KernelSet) arena\free_names) (cast: (@) noted)) != 0
+                            return: 1
+                    n := n + 1U
+                arena\own_candidate := own
+                Memory\address\free(asked)
+                Memory\address\free(kernel)
+                return: 0
+        ---
         state_to_int:
             state :@WalkState
             return: int

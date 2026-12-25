@@ -11,8 +11,12 @@ side by side: parser_random 1 197 328 asks, 0 where the old says «changed» and
 (the shipping check): fold_random_gen 57 731 asks 0, one ask in interpreter_kept (its third text, a name in the method's
 own code renamed within the turn; the row passes, mac-opus asks whether by a second look or by luck).
 
-Open: the cases of this last variant; walk_check (cut at 1800 s: 1359 asks, 0) and float_printer; haiku's three cases;
-parser_random before and after; fable_pc's word on mac-opus's note about the third text.
+This last variant: **generations equal, 257 of 257 cases**. Seconds, parser_random wrapped, before (main's tool, 215):
+**1185 s user**, 1.24 GB; after: running (speed reports it).
+Open: walk_check is NOT proved to its end (cut at 1800 s after 1 359 asks, 0 differences); float_printer ran to its end
+with 0 asks, fold_random_gen with 57 731 and 0; haiku's four cases (two of three pass on 215 by haiku's report).
+No arena memory under a kept list is given out again within a turn but by collection, revert and join (an arena gives
+no single record back), and `forgets` moves at each, also for a list of the same age.
 
 **The one difference (fable_pc's and mine, by reading).** A name newly written into the method's code within a turn is read
 by the ordinary look-up (`state_slot_to_int computed`: selected, visible, declared_in_graph; the bare write the same), and

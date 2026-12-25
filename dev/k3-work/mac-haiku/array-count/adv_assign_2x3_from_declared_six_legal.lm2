@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        src :[6]int [1 2 3 4 5 6]
+        values :[2][3]int
+        values := src
+        return: values[1][0]

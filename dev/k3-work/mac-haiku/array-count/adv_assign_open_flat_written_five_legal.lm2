@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        u :[]int [1 2 3]
+        u := [7 8 9 10 11]
+        return: u[4]

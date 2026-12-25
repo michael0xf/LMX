@@ -1,14 +1,9 @@
 #!/usr/bin/env python3
-# dev/k3-work/mac-haiku/move-field/apply_move_field.py (mac-haiku, 25 December 2026): moveField(@Struct, @Parent, index), the bare word
-# (LMX_semantics 13.6; the letter of opus and the form of fable_pc: no `sys.`, the element number is that of the new parent). It is applied on a
-# kernel-3 folder that already has the ring (dev/k3-work/mac-haiku/ring-208/apply.py): three files, each anchor once or nothing is written.
-#   records.lm2     the method Records\move_field_to_int (its own group, the translator finds the group and its first method)
-#   walk.lm2        the writer branch: the word moveField is written as the call of that method, its arguments follow the name
-#   interpreter.lm2 the call by the word and the method moved_field, the same checks and writes as the method
-# Every check comes before the first write (a refusal leaves the graph as it was). A name the program declares itself (a Structure or a method
-# named moveField) is its own, and the word is not taken. A second run refuses.
-#
-#   python3 apply_move_field.py <the kernel-3 folder>
+# dev/k3-work/mac-haiku/move-field/apply_move_field.py (mac-haiku, 25 December 2026): the parts of moveField that apply_move_field_212.py uses:
+# the group Records\move_field_to_int (records.lm2), the call and the method moved_field (interpreter.lm2), the anchors, and the functions that
+# read and write a file as it is (newline=''), so a Windows checkout keeps its line endings; an anchor matches the file's own line ending.
+# The walk of kernel 211 that this file once applied (a branch in advance) is superseded: this file refuses to run on its own.
+#   python3 apply_move_field_212.py <the kernel-3 folder>
 
 import pathlib
 import sys
@@ -70,27 +65,6 @@ REC_GROUP = r'''        # moveField(item, parent, index) of the program (LMX_sem
 
 WALK_ANCHOR = r'''                if: Walk\lmx_system_to_int\is(name) != 0
                     change_call :@KernelLmx 0
-'''
-
-WALK_BRANCH = r'''                # `moveField(S, P, i)`, the word bare (LMX_semantics 13.6; no `sys.`): the callee that the walk chose in advance is the kernel's
-                # method Records\move_field_to_int (records.lm2), taken only when the program holds no method of that name (advance decides it); the actuals follow the name
-                if: Walk\lmx_text_to_int\among(name "moveField") != 0 && state\callee != 0 && state\callee = Walk\state_text_text_to_ref_lmx\library(state "Records" "move_field_to_int")
-                    named_move :int Walk\state_slot_text_to_int\named_path(state 0 text)
-                    if: named_move != 0 || LowerOut\text_char_to_int\put(text '(') != 0
-                        return: 2
-'''
-
-WALK_ADV_ANCHOR = r'''return: Walk\state_form_to_int\note(state "call_method")
-'''
-
-WALK_ADV = r'''if: Walk\lmx_text_to_int\among(name "moveField") != 0 && Walk\state_name_to_ref_lmx\structure(state name) = 0 && Walk\state_text_text_to_ref_lmx\library(state "Records" "move_field_to_int") != 0
-                            # moveField(S, P, i) (LMX_semantics 13.6): the lookups above found no method, variable or Structure of that name, so the word is the kernel's move:
-                            # its callee is Records\move_field_to_int, and its actuals are walked as that method's inputs
-                            callee := Walk\state_text_text_to_ref_lmx\library(state "Records" "move_field_to_int")
-                            state\named := 1
-                            group := Walk\method_group_to_ref_lmx\of(state callee)
-                        else:
-                            return: Walk\state_form_to_int\note(state "call_method")
 '''
 
 CALL_ANCHOR = r'''                if: Printer\arena_name_word\equals(arena word "sys.changeParent") != 0 && length(holder) = 2U
@@ -167,7 +141,18 @@ METHOD = r'''            # `moveField(@Struct, @Parent, index)` (LMX_semantics 1
 '''
 
 
+def eol_of(text):
+    # the line ending the file holds on disk: CRLF where the file has them (a Windows checkout), LF otherwise
+    return "\r\n" if "\r\n" in text else "\n"
+
+
+def adapt(piece, eol):
+    return piece if eol == "\n" else piece.replace("\n", eol)
+
+
 def replace_exact(text, old, new, label):
+    eol = eol_of(text)
+    old, new = adapt(old, eol), adapt(new, eol)
     count = text.count(old)
     if count != 1:
         sys.exit(f"apply_move_field.py: the anchor of {label} occurs {count} times, not once; nothing is written")
@@ -175,6 +160,8 @@ def replace_exact(text, old, new, label):
 
 
 def replace_once(text, old, new, label, after=False):
+    eol = eol_of(text)
+    old, new = adapt(old, eol), adapt(new, eol)
     count = text.count(old)
     if count != 1:
         sys.exit(f"apply_move_field.py: the anchor of {label} occurs {count} times, not once; nothing is written")
@@ -191,24 +178,8 @@ def write(path, text):
 
 
 def main():
-    if len(sys.argv) != 2:
-        sys.exit("usage: apply_move_field.py <kernel-3 folder>")
-    kernel = pathlib.Path(sys.argv[1]) / "kernel"
-    paths = {name: kernel / f"{name}.lm2" for name in ("records", "walk", "interpreter")}
-    texts = {name: read(path) for name, path in paths.items()}
-    if "move_field_to_int:" in texts["records"]:
-        sys.exit("apply_move_field.py: moveField is in records.lm2 already; the change is applied")
-    # records: the group after the ring's group (its separator ends the ring's group)
-    texts["records"] = replace_once(texts["records"], REC_ANCHOR, REC_GROUP, "records", after=True)
-    # walk: the branch before the ring's sys branch (both are branches of the same name test)
-    texts["walk"] = replace_once(texts["walk"], WALK_ANCHOR, WALK_BRANCH, "walk")
-    texts["walk"] = replace_exact(texts["walk"], WALK_ADV_ANCHOR, WALK_ADV, "walk-advance")
-    # interpreter: the call by the word (before the sys.changeParent call), then the method before `parent(p)`
-    texts["interpreter"] = replace_once(texts["interpreter"], CALL_ANCHOR, CALL_BRANCH, "call")
-    texts["interpreter"] = replace_once(texts["interpreter"], METHOD_ANCHOR, METHOD, "interp-method")
-    for name, path in paths.items():
-        write(path, texts[name])
-    print("applied: move_field_to_int (records.lm2), the walk branch (walk.lm2), the call and moved_field (interpreter.lm2)")
+    sys.exit("apply_move_field.py: the walk of kernel 211 that this file applied (a branch in advance) is superseded; "
+             "apply moveField on kernel 212 with apply_move_field_212.py <kernel-3 folder>")
 
 
 if __name__ == "__main__":

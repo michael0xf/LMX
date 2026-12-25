@@ -126,7 +126,7 @@ def main():
     if step not in STEPS:
         raise SystemExit(f"no step {step} (steps: {sorted(STEPS)})")
     what, pairs = STEPS[step]
-    text = path.read_text(encoding="utf-8")
+    text = path.open(encoding="utf-8", newline="").read()
     for pair in pairs:
         old, new = pair[0], pair[1]
         expected = pair[2] if len(pair) > 2 else 1
@@ -134,7 +134,8 @@ def main():
     for bad in FORBIDDEN.get(step, []):
         if bad in text:
             raise SystemExit(f"step {step}: {bad!r} is still in the file")
-    path.write_text(text, encoding="utf-8")
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        handle.write(text)
     print(f"step {step}: applied {len(pairs)} replacement(s) for {what}")
     return 0
 

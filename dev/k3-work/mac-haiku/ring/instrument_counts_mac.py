@@ -22,7 +22,7 @@ MAIN_DEF = re.compile(r"^int main\(int argc, char \*\* argv\)\s*$")
 
 
 def main():
-    src = open(sys.argv[1], encoding="utf-8", errors="replace").read().split("\n")
+    src = open(sys.argv[1], encoding="utf-8", errors="replace", newline="").read().split("\n")
     defs = []
     for i, line in enumerate(src):
         m = DEF.match(line)
@@ -98,7 +98,7 @@ def main():
     src = src[:insert_at] + prelude + src[insert_at:]
     src += ["", "int main(int argc, char ** argv)", "{", "    int r = ct_real_main(argc, argv);", "    ct_dump();",
             "    return r;", "}", ""]
-    open(sys.argv[2], "w", encoding="utf-8").write("\n".join(src))
+    open(sys.argv[2], "w", encoding="utf-8", newline="").write("\n".join(src))
     print("functions %d (ids %d); hits inserted %d; cell read sites %d" % (len(defs), len(names), inserted, cell_sites))
 
 

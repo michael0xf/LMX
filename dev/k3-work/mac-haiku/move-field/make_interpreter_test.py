@@ -39,7 +39,8 @@ def text_of(path):
 
 
 def literal(text):
-    return '"' + text.replace("\n", "\\n") + '"'
+    # a backslash inside an LMX string is written doubled (the existing tests: "Model\\a"), then a line break as \n
+    return '"' + text.replace("\\", "\\\\").replace("\n", "\\n") + '"'
 
 
 def main():

@@ -11,12 +11,12 @@ def main(argv):
     if len(argv) < 3 or (len(argv) - 1) % 2:
         sys.exit('usage: rename_units.py <file> <Old> <New> [<Old> <New> ...]')
     path = argv[0]
-    with open(path, encoding='utf-8') as handle:
+    with open(path, encoding='utf-8', newline='') as handle:
         text = handle.read()
     for old, new in zip(argv[1::2], argv[2::2]):
         text, count = re.subn(r'\b' + re.escape(old) + r'\b', new, text)
         print('%s: %s -> %s, %d occurrence(s)' % (path, old, new, count))
-    with open(path, 'w', encoding='utf-8') as handle:
+    with open(path, 'w', encoding='utf-8', newline='') as handle:
         handle.write(text)
 
 

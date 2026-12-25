@@ -8,11 +8,11 @@ import sys, os
 
 def laid(name, pairs):
     p = os.path.join(sys.argv[1], name)
-    t = open(p, encoding="utf-8").read()
+    t = open(p, encoding="utf-8", newline="").read()
     for o, n, c in pairs:
         assert t.count(o) == c, (name, t.count(o), o[:100])
         t = t.replace(o, n)
-    open(p, "w", encoding="utf-8").write(t)
+    open(p, "w", encoding="utf-8", newline="").write(t)
     print(name, len(pairs))
 
 OLD_REFUSAL = r'''                if: width = 0U
@@ -191,7 +191,7 @@ NEW_BLOCK = r'''            # 1 where the expression at slot may be computed for
 '''
 
 p = os.path.join(sys.argv[1], 'interpreter.lm2')
-t = open(p, encoding='utf-8').read()
+t = open(p, encoding='utf-8', newline='').read()
 if t.count(OLD_REFUSAL) == 1:
     assert t.count(NEW_REFUSAL) == 0
     t = t.replace(OLD_REFUSAL, NEW_REFUSAL)
@@ -207,5 +207,5 @@ else:
     assert t.count('            casted:\n') == 1
     t = t.replace('            casted:\n', NEW_BLOCK + '            casted:\n', 1)
     print('block inserted (base)')
-open(p, 'w', encoding='utf-8').write(t)
+open(p, 'w', encoding='utf-8', newline='').write(t)
 print('interpreter.lm2 done')

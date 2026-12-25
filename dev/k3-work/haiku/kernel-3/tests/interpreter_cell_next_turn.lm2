@@ -1,23 +1,17 @@
 # A CELL INSIDE A METHOD'S CODE CHANGED BY MACHINE CODE: THE CALL OF THE NEXT TURN SHOWS IT (speed, 25 December 2026; the conditions of fable_pc on the
-# method lists; LMX_semantics :1542 «An updated implementation takes effect after explicit compilation and endturn», :2427, :3005, :3345). Cell is a method
-# whose return gives 4 in its graph and in its machine code. Probe is a method that the interpreter runs; it calls Cell\value. In the first turn the
-# interpreter gives 4; the machine code then writes into the graph the value of Changed\value (6) as the value of the return of Cell\value, and the turn ends
-# with sys.endturn(). In the next turn the interpreter gives 6, while the machine code made before still gives 4. Nothing is asserted about the same turn,
-# where the time of the change is unspecified. The number of the case that failed, 0 where all are right
-Cell:
+# method lists; LMX_semantics :1542, :2427, :3005, :3037, :3345). The method CellText\value is read from text in the first turn; it has no machine code,
+# so the interpreter runs its graph. CellNative\value is a method of the program, with machine code, that gives 4 and keeps it: it is the machine code
+# beside. In the first turn the interpreter gives 4 for CellText\value; the machine code then writes into the graph the value of CellNew\value (6) as the
+# value of the return of CellText\value, and the turn ends with sys.endturn(). In the next turn the interpreter gives 6 for the same method, and
+# CellNative\value still gives 4. Nothing is asserted about the same turn, where the time of the change is unspecified. The number of the case that
+# failed, 0 where all are right
+CellNative:
     return: int
     value:
         return: 4
-Changed:
-    return: int
-    value:
-        return: 6
-Probe:
-    return: int
-    run:
-        return: Cell\value()
 CellTurns:
     turns :int 0
+    node :@KernelLmx 0
 InterpreterCellNext:
     import: @layout
     graph_first_second_third:
@@ -76,27 +70,51 @@ InterpreterCellNext:
             slots[0] := ((cast: (@@) of\storage))[0]
             return: 0
     ---
+    read_text:
+        text :@char
+        return: @KernelLmx
+        # the graph that the text gives, whose parent is the running Thread's graph; 0 where it is refused
+        graph:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            read :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: read = 0
+                return: 0
+            read\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            return: read
+    ---
     return: int
     run:
         graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
-        probe :@KernelLmx InterpreterCellNext\graph_first_second_third\node(graph "Probe" "run" 0)
-        cell :@KernelLmx InterpreterCellNext\graph_first_second_third\node(graph "Cell" "value" 0)
-        changed :@KernelLmx InterpreterCellNext\graph_first_second_third\node(graph "Changed" "value" 0)
-        if: probe = 0 || cell = 0 || changed = 0
+        native :@KernelLmx InterpreterCellNext\graph_first_second_third\node(graph "CellNative" "value" 0)
+        if: native = 0
             return: 2
         if: CellTurns\turns = 0
             CellTurns\turns := 1
-            # the first turn: the interpreter and the machine code give 4
-            if: Cell\value() != 4 || InterpreterCellNext\method_number\interpreted(probe) != 4
+            text :@char "CellText:\n    return: int\n    value:\n        return: 4\nCellNew:\n    return: int\n    value:\n        return: 6\n"
+            read :@KernelLmx InterpreterCellNext\read_text\graph(text)
+            if: read = 0
+                return: 2
+            method :@KernelLmx InterpreterCellNext\graph_first_second_third\node(read "CellText" "value" 0)
+            fresh :@KernelLmx InterpreterCellNext\graph_first_second_third\node(read "CellNew" "value" 0)
+            if: method = 0 || fresh = 0
+                return: 2
+            # the first turn: the interpreter gives 4 for the text method, and the machine code gives 4 for the native one
+            if: InterpreterCellNext\method_number\interpreted(method) != 4 || CellNative\value() != 4
                 return: 1
-            # the machine code writes into the graph: the return of Cell\value takes the value of Changed\value (6)
-            if: InterpreterCellNext\method_from\given(cell changed) != 0
+            # the machine code writes into the graph: the return of CellText\value takes the value of CellNew\value (6)
+            if: InterpreterCellNext\method_from\given(method fresh) != 0
                 return: 3
+            # the node is kept for the next turn: the arena of the Thread keeps the graph that the text gave
+            CellTurns\node := method
             sys.endturn()
-        # the next turn: the interpreter shows the change, the machine code made before keeps its 4
-        if: InterpreterCellNext\method_number\interpreted(probe) != 6
+        # the next turn: the interpreter shows the change; the machine code of the native method still gives 4
+        kept :@KernelLmx CellTurns\node
+        if: kept = 0
+            return: 6
+        if: InterpreterCellNext\method_number\interpreted(kept) != 6
             return: 4
-        if: Cell\value() != 4
+        if: CellNative\value() != 4
             return: 5
         return: 0
 end: InterpreterCellNext

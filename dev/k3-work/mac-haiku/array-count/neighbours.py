@@ -8,7 +8,7 @@ Usage (from the repository root):
 Rows: the own table (ACCEPTANCE-ROWS.tsv here: its test files are beside it, or under kernel-3/tests) and the shared table
 tools/lmx_dev/acceptance_cases.tsv (its test files are in KERNEL/tests). Names given take the rows; none given take the own table.
 A row whose expected column starts with refused:N passes when the tool refuses with code N; any other passes when the tool
-translates (exit 0) and the product's exit code is the expected number. The result is printed and written to OUT/results.tsv.
+translates (exit 0) and the product's exit code is the expected number. The result is printed and written to OUT/results.tsv. A row's case folder is removed once its result is read; KEEP=1 keeps it.
 """
 import os
 import re
@@ -108,6 +108,8 @@ def main():
         result = run_one(name, parts)
         results.append(result)
         print("\t".join(result), flush=True)
+        if not os.environ.get("KEEP"):
+            shutil.rmtree(OUT / name, ignore_errors=True)
     (OUT / "results.tsv").write_text("".join("\t".join(r) + "\n" for r in results), encoding="utf-8")
     red = [r[0] for r in results if r[3] == "RED"]
     print(f"done: {len(results)} rows, red: {len(red)} {' '.join(red)}", flush=True)

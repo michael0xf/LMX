@@ -1,0 +1,1 @@
+copy_merge_frame	copy_merge_frame.lm2	CopyMergeFrame\run	0	a method of a Structure written `copy(@A)` reads A's own records, of one written `merge(@A @B)` its activation's copies, the last source of a name winning; a store inside the activation shows through copy and not through merge, a new call reads anew (the author: only the frame; fable_pc, 24 December)

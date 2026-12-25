@@ -1,0 +1,50 @@
+include: "<stddef.h>"
+
+# copy_merge_frame.lm2 (examples, 24 December 2026; the programs e112 and e114 read through a call; the author: «это только кадр»; fable_pc's numbers): the
+# graph keeps the written `copy(@A)` and `merge(@A @B)`; a method of such a Structure has the sources' fields in its frame. With `copy` a name is the source's
+# own record; with `merge` each activation takes its own copy, the last source of a name winning. run returns 0, or the number of the check that failed.
+Original:
+    x :int 5
+    y :int 8
+
+Replacement:
+    y :int 9
+
+Copied:
+    copy(@Original)
+    return: int
+    sum:
+        return: x * 100 + y
+    around:
+        first :int x * 100 + y
+        Original\x := 6
+        return: first * 1000 + x * 100 + y
+
+Combined:
+    merge(@Original @Replacement)
+    return: int
+    sum:
+        return: x * 100 + y
+    around:
+        first :int x * 100 + y
+        Original\x := 6
+        return: first * 1000 + x * 100 + y
+
+CopyMergeFrame:
+    import: @layout
+    return: int
+    run:
+        if: Copied\sum() != 508
+            return: 1
+        if: Combined\sum() != 509
+            return: 2
+        if: Copied\around() != 508608
+            return: 3
+        if: Copied\sum() != 608
+            return: 4
+        Original\x := 5
+        if: Combined\around() != 509509
+            return: 5
+        if: Combined\sum() != 609
+            return: 6
+        return: 0

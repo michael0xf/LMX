@@ -1,0 +1,8 @@
+Doc:
+    value :int 3
+Probe:
+    return: int
+    run:
+        old :int Doc\value
+        Doc\value := 8
+        return: old * 10 + Doc\value

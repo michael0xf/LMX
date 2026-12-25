@@ -7,6 +7,7 @@
 
 - 213 + moveField v3 (`build/mac-haiku/k213/gen-equal`): `PL1MIN | TCC ... error: cannot convert 'void *' to 'struct KernelLmx'`,
   exit 1 (not built by TinyCC), 0 of 1 PASS.
-- чистое 213 (`build/mac-haiku/k213/gen-clean-gen`): см. строку ниже; результат дописывается после прогона.
+- чистое 213 (`build/mac-haiku/k213/gen-clean-gen`, без патча moveField): `PL1MIN | TCC ... lmx.c:96587: error: cannot convert 'void *' to 'struct KernelLmx'`,
+  exit 1 (not built by TinyCC), 0 of 1 PASS. Значит, дефект есть в переводчике 213 и не вызван патчем moveField.
 
 Мак-опус назвал ту же ошибку у себя (его сообщение 25 декабря): этот текст — минимальный из моих проб, без строки `include:`.

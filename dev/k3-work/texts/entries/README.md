@@ -26,6 +26,9 @@ A method of the signature of `Calls\Host` writes a bare name `calls` of the grou
 ## Files
 `apply.py KERNELFOLDER` lays it by words: layout, native_thunks, interpreter, stub, calls, walk, unit. Four rows in ACCEPTANCE-ROWS.tsv.
 
+## A row has five words
+`tests/native_rows_call.lm2` walks the printed table by words and had four a row: it fell (139) in opus's trial of 215 on Linux; my proofs had not run it. Mended here (six places and two comments). With whatever touches KernelNativeRow run the four that read the rows: native_rows_call, rows_interpreted, native_row, interpreter_sizes.
+
 ## Checked, before the proof
 - The four tests, compiled: 0, 16 by words, 7 with no entry in its C, refused. By the interpreter: `callback_graph` 0, `callback_foreign` 16 by the same words; `callback_plain` is refused there for another cause (`c.pthread_t`).
 - The MCP server in its form of this morning (the input `letter` left out), which 212 refused: builds, three entries, its own check.sh ends 0.

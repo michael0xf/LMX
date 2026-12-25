@@ -242,30 +242,23 @@ immutable:
             asking:
                 if: state\starting != 0
                     return: 0
-                if: state\writing = 0U
+                # a value in a method's declarations is that method's, though no call is recorded for it (writing 0): state declarations_of
+                whose :size_t state\writing
+                if: whose = 0U
+                    whose := state\declarations_of
+                if: whose = 0U
                     state\root_asks := 1
                     return: 0
-                if: state\writing >= state\asks_room
-                    asks_wide :size_t state\writing * 2U + 256U
+                if: whose >= state\asks_room
+                    asks_wide :size_t whose * 2U + 256U
                     asks_made :@ Walk\address_size_to_ref\wider((cast: (@) state\asks) state\asks_room asks_wide)
                     if: asks_made = 0
                         state\places_short := 1
                         return: 1
                     state\asks := (cast: (@char) asks_made)
                     state\asks_room := asks_wide
-                state\asks[state\writing] := 1
+                state\asks[whose] := 1
                 return: 0
-            # WHY ONE TAKING IS NOT DOUBT: a getter of the program's graph whose value goes only into a call of the program's own entry asks nothing, as R0's own taking
-            # asks nothing (starting). The walk writes such a call for an entry whose signature says nothing of the graph (the text of the entry, `running`). A call of
-            # it that a program writes in its own text holds its root as a value, and asks. 0, or 1 where memory is short
-            taking_by_hand:
-                if: state\starting != 0 || state\method = 0 || state\callee = 0
-                    return: 0
-                if: state\entry_taking = 0
-                    state\entry_taking := Walk\state_text_text_text_to_ref_lmx\library(state "Calls" "method_to_ref_lmx" "running")
-                if: state\callee != state\entry_taking
-                    return: 0
-                return: Walk\state_to_int\asking(state)
             # the method reached_number is called by the code of the root
             rooted:
                 if: state\reached_number >= state\root_room
@@ -10090,8 +10083,9 @@ immutable:
                     state\callee := Walk\state_text_text_text_to_ref_lmx\library(state "Calls" "method_to_ref_lmx" "running")
                     if: state\callee = 0
                         return: Walk\state_form_to_int\note(state "entry_graph")
-                    # this call is the walk's own: the entry's taking of its graph (state_to_int\taking_by_hand)
-                    state\entry_taking := state\callee
+                    # WHY THIS TAKING IS NOT DOUBT: it is the walk's own call for the program's own entry, and its value goes only into that entry's call of the
+                    # program's method, as R0's own taking does. Written with the start's mark, it is recorded for no method, so no one inherits what the
+                    # taking asks; a call a program writes in its own text is recorded as any call, and that program asks. No test of what is called
                     kept_starting :int state\starting
                     state\starting := 1
                     if: LowerOut\text_word_to_int\add(made "    lm0_graph :@KernelLmx ") != 0 || Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_word_to_int\add(made "(\"") != 0
@@ -20213,8 +20207,6 @@ immutable:
                     if: state\writing != 0U && Walk\state_to_int\calls(state) != 0
                         return: 2
                     if: state\writing = 0U && state\starting = 0 && Walk\state_to_int\rooted(state) != 0
-                        return: 2
-                    if: Walk\state_to_int\taking_by_hand(state) != 0
                         return: 2
                     # a call of the code of the root has no caller to be recorded for; the catalogue, where one is written, is told of it by a row of its own
                     if: state\writing = 0U && state\arena\catalogue != 0 && state\r0 != 0 && state\method = state\code_root && Walk\state_to_int\outside(state) != 0

@@ -18,3 +18,9 @@ Added after 216 (Opus's service was whole by one false doubt): the taking of the
 16:37, over db1799ad2 (216): generations equal; 89 of 89 rows (every row that hands a method by its address, and the new ones); own 44, whole 39,
 own not PASS 0; the classes asked by rows right (callback_graph and callback_foreign own; root_running whole; door_road own, words). Files here are 216's
 plus walk/unit/layout of this change.
+
+17:19, the form that replaces the one above (fable_pc): NO test of what is called — the start's mark around the walk's own entry call; `running`'s body
+walked and asking; a method's declarations ask for the method (`declarations_of`), not the root. Over db1799ad2: generations equal; 89 of 89 rows,
+own not PASS 0, the classes asked by rows right; both services own (first line 55 and 56 ms). The whole table translated: own 594 of 864 products.
+Changed side by the declarations rule: callback_foreign, callback_graph, left_out_by_address — each alike with the whole one of 216 (exit, output).
+The whole ones by cause: ../start3/why-whole.tsv.

@@ -56,5 +56,10 @@ passed it, it is unjudged. (Coming: a package becomes one root cell, the author'
 - By the scope sign (`@(\)`, `\` as an actual): the translator does not write this form today (refused, «name \»). When it is written, the product
   that uses it is WHOLE, and its row comes with the form. No code for a form that is not written.
 - NOT DOUBT, and why: a getter of the program's graph whose value goes only into a call of the program's own entry asks nothing — as R0's own taking
-  asks nothing. The walk writes such a call for an entry whose signature says nothing of the graph; the same call written by a program in its own text
-  holds its root as a value and is whole (the walk tells them apart by who wrote the call, not by a name).
+  asks nothing. In the code this is three lines and NO test of what is called (fable_pc, 25 December):
+  1. The only mark is the start's (`state\starting`), put around the call the walk itself writes for an entry whose signature says nothing of the graph.
+     Written so, the call is recorded for no method: no one inherits what the taking asks. R0's own taking is written the same way.
+  2. The body of the kernel's method that takes it (`running`) is walked like any other and ASKS. A program's own call of it is an ordinary recorded
+     call, so the program's method inherits it through the closure and the product is whole.
+  3. What a method's DECLARATIONS ask is that method's own (`state\declarations_of`): they are walked with no call recorded (`writing` 0), and used to
+     land on the root, which made a product whole whichever method it was. This moves products in one direction only, towards own; the table judges it.

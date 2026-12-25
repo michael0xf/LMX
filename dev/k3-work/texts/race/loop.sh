@@ -1,0 +1,1 @@
+cd "$1" || exit 1; export LMX_KERNEL_TEST_ROOT=/Users/mtk0xf/nyahska_planet/git/LMX; n=0; bad=0; e=$(( $(date +%s) + $2 )); while [ $(date +%s) -lt $e ]; do ./lmx > out.$3 2>&1 || { bad=$((bad+1)); grep -a 'did not run\|another\|FAIL' out.$3 | head -2 >> bad.$3; }; n=$((n+1)); done; echo "$1 lane $3: $n runs, $bad bad"

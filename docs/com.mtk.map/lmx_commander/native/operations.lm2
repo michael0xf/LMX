@@ -1,0 +1,256 @@
+include: "<port_operations.h>"
+
+# One confirmed command per workspace owner. start pins names and parents.
+# Only step changes the filesystem. A conflict preserves the exact scan slot,
+# including any completed private output awaiting an atomic publication.
+CmdFiles:
+    import: @layout
+    State:
+        action :int 0
+        phase :int 0
+        status :int 0
+        error :int 0
+        kind :int 0
+        files :longlong 0
+        bytes :longlong 0
+        path :@ 0
+        stream :@ 0
+        buffer :@char 0
+    ---
+    progress:
+        return: longlong
+        bytes:
+            return: CmdFiles\State\bytes
+        files:
+            return: CmdFiles\State\files
+    result:
+        code :int
+        return: int
+        stop:
+            p :@c.CmdFsPath (cast: (@c.CmdFsPath) CmdFiles\State\path)
+            if: CmdFiles\State\stream != 0
+                c.cmd_fs_release(p CmdFiles\State\stream)
+                CmdFiles\State\stream := 0
+            c.free(CmdFiles\State\buffer)
+            CmdFiles\State\buffer := 0
+            while: p != 0
+                p := c.cmd_fs_close(p)
+            CmdFiles\State\path := 0
+            CmdFiles\State\phase := 0
+            CmdFiles\State\status := code
+            if: code < 0
+                CmdFiles\State\error := -code
+                CmdFiles\State\status := -1
+            return: CmdFiles\State\status
+    job:
+        action :int
+        source :@char
+        target :@char
+        return: int
+        # 5 copy, 6 move, 7 mkdir(target), 8 delete(source). Absolute paths.
+        start:
+            if: CmdFiles\State\path != 0
+                return: CmdFiles\State\status
+            CmdFiles\State\action := action
+            CmdFiles\State\files := 0
+            CmdFiles\State\bytes := 0
+            CmdFiles\State\error := 0
+            if: action < 5 || action > 8
+                return: CmdFiles\result\stop(-c.EINVAL)
+            p :@c.CmdFsPath c.cmd_fs_new()
+            if: p = 0
+                return: CmdFiles\result\stop(-c.ENOMEM)
+            CmdFiles\State\path := p
+            rc :int 0
+            if: action != 7
+                rc := c.cmd_fs_path(p 0 source)
+                if: rc < 0
+                    return: CmdFiles\result\stop(rc)
+                rc := c.cmd_fs_stat(p)
+                if: rc < 0
+                    return: CmdFiles\result\stop(rc)
+                CmdFiles\State\kind := rc
+            if: action != 8
+                rc := c.cmd_fs_path(p 1 target)
+                if: rc < 0
+                    return: CmdFiles\result\stop(rc)
+            CmdFiles\State\phase := 1
+            CmdFiles\State\status := 1
+            return: 1
+    node:
+        p :@c.CmdFsPath
+        return: int
+        # A directory occupies one frame, irrespective of the entry count.
+        enter:
+            rc :int 0
+            if: CmdFiles\State\action = 5 && p\up = 0
+                rc := c.cmd_fs_overlap(p)
+                if: rc < 0
+                    return: rc
+            child :@c.CmdFsPath c.cmd_fs_new()
+            if: child = 0
+                return: -c.ENOMEM
+            rc := c.cmd_fs_scan(child p)
+            if: rc = 0 && CmdFiles\State\action = 5
+                rc := c.cmd_fs_mkdir(p)
+                if: rc = 0 || rc = -c.EEXIST
+                    rc := c.cmd_fs_output_dir(child p)
+            if: rc < 0
+                c.cmd_fs_close(child)
+                return: rc
+            child\up := p
+            CmdFiles\State\path := child
+            CmdFiles\State\phase := 4
+            return: 1
+        # The next iteration reads a sibling, or terminates at the root.
+        done:
+            CmdFiles\State\files += 1
+            if: p\up = 0
+                return: 0
+            CmdFiles\State\phase := 4
+            return: 1
+        next:
+            rc :int c.cmd_fs_next(p)
+            if: rc < 0
+                return: rc
+            if: rc = 0
+                parent :@c.CmdFsPath c.cmd_fs_close(p)
+                CmdFiles\State\path := parent
+                if: CmdFiles\State\action = 8
+                    rc := c.cmd_fs_remove(parent 1)
+                    if: rc < 0
+                        return: rc
+                return: CmdFiles\node\done(parent)
+            rc := c.cmd_fs_stat(p)
+            if: rc < 0
+                return: rc
+            CmdFiles\State\kind := rc
+            CmdFiles\State\phase := 1
+            return: 1
+        begin:
+            action :int CmdFiles\State\action
+            rc :int 0
+            if: action = 7
+                rc := c.cmd_fs_mkdir(p)
+                if: rc < 0
+                    return: rc
+                return: CmdFiles\node\done(p)
+            rc := c.cmd_fs_same(p 1)
+            if: rc < 0
+                return: rc
+            if: action = 6
+                rc := c.cmd_fs_move(p)
+                if: rc = 0
+                    return: CmdFiles\node\done(p)
+                # Cross-volume copy + unlink is safe only for a regular file.
+                # Deleting a tree after copying it could erase new additions.
+                if: rc != -c.EXDEV || CmdFiles\State\kind != 1
+                    return: rc
+            if: CmdFiles\State\kind = 2
+                return: CmdFiles\node\enter(p)
+            if: action = 8
+                rc := c.cmd_fs_remove(p 0)
+                if: rc < 0
+                    return: rc
+                return: CmdFiles\node\done(p)
+            if: CmdFiles\State\kind != 1
+                return: -c.ENOTSUP
+            rc := c.cmd_fs_vacant(p)
+            if: rc < 0
+                return: rc
+            stream :@c.CmdFsFile (cast: (@c.CmdFsFile) c.calloc(1U sizeof(c.CmdFsFile)))
+            if: stream = 0
+                return: -c.ENOMEM
+            stream\input := -1
+            stream\output := -1
+            CmdFiles\State\stream := stream
+            rc := c.cmd_fs_input(p stream)
+            if: rc < 0
+                return: rc
+            rc := c.cmd_fs_temp(p stream)
+            if: rc < 0
+                return: rc
+            CmdFiles\State\phase := 2
+            return: 1
+        transfer:
+            stream :@c.CmdFsFile (cast: (@c.CmdFsFile) CmdFiles\State\stream)
+            buf :@char CmdFiles\State\buffer
+            if: buf = 0
+                buf := (cast: (@char) c.malloc(65536U))
+                if: buf = 0
+                    return: -c.ENOMEM
+                CmdFiles\State\buffer := buf
+            n :int c.cmd_fs_read(stream buf 65536)
+            if: n < 0
+                return: n
+            if: n = 0
+                rc :int c.cmd_fs_finish(p stream)
+                if: rc < 0
+                    return: rc
+                CmdFiles\State\phase := 3
+                return: 1
+            offset :int 0
+            while: offset < n
+                sent :int c.cmd_fs_write(stream (buf + offset) n - offset)
+                if: sent < 0
+                    return: sent
+                offset += sent
+                CmdFiles\State\bytes += sent
+            return: 1
+        publish:
+            rc :int c.cmd_fs_same(p 1)
+            if: rc < 0
+                return: rc
+            rc := c.cmd_fs_publish(p CmdFiles\State\stream)
+            if: rc < 0
+                return: rc
+            c.cmd_fs_release(p CmdFiles\State\stream)
+            CmdFiles\State\stream := 0
+            if: CmdFiles\State\action = 6
+                rc := c.cmd_fs_remove(p 0)
+                if: rc < 0
+                    return: rc
+            return: CmdFiles\node\done(p)
+    drive:
+        return: int
+        status:
+            return: CmdFiles\State\status
+        error:
+            return: CmdFiles\State\error
+        retry:
+            if: CmdFiles\State\status = 2
+                CmdFiles\State\error := 0
+                CmdFiles\State\status := 1
+            return: CmdFiles\State\status
+        cancel:
+            if: CmdFiles\State\path = 0
+                return: CmdFiles\State\status
+            CmdFiles\State\error := 0
+            return: CmdFiles\result\stop(3)
+        # Service input between slices, even with 100,000 files or a large copy.
+        step:
+            if: CmdFiles\State\status != 1
+                return: CmdFiles\State\status
+            left :int 128
+            chunks :int 16
+            while: left > 0 && chunks > 0
+                phase :int CmdFiles\State\phase
+                p :@c.CmdFsPath (cast: (@c.CmdFsPath) CmdFiles\State\path)
+                rc :int -c.EINVAL
+                if: phase = 1
+                    rc := CmdFiles\node\begin(p)
+                if: phase = 2
+                    rc := CmdFiles\node\transfer(p)
+                    chunks -= 1
+                if: phase = 3
+                    rc := CmdFiles\node\publish(p)
+                if: phase = 4
+                    rc := CmdFiles\node\next(p)
+                if: rc = -c.EEXIST
+                    CmdFiles\State\error := c.EEXIST
+                    CmdFiles\State\status := 2
+                    return: 2
+                if: rc <= 0
+                    return: CmdFiles\result\stop(rc)
+                left -= 1
+            return: 1

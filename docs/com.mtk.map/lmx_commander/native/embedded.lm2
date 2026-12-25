@@ -1,0 +1,251 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# The same example document can be mounted on both sides. Each instance
+# owns a focus, a command line and a process book. Only the terminal owner
+# exchanges books, for one synchronous call, before returning to the pump.
+NcEmbed:
+    import: @layout
+    Local:
+        doc :@ 0
+        inner :@ 0
+        bar :@ 0
+        line :@char 0
+        active :int 0
+        side :int 0
+        left :int 0
+        right :int 0
+        hidden :int 0
+        button :int 0
+        focus :int 2
+        list :@@ 0
+        count :int 0
+        serial :int 0
+        history :@@char 0
+        first :int 0
+        lengthOfLog :int 0
+        partial :@char 0
+        end :int 0
+        scratch :@char 0
+    ---
+    scope:
+        v :@Local
+        swap:
+            prev0 :@@ NcSessions\Book\list
+            NcSessions\Book\list := v\list
+            v\list := prev0
+            prev1 :int NcSessions\Book\count
+            NcSessions\Book\count := v\count
+            v\count := prev1
+            prev2 :int NcSessions\Book\serial
+            NcSessions\Book\serial := v\serial
+            v\serial := prev2
+            prev3 :@@char NcSessions\Book\history
+            NcSessions\Book\history := v\history
+            v\history := prev3
+            prev4 :int NcSessions\Book\first
+            NcSessions\Book\first := v\first
+            v\first := prev4
+            prev5 :int NcSessions\Book\lengthOfLog
+            NcSessions\Book\lengthOfLog := v\lengthOfLog
+            v\lengthOfLog := prev5
+            prev6 :@char NcSessions\Book\partial
+            NcSessions\Book\partial := v\partial
+            v\partial := prev6
+            prev7 :int NcSessions\Book\end
+            NcSessions\Book\end := v\end
+            v\end := prev7
+            prev8 :@char NcSessions\Book\scratch
+            NcSessions\Book\scratch := v\scratch
+            v\scratch := prev8
+    model:
+        doc :@KernelLmx
+        return: @
+        create:
+            inner :@KernelLmx NcWindow\data\payload(doc "inner")
+            bar :@KernelLmx NcWindow\data\payload(doc "local")
+            if: inner = 0 || bar = 0
+                return: 0
+            term :@KernelLmx MixaData\lookup\get(NcWindow\State\arena inner "terminal" 0U)
+            line :@char NcWindow\literal\read(term "line")
+            if: c.strlen(line) > 4094U
+                return: 0
+            v :@Local (cast: (@Local) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Local)))
+            if: v = 0
+                return: 0
+            v\line := (cast: (@char) c.calloc(4096U 1U))
+            if: v\line = 0
+                return: 0
+            v\doc := doc
+            v\inner := inner
+            v\bar := bar
+            v\focus := 2
+            c.strcpy(v\line line)
+            return: v
+    owner:
+        handle :@
+        return: int
+        active:
+            v :@Local (cast: (@Local) handle)
+            if: v = 0
+                return: 0
+            return: v\active
+        pump:
+            v :@Local (cast: (@Local) handle)
+            if: v = 0 || v\count = 0
+                return: 0
+            scope\swap(v)
+            changed :int NcSessions\tick\pump()
+            scope\swap(v)
+            return: changed
+        close:
+            v :@Local (cast: (@Local) handle)
+            if: v != 0
+                scope\swap(v)
+                NcSessions\tick\close()
+                scope\swap(v)
+                c.free(v\line)
+                v\line := 0
+            return: 1
+    pane:
+        v :@Local
+        side :int
+        return: @KernelLmx
+        data:
+            key :@char "left"
+            if: side
+                key := "right"
+            return: MixaData\lookup\get(NcWindow\State\arena v\inner key 0U)
+    body:
+        v :@Local
+        side :int
+        x :int
+        y :int
+        width :int
+        height :int
+        return: int
+        draw:
+            doc :@KernelLmx pane\data(v side)
+            pos :int v\left
+            if: side
+                pos := v\right
+            selected :int v\active && side = v\side
+            c.nc_put(y x width selected NcWindow\literal\read(doc "title"))
+            i :int 0
+            while: i < height - 1
+                row :@KernelLmx NcWindow\rows\at(doc i)
+                if: row = 0
+                    break
+                c.nc_put(y + i + 1 x width (selected && pos = i) NcWindow\literal\read(row "caption"))
+                i += 1
+            return: 1
+    view:
+        handle :@
+        x :int
+        y :int
+        w :int
+        h :int
+        selected :int
+        return: int
+        paint:
+            v :@Local (cast: (@Local) handle)
+            if: h < 9 || w < 20
+                c.nc_put(y x w 4 "Resize for workspace")
+                return: 1
+            c.nc_put(y x w selected NcWindow\literal\read(v\doc "title"))
+            c.nc_put(y + 1 x w 0 NcWindow\literal\read(NcWindow\rows\at(v\doc 0) "caption"))
+            i :int 0
+            while: i < 3
+                row :@KernelLmx NcWindow\rows\at(v\bar i)
+                active :int v\active = 0 && v\focus = 1 && v\button = i
+                c.nc_put(y + 2 x + i * w / 3 w / 3 active NcWindow\literal\read(row "caption"))
+                i += 1
+            c.nc_put(y + 3 x w (v\focus = 2) NcWindow\literal\read(NcWindow\rows\at(v\doc 2) "caption"))
+            prompt :int y + 4
+            if: v\hidden
+                prompt := y + h - 3
+                scope\swap(v)
+                total :int NcSessions\tick\lines()
+                i := 0
+                while: i < h - 7 && i < total
+                    c.nc_put(prompt - i - 1 x w 3 NcSessions\text\log(total - i - 1))
+                    i += 1
+                scope\swap(v)
+            else:
+                body\draw(v 0 x y + 5 w / 2 - 1 h - 7)
+                body\draw(v 1 x + w / 2 y + 5 w - w / 2 h - 7)
+            c.nc_put(prompt x 2 3 "> ")
+            c.nc_put(prompt x + 2 w - 2 3 v\line)
+            if: v\active && selected
+                NcWindow\State\caretY := prompt
+                NcWindow\State\caretX := x + 2 + c.nc_length(v\line)
+            c.nc_put(y + h - 2 x w 0 NcWindow\literal\read(NcWindow\rows\at(v\doc 3) "caption"))
+            footer :@char "Enter Focus   Esc Back"
+            if: v\active
+                footer := "Tab Panel   Ctrl+O Terminal   Esc Return"
+            c.nc_put(y + h - 1 x w 6 footer)
+            return: 1
+    input:
+        handle :@
+        k :int
+        folder :@char
+        return: int
+        press:
+            v :@Local (cast: (@Local) handle)
+            if: v\active = 0
+                if: k = 27
+                    return: 0
+                if: k = 1101 || k = 1102
+                    v\focus := 3 - v\focus
+                if: k = 1107 || k = 1108
+                    v\button := (v\button + 1109 - k) % 3
+                if: k = 13
+                    if: v\focus = 1
+                        row :@KernelLmx NcWindow\rows\at(v\bar v\button)
+                        key :@char NcWindow\literal\read(row "key")
+                        if: c.strcmp(key "F1") = 0
+                            return: 2
+                        if: c.strcmp(key "F2") = 0
+                            return: 3
+                        return: 0
+                    v\active := 1
+                return: 1
+            if: k = 27
+                v\active := 0
+                return: 1
+            if: k = 9
+                v\side := 1 - v\side
+            if: k = 15
+                v\hidden := 1 - v\hidden
+            if: k = 1101 || k = 1102
+                pos :int k - 1101
+                if: v\side
+                    v\right := pos
+                else:
+                    v\left := pos
+            s :@char v\line
+            n :size_t c.strlen(s)
+            if: k = 8 && n > 0U
+                n -= 1U
+                while: n > 0U && (s[n] & 192) = 128
+                    n -= 1U
+                s[n] := 0
+            if: k = 2000 && n < 4090U
+                c.strcat(s c.nc_keytext())
+            if: k = 13 || k = 3 || k = 4
+                scope\swap(v)
+                if: k = 3
+                    NcSessions\job\stop(0)
+                if: k = 4
+                    NcSessions\job\eof(0)
+                if: k = 13
+                    NcSessions\note\append(s)
+                    if: NcSessions\job\alive(0)
+                        c.strcat(s "\n")
+                        NcSessions\input\send(0 s)
+                    else:
+                        if: n > 0U && NcSessions\launch\start(folder s 0 16 80) < 0
+                            NcSessions\note\append("Cannot start program")
+                    s[0] := 0
+                scope\swap(v)
+            return: 1

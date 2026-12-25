@@ -5,6 +5,12 @@ NcWindow:
     import: @layout
     Page:
         folder :@ 0
+        sample :@ 0
+        trailKeys :@@char 0
+        trailPositions :@int 0
+        trailAt :int -1
+        trailCount :int 0
+        trailRoom :int 0
         count :int 0
         top :int 0
         focus :int -1
@@ -39,6 +45,7 @@ NcWindow:
         title :@char 0
         arena :@ 0
         layoutDoc :@ 0
+        example :@ 0
         menus :@ 0
         top :@ 0
         bottom :@ 0
@@ -51,6 +58,7 @@ NcWindow:
         skipIndex :int 0
         group :int 0
         approved :int 0
+        restoring :int 0
         preview :int 0
         op :int 0
         agent :int 0
@@ -111,6 +119,227 @@ NcWindow:
             if: s = 0
                 return: ""
             return: (cast: (@char) s\storage)
+    # Paths and menu keys belong to their panel. Returning to an old entry
+    # keeps the rest of the trail. Only a new outgoing edge replaces it.
+    trail:
+        p :@Page
+        key :@char
+        return: int
+        visit:
+            if: State\restoring || p\folder = 0 || key = 0 || p = State\overlay
+                return: 1
+            keys :@@char p\trailKeys
+            positions :@int p\trailPositions
+            at :int p\trailAt
+            next :int 0
+            if: at >= 0 && c.strcmp(keys[at] key) = 0
+                return: 1
+            if: at + 1 < p\trailCount && c.strcmp(keys[at + 1] key) = 0
+                next := 1
+            chosen :int MixaViewer\trail\choose(at p\trailCount 0 next 1)
+            if: chosen >= 0
+                p\trailAt := chosen
+                return: 1
+            slot :int 0 - chosen - 1
+            if: slot >= p\trailRoom
+                if: p\trailRoom > 100000000
+                    return: 0
+                room :int p\trailRoom * 2 + 16
+                keys := (cast: (@@char) c.realloc(keys (cast: (size_t) room) * sizeof(@)))
+                if: keys = 0
+                    return: 0
+                p\trailKeys := keys
+                positions := (cast: (@int) c.realloc(positions (cast: (size_t) room) * 2U * sizeof(int)))
+                if: positions = 0
+                    return: 0
+                p\trailPositions := positions
+                p\trailRoom := room
+            owned :@char c.strdup(key)
+            if: owned = 0
+                return: 0
+            while: p\trailCount > slot
+                p\trailCount -= 1
+                c.free(keys[p\trailCount])
+            keys[slot] := owned
+            p\trailCount += 1
+            p\trailAt := slot
+            positions[slot * 2] := p\focus
+            positions[slot * 2 + 1] := p\top
+            return: 1
+    trailStore:
+        p :@Page
+        index :int
+        return: int
+        restore:
+            positions :@int p\trailPositions
+            p\trailAt := index
+            p\focus := positions[index * 2]
+            p\top := positions[index * 2 + 1]
+            return: shift\move(p 9)
+    trailPage:
+        p :@Page
+        return: int
+        release:
+            keys :@@char p\trailKeys
+            while: p\trailCount > 0
+                p\trailCount -= 1
+                c.free(keys[p\trailCount])
+            c.free(keys)
+            c.free(p\trailPositions)
+            p\trailKeys := 0
+            p\trailPositions := 0
+            p\trailRoom := 0
+            p\trailAt := -1
+            return: 1
+        remember:
+            if: p = State\overlay || p\folder = 0 || State\restoring || p\mode = 3
+                return: 0
+            if: p\mode = 1
+                trail\visit(p "TERMINALS")
+            if: p\mode = 4
+                trail\visit(p "PLAYER")
+            if: p\mode = 5
+                trail\visit(p "MARKS")
+            if: p\trailAt < 0
+                return: 0
+            # Esc closes a menu to the directory below it. Its menu records
+            # stay addressable with Ctrl+F until a different branch is used.
+            if: p\menu = 0 && p\mode = 0
+                keys :@@char p\trailKeys
+                while: p\trailAt > 0
+                    key :@char keys[p\trailAt]
+                    if: key[0] = '/'
+                        break
+                    p\trailAt -= 1
+            positions :@int p\trailPositions
+            positions[p\trailAt * 2] := p\focus
+            positions[p\trailAt * 2 + 1] := p\top
+            return: 1
+    browse:
+        p :@Page
+        direction :int
+        return: int
+        move:
+            if: p\trailAt < 0 || p\mode = 3
+                return: 1
+            index :int MixaViewer\trail\choose(p\trailAt p\trailCount (p\trailAt + direction) 0 0)
+            if: index = p\trailAt
+                return: 1
+            keys :@@char p\trailKeys
+            dir :int index
+            while: dir > 0
+                path :@char keys[dir]
+                if: path[0] = '/'
+                    break
+                dir -= 1
+            State\restoring := 1
+            if: c.strcmp(c.nc_base(p\folder) keys[dir]) != 0
+                if: directory\change(p keys[dir]) = 0
+                    State\restoring := 0
+                    return: 1
+            else:
+                listing\close(p)
+            trailStore\restore(p dir)
+            if: index != dir
+                if: replay\open(p keys[index]) = 0
+                    State\restoring := 0
+                    return: 1
+            State\restoring := 0
+            return: trailStore\restore(p index)
+    replay:
+        p :@Page
+        key :@char
+        return: int
+        # Rebuild a list only. Never dispatch one of its selected commands.
+        open:
+            if: c.strcmp(key "TERMINALS") = 0
+                return: terminals\show(p)
+            if: c.strcmp(key "MARKS") = 0
+                return: review\show(p 0)
+            if: c.strcmp(key "APPS") = 0
+                return: provider\applications(p)
+            if: c.strcmp(key "PLAYER") = 0
+                provider\player(p)
+                return: p\mode = 4
+            if: c.strcmp(key "SAMPLE") = 0
+                State\approved := 1
+                action\choose(p key)
+                State\approved := 0
+                return: p\mode = 6
+            return: menuOpen\show(p key)
+    trailTitle:
+        p :@Page
+        index :int
+        return: @char
+        text:
+            keys :@@char p\trailKeys
+            key :@char keys[index]
+            if: key[0] = '/'
+                leaf :@char c.strrchr(key '/')
+                if: leaf[1] = 0
+                    return: "/"
+                return: leaf + 1
+            if: c.strcmp(key "MARKS") = 0
+                return: "Выделения"
+            if: c.strcmp(key "SAMPLE") = 0
+                return: "Документ"
+            section :@KernelLmx data\item(State\menus key)
+            if: section = 0
+                return: key
+            return: literal\read(section "caption")
+    heading:
+        p :@Page
+        title :@char
+        selected :int
+        return: int
+        paint:
+            c.nc_put(p\y p\x p\w selected title)
+            if: p\trailCount < 2
+                return: 1
+            width :int c.nc_length(title)
+            spare :int p\w - width
+            # Keep the full title visible. Reserve room for the nearest
+            # forward entry first, then as many preceding entries as fit.
+            last :int p\trailAt
+            if: last + 1 < p\trailCount
+                need :int c.nc_length(trailTitle\text(p last + 1)) + 3
+                if: need <= spare
+                    spare -= need
+                    last += 1
+            first :int p\trailAt
+            while: first > 0 && spare > 3
+                n :int c.nc_length(trailTitle\text(p first - 1)) + 3
+                if: n > spare
+                    break
+                spare -= n
+                first -= 1
+            while: last + 1 < p\trailCount && spare > 3
+                n :int c.nc_length(trailTitle\text(p last + 1)) + 3
+                if: n > spare
+                    break
+                spare -= n
+                last += 1
+            if: first = last
+                return: 1
+            x :int p\x
+            i :int first
+            while: i <= last
+                color :int selected
+                if: i < p\trailAt
+                    color := 2
+                if: i > p\trailAt
+                    color := 6
+                if: i > first
+                    c.nc_put(p\y x 3 color " > ")
+                    x += 3
+                label :@char title
+                if: i != p\trailAt
+                    label := trailTitle\text(p i)
+                cells :int c.nc_length(label)
+                c.nc_put(p\y x cells color label)
+                x += cells
+                i += 1
+            return: 1
     directory:
         p :@Page
         path :@char
@@ -120,11 +349,16 @@ NcWindow:
             if: d = 0
                 State\note := "Cannot open directory"
                 return: 0
+            if: p\mode != 0
+                provider\close(p)
+                p\mode := 0
             c.nc_drop(p\folder)
             p\folder := d
             p\menu := 0
             p\count := c.nc_size(d)
-            return: shift\move(p 10)
+            shift\move(p 10)
+            trail\visit(p c.nc_base(d))
+            return: 1
     shift:
         p :@Page
         key :int
@@ -1450,7 +1684,9 @@ NcWindow:
             while: n < 256 && rows\at(items n) != 0
                 n += 1
             p\count := n
-            return: shift\move(p 10)
+            shift\move(p 10)
+            trail\visit(p key)
+            return: 1
     label:
         row :@KernelLmx
         return: @char
@@ -1472,6 +1708,8 @@ NcWindow:
         selected :int
         return: int
         paint:
+            if: p\mode = 6
+                return: NcEmbed\view\paint(p\sample p\x p\y p\w p\h (p = side\get(State\side)))
             if: p\mode = 3
                 return: reader\paint(p)
             if: p\mode = 1
@@ -1485,7 +1723,8 @@ NcWindow:
             if: p\answer != 0 && p\menu != 0 && p\menu = data\payload(State\menus "CALC_RESULT")
                 c.snprintf(@resultTitle[0] 256U "%s  %s" title p\answer)
                 title := @resultTitle[0]
-            c.nc_put(p\y p\x p\w selected title)
+            trailPage\remember(p)
+            heading\paint(p title selected)
             i :int p\top
             buf :[512]char
             while: i < p\count && i - p\top < p\h - 2
@@ -1620,6 +1859,10 @@ NcWindow:
                 return: operation\paint()
             if: State\note != 0
                 c.nc_put(prompt 0 w 4 State\note)
+            focused :@Page side\get(State\side)
+            if: State\popup = 0 && State\shown && focused\mode = 6 && NcEmbed\owner\active(focused\sample)
+                c.nc_end(State\caretY State\caretX)
+                return: 1
             if: State\reader != 0 && State\inputMode = 0 && State\shown
                 c.nc_end(State\caretY State\caretX)
                 return: 1
@@ -1711,6 +1954,21 @@ NcWindow:
             if: shared\choose(key)
                 return: 1
             if: review\needed(p key)
+                return: 1
+            if: c.strcmp(key "SAMPLE") = 0
+                if: p\sample = 0
+                    p\sample := NcEmbed\model\create(State\example)
+                if: p\sample = 0
+                    State\note := "Cannot open example document"
+                    return: 1
+                listing\close(p)
+                p\saved := p\focus
+                p\oldTop := p\top
+                p\mode := 6
+                p\count := 4
+                p\focus := 2
+                p\top := 0
+                trail\visit(p "SAMPLE")
                 return: 1
             if: tool\choose(p key)
                 return: 1
@@ -1862,6 +2120,17 @@ NcWindow:
                     return: files\prepare(owner typed)
                 if: k != 8 && k != 2000
                     return: 1
+            nested :@Page side\get(State\side)
+            if: nested\mode = 6 && State\shown && State\inputMode = 0 && k != 2 && k != 6
+                if: NcEmbed\owner\active(nested\sample) || k = 13 || k = 27 || (k >= 1101 && k <= 1108)
+                    outcome :int NcEmbed\input\press(nested\sample k c.nc_base(nested\folder))
+                    if: outcome = 0
+                        return: browse\move(nested -1)
+                    if: outcome = 2
+                        return: action\choose(nested "F1")
+                    if: outcome = 3
+                        return: action\choose(nested "F2")
+                    return: 1
             if: k = 1398 && State\shown && State\inputMode = 0
                 return: terminals\save(side\get(State\side))
             if: State\reader != 0 && State\inputMode = 0
@@ -1877,6 +2146,10 @@ NcWindow:
                 State\shown := 1
                 State\active := 0
                 return: action\choose(p "TERMINALS")
+            if: k = 2 && State\shown
+                return: browse\move(p -1)
+            if: k = 6 && State\shown
+                return: browse\move(p 1)
             if: k = 1409 && State\shown
                 return: review\show(p 0)
             if: k = 1109 && State\shown
@@ -1967,6 +2240,9 @@ NcWindow:
                     NcApi\row\item(i c.nc_name(p\folder i) c.nc_folder(p\folder i))
                     i += 1
                 return: 0
+            host :@Page side\get(State\side)
+            if: host\mode = 6 && NcEmbed\owner\active(host\sample)
+                return: -2
             if: State\popup || State\reader != 0 || State\phase != 0 || State\inputMode != 0 || State\shown = 0 || c.strlen(State\line) != 0U
                 return: -2
             if: op = 3
@@ -2016,6 +2292,12 @@ NcWindow:
                 else:
                     if: State\phase = 2
                         dirty := operation\step()
+                left :@Page side\get(0)
+                right :@Page side\get(1)
+                if: NcEmbed\owner\pump(left\sample)
+                    dirty := 1
+                if: NcEmbed\owner\pump(right\sample)
+                    dirty := 1
                 if: provider\tick(side\get(0))
                     dirty := 1
                 if: provider\tick(side\get(1))
@@ -2048,6 +2330,7 @@ NcWindow:
             State\arena := a
             State\layoutDoc := assets\parse(c.nc_asset(0))
             State\menus := assets\parse(c.nc_asset(1))
+            State\example := assets\parse((cast: (@char) c.nc_example_doc))
             State\top := data\payload(State\layoutDoc "menu")
             State\bottom := data\payload(State\layoutDoc "keys")
             root :@KernelLmx data\payload(State\layoutDoc "root")
@@ -2061,16 +2344,20 @@ NcWindow:
                 return: 3
             status :int loop\serve()
             l :@Page (cast: (@Page) State\left)
+            NcEmbed\owner\close(l\sample)
             provider\close(l)
             c.free(l\formula)
             c.free(l\answer)
             c.free(l\lastRead)
+            trailPage\release(l)
             c.nc_drop(l\folder)
             r :@Page (cast: (@Page) State\right)
+            NcEmbed\owner\close(r\sample)
             provider\close(r)
             c.free(r\formula)
             c.free(r\answer)
             c.free(r\lastRead)
+            trailPage\release(r)
             c.nc_drop(r\folder)
             Arena\arena\release(a)
             return: status

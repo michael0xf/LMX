@@ -43,7 +43,7 @@ RuntimeCheck:
             if: result = 0
                 return: 0
             rule :@char 0
-            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method arguments result @rule)
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method arguments result @rule 0 0 0)
             if: flow = Interpreter\flows\returned
                 output@ := (cast: (int) result\magnitude)
                 if: result\negative != 0

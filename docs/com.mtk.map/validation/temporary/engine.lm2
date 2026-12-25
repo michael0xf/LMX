@@ -126,7 +126,7 @@ MixExercise:
                     sink :@LowerText LowerOut\to_ref_text\new()
                     if: sink = 0
                         return: 6
-                    Catalogue\number_path_text\told(1U a sink)
+                    Catalogue\number_path_text\told(1U a sink 1)
                     if: sink\used != 0U
                         Platform\text_count\line(sink\bytes sink\used - 1U)
                     LowerOut\text_to_int\release(sink)

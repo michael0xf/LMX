@@ -1,0 +1,15 @@
+PASS 1: another's new file comes
+PASS 2: another's changed file comes
+PASS 3: another's deleted file goes
+PASS 4: a file changed on disk by a third stays and is named
+PASS 5: names with spaces and Cyrillic
+PASS 6: the lock is released on every way out (normal, refused push, terminated, a later share); another's lock is kept
+PASS 7: a CRLF-only edit here (no git change) stays and is named
+PASS 8: another's change to a Cyrillic-named file in the agent's own folder comes, and is not taken back
+PASS 9: a new folder with files from another agent comes
+PASS 10: a file changed on main and here stops the share; nothing is pushed
+PASS 11: a named file that main changed and that is untouched here: main's version comes, none of it is taken back
+PASS 12: a path not on disk and a -PATH not on main are refused; nothing is pushed
+PASS 13: -PATH commits the wanted deletion of a file on main
+PASS 14: a -PATH of a file that main changed stops the share; main keeps its version
+14 passed, 0 failed (paths mode)

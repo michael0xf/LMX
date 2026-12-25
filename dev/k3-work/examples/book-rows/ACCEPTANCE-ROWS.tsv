@@ -88,3 +88,4 @@ block_p_g042_call	../programs/book/p_g042_call.lm2	P_G042_CALL\run	0	the author'
 block_p_g044_value	../programs/book/p_g044_value.lm2	P_G044_VALUE\run	0	the author's block, example 44 (LMX_grammar.en.md:839)
 block_p_g047_values	../programs/book/p_g047_values.lm2	P_G047_VALUES\run	0	the author's block, example 47 (LMX_grammar.en.md:878)
 block_e115	../programs/book/e115.lm2	E115\run	0	the author's block, example 117 (LMX_semantics.en.md:2958)
+block_e074	../programs/book/e074.lm2	E074\run	0	the author's block, example 74 (LMX_semantics.en.md:635)

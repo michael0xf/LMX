@@ -19,28 +19,31 @@ lay("""            # the nearest holder above the method whose operators give th
             # copy_owner its Structure
             imported:
                 arena :@KernelArena state\\arena
-                top_of :@KernelLmx state\\method
-                while: top_of != 0 && top_of\\parent != 0
-                    top_of := top_of\\parent
-                if: top_of = 0
-                    return: 0
-                import_word :@KernelLmx Names\\arena_bytes_count\\intern(arena "import" 6U)
+                top_of :@KernelLmx 0
                 here :@KernelLmx state\\group
                 while: here != 0 && here\\parent != 0
+                    # the index of a level knows its `import` cells: no other cell of the level is read
+                    level :@ScopeIndex Walk\\state_container_to_ref_index\\get(state here 1)
+                    if: level = 0 || level\\import_count = 0U
+                        here := here\\parent
+                        continue
+                    if: top_of = 0
+                        top_of := state\\method
+                        while: top_of != 0 && top_of\\parent != 0
+                            top_of := top_of\\parent
+                        if: top_of = 0
+                            return: 0
                     cells :@@ (cast: (@@) here\\storage)
                     gave :int 0
                     chosen :@KernelLmx 0
-                    at :size_t 0U
-                    # a level whose index of names has no `import` is not read cell by cell: every name that no level holds comes here
-                    if: Walk\\state_container_name_to_int\\absent(state here import_word) != 0
-                        here := here\\parent
-                        continue
-                    while: at < length(here)
-                        label :@KernelLmx Names\\arena_slot\\lookup(arena cells + at)
-                        if: label = 0 || length(label) != 6U || Printer\\arena_place\\field(arena cells + at) != Printer\\field\\frame || Printer\\arena_name_word\\equals(arena label "import") = 0
-                            at := at + 1U
-                            continue
-                        operands :@KernelLmx (cast: (@KernelLmx) cells[at])
+                    which :size_t level\\import_count
+                    while: which > 0U
+                        which := which - 1U
+                        # asked again each time: the index of a source may have taken the slot of this level's
+                        level := Walk\\state_container_to_ref_index\\get(state here 1)
+                        if: level = 0 || which >= level\\import_count
+                            break
+                        operands :@KernelLmx (cast: (@KernelLmx) cells[level\\import_cells[which]])
                         given :@@ (cast: (@@) operands\\storage)
                         k :size_t 0U
                         while: k < length(operands)
@@ -76,7 +79,15 @@ lay("""            # the nearest holder above the method whose operators give th
                                 state\\import_owner := source
                             if: source = chosen
                                 continue
-                            # the index of the source's names answers, the declarations under its modifiers among them: a source is not read cell by cell for every name
+                            # one look into the source's own index of the names it declares: most names are in none, and nothing more is read
+                            names :@ScopeIndex Walk\\state_container_to_ref_index\\get(state source 0)
+                            if: names = 0
+                                continue
+                            entry :size_t names\\heads[((cast: (size_t) (cast: (uintptr_t) state\\wanted)) >> 4U) & (names\\buckets - 1U)]
+                            while: entry != 0U && names\\keys[entry - 1U] != (cast: (@) state\\wanted)
+                                entry := names\\next[entry - 1U]
+                            if: entry = 0U
+                                continue
                             probe :c.NameHit sys.c\\zero(c.NameHit)
                             probe\\level := 2
                             Walk\\state_container_limit_into_to_int\\scan(state source (cast: (size_t) -1) @probe)
@@ -94,7 +105,6 @@ lay("""            # the nearest holder above the method whose operators give th
                             state\\copy_owner := probe\\owner
                             state\\copy_merge := 0
                             gave := gave + 1
-                        at := at + 1U
                     if: gave != 0
                         return: gave
                     here := here\\parent

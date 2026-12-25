@@ -12,3 +12,8 @@ In declares_result and two loops of group_name_to_int_piece the cell's name aske
 cell that is no Structure in node_slot_size_to_int_piece: fills 14.75 M -> 12.74 M, but asks of a slot's name 86.3 M ->
 94.1 M. The kind has its memo (arena\memo, 1024 entries) and a hit there asks no name, so the name first is the dearer
 order. Not shared. Call sites of cell_asked_fill: Printer field 6.4 M of 14.7 M (callers.py, callers.sh).
+
+## The memo of the kind stays at 1024 entries (measured 25 December, translation of f15eab394 by 59632aa69)
+
+Fills 1k 18.5 M, 8k 13.2 M, 64k 11.6 M, the output the same; peak RSS +3.5 MB (8k), +12.5 MB (64k); the seconds say
+nothing (load 12). 1-2 % by my guess for a rule on the size, so none (Opus agreed).

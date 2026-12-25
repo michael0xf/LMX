@@ -1,0 +1,12 @@
+Context:
+    context: x :int
+    Worker:
+        return: int
+        use:
+            value :int x
+            return: x
+Probe:
+    return: int
+    run:
+        x :int 5
+        return: Context\Worker\use()

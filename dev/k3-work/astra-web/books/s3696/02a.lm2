@@ -1,0 +1,14 @@
+Store:
+    x :int 4
+    return: int
+    inner:
+        x := 12
+        return: x
+    outer:
+        x := 6
+        y :int inner()
+        return: x
+Probe:
+    return: int
+    run:
+        return: Store\outer()

@@ -1,0 +1,12 @@
+Scope:
+    context: x :int 2
+    Worker:
+        return: int
+        read:
+            first :int x
+            Scope\context\x := 9
+            return: first * 10 + Scope\context\x
+Probe:
+    return: int
+    run:
+        return: Scope\Worker\read()

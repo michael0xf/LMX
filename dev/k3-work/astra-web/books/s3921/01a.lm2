@@ -1,0 +1,16 @@
+Counter:
+    calls :int 0
+    return: int
+    tick:
+        \calls += 1
+        return: Counter\calls
+D:
+    field :int Counter\tick()
+    return: int
+    read:
+        first :int field
+        return: first * 10 + field
+Probe:
+    return: int
+    run:
+        return: D\read()

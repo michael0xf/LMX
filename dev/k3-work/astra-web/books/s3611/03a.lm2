@@ -1,0 +1,13 @@
+Example:
+    x :int 1
+    return: int
+    change:
+        required: x
+        return: x
+    outer:
+        x := 5
+        return: change(5)
+Probe:
+    return: int
+    run:
+        return: Example\outer()

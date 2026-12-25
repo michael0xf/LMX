@@ -1,0 +1,16 @@
+Meter:
+    calls :int 0
+    return: int
+    f:
+        \calls += 1
+        return: 5
+D:
+    field :int Meter\f()
+    return: int
+    read:
+        value :int field
+        return: Meter\calls
+Probe:
+    return: int
+    run:
+        return: D\read()

@@ -1,0 +1,11 @@
+Example:
+    x :int 1
+    return: int
+    sample:
+        x := 8
+        saved :@ (copy(@Example))
+        return: saved\x
+Probe:
+    return: int
+    run:
+        return: Example\sample()

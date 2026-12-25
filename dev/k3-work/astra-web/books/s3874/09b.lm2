@@ -1,0 +1,11 @@
+G:
+    context: a :int
+    return: int
+    g:
+        required: a
+        return: a
+Probe:
+    return: int
+    run:
+        a :int 8
+        return: G\g(a)

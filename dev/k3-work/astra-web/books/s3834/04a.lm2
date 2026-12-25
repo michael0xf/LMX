@@ -1,0 +1,16 @@
+Inbox:
+    context: x :int
+    Inner:
+        return: int
+        read:
+            return: x
+Middle:
+    return: int
+    call:
+        x :int 3
+        return: Inbox\Inner\read()
+Probe:
+    return: int
+    run:
+        context: x :int 8
+        return: Middle\call()

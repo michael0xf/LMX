@@ -1,0 +1,11 @@
+F:
+    required: a :int 5
+    return: int
+    outer:
+        return: inner()
+    inner:
+        return: a
+Probe:
+    return: int
+    run:
+        return: F\outer(7)

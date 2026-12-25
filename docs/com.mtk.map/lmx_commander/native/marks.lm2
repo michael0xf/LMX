@@ -335,14 +335,14 @@ CmdMarks:
         # per mark. A change between confirmation and transfer is an error.
         save:
             expected :@@ State\expected
-            p :@c.CmdFsPath c.cmd_fs_new()
+            p :@CmdFiles.Path CmdFiles\frames\make()
             if: p = 0
                 return: -c.ENOMEM
             expected[i] := p
-            rc :int c.cmd_fs_path(p 0 name)
+            rc :int CmdFiles\resolve\pin(p 0 name)
             if: rc < 0
                 return: rc
-            rc := c.cmd_fs_stat(p)
+            rc := CmdFiles\path\stat(p)
             c.close(p\src)
             p\src := -1
             if: rc < 0
@@ -351,21 +351,21 @@ CmdMarks:
             return: 0
     identity:
         i :int
-        source :@c.CmdFsPath
+        source :@CmdFiles.Path
         return: int
         same:
             table :@@ State\expected
-            saved :@c.CmdFsPath (cast: (@c.CmdFsPath) table[i])
+            saved :@CmdFiles.Path (cast: (@CmdFiles.Path) table[i])
             if: saved = 0
                 return: -c.ESTALE
             saved\src := source\src
-            rc :int c.cmd_fs_same(saved 1)
+            rc :int CmdFiles\entry\same(saved 1)
             saved\src := -1
             return: rc
         consumed:
             table :@@ State\expected
-            saved :@c.CmdFsPath (cast: (@c.CmdFsPath) table[i])
-            table[i] := c.cmd_fs_close(saved)
+            saved :@CmdFiles.Path (cast: (@CmdFiles.Path) table[i])
+            table[i] := CmdFiles\frame\close(saved)
             State\remaining -= 1
             return: 0
     progress:
@@ -390,16 +390,16 @@ CmdMarks:
                 CmdFiles\drive\cancel()
                 State\files := progress\files()
                 State\bytes := progress\bytes()
-            p :@c.CmdFsPath (cast: (@c.CmdFsPath) State\path)
+            p :@CmdFiles.Path (cast: (@CmdFiles.Path) State\path)
             while: p != 0
-                p := c.cmd_fs_close(p)
+                p := CmdFiles\frame\close(p)
             expected :@@ State\expected
             if: expected != 0
                 b :@Book panel\get(State\side)
                 i :int 0
                 while: i < b\used
                     if: expected[i] != 0
-                        c.cmd_fs_close(expected[i])
+                        CmdFiles\frame\close(expected[i])
                     i += 1
                 c.free(expected)
                 State\expected := 0
@@ -494,28 +494,28 @@ CmdMarks:
             State\index += 1
             if: row[0] != '+' || branch\nested(b row + 1)
                 return: 1
-            p :@c.CmdFsPath c.cmd_fs_new()
+            p :@CmdFiles.Path CmdFiles\frames\make()
             if: p = 0
                 return: -c.ENOMEM
             State\path := p
             c.strcpy(State\source row + 1)
-            rc :int c.cmd_fs_path(p 0 State\source)
+            rc :int CmdFiles\resolve\pin(p 0 State\source)
             if: rc < 0
                 return: rc
             if: State\action != 8
                 rc := combine\project(State\target State\directory State\source)
                 if: rc = 0
-                    rc := c.cmd_fs_path(p 1 State\target)
+                    rc := CmdFiles\resolve\pin(p 1 State\target)
                 if: rc < 0
                     return: rc
             State\phase := 2
             return: 1
     node:
-        p :@c.CmdFsPath
+        p :@CmdFiles.Path
         return: int
         done:
             if: p\up = 0
-                State\path := c.cmd_fs_close(p)
+                State\path := CmdFiles\frame\close(p)
                 State\phase := 1
             else:
                 level\cut(State\source)
@@ -524,11 +524,11 @@ CmdMarks:
                 State\phase := 3
             return: 1
         next:
-            rc :int c.cmd_fs_next(p)
+            rc :int CmdFiles\path\next(p)
             if: rc < 0
                 return: rc
             if: rc = 0
-                parent :@c.CmdFsPath c.cmd_fs_close(p)
+                parent :@CmdFiles.Path CmdFiles\frame\close(p)
                 State\path := parent
                 State\files += 1
                 return: node\done(parent)
@@ -544,7 +544,7 @@ CmdMarks:
             mixed :int branch\mixed(b State\source)
             if: mixed = 0 && item\marked(State\side State\source) = 0
                 return: node\done(p)
-            rc :int c.cmd_fs_stat(p)
+            rc :int CmdFiles\path\stat(p)
             if: rc < 0
                 return: rc
             exact :int where\nearest(b State\source -1)
@@ -562,7 +562,7 @@ CmdMarks:
                 if: rc != 1
                     return: 0 - CmdFiles\drive\error()
                 State\phase := 4
-                rc := c.cmd_fs_same(p 1)
+                rc := CmdFiles\entry\same(p 1)
                 if: rc < 0
                     return: rc
                 if: exact >= 0
@@ -571,19 +571,19 @@ CmdMarks:
             if: rc != 2
                 return: -c.ENOTDIR
             if: p\up = 0 && State\action != 8
-                rc := c.cmd_fs_overlap(p)
+                rc := CmdFiles\path\overlap(p)
                 if: rc < 0
                     return: rc
-            child :@c.CmdFsPath c.cmd_fs_new()
+            child :@CmdFiles.Path CmdFiles\frames\make()
             if: child = 0
                 return: -c.ENOMEM
-            rc := c.cmd_fs_scan(child p)
+            rc := CmdFiles\pair\scan(child p)
             if: rc = 0 && State\action != 8
-                rc := c.cmd_fs_mkdir(p)
+                rc := CmdFiles\path\mkdir(p)
                 if: rc = 0 || rc = -c.EEXIST
-                    rc := c.cmd_fs_output_dir(child p)
+                    rc := CmdFiles\pair\output(child p)
             if: rc < 0
-                c.cmd_fs_close(child)
+                CmdFiles\frame\close(child)
                 return: rc
             child\up := p
             if: exact >= 0
@@ -638,7 +638,7 @@ CmdMarks:
             left :int 128
             while: left > 0
                 phase :int State\phase
-                p :@c.CmdFsPath (cast: (@c.CmdFsPath) State\path)
+                p :@CmdFiles.Path (cast: (@CmdFiles.Path) State\path)
                 rc :int -c.EINVAL
                 if: phase = 1
                     rc := root\next()

@@ -1,3 +1,10 @@
+include: "<dirent.h>"
+include: "<errno.h>"
+include: "<fcntl.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
 include: "<port_operations.h>"
 
 # One confirmed command per workspace owner. start pins names and parents.
@@ -5,6 +12,26 @@ include: "<port_operations.h>"
 # including any completed private output awaiting an atomic publication.
 CmdFiles:
     import: @layout
+    # Records allocated by the runtime belong to the thread. Reuse slots
+    # after close, so the arena is bounded by simultaneous frames, not visits.
+    Path:
+        up :@ 0
+        src :int -1
+        dst :int -1
+        scan :@ 0
+        source :@char 0
+        target :@char 0
+        entry :@ 0
+    Stream:
+        next :@ 0
+        input :int -1
+        output :int -1
+        work :@char 0
+        entry :@ 0
+    Pool:
+        frames :@ 0
+        streams :@ 0
+        seq :longlong 0
     State:
         action :int 0
         phase :int 0
@@ -26,6 +53,348 @@ CmdFiles:
             return: CmdFiles\State\bytes
         files:
             return: CmdFiles\State\files
+    # Linux descriptor port. Return negative errno without transient buffers
+    # or global error text. A path pins its parent descriptors across retries.
+    frame:
+        p :@Path
+        return: @Path
+        close:
+            up :@Path (cast: (@Path) p\up)
+            if: p\scan != 0
+                c.closedir(p\scan)
+            else:
+                if: p\src >= 0
+                    c.close(p\src)
+            if: p\dst >= 0
+                c.close(p\dst)
+            c.free(p\source)
+            c.free(p\entry)
+            p\up := Pool\frames
+            Pool\frames := p
+            return: up
+    frames:
+        return: @Path
+        make:
+            p :@Path (cast: (@Path) Pool\frames)
+            if: p = 0
+                p := (cast: (@Path) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Path)))
+                if: p = 0
+                    return: 0
+            else:
+                Pool\frames := p\up
+            p\src := -1
+            p\dst := -1
+            p\scan := 0
+            p\up := 0
+            p\source := (cast: (@char) c.calloc(512U 1U))
+            p\entry := c.calloc(1U sizeof(c.CmdFsStat))
+            if: p\source = 0 || p\entry = 0
+                frame\close(p)
+                return: 0
+            p\target := p\source + 256
+            return: p
+    streams:
+        return: @Stream
+        make:
+            f :@Stream (cast: (@Stream) Pool\streams)
+            if: f = 0
+                f := (cast: (@Stream) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Stream)))
+                if: f = 0
+                    return: 0
+            else:
+                Pool\streams := f\next
+            f\input := -1
+            f\output := -1
+            f\work := (cast: (@char) c.calloc(64U 1U))
+            f\entry := c.calloc(1U sizeof(c.CmdFsStat))
+            if: f\work = 0 || f\entry = 0
+                c.free(f\work)
+                c.free(f\entry)
+                f\next := Pool\streams
+                Pool\streams := f
+                return: 0
+            return: f
+    directory:
+        parent :int
+        name :@char
+        return: int
+        open:
+            fd :int c.openat(parent name (c.O_RDONLY | c.O_DIRECTORY | c.O_CLOEXEC | c.O_NOFOLLOW))
+            if: fd < 0
+                return: 0 - c.errno
+            return: fd
+    resolve:
+        p :@Path
+        dest :int
+        path :@char
+        return: int
+        # Refuse roots, dot components and symbolic ancestors.
+        pin:
+            if: path = 0 || path[0] != '/'
+                return: -c.EINVAL
+            name :@char p\source
+            if: dest != 0
+                name := p\target
+            fd :int directory\open(c.AT_FDCWD "/")
+            if: fd < 0
+                return: fd
+            while: path[0] != 0
+                while: path[0] = '/'
+                    path += 1
+                n :size_t c.strcspn(path "/")
+                if: n > 255U
+                    c.close(fd)
+                    return: -c.ENAMETOOLONG
+                if: n = 0 || (n = 1 && path[0] = '.') || (n = 2 && path[0] = '.' && path[1] = '.')
+                    c.close(fd)
+                    return: -c.EINVAL
+                c.memcpy(name path n)
+                name[n] := 0
+                path += n
+                if: path[0] != 0
+                    next :int directory\open(fd name)
+                    c.close(fd)
+                    if: next < 0
+                        return: next
+                    fd := next
+            if: dest != 0
+                p\dst := fd
+            else:
+                p\src := fd
+            return: 0
+    identity:
+        a :@c.CmdFsStat
+        b :@c.CmdFsStat
+        return: int
+        same:
+            return: a\st_dev = b\st_dev && a\st_ino = b\st_ino
+    entry:
+        p :@Path
+        contents :int
+        return: int
+        same:
+            s :c.CmdFsStat
+            if: c.fstatat(p\src p\source @s c.AT_SYMLINK_NOFOLLOW) < 0
+                return: 0 - c.errno
+            old :@c.CmdFsStat (cast: (@c.CmdFsStat) p\entry)
+            if: identity\same(old @s) = 0
+                return: -c.ESTALE
+            if: contents != 0
+                now :c.timespec s\st_ctim
+                then :c.timespec old\st_ctim
+                if: s\st_size != old\st_size || now\tv_sec != then\tv_sec || now\tv_nsec != then\tv_nsec
+                    return: -c.ESTALE
+            return: 0
+    ancestor:
+        top :@c.CmdFsStat
+        child :int
+        return: int
+        reject:
+            here :c.CmdFsStat
+            parent :c.CmdFsStat
+            if: c.fstat(child @here) < 0
+                return: 0 - c.errno
+            cur :int child
+            while: cur >= 0
+                if: identity\same(top @here) != 0
+                    if: cur != child
+                        c.close(cur)
+                    return: -c.EINVAL
+                next :int directory\open(cur "..")
+                if: cur != child
+                    c.close(cur)
+                if: next < 0
+                    return: next
+                if: c.fstat(next @parent) < 0
+                    e :int c.errno
+                    c.close(next)
+                    return: 0 - e
+                if: identity\same(@parent @here) != 0
+                    c.close(next)
+                    return: 0
+                cur := next
+                here := parent
+            return: -c.EINVAL
+    path:
+        p :@Path
+        return: int
+        stat:
+            s :@c.CmdFsStat (cast: (@c.CmdFsStat) p\entry)
+            if: c.fstatat(p\src p\source s c.AT_SYMLINK_NOFOLLOW) < 0
+                return: 0 - c.errno
+            if: p\up != 0
+                up :@Path (cast: (@Path) p\up)
+                parent :@c.CmdFsStat (cast: (@c.CmdFsStat) up\entry)
+                if: s\st_dev != parent\st_dev
+                    return: -c.EXDEV
+            if: c.S_ISREG(s\st_mode)
+                return: 1
+            if: c.S_ISDIR(s\st_mode)
+                return: 2
+            if: c.S_ISLNK(s\st_mode)
+                return: 3
+            return: 4
+        overlap:
+            rc :int ancestor\reject(p\entry p\dst)
+            if: rc != 0
+                return: rc
+            dst :c.CmdFsStat
+            if: c.fstatat(p\dst p\target @dst c.AT_SYMLINK_NOFOLLOW) < 0
+                if: c.errno = c.ENOENT
+                    return: 0
+                return: 0 - c.errno
+            if: identity\same(p\entry @dst) != 0
+                return: -c.EINVAL
+            if: c.S_ISDIR(dst\st_mode)
+                return: ancestor\reject(@dst p\src)
+            return: 0
+        next:
+            while: p\scan != 0
+                c.errno := 0
+                item :@c.dirent c.readdir(p\scan)
+                if: item = 0
+                    return: 0 - c.errno
+                name :@char item\d_name
+                if: c.strcmp(name ".") != 0 && c.strcmp(name "..") != 0
+                    if: c.strlen(name) >= 256U
+                        return: -c.ENAMETOOLONG
+                    c.strcpy(p\source name)
+                    c.strcpy(p\target name)
+                    return: 1
+            return: -c.EBADF
+        mkdir:
+            if: c.mkdirat(p\dst p\target 0777) != 0
+                return: 0 - c.errno
+            return: 0
+        vacant:
+            s :c.CmdFsStat
+            if: c.fstatat(p\dst p\target @s c.AT_SYMLINK_NOFOLLOW) = 0
+                return: -c.EEXIST
+            if: c.errno != c.ENOENT
+                return: 0 - c.errno
+            return: 0
+    pair:
+        child :@Path
+        p :@Path
+        return: int
+        scan:
+            fd :int directory\open(p\src p\source)
+            if: fd < 0
+                return: fd
+            child\src := fd
+            s :c.CmdFsStat
+            if: c.fstat(fd @s) < 0
+                return: 0 - c.errno
+            if: identity\same(p\entry @s) = 0
+                return: -c.ESTALE
+            child\scan := c.fdopendir(fd)
+            if: child\scan = 0
+                return: 0 - c.errno
+            return: 0
+        output:
+            fd :int directory\open(p\dst p\target)
+            if: fd < 0
+                if: fd = -c.ENOTDIR || fd = -c.ELOOP
+                    return: -c.EEXIST
+                return: fd
+            child\dst := fd
+            s :c.CmdFsStat
+            if: c.fstat(fd @s) < 0
+                return: 0 - c.errno
+            if: identity\same(p\entry @s) != 0
+                return: -c.EINVAL
+            return: 0
+    erase:
+        p :@Path
+        folder :int
+        return: int
+        unlink:
+            rc :int entry\same(p (folder = 0))
+            if: rc < 0
+                return: rc
+            flags :int 0
+            if: folder != 0
+                flags := c.AT_REMOVEDIR
+            if: c.unlinkat(p\src p\source flags) < 0
+                return: 0 - c.errno
+            return: 0
+    io:
+        p :@Path
+        f :@Stream
+        return: int
+        input:
+            fd :int c.openat(p\src p\source (c.O_RDONLY | c.O_NOFOLLOW | c.O_NONBLOCK | c.O_CLOEXEC))
+            if: fd < 0
+                return: 0 - c.errno
+            f\input := fd
+            s :c.CmdFsStat
+            if: c.fstat(fd @s) < 0
+                return: 0 - c.errno
+            if: identity\same(p\entry @s) = 0 || c.S_ISREG(s\st_mode) = 0
+                return: -c.ESTALE
+            return: 0
+        temp:
+            attempts :int 128
+            while: attempts > 0
+                attempts -= 1
+                Pool\seq += 1
+                c.snprintf(f\work 64U ".lmx-part-%d-%lld" c.getpid() Pool\seq)
+                if: c.strcmp(f\work p\target) != 0
+                    fd :int c.openat(p\dst f\work (c.O_WRONLY | c.O_CREAT | c.O_EXCL | c.O_CLOEXEC) 0600)
+                    if: fd >= 0
+                        f\output := fd
+                        if: c.fstat(fd f\entry) < 0
+                            return: 0 - c.errno
+                        return: 0
+                    if: c.errno != c.EEXIST
+                        return: 0 - c.errno
+            return: -c.EBUSY
+        ours:
+            s :c.CmdFsStat
+            return: c.fstatat(p\dst f\work @s c.AT_SYMLINK_NOFOLLOW) = 0 && identity\same(f\entry @s) != 0
+        finish:
+            fd :int f\output
+            s :@c.CmdFsStat (cast: (@c.CmdFsStat) p\entry)
+            if: c.fchmod(fd (s\st_mode & 0777)) < 0
+                return: 0 - c.errno
+            f\output := -1
+            if: c.close(fd) < 0
+                return: 0 - c.errno
+            return: 0
+        release:
+            if: f\input >= 0
+                c.close(f\input)
+            if: f\output >= 0
+                c.close(f\output)
+            work :@char f\work
+            if: work[0] != 0 && io\ours(p f) != 0
+                c.unlinkat(p\dst work 0)
+            c.free(work)
+            c.free(f\entry)
+            f\next := Pool\streams
+            Pool\streams := f
+            return: 0
+    slice:
+        f :@Stream
+        buf :@char
+        size :int
+        return: int
+        read:
+            n :int (cast: (int) c.read(f\input buf size))
+            while: n < 0 && c.errno = c.EINTR
+                n := (cast: (int) c.read(f\input buf size))
+            if: n < 0
+                return: 0 - c.errno
+            return: n
+        write:
+            n :int (cast: (int) c.write(f\output buf size))
+            while: n < 0 && c.errno = c.EINTR
+                n := (cast: (int) c.write(f\output buf size))
+            if: n < 0
+                return: 0 - c.errno
+            if: n = 0
+                return: -c.EIO
+            return: n
     # Keep at most 32 names and a scratch slot for the current error. Count
     # all skips. The path is relative to the parent of the selected entry.
     report:
@@ -38,7 +407,7 @@ CmdFiles:
                 return: 0
             return: CmdFiles\State\names + index * 4096
         capture:
-            p :@c.CmdFsPath (cast: (@c.CmdFsPath) CmdFiles\State\path)
+            p :@Path (cast: (@Path) CmdFiles\State\path)
             if: p = 0 || index < 0 || index > 32
                 return: 0
             if: CmdFiles\State\names = 0
@@ -49,7 +418,7 @@ CmdFiles:
             buf[0] := 0
             used :int 0
             if: CmdFiles\State\phase = 4
-                p := p\up
+                p := (cast: (@Path) p\up)
             while: p != 0
                 part :@char p\source
                 if: CmdFiles\State\action = 7
@@ -64,20 +433,20 @@ CmdFiles:
                 c.memcpy(buf part n)
                 used += n
                 buf[used] := 0
-                p := p\up
+                p := (cast: (@Path) p\up)
             return: buf
     result:
         code :int
         return: int
         stop:
-            p :@c.CmdFsPath (cast: (@c.CmdFsPath) CmdFiles\State\path)
+            p :@Path (cast: (@Path) CmdFiles\State\path)
             if: CmdFiles\State\stream != 0
-                c.cmd_fs_release(p CmdFiles\State\stream)
+                CmdFiles\io\release(p (cast: (@Stream) CmdFiles\State\stream))
                 CmdFiles\State\stream := 0
             c.free(CmdFiles\State\buffer)
             CmdFiles\State\buffer := 0
             while: p != 0
-                p := c.cmd_fs_close(p)
+                p := CmdFiles\frame\close(p)
             CmdFiles\State\path := 0
             CmdFiles\State\phase := 0
             CmdFiles\State\status := code
@@ -102,21 +471,21 @@ CmdFiles:
             CmdFiles\State\error := 0
             if: action < 5 || action > 8
                 return: CmdFiles\result\stop(-c.EINVAL)
-            p :@c.CmdFsPath c.cmd_fs_new()
+            p :@Path CmdFiles\frames\make()
             if: p = 0
                 return: CmdFiles\result\stop(-c.ENOMEM)
             CmdFiles\State\path := p
             rc :int 0
             if: action != 7
-                rc := c.cmd_fs_path(p 0 source)
+                rc := CmdFiles\resolve\pin(p 0 source)
                 if: rc < 0
                     return: CmdFiles\result\stop(rc)
-                rc := c.cmd_fs_stat(p)
+                rc := CmdFiles\path\stat(p)
                 if: rc < 0 && rc != -c.ENOENT && rc != -c.EACCES
                     return: CmdFiles\result\stop(rc)
                 CmdFiles\State\kind := rc
             if: action != 8
-                rc := c.cmd_fs_path(p 1 target)
+                rc := CmdFiles\resolve\pin(p 1 target)
                 if: rc < 0
                     return: CmdFiles\result\stop(rc)
             CmdFiles\State\phase := 1
@@ -147,25 +516,25 @@ CmdFiles:
             # before removing the old name and can retry just that step.
             return: 1
     node:
-        p :@c.CmdFsPath
+        p :@Path
         return: int
         # A directory occupies one frame, irrespective of the entry count.
         enter:
             rc :int 0
             if: CmdFiles\State\action = 5 && p\up = 0
-                rc := c.cmd_fs_overlap(p)
+                rc := CmdFiles\path\overlap(p)
                 if: rc < 0
                     return: rc
-            child :@c.CmdFsPath c.cmd_fs_new()
+            child :@Path CmdFiles\frames\make()
             if: child = 0
                 return: -c.ENOMEM
-            rc := c.cmd_fs_scan(child p)
+            rc := CmdFiles\pair\scan(child p)
             if: rc = 0 && CmdFiles\State\action = 5
-                rc := c.cmd_fs_mkdir(p)
+                rc := CmdFiles\path\mkdir(p)
                 if: rc = 0 || rc = -c.EEXIST
-                    rc := c.cmd_fs_output_dir(child p)
+                    rc := CmdFiles\pair\output(child p)
             if: rc < 0
-                c.cmd_fs_close(child)
+                CmdFiles\frame\close(child)
                 return: rc
             child\up := p
             CmdFiles\State\path := child
@@ -181,11 +550,11 @@ CmdFiles:
             CmdFiles\State\phase := 4
             return: 1
         next:
-            rc :int c.cmd_fs_next(p)
+            rc :int CmdFiles\path\next(p)
             if: rc < 0
                 return: rc
             if: rc = 0
-                parent :@c.CmdFsPath c.cmd_fs_close(p)
+                parent :@Path CmdFiles\frame\close(p)
                 CmdFiles\State\path := parent
                 if: CmdFiles\State\action = 8
                     CmdFiles\State\phase := 6
@@ -199,13 +568,13 @@ CmdFiles:
             s :c.CmdFsStat
             if: c.fstatat(p\src p\source @s c.AT_SYMLINK_NOFOLLOW) < 0
                 return: 0 - c.errno
-            if: c.cmd_fs_id(@s @p\entry) = 0
+            if: CmdFiles\identity\same(@s p\entry) = 0
                 return: -c.ESTALE
-            p\entry := s
+            c.memcpy(p\entry @s sizeof(c.CmdFsStat))
             CmdFiles\State\phase := 1
             return: 1
         inspect:
-            rc :int c.cmd_fs_stat(p)
+            rc :int CmdFiles\path\stat(p)
             if: rc < 0
                 return: rc
             CmdFiles\State\kind := rc
@@ -222,18 +591,18 @@ CmdFiles:
                 if: c.fstatat(p\dst p\target @now c.AT_SYMLINK_NOFOLLOW) < 0
                     return: 0 - c.errno
                 if: CmdFiles\State\phase = 8
-                    if: c.cmd_fs_id(@now @p\entry) = 0
+                    if: CmdFiles\identity\same(@now p\entry) = 0
                         return: -c.ESTALE
                 else:
-                    stream :@c.CmdFsFile (cast: (@c.CmdFsFile) CmdFiles\State\stream)
-                    if: c.cmd_fs_id(@now @stream\entry) = 0
+                    stream :@Stream (cast: (@Stream) CmdFiles\State\stream)
+                    if: CmdFiles\identity\same(@now stream\entry) = 0
                         return: -c.ESTALE
             if: CmdFiles\State\phase = 8
-                rc := c.cmd_fs_same(p 0)
+                rc := CmdFiles\entry\same(p 0)
                 if: rc = 0 && c.unlinkat(p\src p\source 0) != 0
                     return: 0 - c.errno
             else:
-                rc := c.cmd_fs_remove(p (CmdFiles\State\phase = 6))
+                rc := CmdFiles\erase\unlink(p (CmdFiles\State\phase = 6))
             if: rc < 0
                 return: rc
             return: CmdFiles\node\done(p)
@@ -242,7 +611,7 @@ CmdFiles:
                 CmdFiles\report\capture(CmdFiles\State\skipped)
             CmdFiles\State\skipped += 1
             if: CmdFiles\State\phase = 4
-                p := c.cmd_fs_close(p)
+                p := CmdFiles\frame\close(p)
                 CmdFiles\State\path := p
             return: CmdFiles\node\advance(p)
         link:
@@ -256,7 +625,7 @@ CmdFiles:
             if: n >= 65536
                 return: -c.ENAMETOOLONG
             buf[n] := 0
-            rc := c.cmd_fs_same(p 1)
+            rc := CmdFiles\entry\same(p 1)
             if: rc < 0
                 return: rc
             if: c.symlinkat(buf p\dst p\target) != 0
@@ -266,11 +635,11 @@ CmdFiles:
             action :int CmdFiles\State\action
             rc :int 0
             if: action = 7
-                rc := c.cmd_fs_mkdir(p)
+                rc := CmdFiles\path\mkdir(p)
                 if: rc < 0
                     return: rc
                 return: CmdFiles\node\done(p)
-            rc := c.cmd_fs_same(p 1)
+            rc := CmdFiles\entry\same(p 1)
             if: rc < 0
                 return: rc
             if: action = 6
@@ -287,7 +656,7 @@ CmdFiles:
             if: CmdFiles\State\kind = 2
                 return: CmdFiles\node\enter(p)
             if: action = 8
-                rc := c.cmd_fs_remove(p 0)
+                rc := CmdFiles\erase\unlink(p 0)
                 if: rc < 0
                     return: rc
                 return: CmdFiles\node\done(p)
@@ -295,53 +664,53 @@ CmdFiles:
                 return: CmdFiles\node\link(p)
             if: CmdFiles\State\kind != 1
                 return: CmdFiles\node\skip(p)
-            rc := c.cmd_fs_vacant(p)
+            rc := CmdFiles\path\vacant(p)
             if: rc < 0
                 return: rc
-            stream :@c.CmdFsFile (cast: (@c.CmdFsFile) c.calloc(1U sizeof(c.CmdFsFile)))
+            stream :@Stream CmdFiles\streams\make()
             if: stream = 0
                 return: -c.ENOMEM
             stream\input := -1
             stream\output := -1
             CmdFiles\State\before := CmdFiles\State\bytes
             CmdFiles\State\stream := stream
-            rc := c.cmd_fs_input(p stream)
+            rc := CmdFiles\io\input(p stream)
             if: rc < 0
                 return: rc
-            rc := c.cmd_fs_temp(p stream)
+            rc := CmdFiles\io\temp(p stream)
             if: rc < 0
                 return: rc
             CmdFiles\State\phase := 2
             return: 1
         transfer:
-            stream :@c.CmdFsFile (cast: (@c.CmdFsFile) CmdFiles\State\stream)
+            stream :@Stream (cast: (@Stream) CmdFiles\State\stream)
             ready :int CmdFiles\drive\reserve()
             if: ready < 0
                 return: ready
             buf :@char CmdFiles\State\buffer
-            n :int c.cmd_fs_read(stream buf 65536)
+            n :int CmdFiles\slice\read(stream buf 65536)
             if: n < 0
                 return: n
             if: n = 0
-                rc :int c.cmd_fs_finish(p stream)
+                rc :int CmdFiles\io\finish(p stream)
                 if: rc < 0
                     return: rc
                 CmdFiles\State\phase := 3
                 return: 1
             offset :int 0
             while: offset < n
-                sent :int c.cmd_fs_write(stream (buf + offset) n - offset)
+                sent :int CmdFiles\slice\write(stream (buf + offset) n - offset)
                 if: sent < 0
                     return: sent
                 offset += sent
                 CmdFiles\State\bytes += sent
             return: 1
         publish:
-            rc :int c.cmd_fs_same(p 1)
+            rc :int CmdFiles\entry\same(p 1)
             if: rc < 0
                 return: rc
-            stream :@c.CmdFsFile (cast: (@c.CmdFsFile) CmdFiles\State\stream)
-            if: c.cmd_fs_ours(p stream) = 0
+            stream :@Stream (cast: (@Stream) CmdFiles\State\stream)
+            if: CmdFiles\io\ours(p stream) = 0
                 return: -c.ESTALE
             if: CmdFiles\State\phase = 3
                 rc := CmdFiles\rename\exclusive(p\dst stream\work p\dst p\target 1)
@@ -358,7 +727,7 @@ CmdFiles:
             if: CmdFiles\State\action = 6
                 CmdFiles\State\phase := 7
                 return: 1
-            c.cmd_fs_release(p stream)
+            CmdFiles\io\release(p stream)
             CmdFiles\State\stream := 0
             return: CmdFiles\node\done(p)
     drive:
@@ -378,7 +747,7 @@ CmdFiles:
             return: 0
         discard:
             if: CmdFiles\State\stream != 0
-                c.cmd_fs_release(CmdFiles\State\path CmdFiles\State\stream)
+                CmdFiles\io\release((cast: (@Path) CmdFiles\State\path) (cast: (@Stream) CmdFiles\State\stream))
                 CmdFiles\State\stream := 0
                 CmdFiles\State\bytes := CmdFiles\State\before
                 CmdFiles\State\phase := 1
@@ -389,7 +758,7 @@ CmdFiles:
             CmdFiles\drive\discard()
             CmdFiles\State\error := 0
             CmdFiles\State\status := 1
-            if: CmdFiles\node\skip(CmdFiles\State\path) = 0
+            if: CmdFiles\node\skip((cast: (@Path) CmdFiles\State\path)) = 0
                 return: CmdFiles\result\stop(0)
             return: 1
         kind:
@@ -420,7 +789,7 @@ CmdFiles:
             chunks :int 16
             while: left > 0 && chunks > 0
                 phase :int CmdFiles\State\phase
-                p :@c.CmdFsPath (cast: (@c.CmdFsPath) CmdFiles\State\path)
+                p :@Path (cast: (@Path) CmdFiles\State\path)
                 rc :int -c.EINVAL
                 if: phase = 1
                     rc := CmdFiles\node\begin(p)

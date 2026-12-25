@@ -79,3 +79,11 @@ with it skipped, every other check of the draft says the same with my emitter as
 **407 of 1035 methods written (39 %; 160 before the widths, 362 with them), none lost. Programs written whole: 10 of 103** (4 before; the table above said 13 for
 widths with calls). A program's methods written, each program weighing one: 27 %. Short of whole: by one method 40 programs, by two 22, by 3-5 16, by more 15.
 What stops those one or two short first: a local declaration (36), a cast (16), a call of a compiled method or of a method the unit does not take (16).
+
+## Slice 3, step 1: pointer TYPEs (the same 190 texts)
+
+мера: эмиттер достигнут тестовой дорогой (L1 текстом, прочитан второй раз), это не дорога работающего приложения.
+
+**416 of 1035 methods (407 before), whole programs 10 of 103 as before; none lost.** What stops the programs one or two methods short now: a call of a compiled
+method (65), pointer locals 4, casts 0. Also mended: a formal written as a declaration (`x :@KernelLmx`, the way `lm0_graph` stands) was skipped by the plain
+entry while the C function takes it; it is taken now. Still not taken: two names in one pointer formal (`@T: x y`).

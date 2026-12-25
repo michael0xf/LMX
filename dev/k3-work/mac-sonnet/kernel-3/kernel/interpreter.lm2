@@ -2948,6 +2948,12 @@ immutable:
                     if: Interpreter\state_type_slot_to_int\listed(state type (cast: (@@) (cast: (uintptr_t) value\magnitude))) != Interpreter\flows\next
                         return: 0
                     return: state\target
+                # a text handed to an input `[]char` is the characters as a new Array, as a declaration takes it
+                if: Interpreter\state_type_to_ref_lmx\element(state type) = Literal\arena_spelled\system(arena "char") && Interpreter\state_type_to_int\pointered(state value\type) != 0 && value\magnitude != 0ULL
+                    if: ((cast: (@KernelLmx) (((cast: (@KernelTypeFields) value\type\storage))\target)@)) = Literal\arena_spelled\system(arena "char")
+                        text :@char (cast: (@char) (cast: (uintptr_t) value\magnitude))
+                        return: Interpreter\state_type_source_count_to_ref_byte\filled(state type (cast: (@byte) text) Memory\text\measure(text))
+                    ---
                 if: Interpreter\state_type_to_ref_lmx\behind(state type) != 0 && Interpreter\state_type_to_ref_lmx\element(state value\type) != 0
                     shared_at :uintptr_t (cast: (uintptr_t) value\magnitude)
                     return: Records\arena_description_source\write(arena type @shared_at)

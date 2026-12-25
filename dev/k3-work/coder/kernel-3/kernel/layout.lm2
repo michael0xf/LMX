@@ -817,6 +817,8 @@ immutable:
             cell :@@
             outer :@InitialPlace
         InterpreterState:
+            # 1 where the first method of the run is that of a letter
+            lettered :int
             arena :@KernelArena
             # the Structure that the computed step of a path has pointed at, between the two readers of the path (Interpreter state_holder_to_int recorded and based); 0 at any other time
             stepped_to :@KernelLmx
@@ -829,6 +831,9 @@ immutable:
             # the Arrays of Structures made in this run: their items `@X` keep their own parent, so the parents do not tell them (Interpreter state_record_to_int instanced)
             structured :@@
             structured_count :size_t, structured_room :size_t
+            # the code handed to inputs: an entry a pair, the cell and the frame it was written in; one for each pair
+            codes :@@
+            codes_count :size_t, codes_room :size_t
             # where the system ends in the graph's root (KernelArena system_end), taken by the outer run: what an inner run reads is no system
             system_end :size_t
             # that Thread itself: whether it still runs is asked between the statements
@@ -1358,6 +1363,8 @@ immutable:
             # the methods under the look of «what does it read», and how many: a ring is not looked at twice
             reads_ring :@@
             reads_depth :size_t
+            # the group whose place is asked for; 0 where the look goes no farther than the methods of the group being written (an input with no value)
+            reads_owner :@KernelLmx
             reads_room :size_t
             # the locals of the method declared with no value that nothing has given one yet, and how many
             unset_names :@@

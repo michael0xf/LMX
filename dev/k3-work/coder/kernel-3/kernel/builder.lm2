@@ -391,43 +391,6 @@ immutable:
                     here := here\parent
                 return: found
         ---
-        arena_level_name_told_to_ref_lmx:
-            arena :@KernelArena
-            level :@KernelLmx
-            name :@KernelLmx
-            told :@int
-            return: @KernelLmx
-            # ONE resolution of a declared name (the author, 25 December: the builder and the translator ask one method): the lexical levels back and up, the first that holds it.
-            # told is 1 with the cell; 0 where no level holds it; 2 «not static»: a composition on the way (copy, merge, os, an import that brings the name) or two of one level
-            lexical:
-                told@ := 0
-                # a system TYPE word names no Structure of the program (`size_t: a := 1, b := 2` is a group of declarations)
-                if: level = 0 || name = 0 || Types\arena_bytes_description\get(arena (cast: (@char) name\storage) length(name)) != 0
-                    return: 0
-                here :@KernelLmx level
-                while: here != 0
-                    held :@@ (cast: (@@) here\storage)
-                    found :@KernelLmx 0
-                    matches :size_t 0U
-                    seen :size_t 0U
-                    while: seen < length(here)
-                        label :@KernelLmx Names\arena_slot\lookup(arena held + seen)
-                        if: label != 0 && Walk\lmx_text_to_int\among(label "copy merge os") != 0
-                            told@ := 2
-                            return: 0
-                        if: label = name && (Printer\arena_place\field(arena held + seen) = Printer\field\frame || Printer\arena_place\field(arena held + seen) = Printer\field\group) && Records\value\type_of((cast: (@byte) held[seen])) = Types\arena_to_ref_lmx\structure(arena)
-                            found := (cast: (@KernelLmx) held[seen])
-                            matches := matches + 1U
-                        seen := seen + 1U
-                    if: matches > 1U || Builder\arena_level_name_to_int\imported(arena here name) != 0
-                        told@ := 2
-                        return: 0
-                    if: matches = 1U
-                        told@ := 1
-                        return: found
-                    here := here\parent
-                return: 0
-        ---
         arena_level_name_to_int:
             arena :@KernelArena
             level :@KernelLmx

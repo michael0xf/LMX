@@ -81,5 +81,5 @@ Probes (b) and (c) on Linux and win32. Nothing of the interpreter.
 
 The kernel names no field, local, method or Structure by a word that has become a TYPE (`real`, `decimal`, `bigint`): every place of such a name marks the word as met, and then each sign of the whole program is typed. A field of the kernel named `real` cost 6.4 % of the calls of a translation of the kernel (measured 25 December, slice 2 of `real`; `dev/k3-work/mac-numbers/tools/rename_real_word.py` renames them). A new TYPE word means the same pass over the kernel's names before it is shared.
 
-## `import: sys.platform.*` and the builder's twin (25 December)
-Asked compiled and by the interpreter (own_count) beside `import: K.*`: all right (cases import_sys_star, dot_import, own_ of both). Builder\arena_level_slot_name_to_int\exposed answers 0 to every `.*` operand, before as now (it takes `@X` only).
+## `import: @sys.platform`, not `import: sys.platform.*` (25 December, the author)
+`.*` stands only after the name of a package (`import: math.*`); a Structure inside a package is opened by its address, `import: @sys.platform`, `@db.sqlite\code` (LMX_blog/2026-12-25-import-star-is-for-a-package.md). `spelling/` keeps the old walk for the history: only its `sys` and `platform` were taken (216). `import-at/` is the new form. The builder's twin (`Builder\arena_level_slot_name_to_int\exposed`) finds only a root name: a TYPE name exposed by a path is not seen by it.

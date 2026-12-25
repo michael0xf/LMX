@@ -1,0 +1,3 @@
+package_file_root	package_file_root.lm2	PackageFileRoot\run	0	packages: parts; the fields of a package file by the dot
+package_file_bare	package_file_bare.lm2	PackageFileBare\run	refused:15 a form is not written yet: name limit in PackageFileBare\run	packages: parts; the bare name of a package field
+package_rows	package_rows.lm2	PackageRows\run	0	packages: db door; the rows of a package file begin with its name

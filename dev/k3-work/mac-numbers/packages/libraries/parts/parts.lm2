@@ -1,0 +1,10 @@
+# A package of one file for the cases of 25 December: the file is the Structure `parts`, what stands at its root are its fields
+limit :int 5
+
+const:
+    size :int 3
+
+Parser:
+    return: int
+    read:
+        return: 2

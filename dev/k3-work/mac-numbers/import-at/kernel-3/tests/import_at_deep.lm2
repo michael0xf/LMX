@@ -1,0 +1,8 @@
+# `import: @db.sqlite\code`: a path one step past the package's Structure
+ImportAtDeep:
+    import: @db.sqlite\code
+    return: int
+    run:
+        if: ok() != 0 || row() != 100
+            return: 1
+        return: 0

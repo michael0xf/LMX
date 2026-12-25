@@ -44,3 +44,24 @@ Origins: list 230, list (key) 7, own 3, sentence key 178, variable 5.
 
 ## Problems
 
+
+## Result of the 217 run (haiku, 25 December 2026, about 15:30)
+
+Tree: kernel 215 (`fd4d6a9c3`) with apply v4 (main `6433f2329`), built in WSL as `/tmp/k3-haiku-217`; product 2 = `/tmp/k3-haiku-217-gen/b/3/lmx`.
+
+- Generations: `GENERATIONS EQUAL` (products 2 and 3 byte-equal). Product 1 (the 215 tool) differs in 2 C lines, expected: the translator writes new text for the changed notes.
+- Acceptance: 125 cases (105 refused rows, `refused_rows_a..g` (7 cases), `context_*` (13), `walk_check`): 123 PASS, 2 FAIL.
+  - All 105 refused rows PASS, including the 16 table rows changed by this script (14 by the printed text, 2 rule-word rows: `test_expression`, `test_unreadable`).
+  - All 13 `context_*` PASS; `walk_check` PASS.
+  - FAIL `refused_rows_b` (first row that differs: `refused_structure_zeros`, ask at line 54, expected `a form is not written yet: square [`).
+  - FAIL `refused_rows_c` (first row that differs: `refused_structure_array`, ask at line 70, same expectation).
+
+Open (not changed, as Opus asked): the two expectations quote the key `square`, which prints one of seven texts. Both embedded programs are the same shape, `xs :[2]Model [0 0]` (an Array of Structures with a square block of numbers). Their path is `state_slot_indent_text_to_int > array_block`. Two candidate texts there:
+- A `An Array written as a square block is not written in this form.` (the `kind = 0 || status != 0` branch, before the item loop);
+- B `A square region used to construct an Array is not written in this form.` (the item loop: the first item is not a `name := value` frame).
+Which one fires depends on what `classify` gives for the head `[2]Model` (walk.lm2 classify, line about 4563). To be decided by a probe with each candidate, then the two ask lines take the sentence that the probe prints.
+
+Known limits of this script (kept for 216):
+- Keys with two or more texts (depth 3, square 7, declaration 2, group_of_many 2, sign 2, array 2) are not changed by the script; their table rows are reported, and their ask lines are left as they are (only `square` has ask lines of its own: the two above).
+- The warnings count the head in comment prose too; the real count of ask lines that keep the head is the two `square` lines.
+- Kernel text growth: walk +25 lines (2 in the note definition: the parameter and the body; 23 bookkeeping lines for saves, restores and resets of form_sentence), unit +5 (4 resets and 1 more line in the print), layout +2 (comment and field).

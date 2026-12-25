@@ -105,6 +105,9 @@ InterpreterCellNext:
             # the machine code writes into the graph: the return of CellText\value takes the value of CellNew\value (6)
             if: InterpreterCellNext\method_from\given(method fresh) != 0
                 return: 3
+            # the same turn: the interpreter sees the edit at once (the book: edits apply directly to the graph); 7 where it does not
+            if: InterpreterCellNext\method_number\interpreted(method) != 6
+                return: 7
             # the node is kept for the next turn as its address (an integer field, as the turns of door_turns are kept); the arena keeps the graph
             CellTurns\address := (cast: (ulonglong) method)
             sys.endturn()
@@ -112,8 +115,10 @@ InterpreterCellNext:
         kept :@KernelLmx (cast: (@KernelLmx) CellTurns\address)
         if: kept = 0
             return: 6
-        if: InterpreterCellNext\method_number\interpreted(kept) != 6
-            return: 4
+        # what the interpreter gives for the kept node in this turn: exit 100 + the value (99 for -1, no return); 6 is the expected value
+        value :int InterpreterCellNext\method_number\interpreted(kept)
+        if: value != 6
+            return: 100 + value
         if: CellNative\value() != 4
             return: 5
         return: 0

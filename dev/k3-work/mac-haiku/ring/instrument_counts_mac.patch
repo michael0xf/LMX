@@ -1,0 +1,34 @@
+--- a/dev/k3-work/helper/sampler/instrument_counts.py
++++ b/dev/k3-work/helper/sampler/instrument_counts.py
+@@ -54,7 +54,21 @@
+     main_at = [i for i, line in enumerate(src) if MAIN_DEF.match(line)]
+     assert len(main_at) == 1, main_at
+     src[main_at[0]] = "int ct_real_main(int argc, char ** argv)"
+-    last_include = max(i for i, line in enumerate(src) if line.startswith("#include"))
++    # mac-haiku (25 December 2026): the counting prelude goes before the first function definition, at a place outside every #if block.
++    # The original put it after the last #include, which in the kernel's C is the #else branch of the platform test: on macOS the
++    # names were then undefined (tcc: unresolved reference to _ct_hit, _ct_dump).
++    before = []
++    depth = 0
++    for line in src:
++        before.append(depth)
++        s = line.lstrip()
++        if s.startswith("#if"):
++            depth += 1
++        elif s.startswith("#endif"):
++            depth -= 1
++    insert_at = defs[0][0] if defs else len(src) - 1
++    while insert_at > 0 and before[insert_at] != 0:
++        insert_at -= 1
+     table = ["static unsigned long ct_counts[%d];" % len(names),
+              "static const char *ct_names[%d] = {" % len(names)]
+     table += ['    "%s",' % n for n in names]
+@@ -81,7 +95,7 @@
+               "    fclose(f);",
+               "}"]
+     prelude = ["#include <stdio.h>", "#include <stdlib.h>"] + table
+-    src = src[:last_include + 1] + prelude + src[last_include + 1:]
++    src = src[:insert_at] + prelude + src[insert_at:]
+     src += ["", "int main(int argc, char ** argv)", "{", "    int r = ct_real_main(argc, argv);", "    ct_dump();",
+             "    return r;", "}", ""]
+     open(sys.argv[2], "w", encoding="utf-8").write("\n".join(src))

@@ -1,0 +1,10 @@
+== check, clean tree
+python: spec manifest stale: 0 [] (exit 0, 10.352 s)
+lm3:    spec manifest stale: 0 []| (last line: 0, exit 0, 93.524 s)
+== check, stale tree
+python: spec manifest stale: 1 ['ARRAY_EXPRESSIONS.en.md'] (exit 1, 4.877 s)
+lm3:    spec manifest stale: 1 ['ARRAY_EXPRESSIONS.en.md']| (last line: 1, exit 0, 57.745 s)
+== fix, stale tree (manifest bytes)
+python: spec manifest stale: 1 ['ARRAY_EXPRESSIONS.en.md'] (exit 0, 2.692 s)
+lm3:    spec manifest stale: 1 ['ARRAY_EXPRESSIONS.en.md']| (last line: 0, exit 0, 135.177 s)
+manifest after fix: IDENTICAL bytes

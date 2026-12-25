@@ -16,3 +16,7 @@ The library's own besides: the printer's text 11 MB, the graph walk's tables 8 +
 6.35 GB, of which 3.6 GB are the graph walk's two tables taken and given back 213 k times each.
 
 **The text of the graph:** `Writer` is in 6.4 % of the samples (of them its list writing 3.7 %): about 1.4 s of 21.5.
+
+**Correction (the same night):** the table's arena rows are bytes ASKED, not held. The reader's list records are the
+stack of open lists in the document's scratch arena, asked by nobody after the read and given back by Document close;
+81 MB is their sum over 33 875 documents read one after another. Only the live chunks, 380 MB, were measured as live.

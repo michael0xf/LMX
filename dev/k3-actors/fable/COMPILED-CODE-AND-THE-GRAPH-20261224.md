@@ -1177,3 +1177,76 @@ remembered: calls of one translation 2 323 → 2 313 M (−0.45 %), the kernel's
 remembered failure is right for a pass over a finished tree (the translator) and not for the builder's, where a
 name may be declared lower — also inside a modifier block at the root, which does not change the root's length;
 a fourth builder's case with it (an import's source below the ask, under `immutable:`). Opus lays 7898447f6a.
+
+## CORRECTION (25 Dec, evening): the builder, imports and later declarations — by the book 7.1, not as I wrote above
+
+mac-haiku read html/LMX_semantics.ru.md :905, :908 and :2935-2936 before I did and asked through coder. Two things
+I wrote earlier today on this page are WRONG and withdrawn:
+1. «1 904 records where today's builder gives up because of an import — expected: more, with names.» No. The
+   builder makes NO record through an `import`: an import is an operator that «acts only when reached by the
+   consumer» (:2935), a thing of the frame; the author, 24 Dec, not cancelled: «Ты же не собираешься построителем
+   графа выполнять операторы», «merge, import это только кадр! include это тоже кадр!»; his first condition for a
+   pointer record: every step static — names back and up, the scope sign, literal indices. A name seen only through
+   an import is none of those. A level with an import on the way up leaves the reference as written (even where
+   that import would not give the name: to know, one must execute it). Today's builder is right. The same for a
+   name through `include` (a dotted first step) until ruled otherwise. F through `import: @X` serves the translator
+   and the interpreter, who answer for code that runs after the import has acted.
+2. The «builder's cases»: «a name asked before it is declared lower» and «a nearer own declaration below an
+   imported name wins». Against :905 («не позволяет более раннему прямому атому DATA ссылаться вперёд на ещё
+   невидимое объявление») and :908 («Прямой ссылочный атом разрешается назад и вверх… Неразрешённое слово не
+   становится ссылкой задним числом»). A bare word declared lower never becomes a reference; the builder's answer
+   at the moment of the ask (the text read so far, back and up) is final. The author's condition 3 («a later target
+   is completed at the end of the build») is the second sentence of :908: an explicit path whose first segment is
+   already available (self, an ancestor, the root by `\`) and whose later step is a field not built yet.
+So the builder and the translator differ BY THE BOOK: the builder answers by what is read so far; the translator
+writes the code of a method that runs after its level is complete (:905) and sees the whole level. One F, the
+asker and the position as inputs.
+mac-haiku's programs (dev/k3-work/mac-haiku/static-pointers/): static_import_below and
+static_import_under_immutable — as written, no record; static_name_before_declaration — the upper declaration of
+the name or as written, the lower one unseen; static_nearer_own — to be rewritten; a fifth, the true case of
+condition 3: `@(S\field)` with the field below the ask.
+The cause on my side: expectations given from the four conditions without opening 7.1.
+
+**The correction corrected (the same evening): :905 has TWO sentences, about two askers.** «A method described
+earlier in DATA can use a later sibling after that DATA has been completed before the method's execution» —
+and — «This does not permit an earlier direct DATA atom to refer forward to a declaration not yet visible». So the
+line is not «the builder against the translator» nor «cells before the asker on every level» (coder's consequence
+of my letter, too narrow), but WHERE the asking atom stands:
+- inside a method (its code or its own declarations): the level the method is declared on and the levels above
+  are seen WHOLE; a target lower in the text is not built yet — the main case of the author's condition 3, the
+  record is made and completed at the end of the build (`x :@Later 0` in a method's DATA, `Later` a later sibling);
+- a direct DATA atom of a level: on its own level only what stands before it; a lower name never becomes a
+  reference (:908). The same inside a method's own DATA between its own declarations.
+Not decided by the book, and not invented by me: a nested Structure without code between the atom and the target's
+level. Before any change of behaviour, a count (coder; today's `upward`/`only` take later cells too): today's
+records whose target stands lower in the text, in the kernel and the table, as (α) asker inside a method —
+legitimate, stays; (β) a direct DATA atom, target lower on its own level — against :905; (γ) the rest, with
+examples. (β) and (γ) are decided by the numbers, as a step of their own.
+Imports stand as corrected: for the builder a level with an import on the way is «not static».
+
+**Expected answers for the forward cases, by the contract (docs/spec/LMX_semantics.ru.md :1522-1524, :2276, :3227,
+with the book :489, :905, :908, :2935; mac-haiku's reading, 25 Dec).** :1522: direct reference atoms go back and
+up; «Проверяет это транслятор-интерпретатор при разрешении ссылки, а не парсер: ссылке-атому вперёд отказывает
+разрешение»; forward is by a transition through `\` from self or an ancestor. With :489/:908 these are two places:
+where a word is admissible as data it stays a word; where a reference is needed (an address, a TYPE, a call) the
+translator-interpreter resolves it and refuses a forward one. The builder checks nothing and writes nothing.
+- a direct DATA atom, target lower on its own level: builder — no record; program — REFUSED by the resolution
+  (not «works as written»); an earlier or upper declaration of the name is taken instead where there is one; the
+  same target through `\` from self or an ancestor works (condition 3);
+- an atom inside a method, target a later sibling: works (:905, first sentence);
+- an import above gives the name, an own declaration of it lower on the level: a direct atom BETWEEN them sees the
+  imported one; from a method below both the bare name is AMBIGUOUS and needs a prefix (:2276; the import's «An
+  ambiguous reference needs a prefix»); builder — no record;
+- an import's source declared lower than the `import` record on its level (also under a modifier): the source is a
+  CODE argument (:3227), resolved when the import is reached; in DATA before its source — a forward atom, refused;
+  the same import inside a method's code works; builder — as written.
+Today's kernel does not keep all of these (the translator sees a level whole; the two readers differ), so the
+programs are NOT green rows: for each, the rule, the expected outcome and the observed one by both readers — a
+list of divergences for Opus. coder's count α/β/γ says how many of today's programs lean on a forward direct atom.
+
+**finder on comments of the kernel in a running graph (through Opus, 25 Dec):** the TEXT of a comment is read at
+one place only, kernel/printer.lm2 :153, when a graph is printed; every other reader (catalogue.lm2 :128, the
+interpreter, builder, graph, native_rows) asks only the KIND of the field and passes it by; the servers of the
+documentation and of the agents and the catalogue package read none; no test compares a print of the kernel with
+comments. Not looked at: a Mix anchor or a diagnostic that quotes such a node. So the loss is one: an agent that
+prints a kernel method out of a running program sees it without its comment and finds it in src/.

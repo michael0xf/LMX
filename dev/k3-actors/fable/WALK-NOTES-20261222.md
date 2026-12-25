@@ -1898,3 +1898,23 @@ Ruled: yes, with —
 and no hash by the cell's address on the hot road: findings reached by position.
 No «one mark set by every write»: native L2 tracks neither reads nor writes (:1542). His «turn» is a step of the
 loop, not the Thread's turn. Tools (perf, valgrind) may be installed by the author's word of the day.
+
+## 53. A kept fact about a whole TREE of code (speed's question, 25 Dec; interpreter.lm2 :7580-7650 read; D, mine)
+
+In family_types `Interpreter state_group_label_marker_to_int is_type(group, label)` walks the group's whole tree
+for every label (`called_in`: a Frame named label at any depth; `named_in_a_block`: label declared as a head in a
+modifier's block): 105 M of 120 M name asks, over half the run (his measure). Kept once per group it is a set of
+labels. Ruled: it may live in the Thread's run state, and here :3343 is the RIGHT ground — what these read is the
+method itself (its code at any depth, the declarations of its own DATA); a store by machine code deep inside is an
+executable edit, unspecified before the boundary (:3341 gives the next selection only a «may»); a tree cannot be
+compared at use without walking it. Guards that still bind, each cheap:
+1. the spelling counter of the LABEL, per answer — every way a name changes the answer is a Names event on that
+   spelling (a call cell renamed to it or away, a head renamed, a nameless cell first named);
+2. the group's identity (the place still holds that record) and the epoch for collection, revert, join;
+3. the interpreter's own stores that replace a cell or a Structure: one counter in the run state; a move drops all
+   tree answers (rare; no map from cell to group).
+Unseen by all three and stated in the comment: a NAMED record carried by machine code into the tree with no bind.
+The set is guarded by the counters of the labels asked, not by one stamp for the tree.
+Beside it, for Opus's list of places that decide by a word of the program: `called_in` makes «is this input called
+anywhere in the method's code» decide how an actual given to it is taken — the book's line to be named, or it is
+an inference of ours.

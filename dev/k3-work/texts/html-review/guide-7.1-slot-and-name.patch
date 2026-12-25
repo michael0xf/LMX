@@ -1,0 +1,30 @@
+--- a/html/LMX_semantics_guide.en.md
++++ b/html/LMX_semantics_guide.en.md
+@@ -1541,9 +1541,9 @@
+ 
+ ![Immediately after copy, Source and destination hold the same addresses in separate slots.](figures/LMX_semantics_guide-shared.en.svg)
+ 
+-Both `@[]@` variables point to existing slots. Corresponding slots initially hold the same addresses. Writing `destinationSlots[0] := sourceSlots[1]` replaces the address in destination slot `x` and preserves its name. Now `destination\x := 9` changes the record `Source\y`. The value at `Source\x` stays 5.
+-
+-The names belong to the owning slots, rather than their shared primitive record. In the example, `destination :@ (copy(@Source))` obtains a new group of slots with shared target values. Storing `Destination: copy(@Source)` as data would retain copy as a written Structure: reading the graph directly does not compute its result.
++Both `@[]@` variables point to existing slots. Corresponding slots initially hold the same addresses. Writing `destinationSlots[0] := sourceSlots[1]` replaces the address in the slot of `destination\x`; the written path stays bound to that slot. Now `destination\x := 9` changes the record `Source\y`. The value at `Source\x` stays 5.
++
++The name belongs to the record: a name looked up at run time is that of the record the slot addresses now. In the example, `destination :@ (copy(@Source))` obtains a new group of slots with shared target values. Storing `Destination: copy(@Source)` as data would retain copy as a written Structure: reading the graph directly does not compute its result.
+ 
+ The example uses two kinds of write: `destination\x := 9` preserves the selected place’s type, while writing a destinationSlots cell replaces an address. Address replacement follows the current execution mode’s Array rules; the previous target record’s type is not imposed on the new target.
+ 
+--- a/html/LMX_semantics_guide.ru.md
++++ b/html/LMX_semantics_guide.ru.md
+@@ -1541,9 +1541,9 @@
+ 
+ ![Сразу после copy у Source и destination разные ячейки с одинаковыми адресами.](figures/LMX_semantics_guide-shared.ru.svg)
+ 
+-Обе переменные `@[]@` указывают на существующие слоты. В начале соответствующие слоты хранят одинаковые адреса. Запись `destinationSlots[0] := sourceSlots[1]` меняет адрес в слоте `x` назначения, сохраняя его имя. Теперь `destination\x := 9` меняет запись `Source\y`. В `Source\x` остаётся 5.
+-
+-Имена принадлежат ячейкам владельца, а не общей примитивной записи. В примере `destination :@ (copy(@Source))` получает новую группу ячеек с общими адресуемыми значениями. При хранении `Destination: copy(@Source)` как данных форма copy осталась бы записанной структурой: прямое чтение графа не вычисляет её результат.
++Обе переменные `@[]@` указывают на существующие слоты. В начале соответствующие слоты хранят одинаковые адреса. Запись `destinationSlots[0] := sourceSlots[1]` меняет адрес в слоте `destination\x`; написанный путь остаётся привязан к этому слоту. Теперь `destination\x := 9` меняет запись `Source\y`. В `Source\x` остаётся 5.
++
++Имя принадлежит записи: поиск по имени во время исполнения даёт имя той записи, на которую слот указывает теперь. В примере `destination :@ (copy(@Source))` получает новую группу ячеек с общими адресуемыми значениями. При хранении `Destination: copy(@Source)` как данных форма copy осталась бы записанной структурой: прямое чтение графа не вычисляет её результат.
+ 
+ В примере используются два вида записи: `destination\x := 9` сохраняет тип выбранного места, а запись в ячейку destinationSlots заменяет адрес. Замена адреса следует правилам Array данного режима исполнения; тип прежней адресуемой записи на новую цель не переносится.
+ 

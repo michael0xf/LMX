@@ -26,6 +26,7 @@ NcShared:
         phase :int 0
         retry :int 0
         active :int 0
+        tree :int 0
         ready :int 0
         actor :int 0
         mask :int 0
@@ -60,8 +61,13 @@ NcShared:
             c.close(output[1])
             c.close(sink)
             c.signal(c.SIGPIPE c.SIG_DFL)
-            if: c.setenv("LMX_MIX_MODE" "client" 1) < 0
-                return: -1
+            NcSessions\environment\filter(1 State\tree)
+            if: State\tree
+                if: c.setenv("LMX_TREE_MODE" "panel" 1) < 0
+                    return: -1
+            else:
+                if: c.setenv("LMX_MIX_MODE" "client" 1) < 0
+                    return: -1
             return: c.execl(exe exe (cast: (@char) 0))
         start:
             if: c.pipe(input) != 0 || input[0] < 3 || c.pipe(output) != 0
@@ -86,6 +92,8 @@ NcShared:
             if: State\pid > 0
                 return: 1
             exe :@char c.getenv("LMX_MIX_CLIENT")
+            if: State\tree
+                exe := c.getenv("LMX_TREE_CLIENT")
             if: exe = 0 || exe[0] != '/'
                 return: 0
             fd :[4]int
@@ -154,6 +162,7 @@ NcShared:
             State\retry := 0
             State\subject := 0
             State\active := 0
+            State\tree := 0
             State\result := 0
     panel:
         return: int
@@ -196,12 +205,14 @@ NcShared:
             State\retry := 0
             State\sent := 0
             State\used := 0
-            if: op != 2
+            if: op != 2 && State\tree = 0
                 NcShared\view\clear()
             now :uint64_t sys.platform\uint64_t\read()
             if: now = 0U || NcShared\channel\connect() = 0
                 return: NcShared\exchange\lost()
             State\deadline := now + 15000U
+            if: State\tree
+                State\deadline := now + 45000U
             return: 1
     number:
         row :@c.cJSON
@@ -291,6 +302,8 @@ NcShared:
         return: int
         lost:
             NcShared\channel\stop()
+            if: State\tree
+                return: NcTree\reply\lost()
             # A snapshot retry must start from members, to recheck the role.
             # A confirmed mutation keeps both original bytes and original id.
             State\retry := State\phase
@@ -328,7 +341,10 @@ NcShared:
             if: end != 0
                 if: c.strlen(end) != 1U
                     return: NcShared\exchange\lost()
-                return: NcShared\reply\accept(c.cJSON_ParseWithOpts(charLine 0 1))
+                data :@c.cJSON c.cJSON_ParseWithOpts(charLine 0 1)
+                if: State\tree
+                    return: NcTree\result\accept(data)
+                return: NcShared\reply\accept(data)
             if: State\used = 163840
                 return: NcShared\exchange\lost()
             return: 0

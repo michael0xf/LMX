@@ -163,6 +163,32 @@ def changing_sessions(exe):
     print('PASS: live PTY selection follows ID across a background exit, stale IDs not reused')
 
 
+def mix_environment(exe):
+    # Only check for the presence of test variables. Do not print values.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        workspace(root)
+        folder = root / 'Left'
+        (folder / 'probe.sh').write_text(
+            'test "$KEEP_ME" = yes || exit 1\n'
+            'test -z "$LMX_WWM_TOKEN$LMX_TREE_TOKEN$LMX_WWM_LINKS$LMX_MIX_KEYS$LMX_COMMANDER_PIPE" || exit 2\n'
+            'touch "$1"\n')
+        tty = Terminal(exe, root, LMX_WWM_TOKEN='probe', LMX_TREE_TOKEN='probe',
+                       LMX_WWM_LINKS='probe', LMX_MIX_KEYS='probe',
+                       LMX_COMMANDER_PIPE=str(root / 'local'), KEEP_ME='yes')
+        try:
+            tty.wait('Left.txt')
+            tty.send('sh probe.sh plain\r')
+            tty.wait()
+            until(folder / 'plain', tty)
+            tty.send('pty sh probe.sh interactive\r')
+            tty.wait()
+            until(folder / 'interactive', tty)
+        finally:
+            tty.close()
+    print('PASS: Mix connection settings withheld from pipe and PTY children')
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Run with assertions enabled')
@@ -170,3 +196,4 @@ if __name__ == '__main__':
     vt_screen(program)
     switcher(program)
     changing_sessions(program)
+    mix_environment(program)

@@ -369,6 +369,9 @@ NcApi:
             NcApi\field\text("operation" "move source target")
             NcApi\field\text("operation" "mkdir target")
             NcApi\field\text("operation" "delete source")
+            NcApi\field\text("operation" "tree")
+            NcApi\field\text("operation" "proposeInsert text")
+            NcApi\field\text("tree" "Open Alt+N locally first. Current unsealed rows only. F2 on the keyboard confirms a proposed insert. Esc cancels.")
             NcApi\field\text("operation" "mixGrant subject mask")
             NcApi\field\text("operation" "mixRevoke subject")
             NcApi\field\text("mix" "Open Alt+W locally first. Integer subject and mask (1 read, 2 write, 4 delegate). A proposal only. F2 confirms at the keyboard. Esc cancels.")
@@ -451,6 +454,10 @@ NcApi:
                 return: 7
             if: c.strcmp(word "delete") = 0
                 return: 8
+            if: c.strcmp(word "tree") = 0
+                return: 11
+            if: c.strcmp(word "proposeInsert") = 0
+                return: 12
             if: c.strcmp(word "mixGrant") = 0
                 return: 9
             if: c.strcmp(word "mixRevoke") = 0
@@ -472,6 +479,13 @@ NcApi:
                 NcApi\description\show()
                 return: 0
             if: op = 0
+                return: -1
+            if: op = 11 && length(msg) = 1U
+                return: NcTree\agent\read()
+            if: op = 12 && length(msg) = 2U
+                proposedText :@char NcApi\scalar\text(arena msg "text")
+                return: NcTree\proposal\stage(proposedText)
+            if: op > 10
                 return: -1
             if: op = 9 || op = 10
                 subject :int NcApi\integer\read(arena msg "subject")

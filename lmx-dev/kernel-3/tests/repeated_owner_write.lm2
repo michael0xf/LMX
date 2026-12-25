@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+
+# repeated_owner_write: a method below the owner reads and writes the owner's two places `x` as `(i)x`; the second written from below
+Model:
+    x :int 5
+    x :int 8
+    return: int
+    low:
+        return: int
+        run:
+            (1)x := (1)x + 1
+            return: (0)x * 10 + (1)x
+    read:
+        return: low\run()
+REPEATED_OWNER_WRITE:
+    import: @layout
+    return: int
+    run:
+        return: Model\read()

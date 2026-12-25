@@ -2841,6 +2841,48 @@ immutable:
                 ops\part := at
                 return: 0
         ---
+        state_sign_words_to_ref_char:
+            state :@ReadState
+            ops :@OperationList
+            at :size_t
+            return: @char
+            # the words `X` is no operator of LMX, for the sign X that stands at at in the text, when the table of the operations holds no sign X:
+            # X is the run of the operator characters at at (LMX_semantics.en.md:547: `==` itself is not an LMX operation); 0 where there is none
+            unknown:
+                arena :@KernelArena state\arena
+                signs :@char "=<>!+-*/%&|^~?:@"
+                text :@char state\text
+                backtick :@char "`"
+                tail :@char " is no operator of LMX"
+                run :size_t 0U
+                going :int 1
+                while: going != 0 && at + run < state\end
+                    member :int 0
+                    k :size_t 0U
+                    while: signs[k] != 0
+                        if: signs[k] = text[at + run]
+                            member := 1
+                        k := k + 1U
+                    if: member = 0
+                        going := 0
+                    if: member != 0
+                        run := run + 1U
+                if: run = 0U
+                    return: 0
+                name :@KernelLmx Names\arena_bytes_count\intern(arena (text + at) run)
+                if: ops != 0 && Operations\list_name_to_ref_sign\row(ops name) != 0
+                    return: 0
+                size :size_t run + Memory\text\measure(tail) + 3U
+                words :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch size 1U))
+                if: words = 0
+                    return: 0
+                Memory\destination_source_count\copy(words backtick 1U)
+                Memory\destination_source_count\copy(words + 1U text + at run)
+                Memory\destination_source_count\copy(words + run + 1U backtick 1U)
+                Memory\destination_source_count\copy(words + run + 2U tail Memory\text\measure(tail))
+                words[run + 2U + Memory\text\measure(tail)] := 0
+                return: words
+        ---
         state_ops_to_int:
             state :@ReadState
             ops :@OperationList
@@ -2865,6 +2907,11 @@ immutable:
                         where := ops\part
                 if: outcome = 5
                     words := "a colon with no question mark before it"
+                # a sign the table of the operations does not hold: its own words, `X` is no operator of LMX (LMX_semantics.en.md:547)
+                if: outcome != 1 && outcome != 2 && outcome != 3 && outcome != 4 && outcome != 5
+                    sign_words :@char Reader\state_sign_words_to_ref_char\unknown(state ops where)
+                    if: sign_words != 0
+                        words := sign_words
                 return: Reader\state_code_at_message\refuse(state 200 + outcome where words)
         ---
         state_line_end_to_size_t:

@@ -94,7 +94,7 @@ struct_occurrence	struct_occurrence.lm2	StructOccurrence\run	0	same-named fields
 numbers_pairs	numbers_pairs.lm2	NumbersPairsCheck\run	0	the bare number and its computation are one record or two, by their expectations (LMX_semantics :181; numbers.lm2:19-22)
 pointer_return	pointer_return.lm2	PointerReturn\run	0	a result @Model is a place of that requirement
 folded_field	folded_field.lm2	FoldedField\run	0	an expression of literals is folded in the graph
-refused_eq	refused_eq.lm2	RefusedEq\run	refused:9	a == is not an LMX operation: the Reader refuses it (html/LMX_semantics.en.md:517); refused on 0b4387cf2
+refused_eq	refused_eq.lm2	RefusedEq\run	refused:9 `==` is no operator of LMX	a == is not an LMX operation: the Reader refuses it (LMX_semantics.en.md:547: `==` itself is not an LMX operation); refused on 0b4387cf2
 view_slots	view_slots.lm2	ViewSlots\run	0	a view of slots replaces an address
 routed_actuals	routed_actuals.lm2	RoutedActuals\run	0	actuals converted by routes
 executor_close_deferred	executor.lm2	ExecutorCheck\watchdog\run	0	the close deferred by the watcher, its retry and one release
@@ -388,7 +388,7 @@ const_table_sum	const_table_sum.lm2	ConstTableSumCheck\run	0	file-scope const ta
 refused_rows_a	refused_rows_a.lm2	RefusedRowsA\run	0	13 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_b	refused_rows_b.lm2	RefusedRowsB\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_c	refused_rows_c.lm2	RefusedRowsC\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
-refused_rows_d	refused_rows_d.lm2	RefusedRowsD\run	0	10 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+refused_rows_d	refused_rows_d.lm2	RefusedRowsD\run	0	9 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_e	refused_rows_e.lm2	RefusedRowsE\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_f	refused_rows_f.lm2	RefusedRowsF\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_g	refused_rows_g.lm2	RefusedRowsG\run	0	10 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
@@ -493,8 +493,8 @@ catalogue_calls_start	catalogue_calls_start.lm2	CatalogueCallsStart\run	0	the pr
 rows_interpreted	rows_interpreted.lm2	RowsInterpreted\run	0	the interpreter calls kernel methods by their rows
 kw_dot	../programs/kw_dot.lm2	KwDot\run	refused:11 the place is immutable: nothing writes it in KwDot\run	by the dot
 kw_dot_compound	../programs/kw_dot_compound.lm2	KwDotCompound\run	refused:11 the place is immutable: nothing writes it in KwDotCompound\run	a compound write by the dot
-kw_bare	../programs/kw_bare.lm2	KwBare\run	refused:15	not written yet: path_level status (the write under immutable by the backslash path is not reached)
-kw_bare_compound	../programs/kw_bare_compound.lm2	KwBareCompound\run	refused:15	not written yet: path_level status (the compound write under immutable by the backslash path is not reached)
+kw_bare	../programs/kw_bare.lm2	KwBare\run	refused:15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. status in KwBare\run	the step status under Thread names no declared place: the sentence of that step is printed (the write under immutable by the backslash path is not reached)
+kw_bare_compound	../programs/kw_bare_compound.lm2	KwBareCompound\run	refused:15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. status in KwBareCompound\run	the step status under Thread names no declared place: the sentence of that step is printed (the compound write under immutable by the backslash path is not reached)
 at_group_input	at_group_input.lm2	AtGroupInput\run	0	`@: x` alone in a group is an input
 lmx_field	lmx_field.lm2	LmxField\run	0	a field of the TYPE lmx: nothing, compared with 0; takes @Structure and is compared with it
 post_catch_values	post_catch_values.lm2	PostCatchValues\turn	0	the values of a failure that comes back from a post, in their order
@@ -558,7 +558,7 @@ root_until_forms	root_until_forms.lm2	RootUntil\run	0	until: at least once, brea
 root_for_forms	root_for_forms.lm2	RootFor\run	0	for: the step after continue, no pass, break, nested, two beside each other with an i of their own
 root_until_none	root_until_none.lm2	RootNone\run	refused:11 until closes no block in RootNone\run	until closes no block
 root_until_call	root_until_call.lm2	RootCall\run	refused:11 until closes no block bump in RootCall\run	a call is not taken as a loop body
-bare_thread_path	../programs/bare_thread_path.lm2	BareThreadPath\run	refused:15	not written yet: path_level status (the bare path to a kernel group is not reached)
+bare_thread_path	../programs/bare_thread_path.lm2	BareThreadPath\run	refused:15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. status in BareThreadPath\run	the step status under Thread names no declared place: the sentence of that step is printed (the bare path to a kernel group is not reached)
 power_fold	power_fold.lm2	PowerFold\run	0	packages: number; ** of written numbers folded, the fold and the run agree; **= of a place once
 power_fold_constants	power_fold_constants.lm2	PowerFoldConstants\run	0	** of written numbers needs no library
 power_real	power_real.lm2	PowerReal\run	0	packages: number; ** with a floating exponent: C pow, powf, powl
@@ -984,3 +984,37 @@ repeated_input_write	repeated_input_write.lm2	REPEATED_INPUT_WRITE\run	13	exampl
 repeated_input_bare_read	repeated_input_bare_read.lm2	REPEATED_INPUT_BARE_READ\run	refused:11 the name is declared more than once at this level; write (i)name in Model\read	examples: two inputs of one name, a bare read
 repeated_input_bare_named	repeated_input_bare_named.lm2	REPEATED_INPUT_BARE_NAMED\run	refused:11 the name is declared more than once at this level; write (i)name in REPEATED_INPUT_BARE_NAMED\run	examples: two inputs of one name, a bare x := 5 is ambiguous (7.2.1)
 interpreter_repeated_inputs	interpreter_repeated_inputs.lm2	InterpreterRepeatedInputs\run	0	examples: the same texts asked of the interpreter
+repeated_default_both	repeated_default_both.lm2	REPEATED_DEFAULT_BOTH\run	58	examples: an input of a repeated name left out, both left out: each its own place
+repeated_default_written	repeated_default_written.lm2	REPEATED_DEFAULT_WRITTEN\run	52	examples: an input of a repeated name left out, the place of the second written before the call
+repeated_default_one	repeated_default_one.lm2	REPEATED_DEFAULT_ONE\run	72	examples: an input of a repeated name left out, one given by number, the other left out
+repeated_default_running	repeated_default_running.lm2	REPEATED_DEFAULT_RUNNING\run	32	examples: an input of a repeated name left out, a method that calls itself: the one left out is the running call's
+interpreter_repeated_default	interpreter_repeated_default.lm2	InterpreterRepeatedDefault\run	0	examples: the same texts asked of the interpreter
+default_named_one	default_named_one.lm2	DefaultNamedOne\run	19	two inputs of one name with values of their own: the second given by its number, the first left to its place
+repeated_owner_read	repeated_owner_read.lm2	REPEATED_OWNER_READ\run	58	examples: a repeated place of the owner, both read by a method below
+repeated_owner_given	repeated_owner_given.lm2	REPEATED_OWNER_GIVEN\run	34	examples: a repeated place of the owner, the values the call gave, read below
+repeated_owner_write	repeated_owner_write.lm2	REPEATED_OWNER_WRITE\run	59	examples: a repeated place of the owner, the second written from below
+repeated_owner_deep	repeated_owner_deep.lm2	REPEATED_OWNER_DEEP\run	85	examples: a repeated place of the owner, two levels below
+repeated_owner_bare	repeated_owner_bare.lm2	REPEATED_OWNER_BARE\run	refused:11 the name is declared more than once at this level; write (i)name x in Model\low\run	examples: a bare read of the owner's repeated name
+interpreter_repeated_owner	interpreter_repeated_owner.lm2	InterpreterRepeatedOwner\run	0	examples: the same texts asked of the interpreter
+sljit_addresses	sljit_addresses.lm2	SljitAddresses\run	0	packages: sljit; SLJIT: the address of a local, a formal and an element, C, interpreter and SLJIT
+l2_gap_run	l2_gap_run.lm2	GapRunCase\run	0	mac: a method named run of a module that is no method is called like another (L2-GAPS 4)
+l2_gap_field	l2_gap_field.lm2	GapField\run	0	mac: @ of a field of a record of C held by value (L2-GAPS 3)
+l2_gap_cfield	l2_gap_cfield.lm2	GapCFieldCase\run	0	mac: a pointer to a TYPE of C in a field of DATA, read by its path (L2-GAPS 2)
+l2_gap_index	l2_gap_index.lm2	GapIndex\run	0	mac: a macro of C as the index of a pointer
+l2_gap_sizeof	l2_gap_sizeof.lm2	GapSize\run	0	mac: the size of a typed pointer, sizeof(@char)
+automatic_common	automatic_common.lm2	AutomaticCommon\run	0	T of a call is the common TYPE of its arguments: separate inputs and a block, a written number with a double
+sys_name_written	sys_name_written.lm2	SYS_NAME_WRITTEN\run	3	examples: sys.name of a written identifier (13.8), an undeclared word
+sys_name_cyrillic	sys_name_cyrillic.lm2	SYS_NAME_CYRILLIC\run	6	examples: sys.name of a written identifier (13.8), Cyrillic letters are bytes
+sys_name_declared	sys_name_declared.lm2	SYS_NAME_DECLARED\run	5	examples: sys.name of a written identifier (13.8), a declared word gives its own bytes
+interpreter_sys_name	interpreter_sys_name.lm2	InterpreterSysName\run	0	examples: the same texts asked of the interpreter
+l2_gap_element	l2_gap_element.lm2	GapElement\run	0	mac: the address of an element of an Array field of a record of C, and the element read
+named_graph	named_graph.lm2	NamedGraph\run	0	own: a method named graph is called
+letter_graph	letter_graph.lm2	LetterGraph\run	0	own: the field graph of a message record
+built_graph	built_graph.lm2	BuiltGraph\run	0	own: a graph built from a document and used (Builder\arena_root\graph)
+thread_graph	thread_graph.lm2	ThreadGraph\run	0	whole: the Thread field that holds the running root is read
+getter_call	getter_call.lm2	GetterCall\run	0	whole: the program calls the getter of the Thread graph
+getter_through	getter_through.lm2	GetterThrough\run	0	whole: the getter through a method of the program
+getter_handed	getter_handed.lm2	GetterHanded\run	0	whole: the address of the getter is handed on
+named_graph_struct	named_graph_struct.lm2	NamedGraphStruct\run	0	own: a method named graph returns a Structure of the program
+array_dynamic_fits	array_dynamic_fits.lm2	ArrayDynamicFits\run	7	a dynamic Array of matching length into a fixed place; one warning
+array_dynamic_refused	array_dynamic_refused.lm2	ArrayDynamicRefused\run	abort	the same with another length; 42 by the catch once task 1 is laid

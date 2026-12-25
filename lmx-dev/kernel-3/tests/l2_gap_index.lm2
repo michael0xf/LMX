@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+include: "<termios.h>"
+
+# A macro of C as the index of a pointer (L2-GAPS, mac, 25 December 2026)
+GapIndex:
+    import: @layout
+    return: int
+    run:
+        settings :c.cc_t
+        settings := 0
+        cells :@byte (cast: (@byte) Memory\count_size\allocate(32U 1U))
+        cells[c.VMIN] := (cast: (byte) 1)
+        x :int 0
+        x := (cast: (int) cells[c.VMIN])
+        Memory\address\free(cells)
+        if: x != 1
+            return: 1
+        return: 0

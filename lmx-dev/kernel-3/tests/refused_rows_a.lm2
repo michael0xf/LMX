@@ -79,7 +79,7 @@ RefusedRowsA:
             if: bad = 0
                 Platform\text_code\line("the first row that differs: view_refused", 0)
             bad := bad + 1
-        if: RefusedRowsA\first\ask("include: \"<stddef.h>\"\n\n# A method that stands only in a named branch of `os:` and is called from outside it: a target without that branch has\n# no body for it, so the translator says it is not written yet (15).\nOsBranchAbsent:\n    import: @layout\n    return: int\n    os:\n        win:\n            pick:\n                return: int\n                run:\n                    return: 0\n            ---\n    check:\n        return: int\n        main:\n            return: OsBranchAbsent\\pick\\run()\nOsBranchAbsent\\check\\main()\n", 15, "A path that climbs named levels (a name counted up to a level) is not written yet. pick") != 1
+        if: RefusedRowsA\first\ask("include: \"<stddef.h>\"\n\n# A method that stands only in a named branch of `os:` and is called from outside it: a target without that branch has\n# no body for it, so the translator says it is not written yet (15).\nOsBranchAbsent:\n    import: @layout\n    return: int\n    os:\n        win:\n            pick:\n                return: int\n                run:\n                    return: 0\n            ---\n    check:\n        return: int\n        main:\n            return: OsBranchAbsent\\pick\\run()\nOsBranchAbsent\\check\\main()\n", 15, "A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. pick") != 1
             if: bad = 0
                 Platform\text_code\line("the first row that differs: os_branch_absent", 0)
             bad := bad + 1

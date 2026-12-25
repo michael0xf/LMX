@@ -1,0 +1,15 @@
+# a dynamic Array of a matching length goes into a place of written extents: compared at run, admitted; the translator warns once
+include: "<stddef.h>"
+
+ArrayDynamicFits:
+    import: @layout
+    return: int
+    run:
+        target :[2]int [1 2]
+        source :[]int [7 8]
+        target := source
+        catch:
+            interpreter:
+                return: 42
+        return: target[0]
+end: ArrayDynamicFits

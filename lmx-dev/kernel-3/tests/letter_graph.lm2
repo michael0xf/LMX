@@ -1,0 +1,13 @@
+# `graph` of a message that is no Thread is a letter's graph, no running root: the walk knows the record read (own)
+include: "<stddef.h>"
+
+LetterGraph:
+    import: @layout
+    return: int
+    run:
+        m :@MessageFields (cast: (@MessageFields) 0)
+        if: m != 0
+            g :@@ m\graph
+            return: (cast: (int) (g != 0))
+        return: 0
+end: LetterGraph

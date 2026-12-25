@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_sign_type	interpreter_sign_type.lm2	InterpreterSignType\run	0	the TYPE of a conditional whose other branch is an operation of any sign, told without computing it

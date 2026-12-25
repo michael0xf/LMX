@@ -1,0 +1,74 @@
+include: "<stddef.h>"
+
+# THE TYPE OF A CONDITIONAL WHOSE OTHER BRANCH IS AN OPERATION, IN THE INTERPRETER (25 December 2026): the branch is not computed and its TYPE counts (C99 6.5.15), so -1 of int beside a branch of uint is
+# 4294967295, and beside one of int stays -1. The number of the case that failed, 0 where all are right
+InterpreterSignType:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        # 1 ? a : (u & 1U)
+        if: InterpreterSignType\text_expected\gives("main:\n    return: int\n    run:\n        a :int -1\n        u :uint 3U\n        r :longlong (1 ? a : (u & 1U))\n        return: (cast: (int) (r = 4294967295LL)) * 2 + (cast: (int) (r = -1LL))\n" 2ULL) = 0
+            return: 1
+        # 1 ? a : (u | 1U)
+        if: InterpreterSignType\text_expected\gives("main:\n    return: int\n    run:\n        a :int -1\n        u :uint 3U\n        r :longlong (1 ? a : (u | 1U))\n        return: (cast: (int) (r = 4294967295LL)) * 2 + (cast: (int) (r = -1LL))\n" 2ULL) = 0
+            return: 2
+        # 1 ? a : (a ^ u)
+        if: InterpreterSignType\text_expected\gives("main:\n    return: int\n    run:\n        a :int -1\n        u :uint 3U\n        r :longlong (1 ? a : (a ^ u))\n        return: (cast: (int) (r = 4294967295LL)) * 2 + (cast: (int) (r = -1LL))\n" 2ULL) = 0
+            return: 3
+        # 1 ? a : (u % 2U)
+        if: InterpreterSignType\text_expected\gives("main:\n    return: int\n    run:\n        a :int -1\n        u :uint 3U\n        r :longlong (1 ? a : (u % 2U))\n        return: (cast: (int) (r = 4294967295LL)) * 2 + (cast: (int) (r = -1LL))\n" 2ULL) = 0
+            return: 4
+        # 1 ? a : (u << 1)
+        if: InterpreterSignType\text_expected\gives("main:\n    return: int\n    run:\n        a :int -1\n        u :uint 3U\n        r :longlong (1 ? a : (u << 1))\n        return: (cast: (int) (r = 4294967295LL)) * 2 + (cast: (int) (r = -1LL))\n" 2ULL) = 0
+            return: 5
+        # 1 ? a : (1 << u)
+        if: InterpreterSignType\text_expected\gives("main:\n    return: int\n    run:\n        a :int -1\n        u :uint 3U\n        r :longlong (1 ? a : (1 << u))\n        return: (cast: (int) (r = 4294967295LL)) * 2 + (cast: (int) (r = -1LL))\n" 1ULL) = 0
+            return: 6
+        # 1 ? a : (4 >> u)
+        if: InterpreterSignType\text_expected\gives("main:\n    return: int\n    run:\n        a :int -1\n        u :uint 3U\n        r :longlong (1 ? a : (4 >> u))\n        return: (cast: (int) (r = 4294967295LL)) * 2 + (cast: (int) (r = -1LL))\n" 1ULL) = 0
+            return: 7
+        # 1 ? a : (~u)
+        if: InterpreterSignType\text_expected\gives("main:\n    return: int\n    run:\n        a :int -1\n        u :uint 3U\n        r :longlong (1 ? a : (~u))\n        return: (cast: (int) (r = 4294967295LL)) * 2 + (cast: (int) (r = -1LL))\n" 2ULL) = 0
+            return: 8
+        # 1 ? a : ((a & 7) | (a << 2))
+        if: InterpreterSignType\text_expected\gives("main:\n    return: int\n    run:\n        a :int -1\n        u :uint 3U\n        r :longlong (1 ? a : ((a & 7) | (a << 2)))\n        return: (cast: (int) (r = 4294967295LL)) * 2 + (cast: (int) (r = -1LL))\n" 1ULL) = 0
+            return: 9
+        # 1 ? a : (u && a)
+        if: InterpreterSignType\text_expected\gives("main:\n    return: int\n    run:\n        a :int -1\n        u :uint 3U\n        r :longlong (1 ? a : (u && a))\n        return: (cast: (int) (r = 4294967295LL)) * 2 + (cast: (int) (r = -1LL))\n" 1ULL) = 0
+            return: 10
+        # the expression of sljit_int
+        if: InterpreterSignType\text_expected\gives("main:\n    return: int\n    run:\n        a :int -17\n        b :int -12\n        return: a < b ? ((+a & 037) << 2) | (b & 0x3) : (~a ^ b) >> 2\n" 60ULL) = 0
+            return: 11
+        return: 0
+end: InterpreterSignType

@@ -1,0 +1,3 @@
+R=/mnt/c/Nyasha_Planet/LMX; D=/tmp/k3-speed-act/short; C=/tmp/k3-coder-speed-rows-s/called_reads; ulimit -s 524288; T=/home/mtk/.local/opt/lmx-tcc-jammy/root
+python3 -I $R/dev/k3-work/speed/activity/intern.py $D/lmx.c $D/n.c Names_arena_slot_lookup && $T/usr/bin/tcc -B$T/usr/lib/x86_64-linux-gnu/tcc -D_GNU_SOURCE -pthread -o $D/n $D/n.c /usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0 || exit 1
+cp $D/lmx.lmx $D/n.lmx; cp $D/lmx.c $D/n.build.c 2>/dev/null; cp $D/lmx.build $D/n.build; $D/n $C/sources/recipe.lm2 $C/sources $C/sources/program.lm2 $D/o >/dev/null 2>$D/nerr; echo "exit $?"; grep ^intern $D/nerr | sort -k2 -rn | head -10

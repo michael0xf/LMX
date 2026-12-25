@@ -4,7 +4,7 @@ Ordered by what I think is lost in a day. «—» is not measured yet; a figure 
 
 | # | thing | time | paid how often, by whom | count of work | state |
 | --- | --- | --- | --- | --- | --- |
-| 1 | translation of an ordinary small program | the long way 12.3-17.8 s user (quiet, tool 213, ten rows by lot); **the short way (LMX_CASE_WAY=short, what the acceptance runs) 2.1-4.3 s, 3.1-7.7 loaded**; TinyCC 0.1 s | every user's build; every row of the acceptance | short way: about half of a row, the start with the run the other half | the short way has not lost its gain since 23 December |
+| 1 | translation of an ordinary small program | the long way 12.3-17.8 s user (quiet, tool 213, ten rows by lot); **the short way (LMX_CASE_WAY=short, what the acceptance runs) 2.1-4.3 s, 3.1-7.7 loaded**; TinyCC 0.1 s | every user's build; every row of the acceptance | short way: 2.3 of ~3.5 s (loaded) is the tool reading its own graph lmx.lmx at its start | falls with THE START (the tool's graph by commands) |
 | 2 | one translation of the kernel | 22.2 s user quiet (213; 212 23.2, 208 28.3; least of three), peak 379 MB | 4 in every generations check; every agent | 38 M entries of the walk over 450 k cells (211) | searches being mended |
 | 3 | the start of any program today (208 to 213): it reads the kernel's text | 1.2-1.7 s user with the run, 142 MB (quiet window, 25 Dec, tool 213, ten rows) | every run of anybody, every row of the acceptance | Reader and Builder over the kernel's text | fifth's slice 2; with its own text about 2.3 ms |
 | 4 | the acceptance of a tool (898 rows) | about an hour (lead's figure) | each new kernel | rows 1 and 3 are its cost | falls with them |

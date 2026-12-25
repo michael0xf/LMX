@@ -1,0 +1,3 @@
+R=/mnt/c/Nyasha_Planet/LMX; D=/tmp/k3-speed-act/short; C=/tmp/k3-coder-speed-rows-s/called_reads; ulimit -s 524288; T=/home/mtk/.local/opt/lmx-tcc-jammy/root
+python3 -I $R/dev/k3-work/speed/memory/texts.py $D/lmx.c $D/tx.c && $T/usr/bin/tcc -B$T/usr/lib/x86_64-linux-gnu/tcc -D_GNU_SOURCE -pthread -o $D/tx $D/tx.c /usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0 || exit 1
+cp $D/lmx.lmx $D/tx.lmx; cp $D/lmx.build $D/tx.build; $D/tx $C/sources/recipe.lm2 $C/sources $C/sources/program.lm2 $D/o >/dev/null 2>$D/txerr; echo "exit $?"; grep -a -E "^step|^read |^bytes" $D/txerr; wc -c $D/lmx.lmx $D/lmx.c $C/sources/program.lm2; ls $C/sources

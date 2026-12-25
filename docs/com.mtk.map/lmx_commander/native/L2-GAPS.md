@@ -69,6 +69,20 @@ Test:
 
 Программа `Test.start\run()`. В С получается `sigemptyset(&ignore->sa_mask)`, хотя `ignore` — значение записи. TinyCC сообщает `pointer expected`. Форма с явным указателем `disposition :@c.NcSignalAction @ignore` и `@disposition\sa_mask` проходит.
 
-## Какие границы ещё проверять
+## Поле записи C, вложенной по значению
 
-Устройство терминала и каталог предоставляют доступ к termios, ioctl, ширине знакомест и записям dirent. В файловом порте — операции с дескрипторами и записями stat, в текстовом — работа с временным файлом. Для ярлыков и MP3 порт обращается к dirent и miniaudio. Сам факт наличия C в этих местах не доказывает ограничение транслятора. Список выше содержит только воспроизведённые отказы.
+[Доступ к полям записи по её ABI](../../../spec/L2_spec_en.md#lowlevel-address), строка 918. [Шаги пути](../../../../html/LMX_semantics.en.md#references), строки 2230–2234.
+
+```lm2
+include: "<port_operations.h>"
+FsCheck:
+    test:
+        return: int
+        run:
+            s :c.CmdFsStat sys.c\zero(c.CmdFsStat)
+            return: s\st_ctim\tv_nsec != 0
+```
+
+Программа `FsCheck.test\run()`. В Linux `st_ctim` хранит саму `struct timespec`. Tool 216 выдаёт `(&s)->st_ctim->tv_nsec`, и TinyCC сообщает `pointer expected`. Здесь нужен доступ `(&s)->st_ctim.tv_nsec`. В [operations.lm2](operations.lm2) время сначала присваивается локальной переменной `t :c.timespec s\st_ctim`, затем читается `t\tv_nsec`. Та же форма работает с `st_mtim` в [text.lm2](text.lm2).
+
+[Общий заголовок](port_operations.h) этих двух модулей содержит только `typedef struct stat CmdFsStat` по причине, описанной в разделе об именах системных записей. Работа с дескрипторами, чтение и запись, проверка версий и публикация выполняются на L2.

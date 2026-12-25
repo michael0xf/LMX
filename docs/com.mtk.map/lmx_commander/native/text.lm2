@@ -1,4 +1,4 @@
-include: "<port_text.h>"
+include: "<port_operations.h>"
 
 # Byte ranges refer to an immutable source descriptor or to an append-only
 # edit buffer. The line index grows on demand. The cursor is a Unicode scalar
@@ -7,6 +7,9 @@ CmdText:
     import: @layout
     State:
         source :@ 0
+        alternate :@ 0
+        pending :@ 0
+        input :int -1
         editable :int 0
         dirty :int 0
         failed :int 0
@@ -38,10 +41,163 @@ CmdText:
             return: CmdText\State\copied
         size:
             return: CmdText\State\lengthOfText
+    # Keep the input descriptor across a rename by another editor. Save As
+    # reads that inode only while its contents are unchanged.
+    files:
+        return: @CmdFiles.Path
+        home:
+            return: (cast: (@CmdFiles.Path) State\source)
+        target:
+            if: State\alternate != 0
+                return: (cast: (@CmdFiles.Path) State\alternate)
+            return: files\home()
+    named:
+        path :@char
+        return: int
+        open:
+            p :@CmdFiles.Path CmdFiles\frames\make()
+            if: p = 0
+                return: -c.ENOMEM
+            State\source := p
+            rc :int CmdFiles\resolve\pin(p 0 path)
+            if: rc < 0
+                return: rc
+            rc := CmdFiles\path\stat(p)
+            if: rc < 0
+                return: rc
+            if: rc != 1
+                return: -c.ENOTSUP
+            f :@CmdFiles.Stream CmdFiles\streams\make()
+            if: f = 0
+                return: -c.ENOMEM
+            rc := CmdFiles\io\input(p f)
+            State\input := f\input
+            f\input := -1
+            CmdFiles\io\release(p f)
+            if: rc < 0
+                return: rc
+            p\dst := c.fcntl(p\src c.F_DUPFD_CLOEXEC 0)
+            if: p\dst < 0
+                return: 0 - c.errno
+            c.strcpy(p\target p\source)
+            info :@c.CmdFsStat (cast: (@c.CmdFsStat) p\entry)
+            State\lengthOfText := info\st_size
+            return: 0
+        choose:
+            if: State\alternate != 0
+                CmdFiles\frame\close(files\target())
+                State\alternate := 0
+            if: path = 0
+                return: 0
+            p :@CmdFiles.Path CmdFiles\frames\make()
+            if: p = 0
+                return: -c.ENOMEM
+            rc :int CmdFiles\resolve\pin(p 1 path)
+            if: rc < 0
+                CmdFiles\frame\close(p)
+                return: rc
+            p\src := c.fcntl(p\dst c.F_DUPFD_CLOEXEC 0)
+            if: p\src < 0
+                e :int c.errno
+                CmdFiles\frame\close(p)
+                return: 0 - e
+            c.strcpy(p\source p\target)
+            State\alternate := p
+            return: 0
     io:
-        return: @c.CmdTxSource
-        handle:
-            return: (cast: (@c.CmdTxSource) CmdText\State\source)
+        return: int
+        read:
+            n :int (cast: (int) c.pread(State\input State\window 65536U State\begin))
+            while: n < 0 && c.errno = c.EINTR
+                n := (cast: (int) c.pread(State\input State\window 65536U State\begin))
+            if: n < 0
+                return: 0 - c.errno
+            if: n = 0
+                return: -c.ESTALE
+            return: n
+        abandon:
+            if: State\pending != 0
+                CmdFiles\io\release(files\target() (cast: (@CmdFiles.Stream) State\pending))
+                State\pending := 0
+            return: 0
+        close:
+            io\abandon()
+            if: State\input >= 0
+                c.close(State\input)
+                State\input := -1
+            if: State\alternate != 0
+                CmdFiles\frame\close(files\target())
+                State\alternate := 0
+            if: State\source != 0
+                CmdFiles\frame\close(files\home())
+                State\source := 0
+            return: 0
+        verify:
+            p :@CmdFiles.Path files\home()
+            if: State\alternate = 0
+                return: CmdFiles\entry\same(p 1)
+            now :c.CmdFsStat
+            if: c.fstat(State\input @now) < 0
+                return: 0 - c.errno
+            old :@c.CmdFsStat (cast: (@c.CmdFsStat) p\entry)
+            a :c.timespec now\st_mtim
+            b :c.timespec old\st_mtim
+            if: CmdFiles\identity\same(old @now) = 0 || now\st_size != old\st_size || a\tv_sec != b\tv_sec || a\tv_nsec != b\tv_nsec
+                return: -c.ESTALE
+            return: CmdFiles\path\vacant(files\target())
+        stage:
+            f :@CmdFiles.Stream CmdFiles\streams\make()
+            if: f = 0
+                return: -c.ENOMEM
+            State\pending := f
+            return: CmdFiles\io\temp(files\target() f)
+        install:
+            p :@CmdFiles.Path files\target()
+            f :@CmdFiles.Stream (cast: (@CmdFiles.Stream) State\pending)
+            if: CmdFiles\io\ours(p f) = 0
+                return: -c.ESTALE
+            if: c.fsync(f\output) != 0
+                return: 0 - c.errno
+            fd :int c.openat(p\dst f\work (c.O_RDONLY | c.O_CLOEXEC | c.O_NOFOLLOW | c.O_NONBLOCK))
+            if: fd < 0
+                return: 0 - c.errno
+            f\input := fd
+            written :c.CmdFsStat
+            if: c.fstat(fd @written) != 0
+                return: 0 - c.errno
+            if: CmdFiles\identity\same(f\entry @written) = 0
+                return: -c.ESTALE
+            rc :int CmdFiles\io\finish(files\home() f)
+            if: rc < 0
+                return: rc
+            rc := io\verify()
+            if: rc < 0
+                return: rc
+            if: CmdFiles\io\ours(p f) = 0
+                return: -c.ESTALE
+            if: State\alternate != 0
+                rc := CmdFiles\rename\exclusive(p\dst f\work p\dst p\target 1)
+                if: rc < 0
+                    return: rc
+            else:
+                if: c.renameat(p\dst f\work p\dst p\target) != 0
+                    return: 0 - c.errno
+            # A linkat publication leaves the private name for release().
+            if: rc = 0
+                work :@char f\work
+                work[0] := 0
+            f\input := -1
+            io\abandon()
+            if: State\alternate != 0
+                CmdFiles\frame\close(files\home())
+                State\source := p
+                State\alternate := 0
+            c.close(State\input)
+            State\input := fd
+            # Rename changes ctime. Re-read the version from the descriptor.
+            if: c.fstat(fd p\entry) != 0
+                c.memcpy(p\entry @written sizeof(c.CmdFsStat))
+            return: 0
     # Each triple is (logical start, physical start, 0 source / 1 edits).
     # The last entry always gives the total length.
     piece:
@@ -139,7 +295,7 @@ CmdText:
                 return: CmdText\State\edits + physical
             if: physical < CmdText\State\begin || physical >= CmdText\State\begin + CmdText\State\loaded
                 CmdText\State\begin := physical - physical % 65536
-                count :int c.cmd_tx_read(CmdText\io\handle() CmdText\State\window CmdText\State\begin 65536)
+                count :int CmdText\io\read()
                 if: count <= 0
                     CmdText\State\loaded := 0
                     CmdText\State\failed := -count
@@ -251,7 +407,7 @@ CmdText:
         rc :int
         return: int
         fail:
-            c.cmd_tx_abandon(CmdText\io\handle())
+            CmdText\io\abandon()
             CmdText\State\failed := -rc
             CmdText\State\saving := -1
             if: rc = -c.ESTALE || rc = -c.EEXIST || rc = -c.ENOENT
@@ -264,13 +420,8 @@ CmdText:
         open:
             if: CmdText\State\source != 0 || path = 0
                 return: -1
-            f :@c.CmdTxSource (cast: (@c.CmdTxSource) c.calloc(1U sizeof(c.CmdTxSource)))
-            if: f = 0
-                CmdText\State\failed := c.ENOMEM
-                return: -1
-            CmdText\State\source := f
             CmdText\State\window := (cast: (@char) c.malloc(65536U))
-            rc :int c.cmd_tx_open(f path)
+            rc :int CmdText\named\open(path)
             if: rc < 0 || CmdText\State\window = 0 || CmdText\buffers\room() != 0 || CmdText\buffers\row() != 0
                 CmdText\view\close()
                 CmdText\State\failed := -rc
@@ -278,7 +429,6 @@ CmdText:
                     CmdText\State\failed := c.ENOMEM
                 return: -1
             CmdText\State\editable := editable
-            CmdText\State\lengthOfText := c.cmd_tx_size(f)
             table :@longlong CmdText\State\starts
             table[0] := 0
             CmdText\State\rows := 1
@@ -296,7 +446,7 @@ CmdText:
         choose:
             if: CmdText\State\source = 0 || CmdText\State\editable = 0 || CmdText\State\saving = 1
                 return: -1
-            rc :int c.cmd_tx_choose(CmdText\io\handle() path)
+            rc :int CmdText\named\choose(path)
             if: rc < 0
                 # No destination descriptor was acquired. Retry must never
                 # fall back to overwriting the original after a failed Save As.
@@ -318,8 +468,7 @@ CmdText:
         error:
             return: CmdText\State\failed
         close:
-            c.cmd_tx_close(CmdText\io\handle())
-            CmdText\State\source := 0
+            CmdText\io\close()
             c.free(CmdText\State\edits)
             c.free(CmdText\State\pieces)
             c.free(CmdText\State\window)
@@ -341,12 +490,11 @@ CmdText:
         retry:
             if: CmdText\State\saving != 2
                 return: CmdText\State\saving
-            f :@c.CmdTxSource CmdText\io\handle()
             CmdText\State\copied := 0
-            rc :int c.cmd_tx_verify(f)
+            rc :int CmdText\io\verify()
             if: rc < 0
                 return: CmdText\outcome\fail(rc)
-            rc := c.cmd_tx_stage(f)
+            rc := CmdText\io\stage()
             if: rc < 0
                 return: CmdText\outcome\fail(rc)
             CmdText\State\saving := 1
@@ -354,26 +502,25 @@ CmdText:
             return: 1
         cancel:
             if: CmdText\State\saving = 1 || CmdText\State\saving = 2
-                c.cmd_tx_abandon(CmdText\io\handle())
+                CmdText\io\abandon()
                 CmdText\State\saving := 3
             return: CmdText\State\saving
         step:
             if: CmdText\State\saving != 1
                 return: CmdText\State\saving
-            f :@c.CmdTxSource CmdText\io\handle()
             budget :int 16
             while: CmdText\State\copied < CmdText\State\lengthOfText && budget > 0
                 buf :@char CmdText\span\get(CmdText\State\copied)
                 if: buf = 0
                     return: CmdText\outcome\fail(-c.ESTALE)
-                sent :int c.cmd_tx_write(f buf CmdText\State\available)
+                sent :int CmdFiles\slice\write((cast: (@CmdFiles.Stream) State\pending) buf CmdText\State\available)
                 if: sent < 0
                     return: CmdText\outcome\fail(sent)
                 CmdText\State\copied += sent
                 budget -= 1
             if: CmdText\State\copied < CmdText\State\lengthOfText
                 return: 1
-            rc :int c.cmd_tx_install(f)
+            rc :int CmdText\io\install()
             if: rc < 0
                 return: CmdText\outcome\fail(rc)
             CmdText\State\saving := 0

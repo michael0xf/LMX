@@ -10,7 +10,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP TERM INT
 mkdir -p "$work/src/modules" "$work/bin" "$work/run"
-cp "$port/text.lm2" "$work/src/modules/"
+cp "$port/operations.lm2" "$port/text.lm2" "$work/src/modules/"
 cp "$port/tests/text.lm2" "$work/src/modules/check.lm2"
 printf 'recipe:\n    packages: modules\n    product: "lmx.c"\n    checks:\n' > "$work/src/recipe.lm2"
 printf '%s\n' 'TextCheck.tests\run()' > "$work/src/program.lm2"

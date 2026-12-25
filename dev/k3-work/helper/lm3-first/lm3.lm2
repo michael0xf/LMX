@@ -1,53 +1,84 @@
 include: "<stdio.h>"
 include: "<stdlib.h>"
-# THE RUNNER lm3 (helper, 25 December 2026; kernel 217, commit 9685b27632). It takes the path of a text of LMX from standard input
-# (c.scanf, as the temporary engine reads its input), reads the text, builds its document and its graph, and runs the last method
-# of the last group of the graph (the convention of tests/interpreter_forms.lm2). The answer is printed on one line: the magnitude
-# of the value where the run is returned and the value is known, else the refusal text (rule). Exit 0 where the run is returned and
-# known; 1 otherwise.
+include: "<string.h>"
+include: "<sodium.h>"
+# THE RUNNER lm3, version 2 (helper, 25 December 2026; kernel 217, commit 9685b27632; version 1 is lm3-v1.lm2 beside this file). It takes the path
+# of a text of LMX from standard input (c.scanf, as the temporary engine reads its input), reads the text into the running Thread's arena with
+# L1Graph (the form of tests/interpreter_called_pointer.lm2), sets the graph's parent to the runner's own graph, and runs the last method of the
+# last group of the graph (the convention of tests/interpreter_forms.lm2). The answer is printed on one line: the magnitude of the value where the
+# run is returned and the value is known, else the refusal text (rule). Exit 0 where the run is returned and known; 1 otherwise.
 lm3:
     import: @layout
+    doors:
+        return: int
+        # NEVER RUN (the entry is start\run). Each C function that the scripts need is called once here, in the form that its kernel test or
+        # platform.lm2 uses, so that the compiled program holds its row (kernel/native_rows.lm2: a call of C is answered only from the rows of
+        # the program's own calls, with the same TYPEs of actuals and result)
+        calls:
+            path :@char (cast: (@char) "doors.txt")
+            mode :@char (cast: (@char) "rb")
+            text :@char (cast: (@char) "abc")
+            other :@char (cast: (@char) "abd")
+            digest :@char (cast: (@char) c.malloc(32U))
+            stream :@ 0
+            bytes :@ 0
+            count :size_t 1U
+            got :size_t 0U
+            size :size_t 0U
+            found :@char c.strstr(text "ll")
+            buf :[16]char
+            c.puts("")
+            c.printf("%d\n" 5)
+            stream := c.fopen(path mode)
+            got := c.fread(bytes 1U count stream)
+            got := c.fwrite(bytes 1U count stream)
+            c.fclose(stream)
+            size := c.strlen(text)
+            if: c.memcmp(text other count) != 0
+                return: 1
+            c.snprintf(@buf[0] 16U "n=%d" 7)
+            c.crypto_hash_sha256(digest text 3U)
+            c.free(digest)
+            return: 0
     file:
         path :@char
         return: int
-        # the text at path: read, built, run; the exit code of the run (0 known and returned, 1 otherwise)
+        # the text at path: read into the Thread's arena, built, run; the exit code of the run (0 known and returned, 1 otherwise)
         answer:
             count :size_t 0U
             text :@char Platform\path_out_count\read(path @count)
             if: text = 0
                 c.puts("lm3: the file cannot be read")
                 return: 1
-            arena :@KernelArena Arena\chunk_size\create(4096U)
-            result :int 1
-            if: arena != 0 && Types\arena_to_int\start(arena) = 0
-                doc :@P0Document Reader\arena_source_count\read(arena text count)
-                if: doc != 0
-                    if: doc\code = 0 && Builder\arena_root\graph(arena doc\root) = 0
-                        graph :@KernelLmx (cast: (@KernelLmx) doc\root)
-                        graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
-                        cells :@@ (cast: (@@) graph\storage)
-                        group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
-                        method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
-                        value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
-                        if: value != 0
-                            rule :@char 0
-                            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
-                            if: flow = Interpreter\flows\returned && value\state = Static\states\known
-                                c.printf("%llu\n" value\magnitude)
-                                result := 0
-                            else:
-                                if: rule != 0
-                                    c.printf("%s\n" rule)
-                                else:
-                                    c.puts("lm3: the run is not returned and known")
-                            Memory\address\free(value)
-                    else:
-                        c.puts("lm3: the text does not build")
-                    Document\document\close(doc)
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text count @refused)
+            if: graph = 0
+                if: refused != 0
+                    c.printf("lm3: the text does not read: %s\n" refused\message)
+                    Document\document\close(refused)
                 else:
-                    c.puts("lm3: the text does not read")
-            if: arena != 0
-                Arena\arena\release(arena)
+                    c.puts("lm3: the text does not build")
+                Memory\address\free(text)
+                return: 1
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            result :int 1
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value != 0
+                rule :@char 0
+                flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+                if: flow = Interpreter\flows\returned && value\state = Static\states\known
+                    c.printf("%llu\n" value\magnitude)
+                    result := 0
+                else:
+                    if: rule != 0
+                        c.printf("%s\n" rule)
+                    else:
+                        c.puts("lm3: the run is not returned and known")
+                Memory\address\free(value)
             Memory\address\free(text)
             return: result
     start:
@@ -56,6 +87,9 @@ lm3:
             a :@char (cast: (@char) c.malloc(8193U))
             if: a = 0
                 return: 2
+            # never run: a is not 0 here (the test above returned), so the && stops before the call; the reference makes the translator write group doors, whose calls then have their rows
+            if: a = 0 && lm3\doors\calls() != 0
+                return: 4
             if: c.scanf("%8192s" a) != 1
                 c.free(a)
                 return: 3

@@ -1,0 +1,8 @@
+main:
+    return: int
+    run:
+        a :@char (cast: (@char) c.malloc(8U))
+        if: a = 0
+            return: 2
+        c.free(a)
+        return: 1

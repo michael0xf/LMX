@@ -1,0 +1,5 @@
+main:
+    return: int
+    run:
+        Platform\text\line("k1")
+        return: 1

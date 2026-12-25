@@ -85,7 +85,8 @@ for case in sys.argv[2:]:
         left :int 0
 %s%s        its_row :@KernelLmx Tables\\arena_key\\native(arena at)
         if: its_row != 0
-            if: Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena (cast: (@@) its_row\\storage)) "row") != 0
+            # the entry too is the interpreter's
+            if: Names\\arena_address_record\\bind(arena ((cast: (@@) its_row\\storage))[0] Names\\arena_bytes_count\\intern(arena "address" 7U)) != 0
                 c.printf("NOT-RUN %s the entry would be run by its machine code\\n")
                 return: 0
         value :@StaticValue (cast: (@StaticValue) Memory\\count_size\\allocate(1U sizeof(StaticValue)))

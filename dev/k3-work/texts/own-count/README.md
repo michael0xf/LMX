@@ -4,6 +4,9 @@ haiku's count READS a case while the counting program works. For such a text no 
 
 - `own_count.py OUTFOLDER CASE...` makes `own_CASE.lm2` for each case: the case compiled with the program, its entry run by the interpreter from the program's own graph. Put the files among the tests of the sources; the entry is `OwnCase\run`, the case's own packages stay as they are. It prints `RESULT CASE ...` in the words of the usual wrapper, and how many methods were left to the interpreter; a count of 0 there means the case has none beside its entry.
 - The case's own methods are not to be called by their machine code. No flag in the kernel says so: the arena holds the row of each method, and the harness, which prepares the run, renames it from `row` to `address`. `apply.py KERNELFOLDER` teaches the one place that gives a method's ADDRESS to take that name too (interpreter.lm2); the place that CALLS by a row takes `row` alone, as before.
-- The harness refuses to count where the entry itself still has a row (NOT-RUN).
+- The entry itself is left to the interpreter in the same way.
+- A program that ends itself (`c.exit`, turn_lent, exchange_loop) prints no RESULT: its own words and the exit code are the answer.
 - Give the run the surroundings of the acceptance (LMX_KERNEL_TEST_ROOT and the others), or the case answers as the compiled one does without them.
 - Two columns, never summed: this one and the usual count measure different things.
+
+First run, 24 December, macOS, the tool of the files of 203 with lent/ (43 programs that the usual count refused for a call of C or for the address of a method): 34 give 0, three end themselves with their own PASS or measure and exit 0, no wrong value. Left: parser_service and running (the address of a method whose machine code takes the graph), turn_lent_root (`ended`, to be compared with the compiled one), include_inside (the harness does not build), executor_close_deferred (the entry had a row, mended here), hex_reader (over 120 s).

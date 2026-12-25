@@ -1,0 +1,8 @@
+File:
+    part.txt :int 3
+    part:
+        txt :int 7
+Probe:
+    return: int
+    run:
+        return: File\part\txt

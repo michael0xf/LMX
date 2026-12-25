@@ -1,0 +1,7 @@
+Prices:
+    цена :int 11
+    $sum :int 17
+Probe:
+    return: int
+    run:
+        return: Prices\цена

@@ -1,0 +1,9 @@
+Tax:
+    return: int
+    calculate:
+        $sum :int 5
+        return: $sum
+Probe:
+    return: int
+    run:
+        return: Tax\calculate()

@@ -72,20 +72,25 @@ WALK_ANCHOR = r'''                if: Walk\lmx_system_to_int\is(name) != 0
                     change_call :@KernelLmx 0
 '''
 
-WALK_BRANCH = r'''                # `moveField(S, P, i)`, the word bare (LMX_semantics 13.6; no `sys.`): written as the call of the kernel's method Records\move_field_to_int (records.lm2),
-                # the road of sys.changeParent; its arguments follow the name. A name the program declares itself (a Structure or a method) is its own: not taken here
-                if: Walk\lmx_text_to_int\among(name "moveField") != 0 && Walk\state_name_to_ref_lmx\structure(state name) = 0
-                    if: length(holder) != 3U
-                        return: Walk\state_rule_to_int\refuse(state "moveField takes three arguments: the Structure, its new Parent and the index")
-                    move_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "move_field_to_int")
-                    if: move_call = 0
-                        return: Walk\state_form_to_int\note(state "moveField")
-                    kept_move :@KernelLmx state\callee
-                    state\callee := move_call
+WALK_BRANCH = r'''                # `moveField(S, P, i)`, the word bare (LMX_semantics 13.6; no `sys.`): the callee that the walk chose in advance is the kernel's
+                # method Records\move_field_to_int (records.lm2), taken only when the program holds no method of that name (advance decides it); the actuals follow the name
+                if: Walk\lmx_text_to_int\among(name "moveField") != 0 && state\callee != 0 && state\callee = Walk\state_text_text_to_ref_lmx\library(state "Records" "move_field_to_int")
                     named_move :int Walk\state_slot_text_to_int\named_path(state 0 text)
-                    state\callee := kept_move
                     if: named_move != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                         return: 2
+'''
+
+WALK_ADV_ANCHOR = r'''return: Walk\state_form_to_int\note(state "call_method")
+'''
+
+WALK_ADV = r'''if: Walk\lmx_text_to_int\among(name "moveField") != 0 && Walk\state_name_to_ref_lmx\structure(state name) = 0 && Walk\state_text_text_to_ref_lmx\library(state "Records" "move_field_to_int") != 0
+                            # moveField(S, P, i) (LMX_semantics 13.6): the lookups above found no method, variable or Structure of that name, so the word is the kernel's move:
+                            # its callee is Records\move_field_to_int, and its actuals are walked as that method's inputs
+                            callee := Walk\state_text_text_to_ref_lmx\library(state "Records" "move_field_to_int")
+                            state\named := 1
+                            group := Walk\method_group_to_ref_lmx\of(state callee)
+                        else:
+                            return: Walk\state_form_to_int\note(state "call_method")
 '''
 
 CALL_ANCHOR = r'''                if: Printer\arena_name_word\equals(arena word "sys.changeParent") != 0 && length(holder) = 2U
@@ -162,6 +167,13 @@ METHOD = r'''            # `moveField(@Struct, @Parent, index)` (LMX_semantics 1
 '''
 
 
+def replace_exact(text, old, new, label):
+    count = text.count(old)
+    if count != 1:
+        sys.exit(f"apply_move_field.py: the anchor of {label} occurs {count} times, not once; nothing is written")
+    return text.replace(old, new, 1)
+
+
 def replace_once(text, old, new, label, after=False):
     count = text.count(old)
     if count != 1:
@@ -190,6 +202,7 @@ def main():
     texts["records"] = replace_once(texts["records"], REC_ANCHOR, REC_GROUP, "records", after=True)
     # walk: the branch before the ring's sys branch (both are branches of the same name test)
     texts["walk"] = replace_once(texts["walk"], WALK_ANCHOR, WALK_BRANCH, "walk")
+    texts["walk"] = replace_exact(texts["walk"], WALK_ADV_ANCHOR, WALK_ADV, "walk-advance")
     # interpreter: the call by the word (before the sys.changeParent call), then the method before `parent(p)`
     texts["interpreter"] = replace_once(texts["interpreter"], CALL_ANCHOR, CALL_BRANCH, "call")
     texts["interpreter"] = replace_once(texts["interpreter"], METHOD_ANCHOR, METHOD, "interp-method")

@@ -1,0 +1,34 @@
+# case	test file	entry	expected exit	note
+# neighbours of moveField (mac-haiku, 25 December 2026): the rows of the acceptance table that name changeParent, copy, merge or sys.thread, by case name, file or note
+branch_copy	branch_copy.lm2	BranchCopy\run	0	a branch copied between arenas: ancestors are links of the chain, one copy for one Structure (semantics :2422)
+element_copy	element_copy.lm2	ElementCopy\run	0	a copy into an element of an Array of Structures held by value
+copy_address	copy_address.lm2	CopyAddressCheck\run	0	an address the copier does not place is carried as a number
+graph_copy_bytes	graph_copy_make.lm2	GraphCopyMake\run	two:graph_copy_run.lm2:GraphCopyRun\run:0	a graph built from its text and built by the tool's commands print the same bytes by toLmx
+arrays_family	family/arrays_family.lm2	ArrayFamily\run	0	the matrix of Arrays of int, pointers and Structures: declaration, read, write, address, copy, list (haiku)
+array_block_copy	array_block_copy.lm2	ArrayBlockCopy\run	0	a block copy
+immutable_frame_copy	immutable_frame_copy.lm2	ImmutableFrameCopy\run	83	an immutable frame copied; returns 83, the program value v * 10 + Lib\value (8 and 3)
+sys_thread	sys_thread.lm2	SysThreadCheck\run	0	sys.thread makes a Thread of a Structure without CODE
+throws_copy_operator	throws_copy_operator.lm2	ThrowsCopyCheck\run	21	the failure list of an operator that declares none, copied (LMX_semantics :1690)
+two_threads	two_threads.lm2	TwoThreads\turn	0	a program makes a Thread by sys.thread and asks it by post:
+post_values	post_values.lm2	PostValues\turn	0	a letter carries a text by a copy and a Thread by its address
+post_graphs	post_graphs.lm2	PostGraphs\turn	0	an Array and a Structure in a letter, by a copy
+decimal_case_array	decimal_case_array.lm2	DecimalCaseArray\run	0	packages: number; decimal as a case: branch chosen by the TYPE and as the element of an Array: signs and comparisons of elements, a list, a loop, a []decimal input, a copy
+post_made_inside	post_made_inside.lm2	PostMadeInside\turn	0	sys.thread in the interpreter: a made Thread makes two of its own and asks them
+thread_names	../programs/thread_names.lm2	ThreadNames\run	0	bare Thread and Message in a program: a local, an input and a result of @Thread; sys.thread into it; a Thread where a Message is asked
+array_links_copy	array_links_copy.lm2	ArrayLinksCopy\run	0	a Structure named in a list of links is its graph node; an Array of Structures copied from another takes its length
+decimal_local	decimal_local.lm2	NumbersDecimalLocal\check\run	0	packages: number; a place of the system TYPE decimal: 16 bytes, by value as a local; a copy does not share
+root_field_copy	../programs/root_field_copy.lm2	RootFieldCopy\run	0	an Array field takes the elements, not the address
+sqlite_backup_busy	../programs/backup_busy.lm2	-	0	packages: sqlite; a copy of a database that another connection holds closed gives the code of the step (5), and goes when it is let free
+interpreter_parent	interpreter_parent.lm2	InterpreterParent\run	0	sys.changeParent, after which a method reads the DATA of its new parent, and a field that a group declares with an address, in the interpreter
+bigint_unary_place	bigint_unary_place.lm2	BigintUnaryPlace\run	0	packages: number; unary - and +, -0 is 0, ++ and -- of places, a copy is not changed, one 0x numeral
+copy_path_inside	copy_path_inside.lm2	PostCopyInside\turn	0	(a) a pointer place written as a path into the copied part: the copy's own target; the maker's cell stays 6
+copy_path_outside	copy_path_outside.lm2	PostCopyOutside\turn	2	(b) a pointer place to a target outside the copied part: refused by words, the copy never answers (exit 2)
+copy_path_block	copy_path_block.lm2	PostCopyBlock\turn	0	a written pointer place first named in a block is the activation s
+array_listed_structures	array_listed_structures.lm2	ArrayListedStructures\run	0	in `[]Model [...]` an item `@Model` is that Structure and a bare `Model` a new instance with a copy of its fields; a write of a whole element writes the Structure its slot names (fable_pc, 24 December)
+context_middle	context_middle.lm2	ContextMiddle\run	0	a chain whose middle method takes the name: the writer changes its copy
+interpreter_copy	interpreter_copy.lm2	InterpreterCopy\run	0	in the interpreter a method of a Structure written copy or merge has the sources' fields: copy the records themselves, merge a copy per activation; a second activation sees no write of the first and the graph is kept; ambiguity refused
+copy_merge_frame	copy_merge_frame.lm2	CopyMergeFrame\run	0	a method of a Structure written `copy(@A)` reads A's own records, of one written `merge(@A @B)` its activation's copies, the last source of a name winning; a store inside the activation shows through copy and not through merge, a new call reads anew (the author: only the frame; fable_pc, 24 December)
+real_places	real_places.lm2	RealPlaces\run	0	packages: number; the TYPE real: places, a copy, an assignment, an input, a result, elements of an Array, the text of a value
+interpreter_forest	interpreter_forest.lm2	InterpreterForest\run	0	sys.changeParent in the interpreter refuses a ring of one, of two, a descendant several levels down; any other change goes
+c_type_place	c_type_place.lm2	CTypePlace\run	0	only: default mac; a place of a C TYPE the registry does not hold, run by the interpreter: the size of its row, 16-byte address, zero again in a loop, its address to C, a whole copy refused
+copy_path_stored	copy_path_stored.lm2	PostCopyStored\turn	0	an explicit store into a pointer declared with 0, before the Thread is made: it aims at the copy's cell

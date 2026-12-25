@@ -57,22 +57,30 @@
          owner_name_index_to_ref:
 --- a/kernel/walk.lm2
 +++ b/kernel/walk.lm2
-@@ -18523,6 +18523,20 @@
+@@ -16954,7 +16954,14 @@
+                             if: Walk\state_head_place_source_kind_to_int\added(state name 0U 0 0) != 0
+                                 return: 2
+                     else:
+-                        return: Walk\state_form_to_int\note(state "call_method")
++                        if: Walk\lmx_text_to_int\among(name "moveField") != 0 && Walk\state_name_to_ref_lmx\structure(state name) = 0 && Walk\state_text_text_to_ref_lmx\library(state "Records" "move_field_to_int") != 0
++                            # moveField(S, P, i) (LMX_semantics 13.6): the lookups above found no method, variable or Structure of that name, so the word is the kernel's move:
++                            # its callee is Records\move_field_to_int, and its actuals are walked as that method's inputs
++                            callee := Walk\state_text_text_to_ref_lmx\library(state "Records" "move_field_to_int")
++                            state\named := 1
++                            group := Walk\method_group_to_ref_lmx\of(state callee)
++                        else:
++                            return: Walk\state_form_to_int\note(state "call_method")
+                 if: through = 0 && chosen = 0 && Walk\state_holder_name_to_size_t\occurrence(state group name (cast: (size_t) -1) 0 1 0 0) > 1U
+                     return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
+                 held :@KernelLmx callee
+@@ -18523,6 +18530,12 @@
                          return: of_array
                  # the operator of the language `sys.alignof(T)` is written as L1 spells it, `sys\alignof(T)` (L1 section 17, the table of the operators of the machine);
                  # `sys.changeParent(S, P)` is written as the call of the kernel's method Records\change_parent (records.lm2), which walks up from P and stops by words where it would make a ring
-+                # `moveField(S, P, i)`, the word bare (LMX_semantics 13.6; no `sys.`): written as the call of the kernel's method Records\move_field_to_int (records.lm2),
-+                # the road of sys.changeParent; its arguments follow the name. A name the program declares itself (a Structure or a method) is its own: not taken here
-+                if: Walk\lmx_text_to_int\among(name "moveField") != 0 && Walk\state_name_to_ref_lmx\structure(state name) = 0
-+                    if: length(holder) != 3U
-+                        return: Walk\state_rule_to_int\refuse(state "moveField takes three arguments: the Structure, its new Parent and the index")
-+                    move_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "move_field_to_int")
-+                    if: move_call = 0
-+                        return: Walk\state_form_to_int\note(state "moveField")
-+                    kept_move :@KernelLmx state\callee
-+                    state\callee := move_call
++                # `moveField(S, P, i)`, the word bare (LMX_semantics 13.6; no `sys.`): the callee that the walk chose in advance is the kernel's
++                # method Records\move_field_to_int (records.lm2), taken only when the program holds no method of that name (advance decides it); the actuals follow the name
++                if: Walk\lmx_text_to_int\among(name "moveField") != 0 && state\callee != 0 && state\callee = Walk\state_text_text_to_ref_lmx\library(state "Records" "move_field_to_int")
 +                    named_move :int Walk\state_slot_text_to_int\named_path(state 0 text)
-+                    state\callee := kept_move
 +                    if: named_move != 0 || LowerOut\text_char_to_int\put(text '(') != 0
 +                        return: 2
                  if: Walk\lmx_system_to_int\is(name) != 0

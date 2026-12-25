@@ -75,7 +75,7 @@ InterpreterMoveField:
         if: InterpreterMoveField\text_expected\gives("MF12:\n    Item:\n        value :int 1\n    return: int\n    run:\n        item :lmx @Item\n        moveField(item 0 0)\n        return: 1\n", 0ULL, "a dereference of a null pointer") = 0
             return: 12
         # MF13: the value 0
-        if: InterpreterMoveField\text_expected\gives("MF13:\n    Item:\n        value :int 1\n    moveField:\n        n :int\n        return: int\n        gives:\n            return: n + 5\n    return: int\n    run:\n        if: moveField(2) != 7\n            return: 1\n        return: 0\n", 0ULL, 0) = 0
+        if: InterpreterMoveField\text_expected\gives("MF13:\n    Item:\n        value :int 1\n    moveField:\n        n :int\n        return: int\n        change:\n            return: n + 5\n    return: int\n    run:\n        if: moveField(2) != 7\n            return: 1\n        return: 0\n", 0ULL, 0) = 0
             return: 13
         # MF14: refused: moveField takes three arguments: the Structure, its new Parent and the index
         if: InterpreterMoveField\text_expected\gives("MF14:\n    Item:\n        value :int 1\n    Box:\n        first :@ 0\n        second :@ 0\n    return: int\n    run:\n        item :lmx @Item\n        box :lmx @Box\n        moveField(item box)\n        return: 1\n", 0ULL, "moveField takes three arguments: the Structure, its new Parent and the index") = 0

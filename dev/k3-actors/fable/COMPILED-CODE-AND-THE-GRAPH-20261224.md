@@ -792,3 +792,43 @@ all the translator can. Taken: coder's (б).
    before and after.
 Rejected: (а) the whole machine as an object held by the builder — it would carry frame matters into the build and
 into every product's start.
+
+**F counted on one translation of the kernel (coder, his run, 25 Dec):** 163 728 matches, 0 mismatches; «not
+static» 1 039 474 (86 % of the askings, reasons not yet broken down). The way to 0: 1433 mismatches, then 326,
+each time F changed and not the translator: (1) F took a field's declaration (`state :@WriterState`) for a
+Structure — now only a frame or a group; (2) it took a declaring group headed by a system TYPE word (`size_t: a :=
+…`) — system TYPE words are no names, as in the walk's `structure_typed`. Both accepted: faults of the first F,
+not a widened domain; «name → Structure» and «the last step to a place of any TYPE» are two questions to keep
+apart. F today: lexical levels back and up, the first that holds the name; «not static» on a level with
+`copy`/`merge`/`os`, where an `import` brings the name, or two of one name; it lives in builder.lm2; the walk only
+counts. Owed before the switch: the 86 % by reason; and the set of DATA declarations that `aimed`/`owed` make
+records today against the F-based set (equal, or F's larger; each loss listed — it would refuse a named store).
+
+**CORRECTION (coder, the same hour): «0 mismatches» is NOT yet proved.** His counter filed «the translator found a
+Structure, F answered "none"» under «not static» instead of under mismatches. He stopped the table run and redoes
+the count. The outcomes, as I gave them back: F and the walk give one cell — a match; F gives a cell and the walk
+another or none — a mismatch; F says «none» and the walk finds a Structure — a mismatch (or F owed a «not static»
+with a reason); F says «not static» — a deferral counted by reason, with how often the walk's cell is the one F
+would have given; both say none — a match of refusals, counted apart. I had passed «0 mismatches» to the author;
+corrected to him.
+
+**F counted by five outcomes, one translation of the kernel (coder, his run, main before 211).** Matches 163 680;
+matched refusals 3 802; MISMATCHES 10, all of one kind: the walk finds a Structure where F says «none» — the name
+`size_t` 7 times (in write 4, read 2, open_directory 1), `uint64_t` 2, `ulong` 1. Cause: asked for «the Structure
+named size_t» the walk's plain `structure` hands back a declaring group headed by that system TYPE word; F does
+not look system TYPE words up. Deferrals by reason: import 886 271 (F's candidate would have matched 0), os
+149 399 (667), copy/merge 5 454 (365), two of one name 0.
+
+**Judged (D):** the ten are the translator's fault — a declaring group headed by a system TYPE word is no
+Structure of that name; the walk keeps this rule in `structure_typed` and in the refusal «a block of a TYPE as a
+value», and departs from it in plain `structure`. Mend there, one test shared by both doors; proof: the kernel's
+ready C byte-equal (a moved byte means one of the ten places leaned on the group: that place comes to me), then
+the count again with 0. F is not shy: 85 % of «not static» is names of other modules; the conservative tests cost
+about a thousand answers in a million; no narrowing now. Then the whole table, then the set of records
+(`aimed`/`owed` today against the F-based builder).
+
+**After the mend of the walk's plain search (coder, his run):** the kernel's C has 0 lines of difference; the
+count on one translation of the kernel: matches 165 638, MISMATCHES 0; deferrals import 896 206 (0 would have
+matched), os 150 584 (667), copy/merge 5 454 (365), two of one name 0; matched refusals 0 now (system TYPE words
+return before the point of the count). Accepted on the kernel's translation. Next: the table by translations,
+the set of records against today's `aimed`/`owed`, then the walk calls F and the builder's two methods go.

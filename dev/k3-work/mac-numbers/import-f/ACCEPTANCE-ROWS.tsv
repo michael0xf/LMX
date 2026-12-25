@@ -1,0 +1,9 @@
+import_at_sys	import_at_sys.lm2	ImportAtSys\run	0	import: @sys.platform opens the members of sys\platform
+import_at_db	import_at_db.lm2	ImportAtDb\run	0	packages: db; import: @db.sqlite
+import_at_deep	import_at_deep.lm2	ImportAtDeep\run	0	import: @K\G, an address two steps deep
+import_at_nearer	import_at_nearer.lm2	ImportAtNearer\run	0	a nearer source is imported before the one at the root
+import_at_root	import_at_root.lm2	ImportAtRoot\run	0	the source at the root where no nearer one is
+import_at_above	import_at_above.lm2	ImportAtAbove\run	0	an import written above on the same level supplies the source
+import_at_below	import_at_below.lm2	ImportAtBelow\run	refused:15 A call of a method reached through a path is not written yet. which in ImportAtBelow\user\run	an import written below has not acted: its names do not supply a source above it
+import_at_beside	import_at_beside.lm2	ImportAtBeside\run	refused:15 A call of a method reached through a path is not written yet. which in ImportAtBeside\user\run	the two sources of one line are read before the import acts
+interpreter_import_order	interpreter_import_order.lm2	InterpreterImportOrder\run	0	the lines of `import` on one level, by the interpreter: above has acted, below and beside have not

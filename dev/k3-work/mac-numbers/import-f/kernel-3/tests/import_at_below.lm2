@@ -1,0 +1,17 @@
+# the same two lines the other way round: the import below has not acted, `inner` is not declared there
+ImportOrderLib:
+    return: int
+    inner:
+        return: int
+        which:
+            return: 3
+ImportAtBelow:
+    return: int
+    user:
+        import: @inner
+        import: @ImportOrderLib
+        return: int
+        run:
+            return: which() - 3
+    run:
+        return: user\run()

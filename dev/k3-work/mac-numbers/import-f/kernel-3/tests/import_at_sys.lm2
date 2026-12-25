@@ -1,0 +1,7 @@
+# `import: @sys.platform` (the author, 25 December: a Structure inside a package is opened by its address, as any Structure of the graph): its methods stand bare
+ImportAtSys:
+    import: @sys.platform
+    return: int
+    run:
+        text_code\line("sys at" 7)
+        return: 0

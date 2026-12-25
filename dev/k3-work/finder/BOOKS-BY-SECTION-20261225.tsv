@@ -1,0 +1,296 @@
+source	line	level	heading	anchor	lmx_blocks	lm2_blocks	lm3_blocks	blocks_total	in_tests_by_number	in_tests_by_text	in_tests_any	test_files_by_number	test_files_by_text	acceptance_rows_up_to_3	rule_sentences	rule_sentences_without_block	rule_words_counted
+grammar	11	2	Source levels and semantic roles	parser-semantic-boundary	2	0	0	2	0	0	0	-	-	-	2	1	returns:2
+grammar	42	2	One notation for data and marks	-	2	0	0	2	0	0	0	-	-	-	1	0	only:1
+grammar	108	2	Contents	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+grammar	122	2	1. Structures and elementary values	structure	0	0	0	0	0	0	0	-	-	-	0	0	-
+grammar	124	3	1.1 Fields, Structures and Frames	structure	0	0	0	0	0	0	0	-	-	-	0	0	-
+grammar	140	3	1.2 Names	identifiers	0	0	0	0	0	0	0	-	-	-	0	0	-
+grammar	144	4	Names in data	-	0	0	0	0	0	0	0	-	-	-	4	4	only:4 remains:1
+grammar	154	4	Names in executable code	-	0	0	0	1	0	0	0	-	-	-	0	0	-
+grammar	164	4	Exact names	-	2	0	0	2	0	0	0	-	-	-	1	0	only:1
+grammar	193	3	1.3 Numbers	numbers	1	0	0	1	1	0	1	g007.lm2	-	block_g007	3	2	remains:1 requires:1 yields:1
+grammar	212	3	1.4 Text and character values	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+grammar	217	4	1.4.1 Ordinary quotes	c-strings	3	0	0	3	3	1	3	g008.lm2;g009.lm2;p_g008_char.lm2	g009.lm2	block_g008;block_g009;block_p_g008_char	1	0	must:1
+grammar	247	4	1.4.2 Multiline quoted text	raw-quotes	4	0	0	4	4	0	4	g011.lm2;g012.lm2;g013.lm2;g014.lm2	-	block_g011;block_g012;block_g013	1	0	only:1
+grammar	286	4	1.4.3 Block text	block-text	3	0	0	3	2	1	2	g015.lm2;g016.lm2	g015.lm2	block_g015;block_g016	1	0	only:1
+grammar	325	2	2. Writing structures	source-forms	0	0	0	0	0	0	0	-	-	-	0	0	-
+grammar	330	3	2.1 Compact, short and vertical forms	frames	1	0	0	1	0	0	0	-	-	-	0	0	-
+grammar	350	3	2.2 Anonymous groups and empty bodies	anonymous	1	0	0	1	0	0	0	-	-	-	2	1	only:1 remains:1
+grammar	376	3	2.3 Fields, segments and missing positions	separators	3	0	0	3	0	0	0	-	-	-	2	1	only:2
+grammar	427	3	2.4 One tree, two vertical notations	levels	4	0	0	4	3	2	3	book_g023.lm2;g023.lm2;g024.lm2	book_g023.lm2;g023.lm2	book_g023;block_g023;block_g024	1	1	returns:1
+grammar	482	3	2.5 Boundaries inside parentheses and square brackets	bounded	1	0	0	1	0	0	0	-	-	-	4	1	must:2 only:1 returns:1
+grammar	508	3	2.6 Structural boundaries	trailers	0	0	0	0	0	0	0	-	-	-	0	0	-
+grammar	525	4	2.6.1 Level markers and fences	markers	2	0	0	2	0	0	0	-	-	-	1	1	only:1
+grammar	560	4	2.6.2 Optional semantic end	close	1	0	0	1	1	1	1	g030.lm2	g030.lm2	block_g030	2	2	remains:1 requires:1
+grammar	577	4	2.6.3 Return in DATA and CODE	-	1	0	0	1	1	1	1	g031.lm2	g031.lm2	block_g031	5	3	only:1 remains:1 returns:3
+grammar	596	4	2.6.4 Blank physical lines	blank-line-boundary	1	0	0	1	1	1	1	g032.lm2	g032.lm2	block_g032	1	0	only:1
+grammar	621	3	2.7 Comments and disabled source	comments	2	0	0	2	1	1	1	g034.lm2	g034.lm2	block_g034	2	2	must:1 only:1
+grammar	651	3	2.8 Mix markup	mix	0	0	0	0	0	0	0	-	-	-	0	0	-
+grammar	653	4	2.8.1 Local source and attachment	mix	1	0	0	1	0	0	0	-	-	-	3	3	only:1 remains:2
+grammar	676	4	2.8.2 Intersecting intervals	mix-overlay	1	0	0	1	0	0	0	-	-	-	0	0	-
+grammar	690	4	2.8.3 Marks inside strings	-	1	0	0	1	0	0	0	-	-	-	1	0	remains:1
+grammar	703	2	3. Expressions	expression	0	0	0	0	0	0	0	-	-	-	0	0	-
+grammar	710	3	3.1 Fields and nested forms	no-inference	1	0	0	1	0	0	0	-	-	-	2	2	must:1 remains:1
+grammar	728	3	3.2 Operator forms and spacing	operators	1	0	0	1	0	0	0	-	-	-	3	3	remains:1 requires:1 yields:1
+grammar	750	3	3.3 Composite symbols and groups	receiver-library-syntax	1	0	0	1	0	0	0	-	-	-	0	0	-
+grammar	766	3	3.4 Names use the common form	postfix-pattern-grammar	0	0	0	0	0	0	0	-	-	-	0	0	-
+grammar	771	3	3.5 The `?` and `:` form	conditional-slice-grammar	1	0	0	1	0	0	0	-	-	-	1	1	never:1
+grammar	786	3	3.6 A user operator	custom-operator-example	1	0	0	1	1	1	1	p_g042_call.lm2	p_g042_call.lm2	block_p_g042_call	2	1	only:1 yields:1
+grammar	810	3	3.7 An expression built from named blocks	linked-expression-blocks	1	0	0	1	0	0	0	-	-	-	1	0	yields:1
+grammar	832	2	4. Composite heads	paths	0	0	0	0	0	0	0	-	-	-	0	0	-
+grammar	834	3	4.1 A single declaration and its complete type	paths	2	0	0	2	2	1	2	g044.lm2;p_g044_value.lm2	g044.lm2	block_g044;block_p_g044_value	2	1	must:1 only:1
+grammar	860	3	4.2 Attached groups	-	2	0	0	2	2	1	2	g047.lm2;p_g047_values.lm2	g047.lm2	block_g047;block_p_g047_values	0	0	-
+grammar	887	2	5. Square regions and modifiers	array-rank-and-values	0	0	0	0	0	0	0	-	-	-	0	0	-
+grammar	889	3	5.1 A standalone square group	array-rank-and-values	1	0	0	1	0	0	0	-	-	-	0	0	-
+grammar	904	3	5.2 Square prefixes	sized-array-postfix	2	0	0	2	1	1	1	g049.lm2	g049.lm2	block_g049	0	0	-
+grammar	926	3	5.3 A group after a prefix	dynamic-type-postfix	1	0	0	1	0	0	0	-	-	-	0	0	-
+grammar	941	4	When a count is known	-	0	0	0	0	0	0	0	-	-	-	1	1	only:1
+grammar	949	4	How the graph retains a computed type	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+grammar	955	3	5.4 Nested groups and segments	-	3	0	0	3	0	0	0	-	-	-	0	0	-
+grammar	991	3	5.5 Index suffixes	-	1	0	0	1	0	0	0	-	-	-	0	0	-
+grammar	1004	4	5.5.1 Colons inside a suffix	array-slices	1	0	0	1	0	0	0	-	-	-	1	1	never:1
+grammar	1025	3	5.6 The depth modifier	operation-depth	1	0	0	1	0	0	0	-	-	-	0	0	-
+grammar	1038	3	5.7 Compact square operations	compact-square-operations	0	0	0	0	0	0	0	-	-	-	0	0	-
+grammar	1079	2	6. Paths and assignment notation	field-paths-and-updates	0	0	0	0	0	0	0	-	-	-	0	0	-
+grammar	1081	3	6.1 Path steps	field-paths-and-updates	1	2	0	3	2	2	2	book_e105.lm2;e105.lm2	book_e105.lm2;e105.lm2	book_e105;block_e105	3	1	must:1 only:1 returns:2
+grammar	1138	4	Path notation	-	0	0	0	0	0	0	0	-	-	-	1	1	must:1
+grammar	1142	3	6.2 Colons and declarations	-	0	0	0	0	0	0	0	-	-	-	2	2	only:1 requires:1
+grammar	1156	3	6.3 Groups and slices around an operator	-	1	0	0	1	0	0	0	-	-	-	0	0	-
+grammar	1172	2	7. Structural grammar reference	grammar-reference	0	0	0	0	0	0	0	-	-	-	0	0	-
+grammar	1175	3	7.1 Unicode and line endings	positions	0	0	0	0	0	0	0	-	-	-	0	0	-
+grammar	1180	3	7.2 Common nesting rules	automaton	0	0	0	0	0	0	0	-	-	-	2	2	must:1 only:1
+grammar	1189	4	7.2.1 What the tree preserves	graph-records-and-execution	1	0	0	1	0	1	1	-	g060.lm2	block_g060	3	2	only:1 remains:1 requires:1
+grammar	1210	3	7.3 Doors to other languages	foreign	1	0	0	1	0	0	0	-	-	-	0	0	-
+grammar	1225	3	7.4 Literals and the outer Structure	fixtures	2	0	0	2	0	0	0	-	-	-	2	0	only:1 remains:1
+grammar	1254	2	8. Formal grammar (EBNF)	ebnf	0	0	0	0	0	0	0	-	-	-	0	0	-
+grammar	1256	3	8.1 Source forms	ebnf	0	0	0	1	0	0	0	-	-	-	0	0	-
+grammar	1670	3	8.2 Structural result	normal-form	0	0	0	1	0	0	0	-	-	-	0	0	-
+grammar	1756	3	Reading further	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	5	2	Contents	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	27	2	0. One notation for data and programs	scope	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	35	3	0.1. Structural data	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	43	3	0.2. Overlapping marks and documents	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	47	3	0.3. Executable expressions	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	56	3	0.4. One program graph	graph-and-methods-binary	0	0	0	0	0	0	0	-	-	-	3	3	must:1 only:1 remains:1
+semantics	73	2	1. Language levels and execution	language-levels	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	86	3	1.1. Checked and machine operations	-	0	0	0	0	0	0	0	-	-	-	1	1	only:1
+semantics	92	3	1.2. Interpretation and compilation	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	99	2	2. Values and their descriptions	values	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	107	3	2.1. Values and type descriptions	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	115	3	2.2. Empty and absent values	-	0	0	0	0	0	0	0	-	-	-	5	5	only:2 remains:3
+semantics	138	3	2.3. Where a value's type is stored	type-reference-layout	0	0	0	1	0	0	0	-	-	-	0	0	-
+semantics	156	3	2.4. Describing and converting values	descriptions	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	169	3	2.5. Floating-point values	double-type	1	0	0	1	0	1	1	-	e064.lm2	block_e064	2	1	only:2
+semantics	189	4	Finished primitive values throughout the tree	primitive-graph-values	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	211	4	Literals and field names	-	0	0	0	0	0	0	0	-	-	-	1	1	remains:1
+semantics	221	3	2.6. Selecting a conversion	-	0	0	0	0	0	0	0	-	-	-	1	1	requires:1
+semantics	234	3	2.7. Shared types and permitted conversions	conversion-context	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	237	4	Shared type descriptions and local Structures	process-type-context	0	0	0	0	0	0	0	-	-	-	2	2	must:2
+semantics	250	2	3. Structures, Frames and names	identity	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	254	3	3.1. Identity and lexical ownership	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	263	3	3.2. Frames	source-frame	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	273	3	3.3. Exact names	fields	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	289	3	3.4. String keys	field-name-keys	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	296	3	3.5. Single records and declaration groups	primitive-declaration-is-the-element	0	0	0	0	0	0	0	-	-	-	1	1	remains:1
+semantics	307	2	4. Written forms and their boundaries	construction	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	315	3	4.1. What the source graph contains	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	327	2	5. Data, declarations and calls	resolved-head-consumption	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	329	3	5.1. Form boundaries and arguments	resolved-head-consumption	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	348	3	5.2. DATA and CODE at a call	data-code-roles	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	361	3	5.3. Inspection and execution	pure-graph-and-execution	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	368	3	5.4. Selecting an operation to call	l3-receiver	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	377	4	5.4.1. A whole object and a field sequence	receiver-structure-sequences	0	0	0	0	0	0	0	-	-	-	2	2	only:1 requires:1
+semantics	387	4	5.4.2. An anonymous block	-	1	0	0	1	1	1	2	book_e067.lm2	e065.lm2	book_e067;block_e065	1	0	returns:1
+semantics	405	3	5.5. Single declarations and type groups	receiver-args-only	3	0	0	3	3	4	4	e066.lm2;e067.lm2;p_e067_remaining.lm2	book_e067.lm2;e066.lm2;e067.lm2;p_e067_remaining.lm2	book_e067;block_e066;block_e067	2	0	only:1 remains:1
+semantics	437	4	Computed declaration types	computed-type-head	3	0	0	3	3	3	4	e068.lm2;e069.lm2;e070.lm2	e069.lm2;e070.lm2;e071.lm2	block_e068;block_e069;block_e070	1	0	requires:1
+semantics	476	4	5.5.1. Structures and variables	colon-declares	1	0	0	1	0	2	2	-	e072.lm2;p_e072_alone.lm2	block_e072;block_p_e072_alone	3	1	remains:1 requires:2
+semantics	504	4	5.5.2. Names and retained bodies	ordinary-var	1	0	0	1	0	1	1	-	e073.lm2	block_e073	1	1	requires:1
+semantics	522	4	5.5.3. Declaration, assignment and call	forms-declare-or-call	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	527	2	6. Expressions and operations	assignment-inside-expression	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	536	3	6.1. Expression grouping and demand	grouping-and-evaluation	0	0	0	0	0	0	0	-	-	-	3	3	only:1 remains:1 yields:2
+semantics	569	4	6.1.1. Power's two-sided rule	power-priority	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	586	4	6.1.2. Obtain each needed value once	-	0	0	0	0	0	0	0	-	-	-	1	1	remains:1
+semantics	599	4	6.1.3. Assignment within an actual expression	-	0	0	0	0	0	0	0	-	-	-	2	2	remains:1 yields:1
+semantics	618	3	6.2. User operations and grouping	operand-receiver	1	0	0	1	1	1	1	e074.lm2	e074.lm2	block_e074	5	4	only:1 remains:2 requires:1 yields:3
+semantics	652	4	6.2.1. Expression and array boundaries	expression-structural-grouping	1	0	0	1	0	0	0	-	-	-	4	3	requires:1 yields:4
+semantics	682	4	6.2.2. `linear`	expression-notation	1	0	0	1	0	1	1	-	e076.lm2	block_e076	0	0	-
+semantics	697	4	6.2.3. When arguments are evaluated	expression-eval	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	710	4	6.2.4. Depth modifier	operation-depth	0	0	0	0	0	0	0	-	-	-	2	2	must:1 requires:1
+semantics	726	3	6.3. Looking up an operation priority	-	0	0	0	0	0	0	0	-	-	-	1	1	returns:1
+semantics	739	3	6.4. Array operations	array-operations	0	0	0	0	0	0	0	-	-	-	3	3	must:1 returns:3
+semantics	766	4	6.4.1. Axis lists in square operations	whole-indexed-square-operations	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	785	4	6.4.2. Matrix operations	matrix-operations	2	0	0	2	0	0	0	-	-	-	5	3	must:2 returns:3
+semantics	876	3	6.5. Numeric operations and contexts	mathematics	0	0	0	0	0	0	0	-	-	-	1	1	only:1
+semantics	889	2	7. Callable Structures, signatures and arguments	callables	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	896	3	7.1. What is visible at a call	-	0	0	0	0	0	0	0	-	-	-	3	3	must:1 only:1 remains:1
+semantics	911	3	7.2. One executable Structure and its DATA	method-parts	0	0	0	0	0	0	0	-	-	-	2	2	must:1 only:1
+semantics	924	4	7.2.1. Stored fields and the DATA of a call	graph-data-and-call-validation	1	0	0	1	0	2	2	-	e079_path.lm2;p_e079_path.lm2	block_e079_path;block_p_e079_path	0	0	-
+semantics	947	4	7.2.2. Call forms	structural-call	1	0	0	1	1	0	1	p_e080_nocall.lm2	-	block_p_e080_nocall	1	1	only:1
+semantics	983	4	7.2.3. Declarations under modifiers and explicit paths	data-root-declaration-execution	1	0	0	1	0	1	1	-	p_e081_alone.lm2	block_p_e081_alone	2	2	never:1 remains:1
+semantics	1011	3	7.3. State used by a call	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1023	3	7.4. Named positional signatures	fn-signature	4	0	0	4	5	5	6	book_e087.lm2;e082.lm2;e083.lm2;e084.lm2;e085.lm2	book_e085.lm2;e082.lm2;e083.lm2;e084.lm2;e085.lm2	book_e085;book_e087;block_e082	3	2	remains:1 returns:1 yields:1
+semantics	1081	3	7.5. Matching a signature and using its labels	fn-satisfies	1	0	0	1	0	0	0	-	-	-	2	1	only:1 requires:1
+semantics	1110	4	7.5.1. Public labels map to positions	fn-public-labels	1	0	0	1	0	2	2	-	book_e087.lm2;e087.lm2	book_e087;block_e087	2	1	requires:1 returns:1
+semantics	1140	4	7.5.2. Describing the same signature in two forms	fn-forms-equivalent	1	0	0	1	0	1	1	-	e088.lm2	block_e088	5	5	only:2 requires:1 returns:2
+semantics	1180	3	7.6. Resolve the target, then supply its arguments	named-actuals	0	0	0	0	0	0	0	-	-	-	2	2	must:1 only:1
+semantics	1198	4	7.6.1. Grouping actual arguments	whole-arguments	0	0	0	0	0	0	0	-	-	-	1	1	remains:1
+semantics	1223	4	7.6.2. Argument evaluation and defaults	selection-examples	0	0	0	0	0	0	0	-	-	-	1	1	remains:1
+semantics	1242	3	7.7. Passing a declaration for later execution	declaration-arguments	0	0	0	0	0	0	0	-	-	-	6	6	must:1 never:1 only:1 remains:4
+semantics	1268	4	7.7.1. An iterator expressed through those two arguments	-	3	0	0	3	3	3	3	e089.lm2;e090.lm2;e091_iterate.lm2	e089.lm2;e090.lm2;e091_iterate.lm2	block_e089;block_e090;block_e091_iterate	2	1	returns:2
+semantics	1345	2	8. Results and return	return-in-data	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1349	3	8.1. The result belongs to DATA's contract	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1366	4	Example. `return` inside a branch	early-return-example	1	0	0	1	0	1	1	-	e091.lm2	block_e091	1	0	returns:1
+semantics	1384	3	8.2. Block levels, return and end	completion-semantics	1	0	0	1	0	1	1	-	e092.lm2	block_e092	1	1	returns:1
+semantics	1406	2	9. Type checking and qualifiers	admission	0	0	0	0	0	0	0	-	-	-	1	1	requires:1
+semantics	1414	3	9.1. What `satisfies` checks	-	0	0	0	0	0	0	0	-	-	-	1	1	only:1 requires:1
+semantics	1419	4	9.1.1. Where requirements come from	analytical-tree	0	0	0	0	0	0	0	-	-	-	1	1	only:1
+semantics	1430	4	9.1.2. `satisfies(candidate, requirement, Consumer)`	three-argument-satisfies	2	0	0	2	0	0	0	-	-	-	5	4	only:1 requires:2 returns:2
+semantics	1509	4	9.1.3. The cached result	correspondence-stability	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1516	4	9.1.4. When checks run	argument-compatibility-stage	0	0	0	0	0	0	0	-	-	-	2	2	must:1 only:1
+semantics	1548	4	9.1.5. Analytical checking: `test`	test-receiver-contract	1	0	0	1	0	1	1	-	e095.lm2	block_e095	3	3	must:1 remains:1 requires:1
+semantics	1563	3	9.2. Using the checks	admission-recipes	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1566	4	9.2.1. Accept different Structures	admission-case-1	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1571	4	9.2.2. Check behavior	admission-case-2	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1576	4	9.2.3. Distinguish values of one type	admission-case-3	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1581	4	9.2.4. Constrain a field's value	admission-case-4	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1586	4	9.2.5. Change shared data	admission-case-5	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1591	4	9.2.6. Obtain independent data	admission-case-6	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1596	4	9.2.7. Prepare call arguments	admission-case-7	0	0	0	0	0	0	0	-	-	-	1	1	remains:1
+semantics	1601	4	9.2.8. Pass a method as data	admission-case-8	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1606	4	9.2.9. Replace a method body	admission-case-9	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1611	4	9.2.10. Construct a Structure from a model	admission-case-10	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1616	4	9.2.11. Resize	admission-case-11	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1621	4	9.2.12. Check a numeric range	admission-case-12	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1626	4	9.2.13. Add a converter	admission-case-13	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1631	4	9.2.14. Check an external resource	admission-case-14	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1636	3	9.3. `const`, `immutable`, `independent`	qualification	0	0	0	0	0	0	0	-	-	-	2	2	only:2
+semantics	1646	4	9.3.1. `const`	-	0	0	0	0	0	0	0	-	-	-	1	1	remains:1
+semantics	1652	4	9.3.2. `immutable`	-	0	0	0	0	0	0	0	-	-	-	1	1	must:1
+semantics	1675	4	9.3.3. `independent`	-	0	0	0	0	0	0	0	-	-	-	1	1	only:1
+semantics	1681	4	9.3.4. Combining modifiers	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1690	2	10. Branches, loops and failures	branches	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1696	3	10.1. Branches and loops	-	1	0	0	1	0	0	0	-	-	-	4	2	only:1 requires:1 returns:2
+semantics	1746	4	Example. Evaluating the selected branch	lazy-conditional-example	1	0	0	1	0	2	2	-	e096.lm2;expression_slices__003_lazy_conditional.lm3	block_e096	2	0	never:1 remains:1 returns:1
+semantics	1769	3	10.2. Leaving a scope and running cleanup	exits	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1780	3	10.3. Recoverable failures and diagnostics	exceptions	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1785	4	10.3.1. Sharing a failure description	shared-throws	1	0	0	1	0	1	1	-	e097.lm2	block_e097	1	0	remains:1
+semantics	1801	4	10.3.2. Throwing and handling	-	0	0	0	0	0	0	0	-	-	-	2	2	must:1 only:1
+semantics	1826	4	10.3.3. Shared DATA and ordinary calls to handlers	catch-common-model	1	0	0	1	1	0	1	e098.lm2	-	block_e098	2	2	only:1 requires:1
+semantics	1879	4	10.3.4. Diagnostic termination	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1888	3	10.4. Restarting and suspending work	suspension	0	0	0	0	0	0	0	-	-	-	4	4	must:1 only:1 remains:1 returns:1
+semantics	1907	2	11. Addresses, links and pointers	lmx-link	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	1913	3	11.1. A link and a pointer of type `lmx`	-	0	0	0	0	0	0	0	-	-	-	4	4	only:1 remains:1 returns:1 yields:1
+semantics	1941	3	11.2. Arrays and pointers	-	0	0	0	0	0	0	0	-	-	-	1	1	must:1
+semantics	1950	3	11.3. What assignment copies	pointer-assignment	0	0	0	0	0	0	0	-	-	-	1	1	only:1
+semantics	1976	4	Example. Copying elements and passing a pointer	array-copy-reference-example	1	0	0	1	0	0	0	-	-	-	2	0	remains:1 returns:1
+semantics	1998	3	11.4. References, copying and local places	method-reference-assignment	1	0	0	1	0	1	1	-	e100.lm2	block_e100	2	0	requires:1 returns:1
+semantics	2019	2	12. Arrays, storage and indexing	arrays	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	2023	3	12.1. Arrays, types, and element storage	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	2029	4	12.1.1. Constructing an Array	-	0	0	0	0	0	0	0	-	-	-	1	1	requires:1
+semantics	2046	4	12.1.2. Axis requirements	sized-array-requirements	1	0	0	1	0	0	0	-	-	-	4	4	must:2 only:1 yields:1
+semantics	2092	4	12.1.3. General Array requirements and assignment	array-void-element-type	0	0	0	0	0	0	0	-	-	-	3	3	only:1 remains:1 requires:1
+semantics	2113	4	12.1.4. Canonical type and capacity	array-capacity	0	0	0	0	0	0	0	-	-	-	4	4	must:1 never:1 remains:1 returns:1
+semantics	2148	4	12.1.5. Indexing and addresses	structure-index	1	0	0	1	0	1	1	-	e102.lm2	block_e102	1	1	must:1
+semantics	2177	4	12.1.6. Inspecting a type	declared-and-target-type	1	0	0	1	0	2	2	-	book_example_103.lm2;e103.lm2	book_example_103;block_e103	6	5	remains:1 returns:4 yields:1
+semantics	2207	3	12.2. The shared description of a type	get-type-descriptor	1	0	0	1	2	0	2	e103.lm2;p_e103_names.lm2	-	block_e103;block_p_e103_names	2	2	returns:2
+semantics	2228	2	13. Field paths and graph navigation	references	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	2232	3	13.1. Following a path	-	1	0	0	1	0	2	2	-	book_e105.lm2;e105.lm2	book_e105;block_e105	3	2	must:1 requires:1 returns:1
+semantics	2255	4	`case` branches and implementation selection	choose-type-branch	3	0	0	3	3	4	4	e106.lm2;e107.lm2;p_e106_alone.lm2	e106.lm2;e107.lm2;p_e106_alone.lm2;repair.test.mjs	block_e106;block_e107;block_p_e106_alone	5	0	only:2 remains:1 returns:2
+semantics	2293	4	13.1.1. Counting named occurrences	graph-field-occurrences	1	0	0	1	0	2	2	-	e109.lm2;p_e109_alone.lm2	block_e109;block_p_e109_alone	0	0	-
+semantics	2311	3	13.2. Lexical scope and the current call	node-context	0	0	0	0	0	0	0	-	-	-	1	1	remains:1
+semantics	2327	3	13.3. Instance queries	parent-receiver	0	0	0	0	0	0	0	-	-	-	1	1	only:1
+semantics	2344	3	13.4. Addresses of an instance header	get-descriptor	0	0	0	0	0	0	0	-	-	-	2	2	only:1 returns:1
+semantics	2353	3	13.5. Finding an occurrence	system-indexof	0	0	0	0	0	0	0	-	-	-	2	2	returns:2
+semantics	2360	3	13.6. Changing a lexical relationship	system-change-parent	0	0	0	0	0	0	0	-	-	-	2	2	only:1 requires:1
+semantics	2370	3	13.7. Names, storage slots and moving a field	-	0	0	0	0	0	0	0	-	-	-	5	5	remains:1 requires:1 returns:3
+semantics	2383	3	13.8. Reading a written identifier	string-identifier	0	0	0	0	0	0	0	-	-	-	1	1	returns:1
+semantics	2396	2	14. Assignment, copy and merge	assign-known	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	2402	3	14.1. Assignment: what is actually written	-	0	0	0	0	0	0	0	-	-	-	2	2	requires:1 yields:1
+semantics	2408	4	14.1.1. Logical value, graph value and held address	receiver-replacement	0	0	0	0	0	0	0	-	-	-	3	3	is refused:1 must:1 remains:1
+semantics	2433	3	14.2. Updates and group assignment	compound-assign	2	0	0	2	1	1	1	e110.lm2	e110.lm2	block_e110	4	3	must:1 remains:1 requires:1 yields:1
+semantics	2487	3	14.3. Composing Structures: `copy` and `merge`	composition	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	2499	4	14.3.1. Shallow copying	merge-two-forms	2	0	0	2	1	1	1	p_e112_alone.lm2	p_e112_alone.lm2	block_p_e112_alone	4	1	only:1 requires:1 returns:2
+semantics	2542	4	14.3.2. A merge's model and result order	stream-or-group	1	0	0	1	0	0	0	-	-	-	1	1	never:1
+semantics	2560	4	14.3.3. Deep copying with one map	merge-graph-copy	0	0	0	0	0	0	0	-	-	-	1	1	is refused:1
+semantics	2575	4	14.3.4. Parents, methods, and returned references	-	0	0	0	0	0	0	0	-	-	-	1	1	remains:1
+semantics	2589	4	14.3.5. Choosing the operation	field-stream-observations	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	2594	2	15. Methods and cooperating programs	methods-and-programs	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	2599	3	15.1. Functional methods and containers	functional-receivers	0	0	0	0	0	0	0	-	-	-	1	1	remains:1
+semantics	2607	4	15.1.1. Values and reference sequences	-	0	0	0	0	0	0	0	-	-	-	4	4	only:1 remains:1 requires:1 returns:1 yields:1
+semantics	2627	4	15.1.2. Maybe, Result, List, and Bounce	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	2643	4	15.1.3. Method catalog by purpose	-	0	0	0	0	0	0	0	-	-	-	2	2	only:1 yields:1
+semantics	2772	4	15.1.4. Mutation and returned values	range-replacement-results	0	0	0	0	0	0	0	-	-	-	3	3	returns:3
+semantics	2781	4	15.1.5. Testing text boundaries	pattern-boundary-predicates	0	0	0	0	0	0	0	-	-	-	2	2	returns:2
+semantics	2790	4	15.1.6. Cross-cutting method guarantees	receiver-acceptance	0	0	0	0	0	0	0	-	-	-	3	3	remains:1 requires:1 returns:3
+semantics	2816	3	15.2. Adapters and common call rules	unified-core	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	2823	4	15.2.1. Preserving the chosen callable's inputs	adapter-behavior	0	0	0	0	0	0	0	-	-	-	6	6	must:1 only:3 requires:2
+semantics	2850	4	15.2.2. A wrapper's own behavior	adapter-wrappers	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	2871	4	15.2.3. Uncurrying an exact chain	uncurry-contract	0	0	0	0	0	0	0	-	-	-	1	1	must:1
+semantics	2889	4	15.2.4. Generated callables use the ordinary runtime	adapter-architecture	0	0	0	0	0	0	0	-	-	-	3	3	must:1 only:1 remains:1
+semantics	2898	4	15.2.5. Examples of observable preservation	adapter-observations	0	0	0	0	0	0	0	-	-	-	1	1	never:1 only:1 remains:1
+semantics	2918	3	15.3. Tables, imports, and graph serialization	registries	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	2922	4	15.3.1. Tables and explicit queries	-	0	0	0	0	0	0	0	-	-	-	2	2	must:1 requires:1
+semantics	2933	4	15.3.2. Exposing constant declarations with `import`	import-receiver	2	0	0	2	0	3	3	-	e115.lm2;e116.lm2;p_e115_alone.lm2	block_e116;block_p_e115_alone;block_e115	2	1	only:1 remains:1
+semantics	2986	4	15.3.3. Saving the current graph with `sys.toLmx`	source-codec	0	0	0	0	0	0	0	-	-	-	2	2	only:2
+semantics	3001	4	15.3.4. Building and restoring with `sys.fromLmx`	from-lmx-contract	0	0	0	0	0	0	0	-	-	-	1	1	requires:1
+semantics	3013	3	15.4. Messages and serial execution	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3020	3	15.5. Messages, Threads, and serial turns	messages	0	0	0	0	0	0	0	-	-	-	1	1	requires:1
+semantics	3031	4	15.5.1. One owner, one active turn	one-owner-one-active-turn	0	0	0	0	0	0	0	-	-	-	2	2	never:1 only:1
+semantics	3041	4	15.5.2. The supervision tree	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3054	3	15.6. Ownership, reachability, and lifetime	memory	0	0	0	0	0	0	0	-	-	-	2	2	must:1 remains:1
+semantics	3079	3	15.7. Retained immutable branches and shared methods	eternal	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3085	4	15.7.1. Supplying shared references	-	0	0	0	0	0	0	0	-	-	-	2	2	must:1 only:1
+semantics	3097	4	15.7.2. Moving supervision safely	-	0	0	0	0	0	0	0	-	-	-	2	2	must:1 only:1
+semantics	3106	3	15.8. Delivery, ownership transfer, and mutation order	delivery	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3112	4	15.8.1. Transfer and construction	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3118	4	15.8.2. Ordering complete operations	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3129	3	15.9. Completion and supervision	lifecycle	0	0	0	0	0	0	0	-	-	-	5	5	only:3 remains:1 requires:1
+semantics	3145	3	15.10. Checking an incoming operation	pipeline	0	0	0	0	0	0	0	-	-	-	1	1	requires:1
+semantics	3158	3	15.11. Calls carried by `post`	thread-message-api	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3173	4	15.11.1. Calls, results, and waits	-	0	0	0	0	0	0	0	-	-	-	1	1	requires:1
+semantics	3183	4	15.11.2. Outcomes and timing	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3197	4	15.11.3. One mail mechanism	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3204	4	15.11.4. Reading common exchange scenarios	thread-message-observations	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3215	3	15.12. Mix marks and overlapping intervals	mix	0	0	0	1	0	0	0	-	-	-	2	1	only:1 remains:1
+semantics	3238	3	15.13. WorldWideMix placement and navigation	worldwide	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3248	4	15.13.1. Navigating occupied positions	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3261	3	15.14. Coordinating prefixes and maintaining mirrors	mix-coordination	0	0	0	0	0	0	0	-	-	-	2	2	must:1 remains:1
+semantics	3276	3	15.15. A live application interface for agents	edit-api	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3283	4	15.15.1. One language path	edit-api-status	0	0	0	0	0	0	0	-	-	-	1	1	requires:1
+semantics	3308	4	15.15.2. Inspection and catalogues	edit-api-catalogue	0	0	0	0	0	0	0	-	-	-	1	1	only:1
+semantics	3320	4	15.15.3. Insertion, copying, and placement	edit-api-insert	0	0	0	1	0	0	0	-	-	-	4	3	only:1 remains:2 requires:1
+semantics	3350	4	15.15.4. Advancing a specific execution	edit-api-interpreter	0	0	0	1	0	0	0	-	-	-	0	0	-
+semantics	3371	4	15.15.5. Outcomes and authority	edit-api-rights	0	0	0	0	0	0	0	-	-	-	1	1	requires:1
+semantics	3387	3	15.16. HTTP and external services	transport	0	0	0	2	0	0	0	-	-	-	1	1	returns:1
+semantics	3435	3	15.17. Authentication, authority, and protected values	authentication	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3448	4	15.17.1. Keeping recovery local to a verification realm	realm-independence	0	0	0	0	0	0	0	-	-	-	1	1	only:1
+semantics	3459	4	15.17.2. Protecting graph branches	protected-structures	0	0	0	0	0	0	0	-	-	-	1	1	remains:1
+semantics	3472	3	15.18. Cryptographic values and providers	crypto-values	0	0	0	0	0	0	0	-	-	-	3	3	only:2 requires:1
+semantics	3494	3	15.19. Cryptographic operations	crypto-operations	0	0	0	0	0	0	0	-	-	-	2	2	is refused:1 only:1 remains:1 requires:1
+semantics	3527	2	16. Machine code and external runtimes	external-runtimes	0	0	0	0	0	0	0	-	-	-	1	1	requires:1
+semantics	3537	3	16.1. Checks and the C boundary	c-boundary	0	0	0	0	0	0	0	-	-	-	1	1	only:1
+semantics	3550	4	16.1.1. L2 values and C expressions	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3558	3	16.2. The program binary	-	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3563	3	16.3. Native implementations and returned values	native-structures	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3572	3	16.4. Calling Python	python-gateway	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3580	2	17. Runtime names, DATA and activations	context	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3585	3	17.1. Program entry and a null parent	root-entry	0	0	0	0	0	0	0	-	-	-	3	3	must:1 only:1 remains:1
+semantics	3611	3	17.2. Common headers and call-owned places	retained-data-frame	2	0	0	2	1	2	2	e117.lm2	e117.lm2;e118.lm2	block_e117;block_e118	4	2	only:2 returns:2
+semantics	3660	3	17.3. Context binding and working state	publication	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3675	4	17.3.1. When a name may come from the caller	context-lexical-overlay	0	0	0	0	0	0	0	-	-	-	2	2	only:1 requires:1
+semantics	3696	4	17.3.2. Filling an own place	binding-autofill	1	0	0	1	1	0	1	book_e120.lm2	-	book_e120	4	2	must:1 only:1 remains:1 requires:1
+semantics	3731	4	17.3.3. Referring to the caller's actual place	binding-caller-place	1	0	0	1	0	2	2	-	book_e120.lm2;e120.lm2	book_e120;block_e120	2	2	is refused:1 never:1
+semantics	3756	4	17.3.4. Fallback and intermediate calls	binding-chain	0	0	0	0	0	0	0	-	-	-	1	1	remains:1
+semantics	3772	4	17.3.5. Computed types and execution modes	context-binding	1	0	0	1	0	2	2	-	book_e121.lm2;e121.lm2	book_e121;block_e121	0	0	-
+semantics	3802	4	17.3.6. Read and write permissions	private-without-marked-graph	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3814	4	17.3.7. Declaration scope	inline-declaration-control	1	0	0	1	0	0	0	-	-	-	0	0	-
+semantics	3834	4	17.3.8. Reading the result of a binding	binding-observations	0	0	0	0	0	0	0	-	-	-	2	2	is refused:1 only:1 remains:2
+semantics	3855	4	17.3.9. Two bodies with a common header	own-default-root-example	1	0	0	1	0	1	1	-	e123.lm2	block_e123	0	0	-
+semantics	3874	4	17.3.10. An explicit actual on every call: `required`	required-receiver	1	0	0	1	0	1	1	-	e124.lm2	block_e124	6	4	must:2 only:3 remains:1 requires:1 returns:3
+semantics	3921	4	17.3.11. Initializers, names, and explicit paths	computed-field-address	0	0	0	0	0	0	0	-	-	-	4	4	remains:2 returns:1 yields:1
+semantics	3936	4	17.3.12. Preserving places across native and interpreted calls	binding-executors	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3947	3	17.4. Inspecting and preparing a graph	system-receivers	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	3969	3	17.5. Editing a graph and installing machine code	explicit-compilation	0	0	0	0	0	0	0	-	-	-	2	2	only:1 requires:1
+semantics	4001	3	17.6. Visibility of writes and activation lifetime	activation-history	0	0	0	0	0	0	0	-	-	-	1	1	only:1
+semantics	4010	3	17.7. Ending the current turn	endturn-receiver	0	0	0	0	0	0	0	-	-	-	0	0	-
+semantics	4016	3	17.8. One graph and the lifetime of working state	-	0	0	0	0	0	0	0	-	-	-	0	0	-

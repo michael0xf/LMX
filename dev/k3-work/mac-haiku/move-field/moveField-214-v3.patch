@@ -1,0 +1,222 @@
+--- a/kernel/records.lm2
++++ b/kernel/records.lm2
+@@ -358,6 +358,54 @@
+                         c.exit(16)
+                     ancestor := ancestor\parent
+                 item\parent := owner
++                return: 0
++        ---
++        # moveField(item, parent, index) of the program (LMX_semantics 13.6; the interpreter's moved_field does the same): every check comes before the first write,
++        # so a refusal leaves the graph as it was: a null item or parent is a dereference of a null pointer; a move into item itself or into one of its descendants
++        # (the walk up from parent by the header parent meets item); an index past the length of parent; an item held twice in its former parent (the former slot is
++        # found before the store). Then the store into parent[index] replaces what stood there (its own parent header stays), the header parent of item becomes
++        # parent, and the former slot becomes 0; onto its own slot nothing changes
++        move_field_to_int:
++            item :@KernelLmx
++            parent :@KernelLmx
++            index :size_t
++            return: int
++            change:
++                ancestor :@KernelLmx parent
++                former :@KernelLmx 0
++                fcells :@@ 0
++                at :size_t 0U
++                found :int 0
++                slot :size_t 0U
++                if: item = 0 || parent = 0
++                    c.fprintf(c.stderr "a dereference of a null pointer\n")
++                    c.exit(16)
++                former := item\parent
++                while: ancestor != 0
++                    if: ancestor = item
++                        c.fprintf(c.stderr "a move of a field into itself or into a descendant\n")
++                        c.exit(16)
++                    ancestor := ancestor\parent
++                if: index >= length(parent)
++                    c.fprintf(c.stderr "a move of a field past the length of its new parent\n")
++                    c.exit(16)
++                if: former != 0
++                    fcells := (cast: (@@) former\storage)
++                    while: at < length(former)
++                        if: (cast: (@KernelLmx) fcells[at]) = item
++                            found := found + 1
++                            slot := at
++                        at := at + 1U
++                if: found > 1
++                    c.fprintf(c.stderr "a move of a field held twice in its former parent\n")
++                    c.exit(16)
++                if: former = parent && found = 1 && slot = index
++                    return: 0
++                pcells :@@ (cast: (@@) parent\storage)
++                pcells[index] := (cast: (@) item)
++                item\parent := parent
++                if: former != 0 && found = 1
++                    fcells[slot] := 0
+                 return: 0
+         ---
+         owner_name_index_to_ref:
+--- a/kernel/walk.lm2
++++ b/kernel/walk.lm2
+@@ -12071,6 +12071,11 @@
+                 # `linear(x)` is x: its grouping is the reader's, the value and the TYPE are x's
+                 if: label != 0 && Walk\lmx_text_to_int\among(label "linear") != 0 && length((cast: (@KernelLmx) slot@)) = 1U && Walk\state_name_to_ref_lmx\structure(state label) = 0
+                     return: Walk\state_slot_out_to_int\type(state (cast: (@@) (cast: (@KernelLmx) slot@)\storage) out)
++                # moveField(S, P, i) (LMX_semantics 13.6): the bare word the program does not declare: its TYPE is that of a C function's adapter, as sys.changeParent has it
++                if: label != 0 && Walk\state_name_to_int_move\kernels(state label) != 0
++                    if: length((cast: (@KernelLmx) slot@)) != 3U
++                        return: Walk\state_rule_to_int\refuse(state "moveField takes three arguments: the Structure, its new Parent and the index")
++                    return: foreign()
+                 sys_method :@KernelLmx 0
+                 if: label != 0 && Walk\lmx_system_to_int\is(label) != 0
+                     sys_method := Walk\state_sys_to_ref_lmx\method(state label)
+@@ -15725,6 +15730,25 @@
+                     at := at + 1U
+                 return: 1
+         ---
++        state_name_to_int_move:
++            state :@WalkState
++            name :@KernelLmx
++            return: int
++            # 1 where the name is moveField and the program declares no moveField at any level: the bare word is then the kernel's move (LMX_semantics 13.6). The levels are
++            # asked from the group of the method upward, not from the method: the call that is written is a cell of its method, and the method would find the call itself
++            kernels:
++                if: name = 0 || Walk\lmx_text_to_int\among(name "moveField") = 0
++                    return: 0
++                saved :int state\named
++                above :@KernelLmx state\group
++                while: above != 0
++                    found :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state above name)
++                    if: found != 0 && Walk\state_holder_name_body_to_int\declares(state above name found) != 0
++                        state\named := saved
++                        return: 0
++                    above := above\parent
++                state\named := saved
++                return: 1
+         state_name_to_ref_lmx:
+             state :@WalkState
+             name :@KernelLmx
+@@ -19005,7 +19029,7 @@
+                         return: of_array
+                 # the operator of the language `sys.alignof(T)` is written as L1 spells it, `sys\alignof(T)` (L1 section 17, the table of the operators of the machine);
+                 # `sys.changeParent(S, P)` is written as the call of the kernel's method Records\change_parent (records.lm2), which walks up from P and stops by words where it would make a ring
+-                if: Walk\lmx_system_to_int\is(name) != 0
++                if: Walk\lmx_system_to_int\is(name) != 0 || Walk\state_name_to_int_move\kernels(state name) != 0
+                     change_call :@KernelLmx 0
+                     if: Walk\lmx_text_to_int\among(name "sys.changeParent") != 0
+                         change_call := Walk\state_text_text_to_ref_lmx\library(state "Records" "item_owner_to_int")
+@@ -19016,6 +19040,18 @@
+                         named :int Walk\state_slot_text_to_int\named_path(state 0 text)
+                         state\callee := kept_callee
+                         if: named != 0 || LowerOut\text_char_to_int\put(text '(') != 0
++                            return: 2
++                    # moveField(S, P, i) (LMX_semantics 13.6; no `sys.`): written as the call of the kernel's method Records\move_field_to_int (records.lm2), by the road of sys.changeParent:
++                    # its name path, a bracket, then the actuals; the generic writing of the name below does not run for it (change_call is not 0)
++                    if: Walk\lmx_text_to_int\among(name "moveField") != 0
++                        change_call := Walk\state_text_text_to_ref_lmx\library(state "Records" "move_field_to_int")
++                        if: change_call = 0
++                            return: Walk\state_form_to_int\note(state "moveField")
++                        kept_move :@KernelLmx state\callee
++                        state\callee := change_call
++                        named_move :int Walk\state_slot_text_to_int\named_path(state 0 text)
++                        state\callee := kept_move
++                        if: named_move != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                             return: 2
+                     if: change_call = 0 && (LowerOut\text_word_to_int\add(text "sys\\") != 0 || LowerOut\text_bytes_count_to_int\add(text (cast: (@char) name\storage) + 4U length(name) - 4U) != 0 || LowerOut\text_char_to_int\put(text '(') != 0)
+                         return: 2
+@@ -19162,7 +19198,7 @@
+                         state\sys_name := 0
+                         state\wanted := name
+                         return: called()
+-                    if: (Walk\lmx_text_to_int\among(name "cast sizeof length parent sys.alignof type linear") != 0 && (Walk\lmx_text_to_int\among(name "type linear") = 0 || Walk\state_name_to_ref_lmx\structure(state name) = 0)) || Walk\lmx_system_to_int\is(name) != 0 || CDoor\arena_name_to_int\door(arena name) != 0
++                    if: (Walk\lmx_text_to_int\among(name "cast sizeof length parent sys.alignof type linear") != 0 && (Walk\lmx_text_to_int\among(name "type linear") = 0 || Walk\state_name_to_ref_lmx\structure(state name) = 0)) || Walk\lmx_system_to_int\is(name) != 0 || CDoor\arena_name_to_int\door(arena name) != 0 || Walk\state_name_to_int_move\kernels(state name) != 0
+                         return: plain()
+                     state\wanted := name
+                     state\found := 0
+@@ -20441,7 +20477,7 @@
+                         if: void_sign = 0 || Operations\list_node_to_int\usage(state\ops void_holder) = 5
+                             return: 0
+                     # an expression that names a door of C, or holds one, has the TYPE the adapter gives it, which the walk does not hold (the old Lowerer writes it as it stands, by the name of the door): written, with no TYPE
+-                    if: state\flat != 0 && (Walk\state_slot_text_to_int\door_inside(state slot text) != 0 || (Printer\arena_place\field(state\arena slot) = Printer\field\frame && Walk\lmx_system_to_int\is(Names\arena_slot\lookup(state\arena slot)) != 0))
++                    if: state\flat != 0 && (Walk\state_slot_text_to_int\door_inside(state slot text) != 0 || (Printer\arena_place\field(state\arena slot) = Printer\field\frame && Walk\lmx_system_to_int\is(Names\arena_slot\lookup(state\arena slot)) != 0) || (Printer\arena_place\field(state\arena slot) = Printer\field\frame && Walk\state_name_to_int_move\kernels(state Names\arena_slot\lookup(state\arena slot)) != 0))
+                         return: 0
+                     # three causes with their own rules: a sign that writes or takes the address of what is no place is a refusal (html/LMX_grammar :1132, a number is no place); a sign of one operand whose TYPE it has no
+                     # meaning for, and operands that only two TYPEs keep apart (the other primitive is received through the conversion table, docs/spec semantics :501), are not written yet
+--- a/kernel/interpreter.lm2
++++ b/kernel/interpreter.lm2
+@@ -3955,6 +3955,63 @@
+                 Interpreter\state_heads_to_int\aged(state)
+                 Memory\destination_value_count\fill(state\answer 0 sizeof(StaticValue))
+                 return: Interpreter\flows\next
++            # `moveField(@Struct, @Parent, index)` (LMX_semantics 13.6; the compiled Records\move_field_to_int does the same): the checks come before any write (a null
++            # Structure or Parent, a move into the Structure itself or a descendant, an index past the length of Parent or below 0, a fractional index, a Structure held
++            # twice in its former parent); then Parent[index] takes the Structure, its header parent becomes Parent, and the former slot becomes 0; onto its own slot
++            # nothing changes
++            moved_field:
++                cells :@@ (cast: (@@) ((cast: (@KernelLmx) slot@))\storage)
++                first :int Interpreter\state_slot_to_int\pointed(state cells)
++                if: first != Interpreter\flows\next
++                    return: first
++                moved :@KernelLmx (cast: (@KernelLmx) state\target)
++                if: moved = 0
++                    return: Interpreter\state_rule_to_int\refuse(state "a dereference of a null pointer")
++                second :int Interpreter\state_slot_to_int\pointed(state cells + 1U)
++                if: second != Interpreter\flows\next
++                    return: second
++                proposed :@KernelLmx (cast: (@KernelLmx) state\target)
++                if: proposed = 0
++                    return: Interpreter\state_rule_to_int\refuse(state "a dereference of a null pointer")
++                third :int Interpreter\state_slot_to_int\computed(state cells + 2U)
++                if: third != Interpreter\flows\next
++                    return: third
++                answer :@StaticValue state\answer
++                if: answer\floating != 0
++                    return: Interpreter\state_rule_to_int\refuse(state "a move of a field to a fractional index is not interpreted yet")
++                if: answer\negative != 0 && answer\magnitude != 0ULL
++                    return: Interpreter\state_rule_to_int\refuse(state "a move of a field past the length of its new parent")
++                index :size_t (cast: (size_t) answer\magnitude)
++                ancestor :@KernelLmx proposed
++                while: ancestor != 0
++                    if: ancestor = moved
++                        return: Interpreter\state_rule_to_int\refuse(state "a move of a field into itself or into a descendant")
++                    ancestor := ancestor\parent
++                if: index >= length(proposed)
++                    return: Interpreter\state_rule_to_int\refuse(state "a move of a field past the length of its new parent")
++                former :@KernelLmx moved\parent
++                fcells :@@ 0
++                at :size_t 0U
++                found :int 0
++                old_slot :size_t 0U
++                if: former != 0
++                    fcells := (cast: (@@) former\storage)
++                    while: at < length(former)
++                        if: (cast: (@KernelLmx) fcells[at]) = moved
++                            found := found + 1
++                            old_slot := at
++                        at := at + 1U
++                if: found > 1
++                    return: Interpreter\state_rule_to_int\refuse(state "a move of a field held twice in its former parent")
++                if: former != proposed || found != 1 || old_slot != index
++                    pcells :@@ (cast: (@@) proposed\storage)
++                    pcells[index] := (cast: (@) moved)
++                    moved\parent := proposed
++                    if: former != 0 && found = 1
++                        fcells[old_slot] := 0
++                Interpreter\state_heads_to_int\aged(state)
++                Memory\destination_value_count\fill(state\answer 0 sizeof(StaticValue))
++                return: Interpreter\flows\next
+             # `parent(p)`: the Structure that the one p points to stands in, as a pointer of the TYPE of p where that is `@KernelLmx` or `lmx`, else `lmx`
+             above:
+                 arena :@KernelArena state\arena
+@@ -4625,6 +4682,12 @@
+                     return: sized()
+                 if: Printer\arena_name_word\equals(arena word "sys.alignof") != 0 && length(holder) = 1U
+                     return: Interpreter\state_slot_to_int\aligned(state (cast: (@@) holder\storage))
++                # `moveField(@Struct, @Parent, index)`: the Structure goes into Parent[index] (LMX_semantics 13.6); the checks come before any write.
++                # A name the program declares itself (a Structure or a method) is its own: not taken here
++                if: Printer\arena_name_word\equals(arena word "moveField") != 0 && Interpreter\state_name_to_ref_lmx\modeled(state word) = 0
++                    if: length(holder) != 3U
++                        return: Interpreter\state_rule_to_int\refuse(state "moveField takes three arguments: the Structure, its new Parent and the index")
++                    return: Interpreter\state_slot_to_int\moved_field(state slot)
+                 if: Printer\arena_name_word\equals(arena word "sys.changeParent") != 0 && length(holder) = 2U
+                     return: Interpreter\state_slot_to_int\moved_under(state slot)
+                 if: Printer\arena_name_word\equals(arena word "parent") != 0 && length(holder) = 1U

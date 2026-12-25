@@ -1,6 +1,6 @@
 # run208.sh C TOOL SOURCES CASE OwnCase: a wrapped case with the packages its row names, the short way, compiled and run by the interpreter; one line
-C=$1; T=$2; K=$3; c=$4; G=$5; R=/Users/mtk0xf/nyahska_planet/git/LMX; P=$R/build/mac-haiku/k213/ptools/tools/lmx_dev; D=$C/on/$c; mkdir -p $D/o
-export LMX_LIBRARIES=/Users/mtk0xf/nyahska_planet/git/LMX/third_party/lmx_c99_compact/vendor; LMX_CASE_PACKAGES=$(grep "^$c	" $R/dev/k3-work/mac-haiku/move-field/table-213-compiled.tsv | cut -f5 | sed -n 's/^packages: *\([^;]*\);.*/\1/p'); export LMX_CASE_PACKAGES LMX_PACKAGES=$R/lmx-dev/libraries LMX_CASE_WAY=short LMX_KERNEL_TEST_ROOT=$R
+C=$1; T=$2; K=$3; c=$4; G=$5; R=/Users/mtk0xf/nyahska_planet/git/LMX; P=${PTOOLS:-$R/build/mac-haiku/k213/ptools/tools/lmx_dev}; D=$C/on/$c; mkdir -p $D/o
+export LMX_LIBRARIES=/Users/mtk0xf/nyahska_planet/git/LMX/third_party/lmx_c99_compact/vendor; LMX_CASE_PACKAGES=$(grep "^$c	" "$TAB" | cut -f5 | sed -n 's/^packages: *\([^;]*\);.*/\1/p'); export LMX_CASE_PACKAGES LMX_PACKAGES=$R/lmx-dev/libraries LMX_CASE_WAY=short LMX_KERNEL_TEST_ROOT=$R
 LMX_DEV_TOOLS=$P sh $P/prepare_case.sh $K $D/s $K/tests/own_$c.lm2 "$G\\run" > $D/p 2>&1 || { echo "$c not prepared: $(tail -1 $D/p | cut -c1-160)"; exit; }
 cd $D/o; perl -e 'alarm shift; exec @ARGV' 60 $T ../s/recipe.lm2 ../s ../s/program.lm2 . > ../t 2>&1 || { echo "$c not translated: $(grep -v 'bytes taken\|every\|C beside' ../t | head -1 | cut -c1-200)"; exit; }
 CFLAGS=; [ -d $LMX_LIBRARIES/decnumber ] && CFLAGS="-I$LMX_LIBRARIES/decnumber"; LIBS=; LMX_CSOURCES=; . $P/packages.sh; packages_apply $D/s.packages

@@ -12,6 +12,6 @@ summary	INFO	174 changed pages (html/reading, html/operators, both semantics and
 3-editions	LINKS-DIFFER-OLD	html/reading/fieldbus.ru.md	175		../textbook/textbook.md#valve-test	ru: textbook; en: feedback-control.md#reading-content; already before the patch
 3-editions	LINKS-DIFFER-OLD	html/reading/memory.ru.md	199		../textbook/textbook.md#paint-once	ru: textbook; en: gui.md#reading-content; already before the patch
 3-editions	LINKS-DIFFER-OLD	html/reading/pixels.ru.md	749		../textbook/textbook.md#frame-size	ru: textbook; en: video-frames.md#reading-content; already before the patch
-3-editions	ANCHOR-ONLY-RU-OLD	html/LMX_semantics.ru.md	169		152-адаптеры-и-общие-правила-вызова	explicit anchor only in ru (en 269, ru 270); already before the patch
-3-editions	ANCHOR-ONLY-RU-OLD	html/operators/math.ru.md			примеры-адаптеров-на-lmx	explicit anchor only in ru (en 282, ru 283); already before the patch
+3-editions	ANCHOR-ONLY-RU-OLD	html/LMX_semantics.ru.md	2814		152-адаптеры-и-общие-правила-вызова	explicit anchor only in ru (en 269, ru 270); already before the patch
+3-editions	ANCHOR-ONLY-RU-OLD	html/operators/math.ru.md	25		примеры-адаптеров-на-lmx	explicit anchor only in ru (en 282, ru 283); already before the patch
 note	METHOD					language-specific names (x.en.md / x.ru.md, figures *.en.svg / *.ru.svg, lang=en / lang=ru) are treated as the same link; external links excluded; the set comparison is over internal links; the order comparison is reported separately. Reader routes (read.html?doc=) are checked against the doc file and the anchor, as the reader does.

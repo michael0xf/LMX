@@ -979,6 +979,19 @@ SljitEmit:
                 if: category = 6 || category = 7
                     return: 15
                 return: SljitEmit\place\load(s n stood c.SLJIT_R0)
+            if: field = Printer\field\literal && slot@ != 0
+                # a string literal: its characters are copied once, a closing zero after them, and the code holds their address; the copy stays with the process
+                quoted :@KernelLmx (cast: (@KernelLmx) slot@)
+                form :@KernelLmx Records\value\type_of((cast: (@byte) quoted))
+                if: form != 0 && ((cast: (@KernelTypeFields) form\storage))\family = Types\arena_to_ref_lmx\characters(arena)
+                    size :size_t length(quoted)
+                    kept :@char (cast: (@char) Memory\count_size\allocate(size + 1U 1U))
+                    if: kept = 0
+                        return: 16
+                    Memory\destination_source_count\copy(kept quoted\storage size)
+                    c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (size_t) kept))
+                    typed@ := Types\arena_item\pointer(arena Literal\arena_spelled\system(arena "char"))
+                    return: 0
             if: field = Printer\field\literal
                 record :@byte SljitEmit\literal\record(arena slot)
                 negative :int 0
@@ -1891,9 +1904,12 @@ SljitEmit:
                 types := types | c.SLJIT_ARG_VALUE(code_of, taking)
             # a call hands its four actuals in the scratch registers
             scratches :int 3
+            room :int 768
             if: s[203] != 0
                 scratches := 4
-            if: c.sljit_emit_enter(compiler, 0, types, scratches, inputs, 768) != 0
+                # and 128 words for the actuals of the calls that leave the unit
+                room := 1792
+            if: c.sljit_emit_enter(compiler, 0, types, scratches, inputs, room) != 0
                 return: 16
             written :int SljitEmit\block\written(s n body 0U)
             if: written != 0
@@ -3217,7 +3233,8 @@ end: SljitSignatures
 # The unit of one method and the methods of the lowered graph its calls reach (design, section 2): all of them in one compiler, so the unit's code is one
 # block and is freed as one; inside it a call goes to the label of its callee. A call names its method as the L1 does, by the C name of its full path
 # (kernel/l1_cname.lm2). The unit's state, which s[203] carries: [0] the hook, [1] the lowered root, [2] the methods queued, [3] the calls emitted,
-# [4] their names, [5] their groups, [6] their bodies, [7] the calls' jumps, [8] the method each jump goes to.
+# [4] their names, [5] their groups, [6] their bodies, [7] the calls' jumps, [8] the method each jump goes to, [9] the words in use for the actuals of calls out.
+# A method that is not in the graph is a compiled one: it is called by its row (kernel/native_rows.lm2), with the signature its prototype in the L1 states.
 SljitUnit:
     import: @layout
     join:
@@ -3342,6 +3359,127 @@ SljitUnit:
             unit[2] := (cast: (@) (queued + 1U))
             return: (cast: (int) queued)
     ---
+    # the prototype of a compiled method in the lowered unit: the Frame of its name in a `prototype:` block; 0 where there is none
+    prototype:
+        lowered :@KernelLmx
+        name :@KernelLmx
+        return: @KernelLmx
+        find:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) lowered\storage)
+            at :size_t 0U
+            while: at < length(lowered)
+                slot :@@ (cells + at)
+                at := at + 1U
+                head :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: head = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame || Printer\arena_name_word\equals(arena head "prototype") = 0
+                    continue
+                block :@KernelLmx (cast: (@KernelLmx) slot@)
+                items :@@ (cast: (@@) block\storage)
+                j :size_t 0U
+                while: j < length(block)
+                    item :@@ (items + j)
+                    j := j + 1U
+                    if: Names\arena_slot\lookup(arena item) = name && Printer\arena_place\field(arena item) = Printer\field\frame
+                        return: (cast: (@KernelLmx) item@)
+            return: 0
+    ---
+    # the inputs and the result of a prototype: each a number or a pointer, up to 32; the result TYPE 0 for a procedure
+    stated:
+        n :@size_t
+        declared :@KernelLmx
+        types :@@
+        count :@size_t
+        result :@@KernelLmx
+        return: int
+        read:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) declared\storage)
+            at :size_t 0U
+            count@ := 0U
+            result@ := 0
+            while: at < length(declared)
+                slot :@@ (cells + at)
+                at := at + 1U
+                if: SljitEmit\cell_of\floating(slot) = 0
+                    continue
+                head :@KernelLmx Names\arena_slot\lookup(arena slot)
+                field :int Printer\arena_place\field(arena slot)
+                if: head != 0 && field = Printer\field\frame && Printer\arena_name_word\equals(arena head "return") != 0
+                    @@: typed := 0, spare := 0
+                    if: SljitEmit\node_cells\carried((cast: (@KernelLmx) slot@) @typed @spare) != 1U
+                        return: 15
+                    result@ := SljitEmit\written_type\read(typed)
+                    if: SljitEmit\admitted\kind(n result@) = 0
+                        return: 15
+                    continue
+                formal :@KernelLmx 0
+                if: field = Printer\field\record
+                    formal := WalkText\arena_slot_to_lmx\recorded(arena slot)
+                if: field = Printer\field\declaration
+                    node :@KernelLmx (cast: (@KernelLmx) slot@)
+                    if: node != 0 && length(node) = 2U
+                        formal := SljitEmit\written_type\read((cast: (@@) node\storage) + 1U)
+                held :int SljitEmit\kind\plain(formal)
+                if: formal = 0 || held = 0 || held >= 6 || SljitEmit\admitted\kind(n formal) = 0 || count@ >= 32U
+                    return: 15
+                types[count@] := (cast: (@) formal)
+                count@ := count@ + 1U
+            return: 0
+    ---
+    # the row of the compiled method whose C name is word, of the kernel's table or the program's; 0 where none has it. A table is walked by the very struct it is
+    # printed with (c.lm_native_row), never by the kernel's mirror: a tool of an earlier make prints an earlier row (kernel/native_rows.lm2)
+    bound:
+        word :@char
+        return: @
+        row:
+            kernel :@c.lm_native_row (cast: (@c.lm_native_row) c.lm_native_rows)
+            kernel_count :size_t ((cast: (@size_t) c.lm_native_row_count))@
+            program :@c.lm_native_row (cast: (@c.lm_native_row) c.lm_program_rows)
+            program_count :size_t ((cast: (@size_t) c.lm_program_row_count))@
+            at :size_t 0U
+            while: at < kernel_count + program_count
+                candidate :@c.lm_native_row kernel + at
+                if: at >= kernel_count
+                    candidate := program + (at - kernel_count)
+                at := at + 1U
+                if: candidate\path = 0
+                    continue
+                named :@char L1CName\name(0, 0U, 0U, candidate\path, Memory\text\measure(candidate\path))
+                if: named != 0
+                    hit :int (cast: (int) (c.strcmp(named word) = 0))
+                    Memory\address\free(named)
+                    if: hit != 0
+                        return: (cast: (@) candidate)
+            return: 0
+    ---
+    # the row is handed untyped: the type of this signature stands among the declarations of every unit a program translates, and a kernel's record is none of those
+    outData:
+        row :@
+        actuals :@@
+        result :@
+        failure :@
+        return: int
+    Out :: @outData
+    # what the code of a unit calls to leave it: the row's thunk, as the interpreter calls a method by its row
+    out:
+        row :@
+        actuals :@@
+        result :@
+        failure :@
+        return: int
+        called:
+            of_row :@c.lm_native_row (cast: (@c.lm_native_row) row)
+            kernel :@c.lm_native_row (cast: (@c.lm_native_row) c.lm_native_rows)
+            kernel_count :size_t ((cast: (@size_t) c.lm_native_row_count))@
+            thunks :@@ (cast: (@@) c.lm_native_thunks)
+            thunk_count :size_t ((cast: (@size_t) c.lm_native_thunk_count))@
+            if: of_row < kernel || of_row >= kernel + kernel_count
+                thunks := (cast: (@@) c.lm_program_thunks)
+                thunk_count := ((cast: (@size_t) c.lm_program_thunk_count))@
+            graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            return: Calls\row_thunks_count_actuals_result_failure_graph\call((cast: (@KernelNativeRow) row) thunks thunk_count actuals result failure (cast: (@) graph))
+    ---
     # the linker of the unit (SljitEmit\link): a call of a method of the graph. -1 where the frame is no such call, 0 written, 15 not written
     call:
         s :@@
@@ -3361,8 +3499,7 @@ SljitUnit:
             unit :@@ (cast: (@@) s[203])
             to :int SljitUnit\queue\index(unit name)
             if: to < 0
-                # a compiled method outside the unit is a call by its descriptor: a later slice
-                return: 15
+                return: SljitUnit\call\compiled(s n slot depth typed)
             groups :@@ (cast: (@@) unit[5])
             group :@KernelLmx (cast: (@KernelLmx) groups[to])
             types :[4]@
@@ -3420,6 +3557,71 @@ SljitUnit:
             if: typed != 0
                 typed@ := result_type
             return: 0
+        # a compiled method, by its row: its actuals and their addresses stand in the frame, and one helper of four inputs calls the row's thunk
+        compiled:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            unit :@@ (cast: (@@) s[203])
+            declared :@KernelLmx SljitUnit\prototype\find((cast: (@KernelLmx) unit[1]) name)
+            if: declared = 0
+                return: 15
+            types :[32]@
+            count :size_t 0U
+            result_type :@KernelLmx 0
+            if: SljitUnit\stated\read(n declared (cast: (@@) @types[0]) @count @result_type) != 0
+                return: 15
+            word :@char Tool\word\text(name)
+            row :@c.lm_native_row (cast: (@c.lm_native_row) SljitUnit\bound\row(word))
+            Memory\address\free(word)
+            if: row = 0 || row\takes != 0U
+                return: 15
+            base :size_t (cast: (size_t) unit[9])
+            need :size_t count * 2U + 2U
+            if: base + need > 128U
+                return: 15
+            unit[9] := (cast: (@) (base + need))
+            node :@KernelLmx (cast: (@KernelLmx) slot@)
+            actuals :@@ (cast: (@@) node\storage)
+            given :size_t 0U
+            at :size_t 0U
+            while: at < length(node)
+                actual :@@ (actuals + at)
+                at := at + 1U
+                if: SljitEmit\cell_of\floating(actual) = 0
+                    continue
+                if: given >= count
+                    return: 15
+                value_type :@KernelLmx 0
+                status :int SljitEmit\expression\written(s n actual (depth + 1) @value_type)
+                if: status != 0
+                    return: status
+                formal :@KernelLmx (cast: (@KernelLmx) types[given])
+                if: SljitEmit\turn\made(s value_type formal actual c.SLJIT_R0) != 0
+                    return: 15
+                c.sljit_emit_op1(s[0], SljitEmit\move\of(SljitEmit\kind\held(formal)), c.SLJIT_MEM1(c.SLJIT_SP), 768 + 8 * (cast: (long) (base + given)), c.SLJIT_R0, 0)
+                given := given + 1U
+            if: given != count
+                return: 15
+            k :size_t 0U
+            while: k < count
+                c.sljit_get_local_base(s[0], c.SLJIT_R0, 0, 768 + 8 * (cast: (long) (base + k)))
+                c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_MEM1(c.SLJIT_SP), 768 + 8 * (cast: (long) (base + count + k)), c.SLJIT_R0, 0)
+                k := k + 1U
+            answer :long 768 + 8 * (cast: (long) (base + 2U * count))
+            c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (size_t) row))
+            c.sljit_get_local_base(s[0], c.SLJIT_R1, 0, 768 + 8 * (cast: (long) (base + count)))
+            c.sljit_get_local_base(s[0], c.SLJIT_R2, 0, answer)
+            c.sljit_get_local_base(s[0], c.SLJIT_R3, 0, answer + 8)
+            helper :@SljitUnit\Out @(SljitUnit\out\called)
+            shape :int c.SLJIT_ARG_RETURN(c.SLJIT_ARG_TYPE_32) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 1) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 2) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 3) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 4)
+            if: c.sljit_emit_icall(s[0], c.SLJIT_CALL, shape, c.SLJIT_IMM, (cast: (size_t) (cast: (@) helper))) != 0
+                return: 16
+            if: result_type != 0
+                c.sljit_emit_op1(s[0], SljitEmit\move\of(SljitEmit\kind\held(result_type)), c.SLJIT_R0, 0, c.SLJIT_MEM1(c.SLJIT_SP), answer)
+            unit[9] := (cast: (@) base)
+            if: typed != 0
+                typed@ := result_type
+            return: 0
     ---
     # the machine code of the method at path of the lowered graph, with the methods it calls: its address, or 0 with fault 15 or 16
     compile:
@@ -3474,6 +3676,7 @@ SljitUnit:
                     n[3] := 0U
                     n[4] := 0U
                     n[5] := 0U
+                    unit[9] := (cast: (@) 0U)
                     s[0] := compiler
                     s[2] := 0
                     s[203] := (cast: (@) unit)

@@ -1,0 +1,107 @@
+# REFUSED TWICE, main d2efcc3f6: each of the 34 forgotten-row files and its text inside refused_rows_a..g (the text is asked of sys.translate for its number and words). Compared after the unescape of the string: each text is the file's whole source with one line added at the end, its entry called (`Entry\run()`). counts: same 32; other 2
+name	file	text_place	same_or_difference	file_last_commit	refused_rows_last_commit	newer	note
+array_flat_five	lmx-dev/kernel-3/tests/array_flat_five.lm2	refused_rows_f.lm2 line 102	same: the file plus its entry call on the last line (ArrayFlatFive\run())	2026-12-23	2026-12-24	the text (refused_rows) is newer: 2026-12-24 vs the file 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+array_longer	lmx-dev/kernel-3/tests/array_longer.lm2	refused_rows_f.lm2 line 94	same: the file plus its entry call on the last line (ArrayLonger\run())	2026-12-23	2026-12-24	the text (refused_rows) is newer: 2026-12-24 vs the file 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+array_other_axes	lmx-dev/kernel-3/tests/array_other_axes.lm2	refused_rows_g.lm2 line 46	same: the file plus its entry call on the last line (ArrayOtherAxes\run())	2026-12-23	2026-12-23	same date 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+array_shape_contradicts	lmx-dev/kernel-3/tests/array_shape_contradicts.lm2	refused_rows_g.lm2 line 50	same: the file plus its entry call on the last line (ArrayShapeContradicts\run())	2026-12-23	2026-12-23	same date 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+array_shorter	lmx-dev/kernel-3/tests/array_shorter.lm2	refused_rows_f.lm2 line 90	same: the file plus its entry call on the last line (ArrayShorter\run())	2026-12-23	2026-12-24	the text (refused_rows) is newer: 2026-12-24 vs the file 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+array_to_c	lmx-dev/kernel-3/tests/array_to_c.lm2	refused_rows_f.lm2 line 46	same: the file plus its entry call on the last line (ArrayToC\run())	2026-12-23	2026-12-24	the text (refused_rows) is newer: 2026-12-24 vs the file 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+group_arrays_count	lmx-dev/kernel-3/tests/group_arrays_count.lm2	refused_rows_f.lm2 line 78	same: the file plus its entry call on the last line (GroupArraysCount\run())	2026-12-23	2026-12-24	the text (refused_rows) is newer: 2026-12-24 vs the file 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+group_arrays_longer	lmx-dev/kernel-3/tests/group_arrays_longer.lm2	refused_rows_f.lm2 line 98	same: the file plus its entry call on the last line (GroupArraysLonger\run())	2026-12-23	2026-12-24	the text (refused_rows) is newer: 2026-12-24 vs the file 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+group_assign_count	lmx-dev/kernel-3/tests/group_assign_count.lm2	refused_rows_e.lm2 line 58	same: the file plus its entry call on the last line (GroupAssignCount\run())	2026-12-23	2026-12-23	same date 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+group_occurrence_missing	lmx-dev/kernel-3/tests/group_occurrence_missing.lm2	refused_rows_e.lm2 line 90	same: the file plus its entry call on the last line (GroupOccurrenceMissing\run())	2026-12-23	2026-12-23	same date 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+group_occurrence_types	lmx-dev/kernel-3/tests/group_occurrence_types.lm2	refused_rows_e.lm2 line 94	same: the file plus its entry call on the last line (GroupOccurrenceTypes\run())	2026-12-23	2026-12-23	same date 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+refused_assign_route	lmx-dev/kernel-3/tests/refused_assign_route.lm2	refused_rows_b.lm2 line 66	same: the file plus its entry call on the last line (RefusedAssignRoute\run())	2026-12-22	2026-12-23	the text (refused_rows) is newer: 2026-12-23 vs the file 2026-12-22	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+refused_choose_branch	lmx-dev/kernel-3/tests/refused_choose_branch.lm2	refused_rows_d.lm2 line 78	same: the file plus its entry call on the last line (RefusedChooseBranch\run())	2026-12-23	2026-12-24	the text (refused_rows) is newer: 2026-12-24 vs the file 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+refused_choose_no_case	lmx-dev/kernel-3/tests/refused_choose_no_case.lm2	refused_rows_d.lm2 line 82	same: the file plus its entry call on the last line (RefusedChooseNoCase\run())	2026-12-23	2026-12-24	the text (refused_rows) is newer: 2026-12-24 vs the file 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+refused_initial_route	lmx-dev/kernel-3/tests/refused_initial_route.lm2	refused_rows_b.lm2 line 70	same: the file plus its entry call on the last line (RefusedInitialRoute\run())	2026-12-22	2026-12-23	the text (refused_rows) is newer: 2026-12-23 vs the file 2026-12-22	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+refused_repeated_call	lmx-dev/kernel-3/tests/refused_repeated_call.lm2	refused_rows_a.lm2 line 58	same: the file plus its entry call on the last line (RefusedRepeatedCall\run())	2026-12-22	2026-12-24	the text (refused_rows) is newer: 2026-12-24 vs the file 2026-12-22	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+refused_return_route	lmx-dev/kernel-3/tests/refused_return_route.lm2	refused_rows_b.lm2 line 62	same: the file plus its entry call on the last line (RefusedReturnRoute\run())	2026-12-22	2026-12-23	the text (refused_rows) is newer: 2026-12-23 vs the file 2026-12-22	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+refused_split_head	lmx-dev/kernel-3/tests/refused_split_head.lm2	refused_rows_b.lm2 line 46	same: the file plus its entry call on the last line (RefusedSplitHead\run())	2026-12-22	2026-12-23	the text (refused_rows) is newer: 2026-12-23 vs the file 2026-12-22	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+refused_split_head_b	lmx-dev/kernel-3/tests/refused_split_head_b.lm2	refused_rows_b.lm2 line 50	same: the file plus its entry call on the last line (RefusedSplitHeadB\run())	2026-12-22	2026-12-23	the text (refused_rows) is newer: 2026-12-23 vs the file 2026-12-22	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+refused_static_incompatible	lmx-dev/kernel-3/tests/refused_static_incompatible.lm2	refused_rows_a.lm2 line 94	same: the file plus its entry call on the last line (RefusedStatic\run())	2026-12-22	2026-12-24	the text (refused_rows) is newer: 2026-12-24 vs the file 2026-12-22	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+refused_step_over_case	lmx-dev/kernel-3/tests/refused_step_over_case.lm2	refused_rows_e.lm2 line 46	same: the file plus its entry call on the last line (RefusedStepOverCase\run())	2026-12-23	2026-12-23	same date 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+refused_unknown_type_input	lmx-dev/kernel-3/tests/refused_unknown_type_input.lm2	refused_rows_c.lm2 line 98	same: the file plus its entry call on the last line (RefusedUnknownTypeInput\run())	2026-12-23	2026-12-23	same date 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+refused_unknown_type_pointer	lmx-dev/kernel-3/tests/refused_unknown_type_pointer.lm2	refused_rows_c.lm2 line 102	same: the file plus its entry call on the last line (RefusedUnknownTypePointer\run())	2026-12-23	2026-12-23	same date 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+refused_unresolved_length	lmx-dev/kernel-3/tests/refused_unresolved_length.lm2	refused_rows_d.lm2 line 74	same: the file plus its entry call on the last line (RefusedUnresolvedLength\run())	2026-12-23	2026-12-24	the text (refused_rows) is newer: 2026-12-24 vs the file 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+refused_unset_after_block	lmx-dev/kernel-3/tests/refused_unset_after_block.lm2	refused_rows_f.lm2 line 50	same: the file plus its entry call on the last line (RefusedUnsetAfterBlock\run())	2026-12-23	2026-12-24	the text (refused_rows) is newer: 2026-12-24 vs the file 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+refused_unset_branch	lmx-dev/kernel-3/tests/refused_unset_branch.lm2	refused_rows_e.lm2 line 86	same: the file plus its entry call on the last line (RefusedUnsetBranch\run())	2026-12-23	2026-12-23	same date 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+refused_unset_group	lmx-dev/kernel-3/tests/refused_unset_group.lm2	refused_rows_e.lm2 line 82	same: the file plus its entry call on the last line (RefusedUnsetGroup\run())	2026-12-23	2026-12-23	same date 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+refused_unset_local	lmx-dev/kernel-3/tests/refused_unset_local.lm2	refused_rows_e.lm2 line 78	same: the file plus its entry call on the last line (RefusedUnsetLocal\run())	2026-12-23	2026-12-23	same date 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+refused_wrong_arity	lmx-dev/kernel-3/tests/refused_wrong_arity.lm2	refused_rows_a.lm2 line 70	same: the file plus its entry call on the last line (RefusedArity\run())	2026-12-22	2026-12-24	the text (refused_rows) is newer: 2026-12-24 vs the file 2026-12-22	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+route_array_as_pointer	lmx-dev/kernel-3/tests/route_array_as_pointer.lm2	refused_rows_g.lm2 line 82	same: the file plus its entry call on the last line (RouteArrayAsPointer\run())	2026-12-23	2026-12-23	same date 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+route_scalar_into_array	lmx-dev/kernel-3/tests/route_scalar_into_array.lm2	refused_rows_g.lm2 line 78	same: the file plus its entry call on the last line (RouteScalarIntoArray\run())	2026-12-23	2026-12-23	same date 2026-12-23	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+view_refused	lmx-dev/kernel-3/tests/view_refused.lm2	refused_rows_a.lm2 line 78	same: the file plus its entry call on the last line (ViewRefused\run())	2026-12-22	2026-12-24	the text (refused_rows) is newer: 2026-12-24 vs the file 2026-12-22	the text asks number and words of sys.translate; the file is run by no row now (its row was taken out)
+c_call_one_actual	lmx-dev/kernel-3/tests/c_call_one_actual.lm2		no text				truly without a row (opus gives it one in 214)
+graph_copy_run	lmx-dev/kernel-3/tests/graph_copy_run.lm2		no text				text run by `two:` of graph_copy_bytes (opus)
+
+# SECOND PART: the 68 helper-closure files (not run by a row or an include; run by the driver's module closure). clash-only = every module that pulls it is defined in 2+ files (not a helper); genuine = at least one pulling module is defined once.
+class	file	pulling_modules	definitions_of_each
+clash-only (not a helper)	address_other_layout_refused.lm2	Data	
+clash-only (not a helper)	call_result_by_position.lm2	Identity	
+clash-only (not a helper)	call_result_no_argument.lm2	Identity	
+clash-only (not a helper)	computed_field.lm2	S	
+clash-only (not a helper)	group_structure_count.lm2	A B	
+clash-only (not a helper)	modified_row_name.lm2	D	
+clash-only (not a helper)	modified_row_named.lm2	D	
+clash-only (not a helper)	modified_row_path.lm2	D	
+clash-only (not a helper)	pointer_field_other.lm2	Model Other S	
+clash-only (not a helper)	pointer_other.lm2	Model Other	
+clash-only (not a helper)	pointer_return_field.lm2	Model	
+clash-only (not a helper)	pointer_return_other.lm2	Model Other	
+clash-only (not a helper)	refused_address_as_value.lm2	Rec	
+clash-only (not a helper)	refused_array_field_text.lm2	Model	
+clash-only (not a helper)	refused_catch_twice.lm2	Failing	
+clash-only (not a helper)	refused_computed_default_address.lm2	Lib	
+clash-only (not a helper)	refused_immutable_address.lm2	Lib	
+clash-only (not a helper)	refused_immutable_step.lm2	Lib	
+clash-only (not a helper)	refused_immutable_store.lm2	Lib	
+clash-only (not a helper)	refused_left_out_no_value.lm2	Lib	
+clash-only (not a helper)	refused_left_out_pointer.lm2	Lib	
+clash-only (not a helper)	refused_prefix_address_pointer.lm2	Cell	
+clash-only (not a helper)	refused_repeated_group.lm2	Pair	
+clash-only (not a helper)	refused_repeated_name.lm2	S	
+clash-only (not a helper)	refused_same_fields_field.lm2	Holder Model Same	
+clash-only (not a helper)	refused_same_fields_initial.lm2	Holder Model Same	
+clash-only (not a helper)	refused_same_fields_return.lm2	Holder Model Same	
+clash-only (not a helper)	refused_step_over_modifier.lm2	D	
+clash-only (not a helper)	refused_structure_array.lm2	Model	
+clash-only (not a helper)	refused_structure_element.lm2	Model	
+clash-only (not a helper)	refused_structure_zeros.lm2	Model	
+clash-only (not a helper)	refused_throw_undeclared.lm2	Failing	
+clash-only (not a helper)	refused_throws_expression.lm2	Failing	
+clash-only (not a helper)	refused_throws_unhandled.lm2	Failing	
+clash-only (not a helper)	refused_unset_void.lm2	Worker	
+clash-only (not a helper)	refused_valueless_path.lm2	Plain	
+clash-only (not a helper)	refused_valueless_path_declared.lm2	Plain	
+clash-only (not a helper)	single/arrays_pointer_depth_m11.lm2	Cell Model	
+clash-only (not a helper)	single/control_calls_single_c09.lm2	ControlCalls	
+clash-only (not a helper)	single/control_calls_single_c18.lm2	ControlCalls M1	
+clash-only (not a helper)	single/control_calls_single_c19.lm2	ControlCalls M1 M2	
+clash-only (not a helper)	stale_computed.lm2	Shared	
+clash-only (not a helper)	walk_v3_p1_decl.lm2	V3Rec	
+clash-only (not a helper)	walk_v3_p1_decl_negative_control.lm2	V3Rec	
+genuine helper	catalogue_calls.lm2	CatalogueCalls	
+genuine helper	graph_dump.lm2	GraphDump	
+genuine helper	list_rows.lm2	ListRows	
+genuine helper	losses_return_no_result.lm2	LossesReturnNoResult	
+genuine helper	method_table_by_path.lm2	MethodTableByPath	
+genuine helper	os_branch_absent.lm2	OsBranchAbsent	
+genuine helper	os_branch_other.lm2	OsBranchOther	
+genuine helper	os_branch_signature.lm2	OsBranchSignature	
+genuine helper	reference_text.lm2	ReferenceText	
+genuine helper	refused_array_assign_longer.lm2	RefusedArrayAssignLonger	
+genuine helper	refused_array_declared_shorter.lm2	RefusedArrayDeclaredShorter	
+genuine helper	refused_array_input_length.lm2	RefusedArrayInputLength Touch	
+genuine helper	refused_array_input_shorter.lm2	RefusedArrayInputShorter Touch	
+genuine helper	refused_repeated_module.lm2	Mirror	
+genuine helper	refused_throws_missing.lm2	MissingSource	
+genuine helper	refused_throws_ring.lm2	RingFirst RingSecond	
+genuine helper	refused_throws_unsure.lm2	UnsureSource	
+genuine helper	refused_throws_value_many.lm2	ManyValues	
+genuine helper	refused_throws_while.lm2	Source ThrowsWhileState	
+genuine helper	refused_unset_locals_65.lm2	RefusedUnsetLocals65	
+genuine helper	shape_local.lm2	G Shape ShapeLocal	
+genuine helper	single/control_calls_single_c22.lm2	ControlCalls Dupin	
+genuine helper	sljit_emit.lm2	SljitArrays SljitEmit SljitSignatures SljitStructures SljitValues	
+genuine helper	test_file.lm2	TestFile	

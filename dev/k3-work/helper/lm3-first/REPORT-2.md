@@ -1,5 +1,8 @@
 # LM3 trial, report 2: what an interpreted text can call (kernel 217)
 
+SUPERSEDED by `REPORT-3.md`: its reading of the Thread arena as the route to direct C calls does not hold (the kernel's own
+test c_call_strcmp.lm2 expects the refusal); its table for v1 stands.
+
 This report replaces the list in `REPORT.md`. That list said the doors were missing; that was wrong. The doors exist in the
 compiled world. An interpreted text on kernel 217, through this runner, cannot reach them. Every number below is from a file
 in this folder (`runs/`, `probes/a/`, `probes/b/`); nothing is from a summary.

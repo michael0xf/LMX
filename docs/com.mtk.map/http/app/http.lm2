@@ -13,7 +13,14 @@ http:
         raw :@
         return: int
     Handler :: @Shape
+    # Optional sink for a synchronous, in-process call. The caller frees
+    # the copy, then emits the response only after recording its outcome.
     Request:
+        session :@ 0
+        capture :int 0
+        savedBody :@char 0
+        savedStatus :int 0
+        maximum :int 65536
         stream :@ 0
         settings :@ 0
         handler :@ 0
@@ -36,6 +43,16 @@ http:
         serve :@Handler
         return: int
         listen:
+            return: http.endpoint\listen("127.0.0.1" port serve 0)
+    endpoint:
+        address :@char
+        port :int
+        serve :@Handler
+        data :@
+        return: int
+        listen:
+            if: address = 0 || address[0] = 0
+                return: 0
             req :@Request @(http\Request)
             if: req\settings != 0 || port < 0 || port > 65535 || serve = 0
                 return: 0
@@ -47,10 +64,11 @@ http:
             cfg\on_message_complete := @(http\frame\complete)
             c.dyad_init()
             stream :@c.dyad_Stream c.dyad_newStream()
-            if: stream = 0 || c.dyad_listenEx(stream "127.0.0.1" port 32) != 0
+            if: stream = 0 || c.dyad_listenEx(stream address port 32) != 0
                 c.dyad_shutdown()
                 c.free(cfg)
                 return: 0
+            req\userData := data
             req\stopping := 0
             req\listener := (cast: (@) stream)
             req\settings := (cast: (@) cfg)
@@ -65,10 +83,7 @@ http:
         data :@
         return: int
         listen:
-            opened :int http.server\listen(port serve)
-            if: opened != 0
-                http\Request\userData := data
-            return: opened
+            return: http.endpoint\listen("127.0.0.1" port serve data)
     loop:
         return: int
         poll:
@@ -88,6 +103,8 @@ http:
             http\Request\handler := 0
             http\Request\listener := 0
             http\Request\userData := 0
+            http\Request\session := 0
+            http\Request\maximum := 65536
             return: 1
     request:
         raw :@
@@ -304,6 +321,19 @@ http:
                 return: 0
             if: (status = 204 || status = 304 || status = 205) && size != 0U
                 return: 0
+            if: req\capture != 0
+                if: req\savedBody != 0 || size > 4194304U
+                    return: 0
+                saved :@char (cast: (@char) c.malloc(size + 1U))
+                if: saved = 0
+                    return: 0
+                if: size != 0U
+                    c.memcpy(saved data size)
+                saved[size] := 0
+                req\savedBody := saved
+                req\savedStatus := status
+                req\sent := 1
+                return: 1
             stream :@c.dyad_Stream (cast: (@c.dyad_Stream) req\stream)
             req\sent := 1
             c.dyad_writef(stream "HTTP/1.1 %d \r\nConnection: close\r\n%s" status req\extra)
@@ -432,11 +462,18 @@ http:
         e :@c.dyad_Event
         accept:
             req :@Request (cast: (@Request) e\udata)
-            parser :@c.llhttp_t (cast: (@c.llhttp_t) c.malloc(sizeof(c.llhttp_t) + 65537U))
+            # Each connection retains the limit used for its allocation.
+            limit :int req\maximum
+            if: limit < 1
+                http.failure\send(e\remote 503)
+                return
+            parser :@c.llhttp_t (cast: (@c.llhttp_t) c.malloc(sizeof(c.llhttp_t) + sizeof(int) + (cast: (size_t) limit) + 1U))
             if: parser = 0
                 http.failure\send(e\remote 503)
                 return
             c.llhttp_init(parser c.HTTP_REQUEST (cast: (@c.llhttp_settings_t) req\settings))
+            bound :@int (cast: (@int) (parser + 1U))
+            bound@ := limit
             parser\data := (cast: (@) req)
             c.dyad_setTimeout(e\remote 10.0)
             c.dyad_addListener(e\remote c.DYAD_EVENT_DESTROY @(http\event\release) parser)
@@ -447,10 +484,11 @@ http:
             parser :@c.llhttp_t (cast: (@c.llhttp_t) e\udata)
             req :@Request (cast: (@Request) parser\data)
             received :int c.dyad_getBytesReceived(e\stream)
-            if: received > 65536
+            bound :@int (cast: (@int) (parser + 1U))
+            if: received < e\size || received > bound@
                 http.failure\send(e\stream 413)
                 return
-            packet :@char (cast: (@char) (parser + 1U))
+            packet :@char (cast: (@char) (bound + 1U))
             n :size_t (cast: (size_t) e\size)
             c.memcpy(packet + (received - e\size), e\data, n)
             result :int c.llhttp_execute(parser e\data n)

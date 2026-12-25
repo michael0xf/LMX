@@ -1,0 +1,205 @@
+include: "<arpa/inet.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<stdio.h>"
+
+# The application owns its socket, the owner graph and one negotiated
+# session. Command lines and credentials are taken only from startup settings.
+ai_server:
+    import: @ai_wire
+    import: @ai_owner
+    import: @ai_stdio
+    import: @layout
+    import: @http
+    import: @MixaList
+    auth:
+        session :@Session
+        req :@Request
+        return: int
+        allowed:
+            p :@char req\headers
+            found :int 0
+            media :int 0
+            while: p[0] != 0
+                value :@char p + c.strlen(p) + 1U
+                if: c.strcasecmp(p "Origin") = 0 || c.strcasecmp(p "Sec-Fetch-Site") = 0
+                    # A browser can still navigate to local articles in the handbook.
+                    if: session\token != 0 || req\method != c.HTTP_GET || c.strncmp(req\path "/help/" 6U) != 0
+                        return: 0
+                if: c.strcasecmp(p "Content-Type") = 0
+                    if: media
+                        return: 0
+                    media := 1
+                if: c.strcasecmp(p "Authorization") = 0
+                    if: found || session\token = 0 || c.strncmp(value "Bearer " 7U) != 0
+                        return: 0
+                    secret :@char session\token
+                    n :size_t c.strlen(secret)
+                    if: c.strlen(value + 7U) != n
+                        return: 0
+                    different :int 0
+                    i :size_t 0U
+                    while: i < n
+                        different := different | (secret[i] ^ value[i + 7U])
+                        i := i + 1U
+                    if: different
+                        return: 0
+                    found := 1
+                p := value + c.strlen(value) + 1U
+            return: session\token = 0 || found
+    file:
+        path :@char
+        return: @char
+        read:
+            size :size_t 0U
+            source :@char Platform.path_out_count\read(path @size)
+            if: source = 0
+                return: 0
+            text :@char (cast: (@char) Memory.count_size\allocate(size + 1U 1U))
+            if: text != 0
+                c.memcpy(text source size)
+                text[size] := 0
+            Memory.address\free(source)
+            return: text
+    describe:
+        session :@Session
+        req :@Request
+        return: int
+        send:
+            doc :@char ai_server.file\read("endpoint.md")
+            if: doc = 0
+                return: http.reply\text(req 503 "No description")
+            info :@char ai_server.file\read("session.md")
+            if: info = 0
+                Memory.address\free(doc)
+                return: http.reply\text(req 503 "No session description")
+            schema :@char c.cJSON_PrintUnformatted(session\listing)
+            hello :@char 0
+            if: session\online
+                hello := c.cJSON_PrintUnformatted(session\hello)
+            header :@char "Local application only"
+            if: hello != 0
+                header := hello
+            reply :@char c.sqlite3_mprintf("%s\n%s\n\n## Provider\n\n%s\n\n## tools/list\n\n%s\n" doc info header schema)
+            Memory.address\free(doc)
+            Memory.address\free(info)
+            c.cJSON_free(schema)
+            c.cJSON_free(hello)
+            if: reply = 0
+                return: http.reply\text(req 503 "Cannot serialize description")
+            sent :int http.reply\text(req 200 reply)
+            c.sqlite3_free(reply)
+            return: sent
+    request:
+        raw :@
+        return: int
+        handle:
+            req :@Request http.request\read(raw)
+            session :@Session (cast: (@Session) req\session)
+            http.response\header(req "Cache-Control" "no-store")
+            http.response\header(req "X-Content-Type-Options" "nosniff")
+            if: ai_server.auth\allowed(session req) = 0
+                return: http.reply\text(req 403 "Access denied")
+            if: http.route\matches(req "/agent") = 0
+                return: HelpSite.handle(raw)
+            if: req\query != 0
+                return: http.reply\text(req 400 "Use the supplied address")
+            if: session\dirty && ai_discovery.tools\refresh(session) = 0
+                return: http.reply\text(req 503 "Discovery failed")
+            if: http.route\get(req "/agent")
+                return: ai_server.describe\send(session req)
+            if: http.route\post(req "/agent") = 0
+                return: 0
+            media :@char http.header\get(req "Content-Type")
+            if: media = 0 || c.strcasecmp(media "application/lmx") != 0
+                return: http.reply\text(req 415 "Expected application/lmx")
+            if: req\size > 131072U
+                return: http.reply\text(req 413 "Expected at most 128 KiB")
+            if: req\size = 0U || c.memchr(req\body 0 req\size) != 0
+                return: http.reply\text(req 400 "Expected one message")
+            result :int ai.message\send(req\body, req\size, raw, @(ai_dispatch.message\dispatch))
+            if: req\sent = 0
+                if: result != 0
+                    return: http.reply\text(req 500 "Owner failed")
+                return: http.reply\text(req 400 "Invalid message")
+            return: 1
+    options:
+        session :@Session
+        ip :@char
+        port :@char
+        return: int
+        listen:
+            bits :[4]byte
+            if: c.inet_pton(c.AF_INET ip @bits[0]) != 1 || c.strcmp(ip "0.0.0.0") = 0
+                return: 0
+            number :int 0
+            if: port != 0
+                if: port[0] = 0 || c.strlen(port) > 5U || c.strspn(port "0123456789") != c.strlen(port)
+                    return: 0
+                number := c.atoi(port)
+            http.Request\session := (cast: (@) session)
+            http.Request\maximum := 139264
+            return: http.endpoint\listen(ip, number, @(ai_server.request\handle), (cast: (@) @(MixaList.View)))
+    service:
+        session :@Session
+        ip :@char
+        command :@char
+        return: int
+        run:
+            if: ai_discovery.provider\open(session command) = 0
+                c.fputs("Cannot initialize MCP session\n" c.stderr)
+                return: 8
+            port :int ai_server.options\listen(session ip c.getenv("LMX_AI_PORT"))
+            if: port = 0
+                c.fputs("Expected the IPv4 address of a local interface and a valid port\n" c.stderr)
+                return: 6
+            c.printf("%d\nhttp://%s:%d/agent\n" port ip port)
+            c.fflush(c.stdout)
+            c.dyad_setUpdateTimeout(0.01)
+            while: http.loop\poll() > 0
+                round :int 0
+                while: round < 16 && ai_wire.io\poll(session) > 0
+                    round := round + 1
+            if: http.loop\close() = 0
+                return: 7
+            return: 0
+    start:
+        return: int
+        run:
+            session :@Session @(ai_wire.Session)
+            session\process := (cast: (@) @(ai_stdio.Process))
+            session\owner := (cast: (@) @(ai_owner.OwnerState))
+            session\job := (cast: (@) @(ai_dispatch.Call))
+            ip :@char c.getenv("LMX_AI_BIND")
+            if: ip = 0
+                ip := "127.0.0.1"
+            provider :@char c.getenv("LMX_MCP_ARGV")
+            token :@char c.getenv("LMX_AI_TOKEN")
+            if: token = 0 && (provider != 0 || c.strcmp(ip "127.0.0.1") != 0)
+                c.fputs("Set LMX_AI_TOKEN for MCP or network access\n" c.stderr)
+                return: 9
+            if: token != 0
+                n :size_t c.strlen(token)
+                if: n < 32U || n > 256U || c.strspn(token "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._~-") != n
+                    return: 9
+                session\token := c.strdup(token)
+                if: session\token = 0 || c.unsetenv("LMX_AI_TOKEN") != 0
+                    return: 9
+            command :@char 0
+            if: provider != 0
+                command := c.strdup(provider)
+                if: command = 0 || c.unsetenv("LMX_MCP_ARGV") != 0
+                    return: 9
+            result :int HelpDemo.source\use(@(MixaList.View) 0 0 0)
+            if: result = 0
+                if: ai_owner.start\open((cast: (@OwnerState) session\owner), "text_api.lmx") = 0
+                    c.fputs("Cannot load L3 text_api.lmx\n" c.stderr)
+                    result := 10
+                else:
+                    result := ai_server.service\run(session ip command)
+                    ai_wire.io\close(session)
+                    ai_owner.start\close((cast: (@OwnerState) session\owner))
+            c.free(command)
+            c.free(session\token)
+            session\token := 0
+            return: result

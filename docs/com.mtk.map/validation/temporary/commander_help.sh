@@ -4,6 +4,12 @@
 set -eu
 [ $# = 2 ] && [ ! -e "$2" ] || exit 2
 V=docs/com.mtk.map/validation/temporary
+case ${TARGET:-$(uname -s)} in
+    Linux|Darwin|linux|mac)
+        sh docs/runtime_server/native/build.sh "$1" "$2"
+        exec python3 -B "$V/commander_help.py" "$2/product/lmx" "$2/keys.sqlite"
+        ;;
+esac
 C=docs/com.mtk.map/lmx_commander
 E=$C/examples
 MODULES="$C/document.lm2 $C/list.lm2 $E/article.lm2 $E/service.lm2 $E/demo.lm2 $E/agent.lm2 $E/graph.lm2 $E/catalogue.lm2" \

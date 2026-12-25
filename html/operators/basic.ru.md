@@ -268,7 +268,11 @@ message:
 | Выгрузить текущий документ, одну статью или состояние панели | `GET /agent/graph`, `GET /agent/graph?key=view` или `GET /agent/graph?root=panel`. Для продолжения выгрузки передают `Range` и прежний `ETag` в заголовке `If-Match`. |
 | Узнать имена инструментов или вызвать один из них | `POST /agent` с выражением `invoke`. Значение `method` берут из описания. В случае `tools/call` поля `name` и `arguments` входят в `params`. |
 
-**Как подключить пакет.** В модуле L2 укажите `import: @ai`. Обработчик [принимает сообщение](../../docs/com.mtk.map/lmx_commander/examples/agent.lm2) вызовом `ai.message\send(req\body, req\size, (cast: (@) req), @(HelpAgent\message\dispatch))`. Первые два аргумента задают адрес и длину документа в байтах, последние два — контекст и метод приложения.
+**Как вызвать инструмент MCP.** В сеансе L3 команда `tools/list` возвращает в `result.json` строку с описаниями инструментов. Выберите имя из `tools` и составьте `arguments` по его `inputSchema`. Отправьте `tools/call` тем же способом, что и в [примере с каталогом](../../docs/com.mtk.map/lmx_commander/examples/endpoint.md). Программа сама связывается с поставщиком.
+
+Для длительной операции добавьте `background: true` рядом с `method`. При ответе `pending` вызовите `receipt/read` с исходным идентификатором в `params.requestId`. Самому запросу квитанции присвойте новый `id`. Метод `events/read` возвращает уведомления и [обратные запросы поставщика](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/native/README.md).
+
+**Как подключить пакет.** В модуле L2 укажите `import: @ai`. Обработчик [принимает сообщение](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/native/server.lm2) вызовом `ai.message\send(req\body, req\size, raw, @(ai_dispatch.message\dispatch))`. Первые два аргумента задают адрес и длину документа в байтах, последние два — контекст и метод приложения.
 
 - `ai.message\send` разбирает целое сообщение и один раз передаёт методу контекст, временную арену, выражение и идентификатор. При ошибке создания арены или типов возвращается −1, при отказе разбора — 0. При вызове метода возвращается его результат.
 - `ai.field\read` выбирает единственное поле по имени, `ai.field\text` читает строковый литерал. `ai.invocation\read` выделяет имя метода и параметры, `ai.tool\read` — имя инструмента и его аргументы. Решение о вызове принимает программа.

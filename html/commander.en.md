@@ -93,13 +93,17 @@ The [Commander window](../docs/com.mtk.map/lmx_commander/layout.lmx) is itself a
 <a id="chat"></a>
 ### Text API
 
-The only connection detail the agent needs is the address of the running application. The [keyboard reference example](commander-service.en.md#run) prints it on the third line. Copy the complete address into a client that can reach the application and give the agent a task.
+Give the agent the address of the running application. The [keyboard reference example](commander-service.en.md#run) prints it on the third line. Copy the complete address into a client that can reach the application and give the agent a task.
 
 > Read the description at this address. Tell me which article is selected. Find the article about viewing a file, move the cursor to it and check the selection.
 
 The client's first `GET` retrieves the [interface description](../docs/com.mtk.map/lmx_commander/examples/endpoint.md). It lists the available actions, their arguments and results, and includes complete LMX messages. The client sends each message by `POST` to the same address.
 
-For a text-only model, the chat client handles the connection. It gives the model the task and description, sends the model's LMX message to the application and passes the reply back to the model. This [exchange](LMX_semantics.en.md#edit-api-chat-cycle) continues until the task is complete or the application refuses a request. The address `127.0.0.1` refers to the machine running the client. Use a local client or a relay on that machine.
+For a text-only model, the chat client handles the connection. It gives the model the task and description, sends the model's LMX message to the application and passes the reply back to the model. This [exchange](LMX_semantics.en.md#edit-api-chat-cycle) continues until the task is complete or the application refuses a request.
+
+**Connecting over a network.** Commander accepts HTTP requests itself. The default address `127.0.0.1` is suitable for a client on the same computer.
+
+To connect from another computer, start Commander with a network address assigned to the host and a port, for example `LMX_AI_BIND=192.168.1.20` and `LMX_AI_PORT=8080`. If the client can reach that address and port, it connects directly to `http://192.168.1.20:8080/agent`. For network access or MCP, set `LMX_AI_TOKEN` and [configure the key in the client](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/native/README.md). Send the key only over a protected connection.
 
 <a id="live"></a>
 ### Checking the result
@@ -113,7 +117,7 @@ The SQLite catalogue records the articles at build time. Moving the cursor leave
 
 MCP (Model Context Protocol) lets a client discover and call the tools an application offers. In your client, configure the MCP connection supplied by the application owner. The client negotiates a protocol version and requests the list of tools with `tools/list`. It passes a tool name and arguments to `tools/call`.
 
-A text client can keep using the original address. If the description lists `invoke`, the client can send the same operation names and arguments in an LMX message. For example, it can list the tools and then call `catalogue` with the key `copy`. The [last two examples](../docs/com.mtk.map/lmx_commander/examples/endpoint.md) show the messages. The application owner determines which operations are available.
+A text client can keep using the original address. Commander negotiates the session with its MCP provider and includes the available tools in the response to `GET`. An LMX message carries the method name and parameters in `invoke`. For example, it can list the tools and then call `catalogue` with the key `copy`. The [last two examples](../docs/com.mtk.map/lmx_commander/examples/endpoint.md) show the messages. The application owner determines which operations are available.
 
 <a id="service"></a>
 ## A keyboard reference as an HTTP service

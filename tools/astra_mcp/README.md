@@ -86,10 +86,15 @@ python3 -E -s -S -B -X utf8 /absolute/path/LMX/tools/astra_mcp/entry.py
 указывает запущенный обработчик, а `server` — версию протокола, файлы адаптера
 и их хеши. Сведения о разборщике документации находятся в `server.documentationParser`.
 Маршруты проверки читают рабочую копию с диска. Сохраните изменения перед
-повторным вызовом `check_file`. У [работающего Commander](../../html/commander.ru.md#chat)
-свой адрес. [Временный текстовый адаптер Astra](../../docs/runtime_server/TEXT_API.md#development-adapter)
-по отдельному адресу открывает инструменты текущего сеанса разработки.
-Описание доступно через `get_spec_rule` по теме `runtime.text_api`.
+повторным вызовом `check_file`. Описание текстового входа доступно через `get_spec_rule` по теме `runtime.text_api`.
+
+### Вызов из LMX Commander
+
+В [сборке с обработчиком L3](../../docs/runtime_server/native/README.md) сервер HTTP входит в само приложение. Для подключения Astra передайте команду запуска из раздела выше массивом строк JSON в `LMX_MCP_ARGV` и задайте секретный `LMX_AI_TOKEN`. LMX запустит `entry.py` по stdio и согласует `2025-11-25`. На [одном адресе](../../docs/runtime_server/TEXT_API.md#development-adapter) клиент получает операции Commander и схемы Astra. Python нужен самой Astra. Для работы со справочником, графом и базами после сборки подключать её необязательно.
+
+Текстовый клиент передаёт ключ в заголовке `Authorization: Bearer <ключ>`. По `GET` он получает описание, по `POST` передаёт сообщение LMX. Повторный `initialize` уже открытого сеанса не допускается. Для проверки подключения запросите `tools/list` и вызовите `service_status` через `tools/call`. [Проверка с действующей Astra](../../docs/runtime_server/native/check.sh) также читает правило и проверяет примеры документации.
+
+### Выполнение и отмена в Astra
 
 `ping` обслуживается, пока другой вызов работает. `notifications/cancelled` передаёт
 остановку через штатный `stopFile` worker: backend выполняет обычную очистку своих jobs.

@@ -268,7 +268,11 @@ The reply repeats the request identifier in `correlation`. Its `expression` cont
 | Export the current document, one article or the panel state | `GET /agent/graph`, `GET /agent/graph?key=view` or `GET /agent/graph?root=panel`. To resume a download, send `Range` and supply the previous `ETag` in `If-Match`. |
 | Discover or call tools | `POST /agent` with an `invoke` expression. Take `method` from the description. For `tools/call`, put `name` and `arguments` inside `params`. |
 
-**Using the package.** Add `import: @ai` to the L2 module. The [request handler](../../docs/com.mtk.map/lmx_commander/examples/agent.lm2) calls `ai.message\send(req\body, req\size, (cast: (@) req), @(HelpAgent\message\dispatch))`. The first two arguments give the document address and byte count. The last two supply the application context and method.
+**Calling an MCP tool.** In an L3 session `tools/list` returns tool descriptions as a JSON string in `result.json`. Choose a name from `tools` and prepare `arguments` according to its `inputSchema`. Send `tools/call` as in the [catalogue example](../../docs/com.mtk.map/lmx_commander/examples/endpoint.md). The application contacts the provider.
+
+For a long operation add `background: true` beside `method`. On receiving `pending`, call `receipt/read` with the original ID in `params.requestId`. Give the receipt request a new `id`. Call `events/read` to receive notifications and [requests from the provider](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/native/README.md).
+
+**Using the package.** Add `import: @ai` to the L2 module. The [request handler](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/native/server.lm2) calls `ai.message\send(req\body, req\size, raw, @(ai_dispatch.message\dispatch))`. The first two arguments give the document address and byte count. The last two supply the application context and method.
 
 - `ai.message\send` reads a complete message and calls the method once with the context, temporary arena, expression and identifier. It returns −1 if arena or type setup fails, 0 if decoding fails and the method's result when called.
 - `ai.field\read` selects a unique named field. `ai.field\text` reads a string literal. `ai.invocation\read` extracts the method name and parameters. `ai.tool\read` extracts the tool name and arguments. The application decides whether to proceed.

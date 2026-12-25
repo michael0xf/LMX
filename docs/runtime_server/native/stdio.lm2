@@ -1,0 +1,243 @@
+# One owner, one local MCP process. The command is supplied at startup.
+# A full duplex socket is the child's stdin and stdout. Never run a shell.
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<errno.h>"
+include: "<fcntl.h>"
+include: "<spawn.h>"
+include: "<unistd.h>"
+include: "<signal.h>"
+include: "<sys/socket.h>"
+include: "<sys/wait.h>"
+os:
+    mac:
+        include: "<crt_externs.h>"
+    default:
+        include: "<unistd.h>"
+
+ai_stdio:
+    Process:
+        child :int 0
+        fd :int -1
+        failed :int 0
+        input :@char 0
+        start :size_t 0U
+        scanned :size_t 0U
+        used :size_t 0U
+        output :@char 0
+        sent :size_t 0U
+        size :size_t 0U
+    ---
+    os:
+        mac:
+            env:
+                return: @@char
+                get:
+                    env :@@@char c._NSGetEnviron()
+                    return: env[0]
+                ---
+            pair:
+                ends :@int
+                return: int
+                create:
+                    if: c.socketpair(c.AF_UNIX c.SOCK_STREAM 0 ends) != 0
+                        return: 0
+                    yes :int 1
+                    if: c.setsockopt(ends[0], c.SOL_SOCKET, c.SO_NOSIGPIPE, @yes, sizeof(int)) != 0
+                        c.close(ends[0])
+                        c.close(ends[1])
+                        return: 0
+                    return: 1
+                ---
+            flags:
+                return: int
+                send:
+                    return: c.MSG_DONTWAIT
+                ---
+            ---
+        default:
+            env:
+                return: @@char
+                get:
+                    return: c.environ
+                ---
+            pair:
+                ends :@int
+                return: int
+                create:
+                    return: c.socketpair(c.AF_UNIX, c.SOCK_STREAM | c.SOCK_CLOEXEC, 0, ends) = 0
+                ---
+            flags:
+                return: int
+                send:
+                    return: c.MSG_DONTWAIT | c.MSG_NOSIGNAL
+                ---
+            ---
+    start:
+        s :@Process
+        argv :@@char
+        return: int
+        open:
+            if: s = 0 || s\child != 0 || argv = 0 || argv[0] = 0
+                return: 0
+            ends :[2]int
+            if: ai_stdio.pair\create(@ends[0]) = 0
+                return: 0
+            child :int 0
+            if: ends[0] > 2 && ends[1] > 2
+                actions :c.posix_spawn_file_actions_t sys.c\zero(c.posix_spawn_file_actions_t)
+                if: c.posix_spawn_file_actions_init(@actions) = 0
+                    if: c.posix_spawn_file_actions_addclose(@actions ends[0]) = 0 && c.posix_spawn_file_actions_adddup2(@actions ends[1] 0) = 0 && c.posix_spawn_file_actions_adddup2(@actions ends[1] 1) = 0 && c.posix_spawn_file_actions_addclose(@actions ends[1]) = 0
+                        if: c.posix_spawnp(@child, argv[0], @actions, 0, argv, ai_stdio.env\get()) != 0
+                            child := 0
+                    c.posix_spawn_file_actions_destroy(@actions)
+            c.close(ends[1])
+            if: child <= 0
+                c.close(ends[0])
+                return: 0
+            s\child := child
+            s\fd := ends[0]
+            s\failed := 0
+            s\start := 0U
+            s\scanned := 0U
+            s\used := 0U
+            s\sent := 0U
+            s\size := 0U
+            s\input := (cast: (@char) c.malloc(4194306U))
+            s\output := (cast: (@char) c.malloc(4194305U))
+            if: s\input = 0 || s\output = 0
+                ai_stdio.io\close(s)
+                return: 0
+            return: 1
+    io:
+        s :@Process
+        return: int
+        alive:
+            return: s != 0 && s\child > 0 && s\failed = 0
+        close:
+            if: s = 0 || s\child = 0
+                return: 1
+            s\failed := 1
+            c.close(s\fd)
+            s\fd := -1
+            c.free(s\input)
+            c.free(s\output)
+            s\input := 0
+            s\output := 0
+            tries :int 0
+            while: 1
+                status :int 0
+                got :int c.waitpid(s\child @status c.WNOHANG)
+                if: got = s\child || (got < 0 && c.errno = c.ECHILD)
+                    s\child := 0
+                    return: 1
+                if: got < 0 && c.errno != c.EINTR
+                    return: 0
+                if: tries = 50
+                    c.kill(s\child c.SIGTERM)
+                if: tries = 100
+                    c.kill(s\child c.SIGKILL)
+                if: tries >= 200
+                    return: 0
+                c.usleep(10000U)
+                tries := tries + 1
+            return: 0
+        # One pump never waits for the peer. At most one send per call.
+        flush:
+            if: ai_stdio.io\alive(s) = 0
+                return: 0
+            if: s\sent = s\size
+                return: 1
+            wrote :longlong (cast: (longlong) c.send(s\fd, s\output + s\sent, s\size - s\sent, ai_stdio.flags\send()))
+            if: wrote < 0LL && (c.errno = c.EINTR || c.errno = c.EAGAIN || c.errno = c.EWOULDBLOCK)
+                return: 1
+            if: wrote <= 0LL
+                s\failed := 1
+                return: 0
+            s\sent := s\sent + (cast: (size_t) wrote)
+            if: s\sent = s\size
+                s\sent := 0U
+                s\size := 0U
+            return: 1
+        ---
+    input:
+        s :@Process
+        # Read one complete line, without CR/LF. The caller frees it with
+        # c.free. A zero result with alive() = 1 means "try again later".
+        # Retain any following lines. A broken frame makes the stream unusable.
+        return: @char
+        read:
+            if: ai_stdio.io\flush(s) = 0
+                return: 0
+            incoming :@char s\input
+            fetched :int 0
+            while: 1
+                while: s\scanned < s\used
+                    ch :char incoming[s\scanned]
+                    if: ch = 0
+                        s\failed := 1
+                        return: 0
+                    if: ch = 10
+                        bytes :size_t s\scanned - s\start
+                        if: bytes != 0U && incoming[s\scanned - 1U] = 13
+                            bytes := bytes - 1U
+                        if: bytes = 0U || bytes > 4194304U || c.memchr(s\input + s\start, 13, bytes) != 0
+                            s\failed := 1
+                            return: 0
+                        text :@char (cast: (@char) c.malloc(bytes + 1U))
+                        if: text = 0
+                            s\failed := 1
+                            return: 0
+                        c.memcpy(text, s\input + s\start, bytes)
+                        text[bytes] := 0
+                        s\scanned := s\scanned + 1U
+                        s\start := s\scanned
+                        return: text
+                    s\scanned := s\scanned + 1U
+                if: s\start != 0U
+                    s\used := s\used - s\start
+                    if: s\used != 0U
+                        c.memmove(s\input, s\input + s\start, s\used)
+                    s\start := 0U
+                    s\scanned := s\used
+                if: s\used >= 4194306U
+                    s\failed := 1
+                    return: 0
+                if: fetched != 0
+                    return: 0
+                fetched := 1
+                received :longlong (cast: (longlong) c.recv(s\fd, s\input + s\used, 4194306U - s\used, c.MSG_DONTWAIT))
+                if: received < 0LL && (c.errno = c.EINTR || c.errno = c.EAGAIN || c.errno = c.EWOULDBLOCK)
+                    return: 0
+                if: received <= 0LL
+                    s\failed := 1
+                    return: 0
+                s\used := s\used + (cast: (size_t) received)
+            return: 0
+    # Accept a whole JSON-RPC line only. 1 means queued, 0 means busy,
+    # -1 means invalid line or failed transport. No retry after acceptance.
+    line:
+        s :@Process
+        line :@char
+        return: int
+        send:
+            if: line = 0 || ai_stdio.io\flush(s) = 0
+                return: -1
+            bytes :size_t c.strlen(line)
+            if: bytes = 0U || bytes > 4194304U || c.memchr(line 10 bytes) != 0 || c.memchr(line 13 bytes) != 0
+                return: -1
+            if: s\sent != 0U && s\size + bytes + 1U > 4194305U
+                s\size := s\size - s\sent
+                c.memmove(s\output, s\output + s\sent, s\size)
+                s\sent := 0U
+            if: s\size + bytes + 1U > 4194305U
+                return: 0
+            c.memcpy(s\output + s\size, line, bytes)
+            s\size := s\size + bytes
+            outgoing :@char s\output
+            outgoing[s\size] := 10
+            s\size := s\size + 1U
+            if: ai_stdio.io\flush(s) = 0
+                return: -1
+            return: 1

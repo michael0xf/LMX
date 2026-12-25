@@ -1,0 +1,190 @@
+include: "<cJSON.h>"
+
+# Assemble a single tool catalogue. Native commands are always accessible
+# directly. A remote name collision only shadows the tools/call alias.
+ai_discovery:
+    import: @ai_wire
+    import: @ai_stdio
+    import: @layout
+    names:
+        array :@c.cJSON
+        name :@char
+        return: int
+        has:
+            if: name = 0
+                return: 0
+            i :int 0
+            while: i < c.cJSON_GetArraySize(array)
+                tool :@c.cJSON c.cJSON_GetArrayItem(array i)
+                word :@char ai_wire.text\get(tool "name")
+                if: word != 0 && c.strcmp(word name) = 0
+                    return: 1
+                i := i + 1
+            return: 0
+    list:
+        session :@Session
+        items :@c.cJSON
+        return: int
+        pull:
+            args :@c.cJSON c.cJSON_CreateObject()
+            pages :int 0
+            while: pages < 128
+                page :@c.cJSON ai_wire.sync\ask(session "tools/list" args)
+                c.cJSON_Delete(args)
+                rows :@c.cJSON ai_wire.field\get(page "tools")
+                if: c.cJSON_IsArray(rows) = 0
+                    c.cJSON_Delete(page)
+                    return: 0
+                while: c.cJSON_GetArraySize(rows) > 0
+                    row :@c.cJSON c.cJSON_DetachItemFromArray(rows 0)
+                    name :@char ai_wire.text\get(row "name")
+                    if: name = 0 || ai_discovery.names\has(items name) || c.cJSON_GetArraySize(items) >= 4096
+                        c.cJSON_Delete(row)
+                        c.cJSON_Delete(page)
+                        return: 0
+                    c.cJSON_AddItemToArray(items row)
+                cursor :@char ai_wire.text\get(page "nextCursor")
+                if: cursor = 0
+                    c.cJSON_Delete(page)
+                    return: 1
+                args := c.cJSON_CreateObject()
+                c.cJSON_AddStringToObject(args "cursor" cursor)
+                c.cJSON_Delete(page)
+                pages := pages + 1
+            c.cJSON_Delete(args)
+            return: 0
+    bind:
+        item :@c.cJSON
+        name :@char
+        summary :@char
+        key :int
+        return: int
+        local:
+            if: ai_discovery.names\has(item name)
+                return: 1
+            row :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(row "name" name)
+            c.cJSON_AddStringToObject(row "description" summary)
+            c.cJSON_AddBoolToObject(row "commander" 1)
+            spec :@c.cJSON c.cJSON_AddObjectToObject(row "inputSchema")
+            c.cJSON_AddStringToObject(spec "type" "object")
+            c.cJSON_AddBoolToObject(spec "additionalProperties" 0)
+            fields :@c.cJSON c.cJSON_AddObjectToObject(spec "properties")
+            if: key != 0
+                member :@c.cJSON c.cJSON_AddObjectToObject(fields "key")
+                c.cJSON_AddStringToObject(member "type" "string")
+            if: key = 2
+                needed :@c.cJSON c.cJSON_AddArrayToObject(spec "required")
+                c.cJSON_AddItemToArray(needed c.cJSON_CreateString("key"))
+            return: c.cJSON_AddItemToArray(item row)
+    tools:
+        session :@Session
+        return: int
+        refresh:
+            catalogue :@c.cJSON c.cJSON_CreateObject()
+            items :@c.cJSON c.cJSON_AddArrayToObject(catalogue "tools")
+            caps :@c.cJSON ai_wire.field\get(session\hello "capabilities")
+            session\dirty := 0
+            if: session\online && c.cJSON_IsObject(ai_wire.field\get(caps "tools"))
+                if: ai_discovery.list\pull(session items) = 0
+                    c.cJSON_Delete(catalogue)
+                    session\dirty := 1
+                    return: 0
+            # Never repurpose a remote name as a local command after disconnection.
+            # Remember the boundary independently of all fields in a remote schema.
+            c.cJSON_AddNumberToObject(catalogue "providerCount" c.cJSON_GetArraySize(items))
+            if: ai_discovery.names\has(items "current")
+                session\shadowed := session\shadowed | 1
+            if: (session\shadowed & 1) = 0
+                ai_discovery.bind\local(items "current" "Read the current selection" 0)
+            if: ai_discovery.names\has(items "select")
+                session\shadowed := session\shadowed | 2
+            if: (session\shadowed & 2) = 0
+                ai_discovery.bind\local(items "select" "Select an article by key" 2)
+            if: ai_discovery.names\has(items "catalogue")
+                session\shadowed := session\shadowed | 4
+            if: (session\shadowed & 4) = 0
+                ai_discovery.bind\local(items "catalogue" "Read the published articles, optionally by key" 1)
+            c.cJSON_Delete(session\listing)
+            session\listing := catalogue
+            return: 1
+    # Resolve a tool using the most recent complete discovery, not its spelling.
+    source:
+        session :@Session
+        name :@char
+        return: int
+        route:
+            if: name = 0
+                return: 0
+            listing :@c.cJSON session\listing
+            items :@c.cJSON ai_wire.field\get(listing "tools")
+            i :int 0
+            while: i < c.cJSON_GetArraySize(items)
+                word :@char ai_wire.text\get(c.cJSON_GetArrayItem(items i) "name")
+                if: word != 0 && c.strcmp(word name) = 0
+                    if: i < ai_wire.number\get(listing "providerCount")
+                        return: 3
+                    return: 2
+                i := i + 1
+            return: 0
+    provider:
+        session :@Session
+        command :@char
+        return: int
+        open:
+            session\ledger := c.cJSON_CreateObject()
+            session\events := c.cJSON_CreateArray()
+            if: command = 0
+                return: ai_discovery.tools\refresh(session)
+            words :@c.cJSON c.cJSON_ParseWithOpts(command 0 1)
+            ok :int ai_discovery.process\start(session words)
+            c.cJSON_Delete(words)
+            if: ok = 0
+                return: 0
+            session\online := 1
+            init :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(init "protocolVersion" "2025-11-25")
+            agent :@c.cJSON c.cJSON_AddObjectToObject(init "clientInfo")
+            c.cJSON_AddStringToObject(agent "name" "LMX")
+            c.cJSON_AddStringToObject(agent "version" "1")
+            # No implicit consent to model calls or to exposing local roots.
+            client :@char c.getenv("LMX_MCP_CAPABILITIES")
+            caps :@c.cJSON 0
+            if: client != 0
+                caps := c.cJSON_ParseWithOpts(client 0 1)
+                if: c.cJSON_IsObject(caps) = 0
+                    c.cJSON_Delete(caps)
+                    c.cJSON_Delete(init)
+                    return: 0
+            else:
+                caps := c.cJSON_CreateObject()
+            c.cJSON_AddItemToObject(init "capabilities" caps)
+            hello :@c.cJSON ai_wire.sync\ask(session "initialize" init)
+            c.cJSON_Delete(init)
+            session\hello := hello
+            ver :@char ai_wire.text\get(hello "protocolVersion")
+            if: ver = 0 || c.strcmp(ver "2025-11-25") != 0 || c.cJSON_IsObject(ai_wire.field\get(hello "capabilities")) = 0
+                return: 0
+            empty :@c.cJSON c.cJSON_CreateObject()
+            ok := ai_wire.send\message(session "notifications/initialized" empty 0)
+            c.cJSON_Delete(empty)
+            if: ok = 0
+                return: 0
+            return: ai_discovery.tools\refresh(session)
+    process:
+        session :@Session
+        words :@c.cJSON
+        return: int
+        start:
+            n :int c.cJSON_GetArraySize(words)
+            if: c.cJSON_IsArray(words) = 0 || n < 1 || n > 63
+                return: 0
+            argv :[64]@char
+            i :int 0
+            while: i < n
+                argv[i] := c.cJSON_GetStringValue(c.cJSON_GetArrayItem(words i))
+                if: argv[i] = 0
+                    return: 0
+                i := i + 1
+            argv[n] := 0
+            return: ai_stdio.start\open((cast: (@Process) session\process), @argv[0])

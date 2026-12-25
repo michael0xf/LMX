@@ -1,0 +1,211 @@
+# The listener loads one trusted L3 policy on its own lane. Each decision
+# runs in a fresh arena. The caller lends only scalar facts about this call.
+ai_owner:
+    import: @layout
+    import: @ai
+    OwnerState:
+        text :@char 0
+        size :size_t 0U
+    ---
+    start:
+        state :@OwnerState
+        path :@char 0
+        return: int
+        close:
+            if: state = 0
+                return: 0
+            Memory.address\free(state\text)
+            state\text := 0
+            state\size := 0U
+            return: 1
+        open:
+            if: state = 0 || path = 0 || state\text != 0
+                return: 0
+            size :size_t 0U
+            source :@char Platform.path_out_count\read(path @size)
+            if: source = 0
+                return: 0
+            state\text := source
+            state\size := size
+            if: ai_owner.action\route(state 1 1 0 1) != 1 || ai_owner.action\route(state 1 0 0 1) != -1 || ai_owner.result\settle(state 4 1) != 1
+                ai_owner.start\close(state)
+                return: 0
+            calls :int 0
+            if: ai_owner.request\send(state 7 1 0 1 (cast: (@) @calls) @(ai_owner.probe\receive)) != 8 || ai_owner.request\send(state 7 1 1 1 (cast: (@) @calls) @(ai_owner.probe\receive)) != -2 || calls != 1
+                ai_owner.start\close(state)
+                return: 0
+            return: 1
+    Shape:
+        client :@
+        operation :int
+        return: int
+    Provider :: @Shape
+    ---
+    request:
+        state :@OwnerState
+        operation :int
+        granted :int
+        previous :int
+        capacity :int
+        client :@
+        receive :@Provider
+        return: int
+        send:
+            values :[4]int
+            values[0] := operation
+            values[1] := granted
+            values[2] := previous
+            values[3] := capacity
+            if: receive = 0
+                return: 0
+            pair :[3]@
+            pair[0] := client
+            pair[1] := (cast: (@) receive)
+            pair[2] := (cast: (@) @operation)
+            return: ai_owner.policy\run(state "LmxTextEndpoint" "exchange" @values[0] 4U (cast: (@) @pair[0]))
+    # No graph or environment input. The permit belongs to the active call,
+    # holds a callback and the one operation this host selected, and expires
+    # before the callback is entered, including in case of re-entry.
+    permit:
+        handle :@
+        operation :int
+        return: int
+        dispatch:
+            if: handle = 0
+                return: 0
+            pair :@@ (cast: (@@) handle)
+            receive :@Provider (cast: (@Provider) pair[1])
+            bound :@int (cast: (@int) pair[2])
+            if: receive = 0 || operation <= 0 || operation != bound@
+                return: 0
+            pair[1] := 0
+            return: receive(pair[0] operation)
+    binding:
+        arena :@KernelArena
+        root :@KernelLmx
+        return: int
+        install:
+            me :@KernelLmx Thread\ref_lmx\current()
+            source :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+            live :@KernelLmx Thread\item_to_ref_lmx\graph(me)
+            module :@KernelLmx ai.field\read(source live "ai_owner")
+            group :@KernelLmx ai.field\read(source module "permit")
+            old :@KernelLmx ai.field\read(source group "dispatch")
+            port :@KernelLmx ai.field\read(arena root "LmxTextPort")
+            made :@KernelLmx ai.field\read(arena port "dispatch")
+            # NativeRows carries a compiled row by identity. Verify the ABI
+            # of the trusted L3 import before attaching the row to its method.
+            if: old = 0 || made = 0 || length(port) != 4U
+                return: 0
+            cells :@@ (cast: (@@) port\storage)
+            pointer :@KernelLmx Types\arena_to_ref_lmx\pointer(arena)
+            integer :@KernelLmx Literal\arena_spelled\system(arena "int")
+            if: Records\value\type_of((cast: (@byte) cells[0])) != Types\arena_item\absent(arena pointer)
+                return: 0
+            if: Records\value\type_of((cast: (@byte) cells[1])) != Types\arena_item\absent(arena integer)
+                return: 0
+            result :@KernelLmx ai.field\read(arena port "return")
+            if: result = 0 || length(result) != 1U || cells[2] != (cast: (@) result) || cells[3] != (cast: (@) made)
+                return: 0
+            word :@@ (cast: (@@) result\storage)
+            if: Printer\arena_place\field(arena word) != Printer\field\atom || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena word) "int") = 0
+                return: 0
+            if: NativeRows\source_destination_from_to_to_int\carried(source arena old made) != 0
+                return: 0
+            return: Interpreter\arena_method_to_ref\coded(arena made) = (cast: (@) @(ai_owner.permit\dispatch))
+    probe:
+        client :@
+        operation :int
+        return: int
+        receive:
+            called :@int (cast: (@int) client)
+            called@ := called@ + 1
+            return: operation + 1
+    action:
+        state :@OwnerState
+        operation :int
+        granted :int
+        previous :int
+        capacity :int
+        return: int
+        route:
+            values :[4]int
+            values[0] := operation
+            values[1] := granted
+            values[2] := previous
+            values[3] := capacity
+            return: ai_owner.policy\run(state "LmxTextInvoke" "invoke" @values[0] 4U 0)
+    result:
+        state :@OwnerState
+        previous :int
+        outcome :int
+        return: int
+        settle:
+            values :[2]int
+            values[0] := previous
+            values[1] := outcome
+            return: ai_owner.policy\run(state "LmxTextOnce" "settle" @values[0] 2U 0)
+    policy:
+        state :@OwnerState
+        holder :@char
+        name :@char
+        values :@int
+        count :size_t
+        handle :@
+        return: int
+        run:
+            if: state = 0 || state\text = 0
+                return: 0
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0
+                return: 0
+            result :int 0
+            if: Types\arena_to_int\start(arena) = 0
+                root :@KernelLmx L1Graph\arena_bytes_count\read(arena state\text state\size)
+                group :@KernelLmx ai.field\read(arena root holder)
+                method :@KernelLmx ai.field\read(arena group name)
+                if: method != 0
+                    if: handle = 0 || ai_owner.binding\install(arena root)
+                        result := ai_owner.call\invoke(arena group method values count handle)
+            Arena\arena\release(arena)
+            return: result
+    call:
+        arena :@KernelArena
+        group :@KernelLmx
+        method :@KernelLmx
+        values :@int
+        count :size_t
+        handle :@
+        return: int
+        invoke:
+            size :size_t count
+            if: handle != 0
+                size := size + 1U
+            arguments :@KernelLmx Graph\arena_parent_count\create(arena 0 size)
+            integer :@KernelLmx Literal\arena_spelled\system(arena "int")
+            if: arguments = 0 || integer = 0
+                return: 0
+            slots :@@ (cast: (@@) arguments\storage)
+            i :size_t 0U
+            while: i < count
+                slots[i] := (cast: (@) Records\arena_description_source\write(arena integer (cast: (@) (values + i))))
+                if: slots[i] = 0
+                    return: 0
+                i := i + 1U
+            if: handle != 0
+                slots[count] := (cast: (@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) (cast: (@) @handle)))
+                if: slots[count] = 0
+                    return: 0
+            value :@StaticValue (cast: (@StaticValue) Memory.count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method arguments value @rule 0 0)
+            result :int 0
+            if: flow = Interpreter\flows\returned && value\state = Static\states\known && value\type = integer && value\magnitude <= 2147483647ULL
+                result := (cast: (int) value\magnitude)
+                if: value\negative != 0
+                    result := 0 - result
+            Memory.address\free(value\rule)
+            Memory.address\free(value)
+            return: result

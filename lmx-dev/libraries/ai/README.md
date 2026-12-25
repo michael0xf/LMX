@@ -1,8 +1,8 @@
 # Пакет ai
 
-[Справка](../../../html/operators/basic.ru.md#agent-api) · [Обмен по одному адресу](../../../docs/runtime_server/TEXT_API.md) · [Пример обработчика](../../../docs/com.mtk.map/lmx_commander/examples/agent.lm2)
+[Справка](../../../html/operators/basic.ru.md#agent-api) · [Обмен по одному адресу](../../../docs/runtime_server/TEXT_API.md) · [Обработчик L3](../../../docs/runtime_server/src/text_api.lmx) · [Пример обработчика](../../../docs/com.mtk.map/lmx_commander/examples/agent.lm2)
 
-Поместите [ai.lm2](ai.lm2) в каталог пакетов рецепта, добавьте `import: @ai` в модуль приложения. Пакет использует ядро LMX. От выбора HTTP, SQLite, MCP и модели он не зависит. В [рецепте проверки](../../../docs/com.mtk.map/validation/temporary/commander_help.sh) эти зависимости подключает само приложение.
+Поместите [ai.lm2](ai.lm2) в каталог пакетов рецепта, добавьте `import: @ai` в модуль приложения. Пакет использует ядро LMX. От выбора HTTP, SQLite, MCP и модели он не зависит. В [сборке сервера](../../../docs/runtime_server/native/build.sh) эти зависимости подключает само приложение.
 
 ## Приём сообщения
 
@@ -18,6 +18,12 @@
 `ai.field\read(arena node name)` ищет единственное поле-структуру. `ai.field\text(arena node name)` дополнительно требует один строковый литерал. Если поле отсутствует, повторено или имеет неподходящий вид, результат равен 0. `ai.token\copy(value out)` копирует проверенный идентификатор в буфер как минимум из 33 байтов с завершающим нулём.
 
 `ai.invocation\read(arena call @params)` возвращает строку `method`, через выходной аргумент — поле `params` или 0. Аналогично `ai.tool\read(arena params @args)` выделяет `name` и `arguments`. При ошибке оба метода возвращают 0, выходной аргумент не используют. Имена и наборы разрешённых действий принадлежат поставщику.
+
+## Сеанс приложения
+
+[Сервер](../../../docs/runtime_server/native/server.lm2) передаёт `ai.message\send` адрес `@(ai_dispatch.message\dispatch)`. [Диспетчер](../../../docs/runtime_server/native/dispatch.lm2) выделяет метод и [параметры](../../../docs/runtime_server/native/PARAMS.md), находит квитанцию и передаёт управление [программе L3](../../../docs/runtime_server/native/OWNER.md). Решение хранится у владельца приложения. Действие может продолжаться после возврата из `send`. Клиент получает его результат через `receipt/read`.
+
+Для [подключения поставщика MCP](../../../docs/runtime_server/native/README.md) укажите команду запуска в настройках приложения. Имена и схемы инструментов поступают с ответами `tools/list`. При добавлении нового инструмента исходный текст пакета `ai` не меняется.
 
 ## Выдача графа
 

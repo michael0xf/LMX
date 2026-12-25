@@ -1,5 +1,7 @@
 """TEMPORARY — loopback client for the LMX Commander handbook."""
 import http.client
+import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -26,6 +28,7 @@ def exercise_agent(port, root):
         finally:
             conn.close()
 
+    native = (root / "text_api.lmx").is_file()
     descriptor = request("/agent")[0].decode()
     assert "/agent/graph" in descriptor and "/agent/catalogue" in descriptor
     messages = re.findall(r'^```lmx\n(.*?)^```$', descriptor, re.M | re.S)
@@ -52,7 +55,12 @@ def exercise_agent(port, root):
     assert b"focus :int 0" in panel_after and meta["ETag"] != new_meta["ETag"]
     request("/agent/graph?root=panel", 412, Range="bytes=2-", **{"If-Match":meta["ETag"]})
     methods = send(tools)
-    assert all(f'name: "{name}"'.encode() in methods for name in ["current", "catalogue", "select"])
+    if native:
+        value = re.search(r'^\s*json: (.+)$', methods.decode(), re.M)[1]
+        table = json.loads(json.loads(value.replace(r"\173", "{")))
+        assert [row["name"] for row in table["tools"]] == ["current", "select", "catalogue"]
+    else:
+        assert all(f'name: "{name}"'.encode() in methods for name in ["current", "catalogue", "select"])
     assert send(invoke) == selected.replace(b"lookup-1", b"call-1")
     assert b'key: "view"' in send(current.replace("read-1", "read-2"))
     assert b'key: "copy"' in send(invoke.replace("call-1","call-2").replace('"catalogue"', '"select"'))
@@ -62,13 +70,13 @@ def exercise_agent(port, root):
     request("/agent", 400, b'message:\n    id: "partial')
     request("/agent", 400, (select + current).encode())
     request("/agent", 400, current.encode()+b"\x00")
-    request("/agent", 400, b' ' * 8193)
+    request("/agent", 413 if native else 400, b' ' * (131073 if native else 8193))
     request("/agent", 400, select.replace("select-1", "bad id").encode())
     request("/agent", 400, select.replace("select-1", "x" * 33).encode())
     request("/agent", 400, select.replace('    expression:', '    id: "another"\n    expression:').encode())
     request("/agent", 400, (select + '        current:\n').encode())
-    request("/agent", 400, invoke.replace('            params:', '            method: "tools/list"\n            params:').encode())
-    request("/agent", 400, invoke.replace('                arguments:', '                name: "select"\n                arguments:').encode())
+    request("/agent", 422 if native else 400, invoke.replace('            params:', '            method: "tools/list"\n            params:').encode())
+    request("/agent", 422 if native else 400, invoke.replace('                arguments:', '                name: "select"\n                arguments:').encode())
     request("/agent", 415, select.encode(), **{"Content-Type":"text/plain"})
     assert b'key: "copy"' in send(current.replace("read-1","read-3"))
     database, h = request("/agent/catalogue")
@@ -89,7 +97,7 @@ def exercise_agent(port, root):
         assert conn.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
         calls = conn.execute("""SELECT b.path FROM call c
             JOIN method a ON a.number = c.caller JOIN method b ON b.number = c.callee
-            WHERE a.path = ?""", (r"HelpAgent\request\serve",)).fetchall()
+            WHERE a.path = ?""", (r"ai_server\request\handle" if native else r"HelpAgent\request\serve",)).fetchall()
         assert (r"ai\message\send",) in calls
         assert not conn.execute("SELECT * FROM node WHERE parent <> 0 OR kind <> 'frame'").fetchall()
     request("/agent/graph?root=unknown", 400)
@@ -174,7 +182,11 @@ if __name__ == "__main__":
         shutil.copyfile(sys.argv[2], source.with_name("keys.sqlite"))
         build = Path(sys.argv[2]).with_name("build.sqlite")
         shutil.copyfile(build, source.with_name(build.name))
-        with subprocess.Popen([str(Path(sys.argv[1]).resolve())], cwd=tmp, stdout=subprocess.PIPE) as app:
+        for name in ("text_api.lmx", "session.md"):
+            if build.with_name(name).is_file():
+                shutil.copyfile(build.with_name(name), source.with_name(name))
+        env = {k:v for k,v in os.environ.items() if not k.startswith(("LMX_AI_", "LMX_MCP_"))}
+        with subprocess.Popen([str(Path(sys.argv[1]).resolve())], cwd=tmp, env=env, stdout=subprocess.PIPE) as app:
             try:
                 check(app, source, text)
             finally:

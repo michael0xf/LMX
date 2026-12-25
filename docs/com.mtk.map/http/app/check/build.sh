@@ -43,6 +43,10 @@ packages_write "$APP" http "$OUT/rows" || exit 2
 for package in ${EXTRA_PACKAGES:-}; do
     packages_write "$ROOT/lmx-dev/libraries/$package" "$package" "$OUT/rows" || exit 2
 done
+# Optional native application dependencies use the same .sources/.defines rows.
+if [ -n "${APP_PACKAGE:-}" ]; then
+    packages_write "$ROOT/$APP_PACKAGE" "$(basename "$APP_PACKAGE")" "$OUT/rows" || exit 2
+fi
 packages_apply "$OUT/rows"
 EXE=
 case $(uname -s) in MINGW*|MSYS*|CYGWIN*) EXE=.exe ;; esac

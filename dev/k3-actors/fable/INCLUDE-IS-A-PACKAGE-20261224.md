@@ -75,3 +75,41 @@ mine and not the author's rule: he left it to me («В общем include реш
   refused by the words of immutable data; two actors that include one file read one graph (the same address).
 - The book: one sentence of the grammar (the patch include-into-namespace.patch, 6aeec29aa). docs/spec:
   #composition-result-in-frame (0a2cebd38).
+
+## The names of the packages (24 Dec, late; the author: «Не называйте пакеты с большой буквы»; D; nothing run)
+
+Ground: LMX_grammar 6.1, «Every kernel package separates its first field with one dot and later steps with `\`:
+`math.cephes\sqrt`, `sys.c\layout`, `crypto.monocypher\crypto_aead_lock`»: a root in small letters that is a domain,
+its first member the library. The site's operator pages already write `number.decimal\`, `number.bigint\`,
+`number.real\`, `db.sql\`, `os.thread\`, `os.memory\`.
+
+| today | new | ground |
+| --- | --- | --- |
+| `Sqlite.` | `db.sqlite\` | the form of `crypto.monocypher\`; not `db.sql`, the book's raw binding with the C names |
+| `Sodium.` | `crypto.sodium\` | the same form |
+| `Decimal.`, `BigInt.`, `Real.` | `number.decimal\`, `number.bigint\`, `number.real\` | the book's own names; a package may not share the word of a TYPE |
+| `Power.` | `number.power\` | the same folder; mac-numbers may place a row under `number.decimal\pow` or `number.real\pow` |
+| `ai.` | stays | the author's own |
+| `Door.`, `Platform.`, `Memory.` | `sys.door\`, `sys.platform\`, `sys.memory\` | what the kernel gives a program is under `sys.` in the book |
+| `Thread.` | stays | a Structure of the language, with a capital throughout the book |
+
+To check before the rename (coder): one root Structure with members from several files; if the tool cannot lay it,
+one file per root for now; the names do not change by that.
+
+**How the roots are laid (24 Dec, late; coder read the tool: it joins a component's files into one stream and merges
+nothing by name; D).** Libraries: one file per root, the root Structure declared in it and the libraries its
+members, as the book has a package («When that file declares a kernel package, its name is then an ordinary
+Structure of that namespace») and as the author's `bindings\math.lm2` holds all of `math.*`. No rule «a folder is a
+root»; a library in a file of its own comes later by `include: "decimal.lm2"` inside `number:`, when the include of
+an LMX file is written. `sys`: the kernel's files keep their names (Door, Platform, Memory are its modules); what a
+program is given stands in sys.lm2 as members `door:`, `platform:`, `memory:` with the same member paths, plain
+methods calling the kernel's; no reference cell, no copy, no alias in the translator; only the methods programs use.
+
+## Two forms for the shared_ref tests (24 Dec, late; coder's questions; the book; nothing run)
+
+A pointer field in a graph held by reference is set by the ordinary explicit path whose first step is the reference
+(`g :@Root`, `g\Holder\p := @(g\X)`; html/LMX_semantics.en.md :920, :1489, :1606). An `lmx` from `sys.fromLmx` has
+no names of the program: the book's road is a model and a view by `satisfies` (9.1.2), likely not written yet.
+`sys.toLmx(@S)` takes the reference (:3006). After the store the field prints in its new form (15.3.3): the link as
+the bare name where it resolves from that place, else an explicit path; a target outside the printed Structure is
+refused by words.

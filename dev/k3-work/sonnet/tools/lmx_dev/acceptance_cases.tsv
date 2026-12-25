@@ -683,11 +683,4 @@ interpreter_live	interpreter_live.lm2	InterpreterLive\run	0	a method of the live
 interpreter_standing	interpreter_standing.lm2	InterpreterStanding\run	0	the arena of a run of the interpreter is not collected under it
 interpreter_turns_hold	interpreter_turns_hold.lm2	TurnsHold\run	0	a Thread whose interpreted algorithm ends each turn by sys.endturn() holds after 40 turns what it held after 2
 interpreter_bigint	../programs/interpreter_bigint.lm2	-	0	packages: numbers; bigint in the interpreter: locals, an input, a result, the signs, a made Thread
-context_middle	context_middle.lm2	ContextMiddle\run	0	a chain whose middle method takes the name: the writer changes its copy
-refused_context_middle	refused_context_middle.lm2	RefusedContextMiddle\run	refused:11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in Middle\through	the nearest place is declared without context:
-refused_context_chain	refused_context_chain.lm2	RefusedContextChain\run	refused:15 a form is not written yet: a context place of a caller further up, which does not pass through this method yet x in Middle\through	a place of a caller further up does not pass through a method yet
-refused_context_chain_line	refused_context_chain_line.lm2	RefusedContextChainLine\run	refused:15 a form is not written yet: a context place of a caller further up, which does not pass through this method yet x in Middle\through	the same for a context: line
-context_chain	context_chain.lm2	ContextChain\run	0	`context:` in the code of a method: the place of the caller, read where the line stands and written through (book e120, e121)
-refused_context_write	refused_context_write.lm2	RefusedContextWrite\run	refused:11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in RefusedContextWrite\run	a direct dynamic write to a place declared without context:
-book_e120	book_e120.lm2	E120\run	0	the book's example of 17.3.3: a callee writes the place of its caller declared with context:
-book_e121	book_e121.lm2	E121\run	0	the book's example of 17.3.5: a context: line in the code of a method takes the place of its caller, 31
+refused_code_address	refused_code_address.lm2	RefusedCodeAddress\run	refused:15 a form is not written yet: an operation whose operands only a conversion joins piece in Work\call	an address handed to an input that keeps a body and is called is refused, not a fall of the translator

@@ -1,0 +1,15 @@
+# the same with three elements into two: the implicit failure `interpreter`, which the catch takes (42); today the compiled code aborts
+include: "<stddef.h>"
+
+ArrayDynamicRefused:
+    import: @layout
+    return: int
+    run:
+        target :[2]int [1 2]
+        source :[]int [7 8 9]
+        target := source
+        catch:
+            interpreter:
+                return: 42
+        return: 7
+end: ArrayDynamicRefused

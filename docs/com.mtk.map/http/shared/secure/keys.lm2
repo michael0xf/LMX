@@ -1,0 +1,149 @@
+include: "<port_operations.h>"
+include: "<sodium/crypto_kx.h>"
+include: "<sodium/crypto_scalarmult.h>"
+include: "<sodium/utils.h>"
+include: "<sodium/crypto_generichash.h>"
+include: "<unistd.h>"
+include: "<fcntl.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# Local provisioning is explicit. A name in an incoming packet cannot select
+# a directory, a pin or a role. Only the public files are copied to peers.
+MixPins:
+    import: @layout
+    State:
+        fingerprint :@char 0
+    ---
+    registryView:
+        clear:
+            c.free(State\fingerprint)
+            State\fingerprint := 0
+    start:
+        return: int
+        ready:
+            if: MixSodium.start\ready() = 0
+                return: 0
+            return: c.crypto_kx_publickeybytes() = 32U && c.crypto_kx_secretkeybytes() = 32U && c.crypto_kx_sessionkeybytes() = 32U
+    trust:
+        keys :@char
+        return: int
+        directory:
+            if: keys = 0 || MixPins\start\ready() = 0
+                return: -1
+            fd :int c.open(keys (c.O_DIRECTORY | c.O_RDONLY | c.O_NOFOLLOW | c.O_CLOEXEC))
+            if: fd < 0
+                return: -1
+            st :c.CmdFsStat
+            if: c.fstat(fd @st) = 0 && st\st_uid = c.geteuid() && (st\st_mode & 4095U) = 448U
+                return: fd
+            c.close(fd)
+            return: -1
+    file:
+        dir :int
+        name :@char
+        data :@byte
+        return: int
+        read:
+            fd :int c.openat(dir name (c.O_RDONLY | c.O_NOFOLLOW | c.O_CLOEXEC | c.O_NONBLOCK))
+            if: fd < 0
+                return: 0
+            st :c.CmdFsStat
+            ok :int 0
+            if: c.fstat(fd @st) = 0 && c.S_ISREG(st\st_mode) && st\st_nlink = 1U && st\st_uid = c.geteuid() && (st\st_mode & 4095U) = 384U && st\st_size = 32
+                ok := c.read(fd data 32U) = 32
+            c.close(fd)
+            return: ok
+        create:
+            fd :int c.openat(dir name (c.O_WRONLY | c.O_CREAT | c.O_EXCL | c.O_NOFOLLOW | c.O_CLOEXEC) 0600)
+            if: fd < 0
+                return: 0
+            ok :int c.fchmod(fd 0600) = 0 && c.write(fd data 32U) = 32 && c.fsync(fd) = 0
+            if: c.close(fd) != 0 || ok = 0
+                c.unlinkat(dir name 0)
+                return: 0
+            return: 1
+    generate:
+        keys :@char
+        return: int
+        pair:
+            dir :int MixPins\trust\directory(keys)
+            if: dir < 0
+                return: 0
+            secret :@byte (cast: (@byte) c.sodium_malloc(32U))
+            pk :[32]byte
+            ok :int 0
+            if: secret != 0
+                if: c.crypto_kx_keypair(@pk[0] secret) = 0 && MixPins\file\create(dir "secret" secret)
+                    if: MixPins\file\create(dir "public" @pk[0])
+                        ok := c.fsync(dir) = 0
+                    else:
+                        c.unlinkat(dir "secret" 0)
+                c.sodium_free(secret)
+            c.close(dir)
+            return: ok
+    registry:
+        dir :int
+        server :int
+        keys :@byte
+        secret :@byte
+        return: int
+        fill:
+            # The public half of each provisioned X25519 pair must match
+            # its private file. Derive all session keys via crypto_kx only.
+            pk :[32]byte
+            expected :[32]byte
+            if: MixPins\file\read(dir "secret" secret) = 0 || MixPins\file\read(dir "public" @pk[0]) = 0
+                return: 0
+            if: c.crypto_scalarmult_base(@expected[0] secret) != 0 || c.sodium_memcmp(@pk[0] @expected[0] 32U) != 0
+                return: 0
+            pins :[160]byte
+            i :int 0
+            while: i < 5
+                name :[16]char
+                c.snprintf(@name[0] 16U "%d.pub" (i + 1))
+                peer :@byte @pins[i * 32]
+                if: MixPins\file\read(dir @name[0] peer) = 0
+                    return: 0
+                rx :@byte keys + i * 64
+                tx :@byte rx + 32U
+                if: server = 0
+                    return: c.crypto_kx_client_session_keys(rx tx @pk[0] secret peer) = 0
+                if: i = 0 && c.sodium_memcmp(peer @pk[0] 32U) != 0
+                    return: 0
+                j :int 0
+                while: j < i
+                    if: c.sodium_memcmp(peer @pins[j * 32] 32U) = 0
+                        return: 0
+                    j += 1
+                if: c.crypto_kx_server_session_keys(rx tx @pk[0] secret peer) != 0
+                    return: 0
+                i += 1
+            digest :[32]byte
+            if: c.crypto_generichash(@digest[0] 32U @pins[0] 160U 0 0U) != 0
+                return: 0
+            out :@char (cast: (@char) c.malloc(65U))
+            if: out = 0
+                return: 0
+            c.sodium_bin2hex(out 65U @digest[0] 32U)
+            registryView\clear()
+            State\fingerprint := out
+            return: 1
+    session:
+        keys :@char
+        server :int
+        return: @byte
+        open:
+            dir :int MixPins\trust\directory(keys)
+            if: dir < 0
+                return: 0
+            block :@byte (cast: (@byte) c.sodium_malloc(320U))
+            if: block != 0
+                secret :@byte (cast: (@byte) c.sodium_malloc(32U))
+                if: secret = 0 || MixPins\registry\fill(dir server block secret) = 0
+                    c.sodium_free(block)
+                    block := 0
+                if: secret != 0
+                    c.sodium_free(secret)
+            c.close(dir)
+            return: block

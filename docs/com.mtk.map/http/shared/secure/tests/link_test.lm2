@@ -1,0 +1,159 @@
+# This fixture does not link the document owner. Its inert dispatcher counts
+# accepted packets and checks the actor; every refusal must leave it alone.
+MixGuard:
+    import: @layout
+    Count:
+        accepted :int 0
+    ---
+    request:
+        actor :int
+        text :@char
+        return: @char
+        dispatch:
+            Count\accepted += 1
+            if: actor != 2
+                return: 0
+            return: c.strdup(text)
+MixLinkTest:
+    import: @layout
+    create:
+        return: int
+        run:
+            if: MixLink.start\create("owner") = 0 || MixLink.start\create("owner") != 0
+                return: 1
+            if: c.chmod("test" 0755) != 0 || MixLink.start\create("test") != 0
+                return: 2
+            pin :[32]byte
+            name :[12]char
+            dir :int MixPins.trust\directory("owner")
+            i :int 1
+            while: i <= 6
+                c.snprintf(@name[0] 12U "%d.pub" i)
+                if: i = 1
+                    if: MixPins.file\read(dir "public" @pin[0]) = 0
+                        return: 3
+                else:
+                    child :[12]char
+                    c.snprintf(@child[0] 12U "peer%d" i)
+                    if: MixLink.start\create(@child[0]) = 0
+                        return: 4
+                    user :int MixPins.trust\directory(@child[0])
+                    if: MixPins.file\read(dir "public" @pin[0]) = 0 || MixPins.file\create(user "1.pub" @pin[0]) = 0
+                        return: 5
+                    if: MixPins.file\read(user "public" @pin[0]) = 0
+                        return: 6
+                    c.close(user)
+                if: MixPins.file\create(dir @name[0] @pin[0]) = 0
+                    return: 7
+                i += 1
+            c.close(dir)
+            if: c.chmod("peer2/secret" 0644) != 0 || MixLink.start\client("peer2") != 0 || c.chmod("peer2/secret" 0600) != 0
+                return: 8
+            if: c.rename("owner/5.pub" "owner/saved") != 0 || c.symlink("saved" "owner/5.pub") != 0 || MixLink.start\owner("owner") != 0
+                return: 9
+            if: c.unlink("owner/5.pub") != 0 || c.rename("owner/saved" "owner/5.pub") != 0
+                return: 10
+            return: 0
+    greeting:
+        prior :@byte
+        return: int
+        issue:
+            first :@char MixEnvelope.send\seal('H', MixLink\State\client + 32U, prior, 0U, "!")
+            if: first = 0
+                return: 0
+            second :@char MixLink.request\handle(first)
+            if: second = 0 || MixLink.request\handle(first) != 0
+                return: 0
+            c.free(first)
+            n :size_t 0U
+            raw :@byte MixEnvelope.packet\decode(second 'A' 41U @n)
+            c.free(second)
+            if: raw = 0 || n != 41U
+                return: 0
+            reply :@char MixEnvelope.receive\open('A', MixLink\State\client, prior, 24U, raw, n)
+            c.free(raw)
+            if: reply = 0
+                return: 0
+            c.free(reply)
+            return: 1
+    round:
+        prior :@byte
+        value :@char
+        return: int
+        exchange:
+            packet :@char MixEnvelope.send\seal('Q', MixLink\State\client + 32U, prior, 48U, value)
+            if: packet = 0 || c.strstr(packet value) != 0
+                return: 0
+            # Change a base64 character in the nonce, retaining
+            # the original server token. The original request must still work.
+            old :char packet[40]
+            packet[40] := 'a'
+            if: old = 'a'
+                packet[40] := 'c'
+            if: MixLink.request\handle(packet) != 0
+                return: 0
+            packet[40] := old
+            reply :@char MixLink.request\handle(packet)
+            if: reply = 0 || MixLink.request\handle(packet) != 0
+                return: 0
+            c.free(packet)
+            n :size_t 0U
+            raw :@byte MixEnvelope.packet\decode(reply 'R' 163880U @n)
+            c.free(reply)
+            if: raw = 0 || n <= 40U
+                return: 0
+            prior[50] := prior[50] ^ 1
+            if: MixEnvelope.receive\open('R', MixLink\State\client, prior, 72U, raw, n) != 0
+                return: 0
+            prior[50] := prior[50] ^ 1
+            plain :@char MixEnvelope.receive\open('R', MixLink\State\client, prior, 72U, raw, n)
+            c.free(raw)
+            ok :int plain != 0 && c.strcmp(value plain) = 0
+            c.free(plain)
+            return: ok
+    start:
+        return: int
+        run:
+            setup :int create\run()
+            if: setup != 0
+                return: setup
+            if: MixLink.start\owner("owner") = 0 || MixLink.start\client("peer6") = 0
+                return: 11
+            prior :[72]byte
+            unknown :@char MixEnvelope.send\seal('H', MixLink\State\client + 32U, @prior[0], 0U, "!")
+            if: unknown = 0 || MixLink.request\handle(unknown) != 0
+                return: 12
+            c.free(unknown)
+            MixLink.endpoints\close()
+            if: MixLink.start\owner("owner") = 0 || MixLink.start\client("peer2") = 0
+                return: 13
+            if: MixPins\State\fingerprint = 0 || c.strlen(MixPins\State\fingerprint) != 64U
+                return: 14
+            other :[72]byte
+            if: greeting\issue(@prior[0]) = 0 || greeting\issue(@other[0]) = 0
+                return: 15
+            if: round\exchange(@other[0] "second request") = 0 || round\exchange(@prior[0] "first request") = 0
+                return: 16
+            longText :@char (cast: (@char) c.malloc(65538U))
+            if: longText = 0 || greeting\issue(@prior[0]) = 0
+                return: 17
+            c.memset(longText 65 65537U)
+            longText[65537] := 0
+            if: MixEnvelope.send\seal('Q', MixLink\State\client + 32U, @prior[0], 48U, longText) != 0
+                return: 18
+            longText[65536] := 0
+            if: round\exchange(@prior[0] longText) = 0
+                return: 19
+            c.free(longText)
+            if: greeting\issue(@prior[0]) = 0
+                return: 20
+            abandoned :@char MixEnvelope.send\seal('Q', MixLink\State\client + 32U, @prior[0], 48U, "before restart")
+            MixLink.endpoints\close()
+            if: abandoned = 0 || MixLink.start\owner("owner") = 0 || MixLink.request\handle(abandoned) != 0
+                return: 21
+            c.free(abandoned)
+            MixLink.endpoints\close()
+            if: MixGuard\Count\accepted != 3
+                return: 22
+            c.puts("PASS: private keys, pins, unknown actor, parallel challenges, corruption, replay, bound reply, 64 KiB and restart")
+            return: 0

@@ -1,0 +1,315 @@
+include: "<sodium/utils.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# Single-owner event loop, no shared keys or replay cache between processes.
+# Wire format: one ASCII purpose byte, then canonical unpadded base64url.
+# H = client nonce + seal("!"), A = owner nonce + seal("!").
+# Q = owner nonce + request nonce + seal(request), R = reply nonce + seal(reply).
+# Each seal includes the 16-byte authenticator. Its AD is "wwm/1/" + purpose
+# plus all previous nonces of this exchange, in order (0, 24, 48, 72 bytes).
+MixEnvelope:
+    import: @layout
+    frame:
+        purpose :char
+        raw :@byte
+        n :size_t
+        return: @char
+        encode:
+            variant :int c.sodium_base64_VARIANT_URLSAFE_NO_PADDING
+            capacity :size_t c.sodium_base64_encoded_len(n variant)
+            out :@char (cast: (@char) c.malloc(capacity + 1U))
+            if: out != 0
+                out[0] := purpose
+                c.sodium_bin2base64(out + 1U capacity raw n variant)
+            return: out
+    packet:
+        text :@char
+        purpose :char
+        limit :size_t
+        size :@size_t
+        return: @byte
+        decode:
+            if: text = 0 || text[0] != purpose
+                return: 0
+            n :size_t c.strlen(text + 1U)
+            variant :int c.sodium_base64_VARIANT_URLSAFE_NO_PADDING
+            if: n = 0U || n >= c.sodium_base64_encoded_len(limit variant)
+                return: 0
+            raw :@byte (cast: (@byte) c.malloc(limit))
+            if: raw = 0
+                return: 0
+            if: c.sodium_base642bin(raw limit text + 1U n 0 size 0 variant) != 0
+                c.free(raw)
+                return: 0
+            canonical :@char MixEnvelope.frame\encode(purpose raw size[0])
+            valid :int canonical != 0 && c.strcmp(canonical text) = 0
+            c.free(canonical)
+            if: valid = 0
+                c.free(raw)
+                return: 0
+            return: raw
+    context:
+        dest :@byte
+        purpose :char
+        prior :@byte
+        n :size_t
+        build:
+            c.memcpy(dest "wwm/1/" 6U)
+            dest[6] := (cast: (byte) purpose)
+            if: n != 0U
+                c.memcpy(dest + 7U prior n)
+    send:
+        purpose :char
+        tx :@byte
+        prior :@byte
+        n :size_t
+        text :@char
+        return: @char
+        seal:
+            if: text = 0 || n > 72U
+                return: 0
+            length :size_t c.strlen(text)
+            if: length = 0U || length > 163840U || (purpose = 'Q' && length > 65536U)
+                return: 0
+            ad :[79]byte
+            MixEnvelope.context\build(@ad[0] purpose prior n)
+            offset :size_t 0U
+            if: purpose = 'Q'
+                offset := 24U
+            size :size_t offset + 40U + length
+            raw :@byte (cast: (@byte) c.malloc(size))
+            if: raw = 0
+                return: 0
+            if: offset != 0U
+                c.memcpy(raw prior + 24U 24U)
+            nonce :@byte raw + offset
+            result :@char 0
+            if: MixSodium.field\seal(tx nonce (cast: (@byte) text) length @ad[0] (7U + n) nonce + 24U length + 16U)
+                if: n < 72U
+                    c.memcpy(prior + n nonce 24U)
+                result := MixEnvelope.frame\encode(purpose raw size)
+            c.free(raw)
+            return: result
+    receive:
+        purpose :char
+        rx :@byte
+        prior :@byte
+        n :size_t
+        nonce :@byte
+        size :size_t
+        return: @char
+        open:
+            if: size <= 40U || n > 72U
+                return: 0
+            ad :[79]byte
+            MixEnvelope.context\build(@ad[0] purpose prior n)
+            length :size_t size - 40U
+            out :@char (cast: (@char) c.malloc(length + 1U))
+            if: out = 0
+                return: 0
+            if: MixSodium.field\open(rx nonce nonce + 24U size - 24U @ad[0] (7U + n) (cast: (@byte) out) length) = 0 || c.memchr(out 0 length) != 0
+                c.sodium_memzero(out length)
+                c.free(out)
+                return: 0
+            out[length] := 0
+            if: n < 72U
+                c.memcpy(prior + n nonce 24U)
+            return: out
+
+MixLink:
+    import: @layout
+    State:
+        server :@byte 0
+        client :@byte 0
+        tags :@byte 0
+        until :@uint64_t 0
+    ---
+    endpoints:
+        close:
+            MixPins.registryView\clear()
+            if: State\server != 0
+                c.sodium_free(State\server)
+            if: State\client != 0
+                c.sodium_free(State\client)
+            c.free(State\tags)
+            c.free(State\until)
+            State\server := 0
+            State\client := 0
+            State\tags := 0
+            State\until := 0
+    start:
+        keys :@char
+        return: int
+        create:
+            return: MixPins.generate\pair(keys)
+        client:
+            if: State\client != 0
+                return: 0
+            State\client := MixPins.session\open(keys 0)
+            return: State\client != 0
+        owner:
+            if: State\server != 0
+                return: 0
+            State\server := MixPins.session\open(keys 1)
+            State\tags := (cast: (@byte) c.calloc(320U 49U))
+            State\until := (cast: (@uint64_t) c.calloc(320U sizeof(uint64_t)))
+            if: State\server = 0 || State\tags = 0 || State\until = 0
+                endpoints\close()
+                return: 0
+            return: 1
+    # 64 independent pending challenges per pinned actor. A duplicate H
+    # cannot replace another live challenge. Spent slots are reused oldest
+    # first, after unused or expired slots, to remember recent duplicates.
+    challenges:
+        actor :int
+        prior :@byte
+        now :uint64_t
+        return: int
+        reserve:
+            deadline :@uint64_t State\until
+            begin :int (actor - 1) * 64
+            i :int begin
+            empty :int -1
+            spent :int -1
+            while: i < begin + 64
+                tag :@byte State\tags + i * 49
+                if: deadline[i] <= now
+                    if: empty < 0
+                        empty := i
+                else:
+                    if: c.sodium_memcmp(tag prior 24U) = 0
+                        return: -1
+                    if: tag[48] != 0 && (spent < 0 || deadline[i] < deadline[spent])
+                        spent := i
+                i += 1
+            if: empty >= 0
+                return: empty
+            return: spent
+    challenge:
+        hello :@byte
+        now :uint64_t
+        return: @char
+        issue:
+            prior :[72]byte
+            actor :int 1
+            while: actor <= 5
+                rx :@byte State\server + (actor - 1) * 64
+                marker :@char MixEnvelope.receive\open('H', rx, @prior[0], 0U, hello, 41U)
+                if: marker != 0
+                    valid :int c.strcmp(marker "!") = 0
+                    c.free(marker)
+                    if: valid = 0
+                        return: 0
+                    i :int challenges\reserve(actor @prior[0] now)
+                    if: i < 0
+                        return: 0
+                    response :@char MixEnvelope.send\seal('A', rx + 32U, @prior[0], 24U, "!")
+                    if: response = 0
+                        return: 0
+                    tag :@byte State\tags + i * 49
+                    c.memcpy(tag @prior[0] 48U)
+                    tag[48] := 0
+                    deadline :@uint64_t State\until
+                    deadline[i] := now + 30000U
+                    return: response
+                actor += 1
+            return: 0
+    delivery:
+        raw :@byte
+        size :size_t
+        now :uint64_t
+        return: @char
+        serve:
+            deadline :@uint64_t State\until
+            i :int 0
+            while: i < 320
+                tag :@byte State\tags + i * 49
+                if: deadline[i] > now && tag[48] = 0 && c.sodium_memcmp(tag + 24U raw 24U) = 0
+                    actor :int 1 + i / 64
+                    rx :@byte State\server + (actor - 1) * 64
+                    prior :[72]byte
+                    c.memcpy(@prior[0] tag 48U)
+                    request :@char MixEnvelope.receive\open('Q', rx, @prior[0], 48U, raw + 24U, size - 24U)
+                    if: request = 0
+                        return: 0
+                    # Consume AFTER authentication and BEFORE application code.
+                    tag[48] := 1
+                    answer :@char MixGuard.request\dispatch(actor request)
+                    c.sodium_memzero(request c.strlen(request))
+                    c.free(request)
+                    if: answer = 0
+                        return: 0
+                    response :@char MixEnvelope.send\seal('R', rx + 32U, @prior[0], 72U, answer)
+                    c.sodium_memzero(answer c.strlen(answer))
+                    c.free(answer)
+                    return: response
+                i += 1
+            return: 0
+    request:
+        body :@char
+        return: @char
+        handle:
+            if: State\server = 0 || body = 0
+                return: 0
+            now :uint64_t sys.platform\uint64_t\read()
+            if: now = 0U
+                return: 0
+            size :size_t 0U
+            reply :@char 0
+            if: body[0] = 'H'
+                hello :@byte MixEnvelope.packet\decode(body 'H' 41U @size)
+                if: hello != 0 && size = 41U
+                    reply := challenge\issue(hello now)
+                c.free(hello)
+            if: body[0] = 'Q'
+                raw :@byte MixEnvelope.packet\decode(body 'Q' 65600U @size)
+                if: raw != 0 && size > 64U
+                    reply := delivery\serve(raw size now)
+                c.free(raw)
+            return: reply
+    round:
+        ip :@char
+        port :int
+        prior :@byte
+        n :size_t
+        label :char
+        kind :char
+        text :@char
+        limit :size_t
+        return: @char
+        trip:
+            tx :@byte State\client + 32U
+            frame :@char MixEnvelope.send\seal(label, tx, prior, n, text)
+            if: frame = 0
+                return: 0
+            # "v1" is a public legacy HTTP field, never a credential.
+            reply :@char MixPeer.remote\send(ip port "v1" frame)
+            c.free(frame)
+            if: reply = 0
+                return: 0
+            size :size_t 0U
+            raw :@byte MixEnvelope.packet\decode(reply kind limit @size)
+            c.free(reply)
+            if: raw = 0
+                return: 0
+            result :@char MixEnvelope.receive\open(kind, State\client, prior, n + 24U, raw, size)
+            c.free(raw)
+            return: result
+    remote:
+        ip :@char
+        port :int
+        text :@char
+        return: @char
+        call:
+            if: State\client = 0 || text = 0 || c.strlen(text) > 65536U || text[0] = 0
+                return: 0
+            prior :[72]byte
+            ack :@char round\trip(ip port @prior[0] 0U 'H' 'A' "!" 41U)
+            if: ack = 0
+                return: 0
+            ok :int c.strcmp(ack "!") = 0
+            c.free(ack)
+            if: ok = 0
+                return: 0
+            return: round\trip(ip port @prior[0] 48U 'Q' 'R' text 163880U)

@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# repeated_input_position: a group that declares `x` twice takes two inputs; both given by position
+Model:
+    x :int 5
+    x :int 8
+    return: int
+    read:
+        return: (0)x * 10 + (1)x
+REPEATED_INPUT_POSITION:
+    import: @layout
+    return: int
+    run:
+        return: Model\read(3, 4)

@@ -65,8 +65,8 @@ extents	extents.lm2	ExtentsCheck\run	0
 skip_read	skip_read.lm2	SkipRead\run	abort	a read of a skipped position ends aloud
 types_arenas	types_arenas.lm2	TypesArenas\run	0	
 test_uncalled	test_uncalled.lm2	CheckStored\run	0	a test: in a method nothing calls is stored data
-test_expression	test_expression.lm2	CheckExpression\run	refused:15 a form is not written yet: test in CheckExpression\run	a test: with an expression beside its reference is still refused
-test_unreadable	test_unreadable.lm2	CheckUnreadable\run	refused:15 a form is not written yet: test in CheckUnreadable\run	a test Frame that cannot be told from a check is said aloud
+test_expression	test_expression.lm2	CheckExpression\run	refused:15 test in CheckExpression\run	a test: with an expression beside its reference is still refused
+test_unreadable	test_unreadable.lm2	CheckUnreadable\run	refused:15 test in CheckUnreadable\run	a test Frame that cannot be told from a check is said aloud
 test_data_group	test_data_group.lm2	CheckData\run	0	a group of data named test translates
 refused_two_values	refused_two_values.lm2	RefusedTwo\run	refused:11 a single declaration has one value in RefusedTwo\run	a second value of a single declaration is refused
 refused_return_values	refused_return_values.lm2	RefusedReturn\run	refused:11 return: takes one value in RefusedReturn\run	return: a b is refused
@@ -595,7 +595,7 @@ array_pointer_null	../programs/array_pointer_null.lm2	ArrayPointerNull\run	16	an
 sizeof_pointed	sizeof_pointed.lm2	SizeofPointed\run	8	sizeof of a pointer to an Array is the size of the pointer the place holds
 decimal_fold_quantum	decimal_fold_quantum.lm2	FoldQuantum\run	0	packages: number; a folded subexpression of written numbers keeps the quantum decimal arithmetic gives; other TYPEs see no difference
 decimal_field_minus	decimal_field_minus.lm2	DecimalField\run	0	packages: number; negative numerals at decimal fields: the bytes decNumber makes of the spelling
-root_block_length	root_block_length.lm2	RootBlockLength\run	refused:15 a form is not written yet: a block of a TYPE as a value int in RootBlockLength\run	length of a declaring block is not written yet
+root_block_length	root_block_length.lm2	RootBlockLength\run	refused:15 a block of a TYPE as a value int in RootBlockLength\run	length of a declaring block is not written yet
 interpreter_inputs	interpreter_inputs.lm2	InterpreterInputs\run	0	strings given as a pointer end with a zero at any length, an empty one has an address; inputs under const: and in @: a b are counted, named and filled
 iterate_named	iterate_named.lm2	IterBookNamed\run	0	the book's named form `iteration := (item :int ...), body := (...)`: the same two arguments
 post_native_made	post_native_made.lm2	PostNativeMade\turn	0	a letter to a made Thread: native where the method takes no graph
@@ -717,11 +717,11 @@ book_e121	book_e121.lm2	E121\run	0	the book's example of 17.3.5: a context: line
 interpreter_forms	interpreter_forms.lm2	InterpreterForms\run	0	examples: forms the interpreter gained (automatic TYPE block, pointer to a written group, \d\v, a composed Array head), asked of the interpreter itself
 interpreter_told	interpreter_told.lm2	InterpreterTold\run	0	the TYPE of an expression told without evaluating it, in the interpreter: the branch of a conditional not chosen, choose(type(EXPRESSION))
 interpreter_sys	interpreter_sys.lm2	InterpreterSys\run	0	sys.translate(S) written with the Structure alone, in the interpreter: the arena of the current Thread is handed over
-refused_path_address_record	refused_path_address_record.lm2	RefusedPathAddressRecord\run	refused:15 a form is not written yet: path_from_address_of_pointer p in RefusedPathAddressRecord\run	@p\field is (@p)\field, and p is a pointer: refused by name, never the address of the field
-refused_path_address_structure	refused_path_address_structure.lm2	RefusedPathAddressStructure\run	refused:15 a form is not written yet: path_from_address_of_pointer p in RefusedPathAddressStructure\run	@p\field is (@p)\field, and p is a pointer: refused by name, never the address of the field
+refused_path_address_record	refused_path_address_record.lm2	RefusedPathAddressRecord\run	refused:15 A path that starts at the address of a pointer is not written yet. p in RefusedPathAddressRecord\run	@p\field is (@p)\field, and p is a pointer: refused by name, never the address of the field
+refused_path_address_structure	refused_path_address_structure.lm2	RefusedPathAddressStructure\run	refused:15 A path that starts at the address of a pointer is not written yet. p in RefusedPathAddressStructure\run	@p\field is (@p)\field, and p is a pointer: refused by name, never the address of the field
 interpreter_copy	interpreter_copy.lm2	InterpreterCopy\run	0	in the interpreter a method of a Structure written copy or merge has the sources' fields: copy the records themselves, merge a copy per activation; a second activation sees no write of the first and the graph is kept; ambiguity refused
 copy_merge_frame	copy_merge_frame.lm2	CopyMergeFrame\run	0	a method of a Structure written `copy(@A)` reads A's own records, of one written `merge(@A @B)` its activation's copies, the last source of a name winning; a store inside the activation shows through copy and not through merge, a new call reads anew (the author: only the frame; fable_pc, 24 December)
-refused_code_address	refused_code_address.lm2	RefusedCodeAddress\run	refused:15 a form is not written yet: an operation whose operands only a conversion joins piece in Work\call	an address handed to an input that keeps a body and is called is refused, not a fall of the translator
+refused_code_address	refused_code_address.lm2	RefusedCodeAddress\run	refused:15 an operation whose operands only a conversion joins piece in Work\call	an address handed to an input that keeps a body and is called is refused, not a fall of the translator
 decl_zero_method	decl_zero_method.lm2	DeclZeroMethod\run	134	a read through a null owner stops in the words of a null pointer
 sys_priority	sys_priority.lm2	SysPriority\run	0	sys.priority of built-in signs, literal and placed names
 real_suffix_refused	real_suffix_refused.lm2	RealSuffix\run	refused:11 a real takes a written number without a suffix 1.0f in RealSuffix\run	packages: number; a suffix at a real place
@@ -734,12 +734,12 @@ point_numerals	point_numerals.lm2	PointNumerals\run	0	numbers written with a lea
 decimal_point_numerals	decimal_point_numerals.lm2	DecimalPoint\run	0	packages: number; the same at decimal places
 sizeof_told	sizeof_told.lm2	SizeofTold\run	0	sizeof of a call and of divisions evaluates nothing
 pointer_path_nested	pointer_path_nested.lm2	PointerPathNested\run	0	a path names a Structure that holds Structures, as its bare name does
-pointer_path_other_refused	pointer_path_other_refused.lm2	PointerPathOther\run	refused:15 a form is not written yet: a pointer place takes a target of its Model's own layout: this one is not told to be one Links\Seen\p in PointerPathOther\run	another Model deep inside
+pointer_path_other_refused	pointer_path_other_refused.lm2	PointerPathOther\run	refused:15 a pointer place takes a target of its Model's own layout: this one is not told to be one Links\Seen\p in PointerPathOther\run	another Model deep inside
 real_places	real_places.lm2	RealPlaces\run	0	packages: number; the TYPE real: places, a copy, an assignment, an input, a result, elements of an Array, the text of a value
 interpreter_forest	interpreter_forest.lm2	InterpreterForest\run	0	sys.changeParent in the interpreter refuses a ring of one, of two, a descendant several levels down; any other change goes
 interpreter_groups	interpreter_groups.lm2	InterpreterGroups\run	0	in the interpreter a member of a type group is read and written by its path S\\int\\a and by the leading \\a from a method; a computed step `S\(took\one())\n` beside it (with computed-step)
 computed_step	computed_step.lm2	ComputedStep\run	0	a computed step of a path, p\(E)\x, p\(E), p\@f: the path goes on from the pointer that E gives in the current frame; E runs once
-refused_computed_after_call	refused_computed_after_call.lm2	RefusedComputedAfterCall\run	refused:15 a form is not written yet: a computed step after a step that runs	a step that runs before the computed one
+refused_computed_after_call	refused_computed_after_call.lm2	RefusedComputedAfterCall\run	refused:15 a computed step after a step that runs	a step that runs before the computed one
 refused_computed_no_pointer	refused_computed_no_pointer.lm2	RefusedComputedNoPointer\run	refused:11 a computed step of a path gives no pointer	LMX_grammar, Paths, computed steps
 interpreter_computed_step	interpreter_computed_step.lm2	InterpreterComputedStep\run	0	the computed step of a path in the interpreter: read, written, its call runs once, and four refusals
 stale_int	stale_int.lm2	StaleInt\run	7	store then call
@@ -752,7 +752,7 @@ interpreter_whole	interpreter_whole.lm2	InterpreterWhole\run	0	in the interprete
 c_type_place	c_type_place.lm2	CTypePlace\run	0	only: default mac; a place of a C TYPE the registry does not hold, run by the interpreter: the size of its row, 16-byte address, zero again in a loop, its address to C, a whole copy refused
 stale_interp	stale_interp.lm2	StaleInterp\run	0	the six texts of a store and then a call, by the interpreter
 interpreter_fill	interpreter_fill.lm2	InterpreterFill\run	0	in the interpreter a group assignment fills an Array at its place with the value, every right value taken before the first store (the case group_fill)
-context_by_address	context_by_address.lm2	ContextByAddress\run	refused:15 a form is not written yet: context_address	a method with a context input is not reached by its address: told, not a wrong value
+context_by_address	context_by_address.lm2	ContextByAddress\run	refused:15 The address of a place of the caller's context is not written yet.	a method with a context input is not reached by its address: told, not a wrong value
 context_callback_same_name	context_callback_same_name.lm2	ContextCallbackSameName\run	7	an address of a method whose holder shares the name of a link of a chain
 refused_context_generic	refused_context_generic.lm2	RefusedContextGeneric\run	refused:15 a context place of a generic TYPE is not handed on through a method that does not see the TYPE at the name x	a context place of a generic TYPE through a method that does not see it is refused by words
 context_forward	context_forward.lm2	ContextForward\run	0	the chain of context: through methods that hand the address on, their own place first
@@ -891,11 +891,11 @@ block_p_g047_values	../programs/book/p_g047_values.lm2	P_G047_VALUES\run	0	the a
 interpreter_called_pointer	interpreter_called_pointer.lm2	InterpreterCalledPointer\run	0	a call by a place that holds the address of a method reads that place
 named_blocks	named_blocks.lm2	NamedBlocks\run	0	an expression made of named blocks, 3.7 of the grammar: 85
 interpreter_named_blocks	interpreter_named_blocks.lm2	InterpreterNamedBlocks\run	0	the same in the interpreter, with places, calls and paths
-refused_named_block_several	refused_named_block_several.lm2	RefusedBlockSeveral\run	refused:15 a form is not written yet: a named block of several expressions in an operation R1 in RefusedBlockSeveral\run	several expressions in a block, in an operation
+refused_named_block_several	refused_named_block_several.lm2	RefusedBlockSeveral\run	refused:15 a named block of several expressions in an operation R1 in RefusedBlockSeveral\run	several expressions in a block, in an operation
 refused_named_block_side	refused_named_block_side.lm2	RefusedBlockSide\run	refused:11 the operation has no right operand + in RefusedBlockSide\run	a block with a side missing is refused at its use
 refused_named_block_ring	refused_named_block_ring.lm2	RefusedBlockRing\run	refused:11 a named block that comes back to itself has no value R3 in RefusedBlockRing\run	a ring of blocks
 refused_named_block_empty	refused_named_block_empty.lm2	RefusedBlockEmpty\run	refused:11 a named block that has no value stands where a value is due R4 in RefusedBlockEmpty\run	a block of declarations
-refused_named_block_place	refused_named_block_place.lm2	RefusedBlockPlace\run	refused:15 a form is not written yet: a named block with a name that is seen otherwise from the method R5 in RefusedBlockPlace\run	a block that names a variable of the root: not written yet (this row stands INSTEAD of the one of named-blocks)
+refused_named_block_place	refused_named_block_place.lm2	RefusedBlockPlace\run	refused:15 a named block with a name that is seen otherwise from the method R5 in RefusedBlockPlace\run	a block that names a variable of the root: not written yet (this row stands INSTEAD of the one of named-blocks)
 sljit_widths	sljit_widths.lm2	SljitWidths\run	0	packages: sljit; SLJIT: every integer width, signed and unsigned, C, interpreter and SLJIT over a table of edges
 interpreter_loops_in_row	interpreter_loops_in_row.lm2	InterpreterLoopsInRow\run	0	loops one after another: the first with no pass, with one, left by break, one name declared by both
 named_blocks_read	named_blocks_read.lm2	NamedBlocksRead\run	0	named blocks that read places and call: each occurrence computed, a value read only through a block computed at the call
@@ -911,22 +911,22 @@ c_pointer_result	c_pointer_result.lm2	CPointerResult\run	0	mac: the interpreter 
 c_name_value	c_name_value.lm2	CNameValue\run	0	the value of a C name in the interpreter: macros (INT_MAX, LONG_MAX, UINT_MAX, DBL_EPSILON, CHAR_BIT), the errno variable, four places and five operations; guards (c.stdout, a C pointer plus 1) compile and the interpreter refuses them with words
 mcp_message	../programs/mcp_message.lm2	McpMessage\run	0	packages: door mcp; one good message reaches the handler with its id, method and tool arguments, and the method answers the handler code (7); the dump of the permitted node reads back into an equal one; a repeated method is no method (the handler gets none and answers 9); a repeated id, two expressions and a text cut in the middle give 0 and call nothing
 block_path	block_path.lm2	BlockPath\run	0	a path to a named block of numbers, and to a block inside a Structure inside another
-refused_block_path	refused_block_path.lm2	RefusedBlockPath\run	refused:15 a form is not written yet: a named block with a name that is seen otherwise from the method h in RefusedBlockPath\run	a path to a block that reads a place: not written yet in the translator
-callback_graph	callback_graph.lm2	CallbackGraph\run	0	qsort calls a method that reads the graph by its address: the entry asks the running Thread
-callback_foreign	callback_foreign.lm2	CallbackForeign\run	16	C calls such a method on a thread of its own: stopped by words
+refused_block_path	refused_block_path.lm2	RefusedBlockPath\run	refused:15 a named block with a name that is seen otherwise from the method h in RefusedBlockPath\run	a path to a block that reads a place: not written yet in the translator
+callback_graph	callback_graph.lm2	CallbackGraph\run	0	own: (a row already in the table: this note) a handler by address called back by C reads its graph; the entry takes it
+callback_foreign	callback_foreign.lm2	CallbackForeign\run	16	own: (a row already in the table: this note) a foreign thread calls the handler: words
 callback_plain	callback_plain.lm2	CallbackPlain\run	7	a method that reads no graph is given by its own address, on any thread
-refused_callback_hidden	refused_callback_hidden.lm2	CallbackHidden\run	refused:15 a form is not written yet: method_ref_hidden order	the inputs of the method that calls C are handed by no address
+refused_callback_hidden	refused_callback_hidden.lm2	CallbackHidden\run	refused:15 A reference to a method that is hidden here is not written yet. order	the inputs of the method that calls C are handed by no address
 block_e115	../programs/book/e115.lm2	E115\run	0	the author's block, example 117 (LMX_semantics.en.md:2958)
 package_dot_shadow	package_dot_shadow.lm2	PackageDotShadow\run	0	a package is written with the dot, so no input, field or local of its name can hide it (the author, 25 December)
 nil_zero	nil_zero.lm2	NilZero\run	0	a side written as 0 is not nil
-nil_explicit	nil_explicit.lm2	NilExplicit\run	refused:15 a form is not written yet: name nil in NilExplicit\run	OPEN: an explicit nil as an actual is not written; 0 when it is
+nil_explicit	nil_explicit.lm2	NilExplicit\run	refused:15 A name that is not declared here is not written yet. nil in NilExplicit\run	OPEN: an explicit nil as an actual is not written; 0 when it is
 nil_omitted_again	nil_omitted_again.lm2	NilOmittedAgain\run	refused:9 missing separator	OPEN: the unary notation `of`8 is not read yet; 0 when the registered forms are written
 block_e074	../programs/book/e074.lm2	E074\run	0	the author's block, example 74 (LMX_semantics.en.md:635)
 sljit_pointers	sljit_pointers.lm2	SljitPointers\run	0	packages: sljit; SLJIT: pointer TYPEs, loads and stores of every width through them, C and SLJIT
 own_name_hides	own_name_hides.lm2	OwnNameHides\run	0	an input that bears the name of a group is the input: the group is not called by it
 address_handed	address_handed.lm2	AddressHanded\run	7	an address with a place of an owner is handed to a call of a method; one without is kept and called
-refused_address_kept	refused_address_kept.lm2	AddressKept\run	refused:15 a form is not written yet: the address of a method that needs a place of an owner above is kept, called or given to C, and not handed to a call of a method: bump, the place calls	kept in a place, called while the owner is active
-refused_address_to_c	refused_address_to_c.lm2	AddressToC\run	refused:15 a form is not written yet: the address of a method that needs a place of an owner above is kept, called or given to C, and not handed to a call of a method: bump, the place calls	given to a function of C
+refused_address_kept	refused_address_kept.lm2	AddressKept\run	refused:15 the address of a method that needs a place of an owner above is kept, called or given to C, and not handed to a call of a method: bump, the place calls	kept in a place, called while the owner is active
+refused_address_to_c	refused_address_to_c.lm2	AddressToC\run	refused:15 the address of a method that needs a place of an owner above is kept, called or given to C, and not handed to a call of a method: bump, the place calls	given to a function of C
 cell_store	cell_store.lm2	CellStore\run	0	a cell of a Structure by its number, by a place of TYPE lmx and by its name: the address in the slot, read and stored
 from_lmx_after_refusal	from_lmx_after_refusal.lm2	FromLmxAfterRefusal\run	0	sys.fromLmx after a text the Reader refuses: the next reading of a right text is the same graph; 1..7 tell which check
 owner_entered	owner_entered.lm2	OwnerEntered\run	0	one place of a free name for the whole call that enters its owner from outside
@@ -956,8 +956,31 @@ c_macro_pointer	c_macro_pointer.lm2	CMacroPointer\run	0	mac: a pointer to a TYPE
 left_out_by_address	left_out_by_address.lm2	LeftOutByAddress\run	0	a method that leaves an input out of a call is handed over by its address: C calls it, and the input is what the graph holds at the time
 sljit_native	sljit_native.lm2	SljitNative\run	0	packages: sljit; SLJIT: calls of compiled kernel methods by their rows, string literals, C, interpreter and SLJIT
 interpreter_ambiguous_input	interpreter_ambiguous_input.lm2	InterpreterAmbiguousInput\run	0	examples: the interpreter refuses a name that two inputs bear (it gave 8 silently)
-root_scope	root_scope.lm2	RootScope\run	refused:15	today the walk refuses `\` as a value (form not written); when it is written this row must answer 0 and be `whole:`
-root_kept	root_kept.lm2	RootKept\run	refused:15	today the walk refuses `\` as a value (form not written); when it is written this row must answer 0 and be `whole:`
 root_climb	root_climb.lm2	RootClimb\run	0	whole: a climb by the member `parent`
 root_parent_call	root_parent_call.lm2	RootParentCall\run	0	whole: the word `parent(x)`
 door_road	door_road.lm2	DoorRoad\run	abort	own: says=fault of the classification; a door set through the address of the member stops by words
+interpreter_slot_replaced	interpreter_slot_replaced.lm2	InterpreterSlotReplaced\run	0	a slot of a DATA Structure is replaced by a machine-code method; the interpreter reads the path through the slot in the same turn, the machine code made before keeps its 1 (speed, 25 December 2026)
+interpreter_method_replaced	interpreter_method_replaced.lm2	InterpreterMethodReplaced\run	0	a method replaced under its name by machine code is called again by the interpreter in the same turn, and the new one runs (speed, 25 December 2026)
+interpreter_cell_next_turn	interpreter_cell_next_turn.lm2	InterpreterCellNext\run	0	a cell inside a method's code is changed by machine code; the call of the next turn shows it; nothing is asserted about the same turn (speed, 25 December 2026)
+interpreter_context_next_turn	interpreter_context_next_turn.lm2	InterpreterCtxNext\run	0	a name renamed by machine code, deep in a method, to a word that an outer level declares under context:; nothing is asserted in the same turn; the next turn reads the caller's place for that word (21), not the lexical one (5)
+package_file_root	package_file_root.lm2	PackageFileRoot\run	0	packages: parts; the fields of a package file by the dot
+package_file_bare	package_file_bare.lm2	PackageFileBare\run	refused:15 A name that is not declared here is not written yet. limit in PackageFileBare\run	packages: parts; the bare name of a package field
+package_rows	package_rows.lm2	PackageRows\run	0	packages: db door; the rows of a package file begin with its name
+package_file_text	package_file_text.lm2	PackageFileText\run	0	packages: parts; a fenced text with an empty line in a package file
+root_running	root_running.lm2	RootRunning\run	0	whole: the program takes its graph itself by Calls\method_to_ref_lmx\running
+repeated_local	repeated_local.lm2	REPEATED_LOCAL\run	19	examples: the two occurrences read and written by number
+repeated_local_three	repeated_local_three.lm2	REPEATED_LOCAL_THREE\run	39	examples: three locals of two TYPEs, one in a block that declares
+repeated_local_inner	repeated_local_inner.lm2	REPEATED_LOCAL_INNER\run	28	examples: an inner block reads and writes the outer occurrences
+repeated_local_bare_read	repeated_local_bare_read.lm2	REPEATED_LOCAL_BARE_READ\run	refused:11 the name is declared more than once at this level; write (i)name in REPEATED_LOCAL_BARE_READ\run	examples: a bare read of a name declared twice
+repeated_local_bare_write	repeated_local_bare_write.lm2	REPEATED_LOCAL_BARE_WRITE\run	refused:11 the name is declared more than once at this level; write (i)name in REPEATED_LOCAL_BARE_WRITE\run	examples: a bare write of a name declared twice
+repeated_local_no_such	repeated_local_no_such.lm2	REPEATED_LOCAL_NO_SUCH\run	refused:11 the occurrence selects no field of that name	examples: a number that is not there
+interpreter_repeated_names	interpreter_repeated_names.lm2	InterpreterRepeatedNames\run	0	examples: the same six texts asked of the interpreter
+own_iterate_book	own_iterate_book.lm2	OwnIterateBook\run	0	code handed to a machine method (cycles\iterate), run by the interpreter: the method is interpreted
+sljit_fields	sljit_fields.lm2	SljitFields\run	0	packages: sljit; SLJIT: fields of kernel records, C, interpreter and SLJIT; a kernel field without a place stays an open case (15)
+c_signed_call	c_signed_call.lm2	CSignedCall\run	0	mac: a call, through a place of a signature, of an address that is no method of the program
+repeated_input_position	repeated_input_position.lm2	REPEATED_INPUT_POSITION\run	34	examples: two inputs of one name, both given by position
+repeated_input_named	repeated_input_named.lm2	REPEATED_INPUT_NAMED\run	34	examples: two inputs of one name, both given as (i)x := v, the second first
+repeated_input_write	repeated_input_write.lm2	REPEATED_INPUT_WRITE\run	13	examples: two inputs of one name, (1)x written in the body
+repeated_input_bare_read	repeated_input_bare_read.lm2	REPEATED_INPUT_BARE_READ\run	refused:11 the name is declared more than once at this level; write (i)name in Model\read	examples: two inputs of one name, a bare read
+repeated_input_bare_named	repeated_input_bare_named.lm2	REPEATED_INPUT_BARE_NAMED\run	refused:11 the name is declared more than once at this level; write (i)name in REPEATED_INPUT_BARE_NAMED\run	examples: two inputs of one name, a bare x := 5 is ambiguous (7.2.1)
+interpreter_repeated_inputs	interpreter_repeated_inputs.lm2	InterpreterRepeatedInputs\run	0	examples: the same texts asked of the interpreter

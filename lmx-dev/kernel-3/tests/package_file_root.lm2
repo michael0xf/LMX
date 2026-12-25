@@ -1,0 +1,20 @@
+# the file is the Structure (the author, 25 December): a variable, a `const:` block and a Structure's method at the root of the package `parts` are reached by the dot; an input of the file's
+# name beside the path never hides it
+PackageFileRoot:
+    return: int
+    both:
+        parts :int
+        return: int
+        sum:
+            return: parts.limit + parts.const\size + parts
+    return: int
+    run:
+        if: parts.limit != 5
+            return: 1
+        if: parts.const\size != 3
+            return: 2
+        if: parts.Parser\read() != 2
+            return: 3
+        if: PackageFileRoot\both\sum(10) != 18
+            return: 4
+        return: 0

@@ -31,10 +31,7 @@ MixPeer:
                 span\tv_sec := remaining / 1000U
                 span\tv_nsec := (remaining % 1000U) * 1000000U
                 group :c.fd_set sys.c\zero(c.fd_set)
-                # FD_SET is a macro and wants a pointer of the exact TYPE, and the row that the program keeps of each call of C for the
-                # interpreter hands on a bare address. So the bit is set here, as fd_set holds it on a little-endian POSIX machine
-                bits :@byte (cast: (@byte) @group)
-                bits[fd / 8] := (cast: (byte) (bits[fd / 8] | (1 << (fd % 8))))
+                c.FD_SET(fd @group)
                 count :int 0
                 if: writing
                     count := c.pselect(fd + 1, 0, @group, 0, @span, 0)

@@ -120,14 +120,6 @@ immutable:
             arena :@KernelArena
             return: ulong
             # the moment of the nearest expiry, 0 for none: a Thread that waits for a letter wakes by then
-            nearest:
-                soonest :ulong 0
-                at :@ExchangeWait (cast: (@ExchangeWait) arena\waits)
-                while: at != 0
-                    if: at\expiry != 0 && at\told = 0 && at\late != 0 && (soonest = 0 || at\expiry < soonest)
-                        soonest := at\expiry
-                    at := at\next
-                return: soonest
         ---
         item_to_ref_lmx:
             item :@KernelLmx

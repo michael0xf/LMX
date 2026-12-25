@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# there is no third occurrence: refused
+REPEATED_LOCAL_NO_SUCH:
+    import: @layout
+    return: int
+    run:
+        a :int 1
+        a :int 2
+        return: (2)a

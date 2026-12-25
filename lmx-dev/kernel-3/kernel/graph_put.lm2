@@ -1066,24 +1066,6 @@ immutable:
             size_t: number index
             return: int
             ---
-        put_number_index_address:
-            put :@GraphPutState
-            size_t: number index
-            address :size_t
-            return: int
-            ---
-        put_number_index_target_offset:
-            put :@GraphPutState
-            size_t: number index
-            size_t: target offset
-            return: int
-            ---
-        put_number_index_target_offset_storage:
-            put :@GraphPutState
-            size_t: number index
-            size_t: target offset
-            return: int
-            ---
         arena_axes_size_t_size_t_int:
             arena :@KernelArena
             axes :@KernelLmx

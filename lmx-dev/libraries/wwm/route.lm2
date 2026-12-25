@@ -7,6 +7,20 @@ MixRoute:
     import: @MixDirectory
     import: @MixData
     import: @MapTypes
+    # Optional panel metadata. The branch address is computed from current
+    # links only when a view is requested. No spelling is stored in a handle.
+    view:
+        s :@Service
+        doc :@Doc
+        base :@char
+        result :@c.cJSON
+        return: @c.cJSON
+        describe:
+            if: c.getenv("LMX_WWM_TREE") = 0 || c.cJSON_IsTrue(MixWire.field\get(result "ok")) = 0
+                return: result
+            c.cJSON_AddStringToObject(result "owner" s\name)
+            c.cJSON_AddNumberToObject(result "mask" 3)
+            return: MixBranch.reply\pathOf(MixBranch.address\spell(doc -1 base) result)
     member:
         s :@Service
         return: @c.cJSON
@@ -54,6 +68,23 @@ MixRoute:
             op :@char MixWire.string\read(args "op")
             if: c.strcmp(op "attach") = 0 || c.strcmp(op "detach") = 0
                 return: MixWire.failure\reply(id "denied")
+            # A sealed link advertises the mount only. The client has its
+            # own pinned endpoint. No protected request or result is relayed.
+            sealed :@char c.getenv("LMX_WWM_SEALED")
+            if: sealed != 0 && c.strcmp(link\name sealed) = 0
+                if: tail != 0 && tail[0] != 0
+                    return: MixWire.failure\reply(id "noRoute")
+                if: c.strcmp(op "open") != 0 && c.strcmp(op "snapshot") != 0 && c.strcmp(op "address") != 0
+                    return: MixWire.failure\reply(id "denied")
+                mount :@Doc (cast: (@Doc) link\parent)
+                at :int MixBranch.index\find(mount 0 link)
+                if: at < 0
+                    return: MixWire.failure\reply(id "noRoute")
+                hint :@c.cJSON c.cJSON_CreateObject()
+                c.cJSON_AddBoolToObject(hint "ok" 1)
+                c.cJSON_AddBoolToObject(hint "sealed" 1)
+                c.cJSON_AddStringToObject(hint "owner" sealed)
+                return: MixWire.local\reply(id MixBranch.reply\pathOf(MixBranch.address\spell(mount at base) hint))
             packet :@c.cJSON c.cJSON_Duplicate(args 1)
             if: packet = 0
                 return: 0
@@ -65,7 +96,7 @@ MixRoute:
                 c.cJSON_AddStringToObject(packet "path" tail)
             c.cJSON_AddStringToObject(packet "_via" peer)
             c.cJSON_AddStringToObject(packet "_route" @next[0])
-            if: c.strcmp(op "address") = 0
+            if: c.strcmp(op "address") = 0 || (c.getenv("LMX_WWM_TREE") != 0 && MixWire.field\get(args "cursor") != 0 && c.strcmp(op "snapshot") = 0)
                 parent :@Doc (cast: (@Doc) link\parent)
                 slot :int MixBranch.index\find(parent 0 link)
                 prefix :@char MixBranch.address\spell(parent slot base)
@@ -121,7 +152,14 @@ MixRoute:
                 return: MixRoute.relative\read(s job peer route base op doc)
             if: c.strcmp(op "address") = 0
                 return: MixWire.local\reply(id MixBranch.reply\pathOf(MixBranch.address\spell(doc -1 base) 0))
-            return: MixWire.local\reply(id MixCursor.operation\apply(doc h peer route op (cast: (@c.cJSON) job\parameters)))
+            result :@c.cJSON MixCursor.operation\apply(doc h peer route op (cast: (@c.cJSON) job\parameters))
+            if: c.strcmp(op "snapshot") = 0
+                result := MixRoute.view\describe(s doc base result)
+            else:
+                if: c.getenv("LMX_WWM_TREE") != 0 && c.cJSON_IsTrue(MixWire.field\get(result "ok"))
+                    c.cJSON_AddStringToObject(result "owner" s\name)
+                    c.cJSON_AddNumberToObject(result "mask" 3)
+            return: MixWire.local\reply(id result)
     walk:
         s :@Service
         job :@Job
@@ -190,7 +228,11 @@ MixRoute:
                 return: MixWire.failure\reply(id "noRoute")
             if: c.strcmp(op "create") = 0 || c.strcmp(op "attach") = 0
                 return: MixWire.local\reply(id MixBranch.child\add(s doc op args base))
-            return: MixWire.local\reply(id MixCursor.operation\apply(doc 0 peer route op args))
+            result :@c.cJSON MixCursor.operation\apply(doc 0 peer route op args)
+            if: c.getenv("LMX_WWM_TREE") != 0 && c.cJSON_IsTrue(MixWire.field\get(result "ok"))
+                c.cJSON_AddStringToObject(result "owner" s\name)
+                c.cJSON_AddNumberToObject(result "mask" 3)
+            return: MixWire.local\reply(id result)
     action:
         s :@Service
         job :@Job
@@ -262,6 +304,17 @@ MixRoute:
             if: MixReceipts.storage\pending(s) = 0
                 return: MixWire.failure\reply(job\id "receiptLimit")
             result :@char MixRoute.action\run(s job peer route base)
+            if: result != 0 && c.getenv("LMX_WWM_TREE") != 0
+                # A forwarding failure is not an owner receipt. Let the
+                # identical cursor request reach its owner on the next try.
+                unknown :@char MixWire.failure\reply(job\id "outcomeUnknown")
+                retry :int 0
+                if: unknown != 0
+                    retry := (c.strcmp(unknown result) = 0)
+                    c.free(unknown)
+                if: retry
+                    MixReceipts.result\save(s 0)
+                    return: result
             if: result = 0
                 MixReceipts.result\save(s "outcomeUnknown")
             else:

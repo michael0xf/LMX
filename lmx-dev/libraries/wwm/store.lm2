@@ -180,6 +180,9 @@ MixStore:
                         if: value\child != 0 || value\link != 0
                             row := c.cJSON_CreateObject()
                             c.cJSON_AddBoolToObject(row "document" 1)
+                            if: value\link != 0 && c.getenv("LMX_WWM_TREE") != 0
+                                link :@Link (cast: (@Link) value\link)
+                                c.cJSON_AddStringToObject(row "owner" link\name)
                         else:
                             row := c.cJSON_CreateNull()
                     if: row = 0 || c.cJSON_AddItemToArray(out row) = 0

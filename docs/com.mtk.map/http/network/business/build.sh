@@ -19,10 +19,10 @@ for kind in orders stock; do
         stock) cp "$service/tests/stock.lmx" "$src/service.lmx" ;;
     esac
     (cd "$src" && "$generator" > generated.lm2)
-    cp "$here/$kind.lm2" "$here/owner.lm2" "$here/program.lm2" \
+    cp "$here/$kind.lm2" "$here/owner.lm2" "$here/program.lm2" "$here/../port.lm2" \
         "$app/address.lm2" lmx-dev/libraries/door/json/values.lm2 "$src/"
     APPLICATION_ROOT="$src" PROGRAM=program.lm2 \
-        MODULES="$kind.lm2 owner.lm2 generated.lm2 address.lm2 values.lm2" \
+        MODULES="$kind.lm2 owner.lm2 port.lm2 generated.lm2 address.lm2 values.lm2" \
         EXTRA_PACKAGES="door db service wwm" APP_PACKAGE= \
         sh "$app/app/check/build.sh" "$tool" "$out/$kind"
 done

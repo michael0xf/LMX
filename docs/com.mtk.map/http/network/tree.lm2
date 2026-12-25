@@ -1,0 +1,299 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+include: "<sodium/utils.h>"
+
+# The console and the read-only text port share a client, never a cached
+# document. Only the operator supplies the endpoints and pinned identities.
+TreeClient:
+    import: @layout
+    Settings:
+        ip :@char 0
+        port :int 0
+        token :@char 0
+        protectedIp :@char 0
+        protectedPort :int 0
+        role :int 0
+    ---
+    setup:
+        mode :@char
+        return: int
+        load:
+            if: c.strcmp(mode "admin") = 0 || c.strcmp(mode "layout") = 0
+                Settings\role := 2
+            else:
+                if: c.strcmp(mode "panel") = 0
+                    Settings\role := 1
+                else:
+                    if: c.strcmp(mode "agent") != 0
+                        return: 0
+            Settings\ip := c.getenv("LMX_TREE_IP")
+            if: Settings\ip = 0
+                Settings\ip := "127.0.0.1"
+            Settings\token := c.getenv("LMX_TREE_TOKEN")
+            port :@char c.getenv("LMX_TREE_PORT")
+            if: port = 0 || MixDirectory.valid\address(Settings\ip) = 0 || MixDirectory.valid\key(Settings\token) = 0
+                return: 0
+            Settings\port := MixDirectory.valid\port(port)
+            if: Settings\port < 1
+                return: 0
+            keys :@char c.getenv("LMX_MIX_KEYS")
+            number :@char c.getenv("LMX_MIX_PORT")
+            if: keys = 0 || number = 0
+                return: 1
+            Settings\protectedIp := c.getenv("LMX_MIX_IP")
+            if: Settings\protectedIp = 0
+                Settings\protectedIp := "127.0.0.1"
+            if: MixDirectory.valid\address(Settings\protectedIp) && MixSodium.start\ready() && MixLink.start\client(keys)
+                Settings\protectedPort := MixDirectory.valid\port(number)
+            return: 1
+    # Decode the literal from MixWire.packet, including its octal escapes.
+    # The correlation and envelope have already been checked by remote.call.
+    unpack:
+        body :@char
+        return: @c.cJSON
+        read:
+            p :@char c.strstr(body "json: \"")
+            if: p = 0
+                return: 0
+            p := p + 7U
+            head :@char p
+            dst :@char p
+            while: p[0] != 0 && p[0] != '"'
+                if: p[0] = '\\'
+                    p := p + 1U
+                    if: p[0] >= '0' && p[0] <= '3' && p[1] >= '0' && p[1] <= '7' && p[2] >= '0' && p[2] <= '7'
+                        dst[0] := (cast: (char) ((p[0] - 48) * 64 + (p[1] - 48) * 8 + p[2] - 48))
+                        p := p + 2U
+                    else:
+                        if: p[0] != '\\' && p[0] != '"'
+                            return: 0
+                        dst[0] := p[0]
+                else:
+                    dst[0] := p[0]
+                dst := dst + 1U
+                p := p + 1U
+            if: p[0] != '"'
+                return: 0
+            dst[0] := 0
+            return: MessageValues.raw\object(head)
+    request:
+        id :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        viaRoot:
+            packet :@char MixWire.packet\render(id args 1)
+            if: packet = 0
+                return: 0
+            body :@char MixWire.remote\call(Settings\ip Settings\port Settings\token id packet)
+            c.free(packet)
+            if: body = 0
+                return: 0
+            result :@c.cJSON unpack\read(body)
+            c.free(body)
+            return: result
+    channel:
+        payload :@char
+        return: @c.cJSON
+        direct:
+            if: payload = 0
+                return: 0
+            response :@char MixLink.remote\call(Settings\protectedIp Settings\protectedPort payload)
+            if: response = 0
+                return: 0
+            obj :@c.cJSON MessageValues.raw\object(response)
+            c.sodium_memzero(response c.strlen(response))
+            c.free(response)
+            return: obj
+    privateBranch:
+        args :@c.cJSON
+        id :@char
+        mount :@c.cJSON
+        return: @c.cJSON
+        invoke:
+            if: Settings\protectedPort < 1
+                return: MixWire.error\make("denied" 0)
+            # Members is a separate authenticated operation. Its receipt
+            # cannot collide with a panel id (at most 32 bytes).
+            msg :[128]char
+            c.snprintf(@msg[0] 128U "{\"id\":\"members_%s\",\"op\":\"members\"}" id)
+            member :@c.cJSON channel\direct(@msg[0])
+            if: member = 0
+                return: MixWire.error\make("offline" 0)
+            rights :int MixWire.number\read(member "mask" 0)
+            c.cJSON_Delete(member)
+            if: rights <= 0 || (rights & 1) = 0
+                return: MixWire.error\make("denied" 0)
+            c.cJSON_DeleteItemFromObjectCaseSensitive(args "path")
+            c.cJSON_DeleteItemFromObjectCaseSensitive(args "sealed")
+            text :@char c.cJSON_PrintUnformatted(args)
+            out :@c.cJSON channel\direct(text)
+            if: text != 0
+                c.sodium_memzero(text c.strlen(text))
+                c.cJSON_free(text)
+            if: out = 0
+                return: 0
+            if: c.cJSON_IsTrue(MixWire.field\get(out "ok"))
+                c.cJSON_AddBoolToObject(out "sealed" 1)
+                c.cJSON_AddNumberToObject(out "mask" rights)
+                c.cJSON_AddStringToObject(out "owner" "secure")
+                c.cJSON_AddStringToObject(out "path" MixWire.string\read(mount "path"))
+            return: out
+    admission:
+        args :@c.cJSON
+        op :@char
+        return: int
+        check:
+            key :@c.cJSON args\child
+            while: key != 0
+                name :@char key\string
+                if: name = 0 || name[0] = '_' || MixWire.field\get(args name) != key
+                    return: 0
+                if: Settings\role = 0 && c.strcmp(name "id") != 0 && c.strcmp(name "op") != 0 && c.strcmp(name "path") != 0 && c.strcmp(name "revision") != 0
+                    return: 0
+                key := key\next
+            if: c.strcmp(op "snapshot") = 0 || c.strcmp(op "history") = 0
+                return: 1
+            if: Settings\role = 0
+                return: 0
+            if: Settings\role = 2
+                return: 1
+            return: c.strcmp(op "open") = 0 || c.strcmp(op "move") = 0 || c.strcmp(op "edit") = 0 || c.strcmp(op "close") = 0 || c.strcmp(op "createOrder") = 0 || c.strcmp(op "createStock") = 0
+    command:
+        args :@c.cJSON
+        return: @c.cJSON
+        run:
+            op :@char MixWire.string\read(args "op")
+            token :@char MixWire.string\read(args "id")
+            if: op = 0 || token = 0 || token[0] = 0 || c.strlen(token) > 32U || c.strspn(token "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-") != c.strlen(token)
+                return: MixWire.error\make("invalidRequest" 0)
+            if: admission\check(args op) = 0
+                if: Settings\role = 0 && (c.strcmp(op "edit") = 0 || c.strcmp(op "createStock") = 0 || c.strcmp(op "createOrder") = 0 || c.strcmp(op "grant") = 0 || c.strcmp(op "revoke") = 0)
+                    proposal :@c.cJSON MixWire.error\make("confirmationRequired" 0)
+                    c.cJSON_AddBoolToObject(proposal "proposal" 1)
+                    return: proposal
+                return: MixWire.error\make("denied" 0)
+            id :[33]char
+            c.strcpy(@id[0] token)
+            path :@char MixWire.string\read(args "path")
+            if: path = 0 && MixWire.field\get(args "path") != 0
+                return: MixWire.error\make("badPath" 0)
+            if: path != 0 && path[0] = 0
+                c.cJSON_DeleteItemFromObjectCaseSensitive(args "path")
+                path := 0
+            sealed :int c.cJSON_IsTrue(MixWire.field\get(args "sealed"))
+            result :@c.cJSON 0
+            if: sealed || c.strcmp(op "history") = 0
+                # Never put the cursor, text or historical revision into
+                # the routing service's ledger. Resolve the live mount only.
+                check :@c.cJSON c.cJSON_CreateObject()
+                c.cJSON_AddStringToObject(check "op" "address")
+                if: sealed
+                    c.cJSON_AddStringToObject(check "cursor" "secure/")
+                else:
+                    if: path != 0
+                        c.cJSON_AddStringToObject(check "path" path)
+                result := request\viaRoot(@id[0] check)
+                c.cJSON_Delete(check)
+            else:
+                c.cJSON_DeleteItemFromObjectCaseSensitive(args "id")
+                if: MixWire.field\get(args "cursor") != 0
+                    c.cJSON_DeleteItemFromObjectCaseSensitive(args "path")
+                    path := 0
+                result := request\viaRoot(@id[0] args)
+                c.cJSON_AddStringToObject(args "id" @id[0])
+            if: result = 0 || c.cJSON_IsTrue(MixWire.field\get(result "ok")) = 0
+                return: result
+            if: c.cJSON_IsTrue(MixWire.field\get(result "sealed"))
+                privateResult :@c.cJSON privateBranch\invoke(args @id[0] result)
+                c.cJSON_Delete(result)
+                return: privateResult
+            if: sealed
+                c.cJSON_Delete(result)
+                return: MixWire.error\make("noRoute" 0)
+            if: MixWire.field\get(result "path") = 0 && path != 0
+                c.cJSON_AddStringToObject(result "path" path)
+            if: MixWire.field\get(result "mask") = 0
+                c.cJSON_AddNumberToObject(result "mask" 3)
+            return: result
+    # Publish a copy of the Commander's own source document as a child.
+    # The network copy is data. No text received from the tree is executed.
+    document:
+        return: int
+        publish:
+            args :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(args "op" "create")
+            cells :@c.cJSON c.cJSON_AddArrayToObject(args "cells")
+            line :[4098]char
+            input :@char @line[0]
+            count :int 0
+            while: c.fgets(input 4098 c.stdin) != 0
+                n :size_t c.strlen(input)
+                if: n = 0U || n > 4096U || count >= 4096
+                    c.cJSON_Delete(args)
+                    return: 4
+                if: input[n - 1U] = 10
+                    n -= 1U
+                if: n > 0U && input[n - 1U] = 13
+                    n -= 1U
+                input[n] := 0
+                if: c.cJSON_AddItemToArray(cells c.cJSON_CreateString(input)) = 0
+                    c.cJSON_Delete(args)
+                    return: 4
+                count += 1
+            if: count = 0 || c.ferror(c.stdin) != 0
+                c.cJSON_Delete(args)
+                return: 4
+            out :@c.cJSON request\viaRoot("layoutSeed" args)
+            c.cJSON_Delete(args)
+            if: out = 0
+                return: 5
+            ok :int c.cJSON_IsTrue(MixWire.field\get(out "ok"))
+            c.cJSON_Delete(out)
+            if: ok = 0
+                return: 5
+            return: 0
+    start:
+        return: int
+        run:
+            mode :@char c.getenv("LMX_TREE_MODE")
+            secureMode :@char c.getenv("LMX_MIX_MODE")
+            if: (mode = 0 && secureMode != 0 && c.strcmp(secureMode "owner") = 0) || (mode != 0 && c.strcmp(mode "node") = 0)
+                if: TreePort.process\start() = 0
+                    return: 3
+            if: mode = 0
+                return: MixShared.start\run()
+            if: c.strcmp(mode "node") = 0
+                return: wwm.start\run()
+            if: setup\load(mode) = 0
+                return: 2
+            if: c.strcmp(mode "layout") = 0
+                return: document\publish()
+            line :[65538]char
+            input :@char @line[0]
+            while: c.fgets(input 65538 c.stdin) != 0
+                n :size_t c.strlen(input)
+                if: n = 0U || input[n - 1U] != 10
+                    return: 6
+                input[n - 1U] := 0
+                args :@c.cJSON MessageValues.raw\object(input)
+                c.sodium_memzero(input n)
+                out :@c.cJSON 0
+                if: args != 0
+                    out := command\run(args)
+                else:
+                    out := MixWire.error\make("invalidRequest" 0)
+                c.cJSON_Delete(args)
+                text :@char c.cJSON_PrintUnformatted(out)
+                c.cJSON_Delete(out)
+                if: text = 0
+                    c.puts("{\"ok\":false,\"error\":\"outcomeUnknown\"}")
+                else:
+                    c.puts(text)
+                    c.sodium_memzero(text c.strlen(text))
+                    c.cJSON_free(text)
+                if: c.fflush(c.stdout) != 0
+                    return: 7
+            MixLink.endpoints\close()
+            return: 0

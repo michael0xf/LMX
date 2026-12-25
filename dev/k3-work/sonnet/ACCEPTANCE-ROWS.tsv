@@ -1,1 +1,1 @@
-sljit_addresses	sljit_addresses.lm2	SljitAddresses\run	0	packages: sljit; SLJIT: the address of a local, a formal and an element, C, interpreter and SLJIT
+sljit_sizes	sljit_sizes.lm2	SljitSizes\run	0	packages: sljit; SLJIT: sizeof of system TYPEs, pointers and kernel records, C, interpreter and SLJIT

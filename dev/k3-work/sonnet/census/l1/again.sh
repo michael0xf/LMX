@@ -1,8 +1,8 @@
 # the census of the sampled texts again, with the emitter of the built product
 out=/tmp/k3-sonnet-census-again
 rm -rf $out && mkdir -p $out
-for d in /tmp/k3-sonnet-census-l1/*.l1; do
-    c=$(basename $d .l1)
+for d in /tmp/k3-sonnet-census-corpus/*/; do
+    c=$(basename $d)
     mkdir -p $out/$c
     (cd $out/$c && LMX_CENSUS_PROGRAM=/tmp/k3-sonnet-census-corpus/$c/aug.lm2 timeout 300 /tmp/k3-haiku-census-sonnet2/product/lmx > census.out 2>&1) || true
 done

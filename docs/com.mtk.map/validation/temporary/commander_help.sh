@@ -12,8 +12,8 @@ case ${TARGET:-$(uname -s)} in
 esac
 C=docs/com.mtk.map/lmx_commander
 E=$C/examples
-MODULES="$C/document.lm2 $C/list.lm2 $E/article.lm2 $E/service.lm2 $E/demo.lm2 $E/agent.lm2 $E/graph.lm2 $E/catalogue.lm2" \
-    PROGRAM="$E/program.lm2" EXTRA_PACKAGES="ai sqlite" BUILD_CATALOGUE=1 \
+MODULES="$C/document.lm2 $C/list.lm2 $E/article.lm2 $E/service.lm2 $E/demo.lm2 $E/mcp_handler.lm2 $E/graph.lm2 $E/catalogue.lm2" \
+    PROGRAM="$E/program.lm2" EXTRA_PACKAGES="door mcp sqlite" BUILD_CATALOGUE=1 \
     sh docs/com.mtk.map/http/app/check/build.sh "$1/lmx" "$2"
 # build.sqlite is written by the common build step above (lmx-dev/libraries/catalogue)
 sh "$V/commander_catalogue.sh" "$1" "$2"

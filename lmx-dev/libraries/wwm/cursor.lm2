@@ -1,0 +1,268 @@
+include: "<cJSON.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# A bounded, flat projection of MapCursor and MapOwnerApply. An offset is a
+# gap between cells, never a UTF-8 byte offset. Only the document owner calls
+# apply, once per admitted request. The caller owns both inputs and the reply.
+MixCursor:
+    field:
+        obj :@c.cJSON
+        key :@char
+        return: @c.cJSON
+        get:
+            return: c.cJSON_GetObjectItemCaseSensitive(obj key)
+    string:
+        obj :@c.cJSON
+        key :@char
+        return: @char
+        read:
+            return: c.cJSON_GetStringValue(MixCursor.field\get(obj key))
+    number:
+        obj :@c.cJSON
+        key :@char
+        absent :int
+        return: int
+        read:
+            node :@c.cJSON MixCursor.field\get(obj key)
+            if: node = 0
+                return: absent
+            if: c.cJSON_IsNumber(node) = 0 || node\valueint < 0 || c.cJSON_GetNumberValue(node) != (cast: (double) node\valueint)
+                return: -1
+            return: node\valueint
+    error:
+        code :@char
+        revision :int
+        return: @c.cJSON
+        make:
+            result :@c.cJSON c.cJSON_CreateObject()
+            if: result = 0 || c.cJSON_AddBoolToObject(result "ok" 0) = 0 || c.cJSON_AddStringToObject(result "error" code) = 0 || c.cJSON_AddNumberToObject(result "revision" revision) = 0
+                c.cJSON_Delete(result)
+                return: 0
+            return: result
+    result:
+        state :@c.cJSON
+        cursor :@c.cJSON
+        return: @c.cJSON
+        make:
+            out :@c.cJSON c.cJSON_CreateObject()
+            revision :int MixCursor.number\read(state "revision" 0)
+            if: out = 0 || c.cJSON_AddBoolToObject(out "ok" 1) = 0 || c.cJSON_AddNumberToObject(out "revision" revision) = 0
+                c.cJSON_Delete(out)
+                return: 0
+            if: cursor != 0
+                if: c.cJSON_AddStringToObject(out "cursor" cursor\string) = 0 || c.cJSON_AddStringToObject(out "bias" MixCursor.string\read(cursor "bias")) = 0 || c.cJSON_AddNumberToObject(out "position" MixCursor.number\read(cursor "position" 0)) = 0
+                    c.cJSON_Delete(out)
+                    return: 0
+            copyCells :@c.cJSON c.cJSON_Duplicate(MixCursor.field\get(state "cells") 1)
+            if: copyCells = 0 || c.cJSON_AddItemToObject(out "cells" copyCells) = 0
+                c.cJSON_Delete(copyCells)
+                c.cJSON_Delete(out)
+                return: 0
+            return: out
+    # Erase [at,at+remove), then insert at the surviving gap. All anchors in
+    # the closed interval collapse first. Only right-biased ones cross the
+    # inserted cells. The cursor of the writer follows exactly the same rule.
+    anchors:
+        cursors :@c.cJSON
+        at :int
+        remove :int
+        count :int
+        shift:
+            item :@c.cJSON c.cJSON_GetArrayItem(cursors 0)
+            while: item != 0
+                position :@c.cJSON MixCursor.field\get(item "position")
+                index :int position\valueint
+                if: index > at + remove
+                    index -= remove
+                else:
+                    if: index >= at
+                        index := at
+                if: index > at || (index = at && c.strcmp(MixCursor.string\read(item "bias") "right") = 0)
+                    index += count
+                c.cJSON_SetNumberHelper(position index)
+                item := item\next
+    transfer:
+        cells :@c.cJSON
+        n :int
+        target :@c.cJSON
+        return: int
+        first:
+            i :int 0
+            while: i < n
+                node :@c.cJSON c.cJSON_DetachItemFromArray(cells 0)
+                if: node = 0 || c.cJSON_AddItemToArray(target node) = 0
+                    c.cJSON_Delete(node)
+                    return: 0
+                i += 1
+            return: 1
+    # The candidate is private. Move its unchanged cells and copy the new
+    # ones from the request. The old array ends empty.
+    splice:
+        state :@c.cJSON
+        at :int
+        remove :int
+        values :@c.cJSON
+        return: int
+        replace:
+            old :@c.cJSON MixCursor.field\get(state "cells")
+            next :@c.cJSON c.cJSON_CreateArray()
+            if: next = 0 || MixCursor.transfer\first(old at next) = 0
+                c.cJSON_Delete(next)
+                return: 0
+            i :int 0
+            while: i < remove
+                c.cJSON_DeleteItemFromArray(old 0)
+                i += 1
+            value :@c.cJSON c.cJSON_GetArrayItem(values 0)
+            while: value != 0
+                cell :@c.cJSON c.cJSON_Duplicate(value 1)
+                if: cell = 0 || c.cJSON_AddItemToArray(next cell) = 0
+                    c.cJSON_Delete(cell)
+                    c.cJSON_Delete(next)
+                    return: 0
+                value := value\next
+            if: MixCursor.transfer\first(old c.cJSON_GetArraySize(old) next) = 0 || c.cJSON_ReplaceItemInObjectCaseSensitive(state "cells" next) = 0
+                c.cJSON_Delete(next)
+                return: 0
+            return: 1
+    content:
+        state :@c.cJSON
+        args :@c.cJSON
+        cursor :@c.cJSON
+        return: @c.cJSON
+        change:
+            version :@c.cJSON MixCursor.field\get(state "revision")
+            rev :int version\valueint
+            cells :@c.cJSON MixCursor.field\get(state "cells")
+            count :int c.cJSON_GetArraySize(cells)
+            at :int 0
+            remove :int 0
+            if: cursor != 0
+                base :int MixCursor.number\read(args "baseRevision" -1)
+                remove := MixCursor.number\read(args "remove" -1)
+                at := MixCursor.number\read(cursor "position" -1)
+                if: base < 0 || remove < 0
+                    return: MixCursor.error\make("badEdit" rev)
+                if: base != rev
+                    return: MixCursor.error\make("staleRevision" rev)
+                if: at < 0 || remove > count - at
+                    return: MixCursor.error\make("badEdit" rev)
+            values :@c.cJSON MixCursor.field\get(args "cells")
+            if: c.cJSON_IsArray(values) = 0
+                return: MixCursor.error\make("badCells" rev)
+            n :int c.cJSON_GetArraySize(values)
+            if: n > 4096 - (count - remove)
+                return: MixCursor.error\make("limit" rev)
+            if: n = 0 && remove = 0
+                return: MixCursor.result\make(state cursor)
+            if: rev = 2147483647
+                return: MixCursor.error\make("limit" rev)
+            if: MixCursor.splice\replace(state at remove values) = 0
+                return: 0
+            raw :@char c.cJSON_PrintUnformatted(MixCursor.field\get(state "cells"))
+            if: raw = 0
+                return: 0
+            size :size_t c.strlen(raw)
+            c.cJSON_free(raw)
+            if: size > 32768U
+                return: MixCursor.error\make("limit" rev)
+            if: cursor != 0
+                MixCursor.anchors\shift(MixCursor.field\get(state "cursors") at remove n)
+                c.cJSON_SetNumberHelper(version rev + 1)
+            return: MixCursor.result\make(state cursor)
+    turn:
+        state :@c.cJSON
+        peer :@char
+        args :@c.cJSON
+        op :@char
+        return: @c.cJSON
+        run:
+            if: c.strcmp(op "create") = 0
+                if: c.cJSON_AddNumberToObject(state "revision" 0) = 0 || c.cJSON_AddNumberToObject(state "serial" 0) = 0 || c.cJSON_AddObjectToObject(state "cursors") = 0 || c.cJSON_AddArrayToObject(state "cells") = 0
+                    return: 0
+                return: MixCursor.content\change(state args 0)
+            rev :int MixCursor.number\read(state "revision" 0)
+            cursors :@c.cJSON MixCursor.field\get(state "cursors")
+            count :int c.cJSON_GetArraySize(MixCursor.field\get(state "cells"))
+            if: c.strcmp(op "open") = 0
+                position :int MixCursor.number\read(args "position" 0)
+                if: position < 0 || position > count
+                    return: MixCursor.error\make("badPosition" rev)
+                bias :@char "right"
+                if: MixCursor.field\get(args "bias") != 0
+                    bias := MixCursor.string\read(args "bias")
+                    if: bias = 0 || (c.strcmp(bias "left") != 0 && c.strcmp(bias "right") != 0)
+                        return: MixCursor.error\make("badBias" rev)
+                serial :@c.cJSON MixCursor.field\get(state "serial")
+                if: serial\valueint = 2147483647 || c.cJSON_GetArraySize(cursors) >= 256
+                    return: MixCursor.error\make("limit" rev)
+                c.cJSON_SetNumberHelper(serial serial\valueint + 1)
+                name :[32]char
+                c.snprintf(@name[0] 32U "c%d" serial\valueint)
+                fresh :@c.cJSON c.cJSON_AddObjectToObject(cursors @name[0])
+                if: fresh = 0 || c.cJSON_AddStringToObject(fresh "peer" peer) = 0 || c.cJSON_AddStringToObject(fresh "bias" bias) = 0 || c.cJSON_AddNumberToObject(fresh "position" position) = 0
+                    return: 0
+                return: MixCursor.result\make(state fresh)
+            if: c.strcmp(op "snapshot") = 0 && MixCursor.field\get(args "cursor") = 0
+                return: MixCursor.result\make(state 0)
+            key :@char MixCursor.string\read(args "cursor")
+            if: key = 0
+                return: MixCursor.error\make("invalidRequest" rev)
+            cursor :@c.cJSON MixCursor.field\get(cursors key)
+            if: cursor = 0 || c.strcmp(MixCursor.string\read(cursor "peer") peer) != 0
+                return: MixCursor.error\make("unknownCursor" rev)
+            if: c.strcmp(op "edit") = 0
+                return: MixCursor.content\change(state args cursor)
+            if: c.strcmp(op "move") = 0
+                target :int MixCursor.number\read(args "position" -1)
+                if: target < 0 || target > count
+                    return: MixCursor.error\make("badPosition" rev)
+                c.cJSON_SetNumberHelper(MixCursor.field\get(cursor "position") target)
+            else:
+                if: c.strcmp(op "close") != 0 && c.strcmp(op "snapshot") != 0
+                    return: MixCursor.error\make("invalidRequest" rev)
+            answer :@c.cJSON MixCursor.result\make(state cursor)
+            if: c.strcmp(op "close") = 0
+                c.cJSON_DeleteItemFromObjectCaseSensitive(cursors key)
+            return: answer
+    operation:
+        doc :@c.cJSON
+        peer :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        apply:
+            old :@c.cJSON MixCursor.field\get(doc "live")
+            revision :int MixCursor.number\read(old "revision" 0)
+            op :@char MixCursor.string\read(args "op")
+            if: c.cJSON_IsObject(doc) = 0 || c.cJSON_IsObject(args) = 0 || op = 0 || peer = 0 || peer[0] = 0 || c.strlen(peer) > 128U
+                return: MixCursor.error\make("invalidRequest" revision)
+            if: old != 0 && c.strcmp(op "create") = 0
+                return: MixCursor.error\make("documentExists" revision)
+            if: old = 0 && c.strcmp(op "create") != 0
+                return: MixCursor.error\make("missingDocument" 0)
+            if: c.strcmp(op "snapshot") = 0
+                return: MixCursor.turn\run(old peer args op)
+            work :@c.cJSON 0
+            if: old = 0
+                work := c.cJSON_CreateObject()
+            else:
+                work := c.cJSON_Duplicate(old 1)
+            if: work = 0
+                return: 0
+            reply :@c.cJSON MixCursor.turn\run(work peer args op)
+            if: c.cJSON_IsTrue(MixCursor.field\get(reply "ok")) = 0
+                c.cJSON_Delete(work)
+                return: reply
+            # The single publication point. A failed edit, cursor operation
+            # or allocation has no effect on the next request.
+            published :int 0
+            if: old = 0
+                published := c.cJSON_AddItemToObject(doc "live" work)
+            else:
+                published := c.cJSON_ReplaceItemViaPointer(doc old work)
+            if: published = 0
+                c.cJSON_Delete(work)
+                c.cJSON_Delete(reply)
+                return: 0
+            return: reply

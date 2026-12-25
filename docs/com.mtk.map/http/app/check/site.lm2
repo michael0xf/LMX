@@ -1,6 +1,6 @@
 include: "<stdio.h>"
 Site:
-    import: @http
+    import: http.*
     import: @layout
     raw :@
     return: int

@@ -349,7 +349,7 @@ mcp_server:
                         buf[i] := 0
                         obj :@c.cJSON 0
                         if: i > start && mcp_files.utf8\valid(buf + start, i - start)
-                            obj := ai_params.raw\object(buf + start)
+                            obj := MessageValues.raw\object(buf + start)
                         ok :int mcp_server.request\accept(s obj)
                         c.cJSON_Delete(obj)
                         if: ok = 0
@@ -374,7 +374,7 @@ mcp_server:
                 return: 0
             obj :@c.cJSON 0
             if: mcp_files.utf8\valid(bytes n) && c.strlen(bytes) = n
-                obj := ai_params.raw\object(bytes)
+                obj := MessageValues.raw\object(bytes)
             c.free(bytes)
             return: obj
     start:

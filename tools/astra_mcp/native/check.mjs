@@ -100,7 +100,7 @@ try {
   send(call('bad-profile', 'bootstrap', { profile: 'all' }))
   assert.equal((await tool('bad-profile', true)).execution, 'protocolError')
 
-  const file = 'lmx-dev/libraries/ai/ai.lm2'
+  const file = 'lmx-dev/libraries/mcp/mcp.lm2'
   const files = ['html/commander-service.ru.md']
   const topic = 'runtime.text_api'
   send(

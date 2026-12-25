@@ -564,7 +564,7 @@ power_fold_constants	power_fold_constants.lm2	PowerFoldConstants\run	0	** of wri
 power_real	power_real.lm2	PowerReal\run	0	packages: number; ** with a floating exponent: C pow, powf, powl
 root_until_fence	root_until_fence.lm2	RootFence\run	0	until: after a fenced block, with continue
 root_until_method	root_until_method.lm2	RootLoop\run	0	the body of a method ends in until
-door_turns	door_turns.lm2	DoorTurns\turn	0	documents of an agent at the boundary of the root's turn; the answer `Door.tell` of a post of a document
+door_turns	door_turns.lm2	DoorTurns\turn	0	documents of an agent at the boundary of the root's turn; the answer `door.tell` of a post of a document
 double_pow	single/double_dpow_L.lm2	Cell\run	refused:11 the library of this method is not among the components of the build (packages: number) in Cell\calc	** of doubles in a program without packages: number: the library is asked for by name
 control_calls_c04	single/control_calls_single_c04.lm2	ControlCalls\run	0	until: after an anonymous block
 control_calls_c20	single/control_calls_single_c20.lm2	ControlCalls\run	0	until: the body of a method is the loop
@@ -728,7 +728,7 @@ real_suffix_refused	real_suffix_refused.lm2	RealSuffix\run	refused:11 a real tak
 real_no_package	real_places.lm2	RealPlaces\run	refused:11 the library of this method is not among the components of the build (packages: number): number.real 0.1 in RealPlaces\run	a real without its library
 to_lmx_fresh	to_lmx_fresh.lm2	SharedRef1\run	0	sys.toLmx(@S) into a fresh arena: the same text as with the arena of the Thread (was exit 139)
 interpreter_over_text	interpreter_over_text.lm2	InterpreterOverText\run	0	a method runs the interpreter over a text of its own: what the inner run reads is no system, its method reaches the names of the kernel
-ai_message	../programs/ai_message.lm2	AiMessage\run	0	packages: ai; one good message reaches the handler with its id, method and tool arguments, and the method answers the handler code (7); the dump of the permitted node reads back into an equal one; a repeated method is no method (the handler gets none and answers 9); a repeated id, two expressions and a text cut in the middle give 0 and call nothing
+mcp_message	../programs/mcp_message.lm2	McpMessage\run	0	packages: door mcp; one good message reaches the handler with its id, method and tool arguments, and the method answers the handler code (7); the dump of the permitted node reads back into an equal one; a repeated method is no method (the handler gets none and answers 9); a repeated id, two expressions and a text cut in the middle give 0 and call nothing
 interpreter_alias_chain	interpreter_alias_chain.lm2	InterpreterAliasChain\run	0	the alias chain of seventeen (lawful, resolved) and the cycle of two (refused by name, the words of the interpreter)
 c_call_platforms	c_call_platforms.lm2	CForeignCheck\run	0	mac: the rows of the calls of C stand under the os: of their methods (win, mac, default), the rows after them are found
 point_numerals	point_numerals.lm2	PointNumerals\run	0	numbers written with a leading or a trailing point, C99

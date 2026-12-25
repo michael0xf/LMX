@@ -1,8 +1,7 @@
 # The listener loads one trusted L3 policy on its own lane. Each decision
 # runs in a fresh arena. The caller lends only scalar facts about this call.
-ai_owner:
+mcp_owner:
     import: @layout
-    import: @ai
     OwnerState:
         text :@char 0
         size :size_t 0U
@@ -27,12 +26,12 @@ ai_owner:
                 return: 0
             state\text := source
             state\size := size
-            if: ai_owner.action\route(state 1 1 0 1) != 1 || ai_owner.action\route(state 1 0 0 1) != -1 || ai_owner.result\settle(state 4 1) != 1
-                ai_owner.start\close(state)
+            if: mcp_owner.action\route(state 1 1 0 1) != 1 || mcp_owner.action\route(state 1 0 0 1) != -1 || mcp_owner.result\settle(state 4 1) != 1
+                mcp_owner.start\close(state)
                 return: 0
             calls :int 0
-            if: ai_owner.request\send(state 7 1 0 1 (cast: (@) @calls) @(ai_owner.probe\receive)) != 8 || ai_owner.request\send(state 7 1 1 1 (cast: (@) @calls) @(ai_owner.probe\receive)) != -2 || calls != 1
-                ai_owner.start\close(state)
+            if: mcp_owner.request\send(state 7 1 0 1 (cast: (@) @calls) @(mcp_owner.probe\receive)) != 8 || mcp_owner.request\send(state 7 1 1 1 (cast: (@) @calls) @(mcp_owner.probe\receive)) != -2 || calls != 1
+                mcp_owner.start\close(state)
                 return: 0
             return: 1
     Shape:
@@ -62,7 +61,7 @@ ai_owner:
             pair[0] := client
             pair[1] := (cast: (@) receive)
             pair[2] := (cast: (@) @operation)
-            return: ai_owner.policy\run(state "LmxTextEndpoint" "exchange" @values[0] 4U (cast: (@) @pair[0]))
+            return: mcp_owner.policy\run(state "LmxTextEndpoint" "exchange" @values[0] 4U (cast: (@) @pair[0]))
     # No graph or environment input. The permit belongs to the active call,
     # holds a callback and the one operation this host selected, and expires
     # before the callback is entered, including in case of re-entry.
@@ -88,11 +87,11 @@ ai_owner:
             me :@KernelLmx Thread\ref_lmx\current()
             source :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
             live :@KernelLmx Thread\item_to_ref_lmx\graph(me)
-            module :@KernelLmx ai.field\read(source live "ai_owner")
-            group :@KernelLmx ai.field\read(source module "permit")
-            old :@KernelLmx ai.field\read(source group "dispatch")
-            port :@KernelLmx ai.field\read(arena root "LmxTextPort")
-            made :@KernelLmx ai.field\read(arena port "dispatch")
+            module :@KernelLmx door.field\read(source live "mcp_owner")
+            group :@KernelLmx door.field\read(source module "permit")
+            old :@KernelLmx door.field\read(source group "dispatch")
+            port :@KernelLmx door.field\read(arena root "LmxTextPort")
+            made :@KernelLmx door.field\read(arena port "dispatch")
             # NativeRows carries a compiled row by identity. Verify the ABI
             # of the trusted L3 import before attaching the row to its method.
             if: old = 0 || made = 0 || length(port) != 4U
@@ -104,7 +103,7 @@ ai_owner:
                 return: 0
             if: Records\value\type_of((cast: (@byte) cells[1])) != Types\arena_item\absent(arena integer)
                 return: 0
-            result :@KernelLmx ai.field\read(arena port "return")
+            result :@KernelLmx door.field\read(arena port "return")
             if: result = 0 || length(result) != 1U || cells[2] != (cast: (@) result) || cells[3] != (cast: (@) made)
                 return: 0
             word :@@ (cast: (@@) result\storage)
@@ -112,7 +111,7 @@ ai_owner:
                 return: 0
             if: NativeRows\source_destination_from_to_to_int\carried(source arena old made) != 0
                 return: 0
-            return: Interpreter\arena_method_to_ref\coded(arena made) = (cast: (@) @(ai_owner.permit\dispatch))
+            return: Interpreter\arena_method_to_ref\coded(arena made) = (cast: (@) @(mcp_owner.permit\dispatch))
     probe:
         client :@
         operation :int
@@ -134,7 +133,7 @@ ai_owner:
             values[1] := granted
             values[2] := previous
             values[3] := capacity
-            return: ai_owner.policy\run(state "LmxTextInvoke" "invoke" @values[0] 4U 0)
+            return: mcp_owner.policy\run(state "LmxTextInvoke" "invoke" @values[0] 4U 0)
     result:
         state :@OwnerState
         previous :int
@@ -144,7 +143,7 @@ ai_owner:
             values :[2]int
             values[0] := previous
             values[1] := outcome
-            return: ai_owner.policy\run(state "LmxTextOnce" "settle" @values[0] 2U 0)
+            return: mcp_owner.policy\run(state "LmxTextOnce" "settle" @values[0] 2U 0)
     policy:
         state :@OwnerState
         holder :@char
@@ -162,11 +161,11 @@ ai_owner:
             result :int 0
             if: Types\arena_to_int\start(arena) = 0
                 root :@KernelLmx L1Graph\arena_bytes_count\read(arena state\text state\size)
-                group :@KernelLmx ai.field\read(arena root holder)
-                method :@KernelLmx ai.field\read(arena group name)
+                group :@KernelLmx door.field\read(arena root holder)
+                method :@KernelLmx door.field\read(arena group name)
                 if: method != 0
-                    if: handle = 0 || ai_owner.binding\install(arena root)
-                        result := ai_owner.call\invoke(arena group method values count handle)
+                    if: handle = 0 || mcp_owner.binding\install(arena root)
+                        result := mcp_owner.call\invoke(arena group method values count handle)
             Arena\arena\release(arena)
             return: result
     call:

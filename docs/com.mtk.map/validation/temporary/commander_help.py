@@ -12,7 +12,7 @@ from contextlib import closing
 import tempfile
 
 
-def exercise_agent(port, root):
+def exercise_mcp(port, root):
     # Only the URL is known to the client. First fetch the instructions and
     # send each advertised message verbatim, including both invoke forms.
     def request(path, status=200, body=None, **headers):
@@ -29,19 +29,19 @@ def exercise_agent(port, root):
             conn.close()
 
     native = (root / "text_api.lmx").is_file()
-    descriptor = request("/agent")[0].decode()
-    assert "/agent/graph" in descriptor and "/agent/catalogue" in descriptor
+    descriptor = request("/mcp")[0].decode()
+    assert "/mcp/graph" in descriptor and "/mcp/catalogue" in descriptor
     messages = re.findall(r'^```lmx\n(.*?)^```$', descriptor, re.M | re.S)
     assert len(messages) == 6
     def send(msg, status=200):
-        data, h = request("/agent", status, msg.encode())
+        data, h = request("/mcp", status, msg.encode())
         assert h["Content-Type"] == "application/lmx"
         tag = re.search('id: "([^"]+)"', msg)[1]
         assert f'correlation: "{tag}"'.encode() in data
         return data
     current, catalogue, lookup, select, tools, invoke = messages
-    assert "/agent/build" in descriptor and "/agent/graph?root=panel" in descriptor
-    panel_before, meta = request("/agent/graph?root=panel")
+    assert "/mcp/build" in descriptor and "/mcp/graph?root=panel" in descriptor
+    panel_before, meta = request("/mcp/graph?root=panel")
     assert b"focus :int 1" in panel_before
     result = send(current)
     assert b'key: "copy"' in result and b'row: "2"' in result
@@ -51,9 +51,9 @@ def exercise_agent(port, root):
     assert b'count: 1' in selected and b'key: "copy"' in selected
     assert b'count: 0' in send(lookup.replace('"copy"', '"missing"').replace("lookup-1", "empty-1"))
     assert b'key: "view"' in send(select)
-    panel_after, new_meta = request("/agent/graph?root=panel")
+    panel_after, new_meta = request("/mcp/graph?root=panel")
     assert b"focus :int 0" in panel_after and meta["ETag"] != new_meta["ETag"]
-    request("/agent/graph?root=panel", 412, Range="bytes=2-", **{"If-Match":meta["ETag"]})
+    request("/mcp/graph?root=panel", 412, Range="bytes=2-", **{"If-Match":meta["ETag"]})
     methods = send(tools)
     if native:
         value = re.search(r'^\s*json: (.+)$', methods.decode(), re.M)[1]
@@ -67,19 +67,19 @@ def exercise_agent(port, root):
     assert b'row: "2"' in send(invoke.split('                arguments:')[0].replace('call-1', 'call-3').replace('"catalogue"', '"current"'))
     assert b'failure:' in send(select.replace('view','absent').replace('select-1','select-2'),404)
     assert b'failure:' in send(current.replace("current:", "unknown:").replace("read-1","other"),422)
-    request("/agent", 400, b'message:\n    id: "partial')
-    request("/agent", 400, (select + current).encode())
-    request("/agent", 400, current.encode()+b"\x00")
-    request("/agent", 413 if native else 400, b' ' * (131073 if native else 8193))
-    request("/agent", 400, select.replace("select-1", "bad id").encode())
-    request("/agent", 400, select.replace("select-1", "x" * 33).encode())
-    request("/agent", 400, select.replace('    expression:', '    id: "another"\n    expression:').encode())
-    request("/agent", 400, (select + '        current:\n').encode())
-    request("/agent", 422 if native else 400, invoke.replace('            params:', '            method: "tools/list"\n            params:').encode())
-    request("/agent", 422 if native else 400, invoke.replace('                arguments:', '                name: "select"\n                arguments:').encode())
-    request("/agent", 415, select.encode(), **{"Content-Type":"text/plain"})
+    request("/mcp", 400, b'message:\n    id: "partial')
+    request("/mcp", 400, (select + current).encode())
+    request("/mcp", 400, current.encode()+b"\x00")
+    request("/mcp", 413 if native else 400, b' ' * (131073 if native else 8193))
+    request("/mcp", 400, select.replace("select-1", "bad id").encode())
+    request("/mcp", 400, select.replace("select-1", "x" * 33).encode())
+    request("/mcp", 400, select.replace('    expression:', '    id: "another"\n    expression:').encode())
+    request("/mcp", 400, (select + '        current:\n').encode())
+    request("/mcp", 422 if native else 400, invoke.replace('            params:', '            method: "tools/list"\n            params:').encode())
+    request("/mcp", 422 if native else 400, invoke.replace('                arguments:', '                name: "select"\n                arguments:').encode())
+    request("/mcp", 415, select.encode(), **{"Content-Type":"text/plain"})
     assert b'key: "copy"' in send(current.replace("read-1","read-3"))
-    database, h = request("/agent/catalogue")
+    database, h = request("/mcp/catalogue")
     assert h["Content-Type"] == "application/vnd.sqlite3"
     assert database.startswith(b"SQLite format 3\0")
     db = root / "download.sqlite"
@@ -89,7 +89,7 @@ def exercise_agent(port, root):
         assert f'publication: "{token}"'.encode() in listing
         query = Path("docs/runtime_server/fixtures/catalogue/queries/00_validate.sql")
         assert conn.execute(query.read_text(encoding="utf-8")).fetchall() == []
-    build, h = request("/agent/build")
+    build, h = request("/mcp/build")
     assert h["Content-Type"] == "application/vnd.sqlite3"
     db = root / "build.sqlite"
     db.write_bytes(build)
@@ -97,44 +97,44 @@ def exercise_agent(port, root):
         assert conn.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
         calls = conn.execute("""SELECT b.path FROM call c
             JOIN method a ON a.number = c.caller JOIN method b ON b.number = c.callee
-            WHERE a.path = ?""", (r"ai_server\request\handle" if native else r"HelpAgent\request\serve",)).fetchall()
-        assert (r"ai\message\send",) in calls
+            WHERE a.path = ?""", (r"mcp_server\request\handle" if native else r"HelpMcp\request\serve",)).fetchall()
+        assert (r"door\message\send",) in calls
         assert not conn.execute("SELECT * FROM node WHERE parent <> 0 OR kind <> 'frame'").fetchall()
-    request("/agent/graph?root=unknown", 400)
-    document, h = request("/agent/graph")
+    request("/mcp/graph?root=unknown", 400)
+    document, h = request("/mcp/graph")
     assert document.startswith(b'document:') and b'F5' in document
-    part, _ = request("/agent/graph?key=copy")
+    part, _ = request("/mcp/graph?key=copy")
     assert part.startswith(b'item:') and b'F5' in part and b'F3' not in part
-    request("/agent/graph?key=missing", 404)
+    request("/mcp/graph?key=missing", 404)
     # Cut inside a UTF-8 code point, then reassemble before decoding.
     stop = document.index('П'.encode())
-    a, hdr = request("/agent/graph",206,Range=f"bytes=0-{stop}")
+    a, hdr = request("/mcp/graph",206,Range=f"bytes=0-{stop}")
     tail = {"Range":f"bytes={stop+1}-","If-Match":hdr['ETag']}
-    b, _ = request("/agent/graph",206,**tail)
+    b, _ = request("/mcp/graph",206,**tail)
     assert a+b == document
-    request("/agent/graph",428,Range="bytes=1-")
-    request("/agent/graph",416,Range="bytes=8-2")
-    request("/agent/graph",416,Range="bytes=0-1,3-4")
-    request("/agent/graph",416,Range="bytes=18446744073709551616-")
-    request("/agent/graph",416,Range=f"bytes={len(document)}-")
+    request("/mcp/graph",428,Range="bytes=1-")
+    request("/mcp/graph",416,Range="bytes=8-2")
+    request("/mcp/graph",416,Range="bytes=0-1,3-4")
+    request("/mcp/graph",416,Range="bytes=18446744073709551616-")
+    request("/mcp/graph",416,Range=f"bytes={len(document)}-")
     original = root / "keys.lmx"
     saved = original.read_bytes()
     original.write_bytes(document)
-    assert request("/agent/graph")[0] == document
+    assert request("/mcp/graph")[0] == document
     original.write_bytes(saved.replace(b"F3",b"F4"))
-    request("/agent/graph",412,**tail)
-    assert b"F4" in request("/agent/graph")[0]
+    request("/mcp/graph",412,**tail)
+    assert b"F4" in request("/mcp/graph")[0]
     assert b"F3" in send(catalogue.replace("list-1", "list-2"))
     original.write_bytes(saved)
-    print("Agent endpoint OK: self-description, messages, invoke, panel, SQLite, graph, ranges, revision")
+    print("MCP endpoint OK: self-description, messages, invoke, panel, SQLite, graph, ranges, revision")
 
 
 def check(app, source, document):
     local = app.stdout.readline().rstrip(b"\r\n")
     port = int(app.stdout.readline())
-    assert app.stdout.readline().strip() == f"http://127.0.0.1:{port}/agent".encode()
+    assert app.stdout.readline().strip() == f"http://127.0.0.1:{port}/mcp".encode()
     print("panel", local.decode("utf-8"))
-    exercise_agent(port, source.parent)
+    exercise_mcp(port, source.parent)
 
     def exchange(method, path, status, body):
         client = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
@@ -185,7 +185,7 @@ if __name__ == "__main__":
         for name in ("text_api.lmx", "session.md"):
             if build.with_name(name).is_file():
                 shutil.copyfile(build.with_name(name), source.with_name(name))
-        env = {k:v for k,v in os.environ.items() if not k.startswith(("LMX_AI_", "LMX_MCP_"))}
+        env = {k:v for k,v in os.environ.items() if not k.startswith("LMX_MCP_")}
         with subprocess.Popen([str(Path(sys.argv[1]).resolve())], cwd=tmp, env=env, stdout=subprocess.PIPE) as app:
             try:
                 check(app, source, text)

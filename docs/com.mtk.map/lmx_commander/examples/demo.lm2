@@ -3,7 +3,7 @@ include: "<stdio.h>"
 # A local selection and a loopback HTTP service share a single document.
 HelpDemo:
     import: @layout
-    import: @http
+    import: http.*
     import: @MixaList
     panel:
         view :@View
@@ -52,9 +52,9 @@ HelpDemo:
                                 result := HelpDemo\panel\show(view arena page)
                             else:
                                 if: id != 0
-                                    result := HelpAgent\panel\apply(req arena page view id key)
+                                    result := HelpMcp\panel\apply(req arena page view id key)
                                 else:
-                                    if: http.route\get(req "/agent/graph")
+                                    if: http.route\get(req "/mcp/graph")
                                         if: key = 0
                                             result := HelpGraph\page\dump(req arena page)
                                         else:
@@ -77,7 +77,7 @@ HelpDemo:
             port :int http.application\listen(0, @(HelpSite\handle), (cast: (@) @(MixaList\View)))
             if: port = 0
                 return: 6
-            c.printf("%d\nhttp://127.0.0.1:%d/agent\n" port port)
+            c.printf("%d\nhttp://127.0.0.1:%d/mcp\n" port port)
             c.fflush(c.stdout)
             while: http.loop\poll() > 0
                 continue

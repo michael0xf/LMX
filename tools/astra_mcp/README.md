@@ -2,11 +2,11 @@
 
 [Сборка и подключение Astra на LMX](native/README.md) · [Схемы восьми инструментов](native/tools.json) · [Текстовый API Commander](../../docs/runtime_server/TEXT_API.md)
 
-Для настройки редактора укажите исполняемый файл `product/lmx` и корень проекта в `LMX_MCP_ROOT`. В сборке Commander поставщик уже лежит в `astra/product`. Агент может обратиться к нему через тот же адрес `/agent`, по которому программа показывает граф и каталог сборки. Поставщик и импортёр работают без Python и Node.js.
+Для настройки редактора укажите исполняемый файл `product/lmx` и корень проекта в `LMX_MCP_ROOT`. В сборке Commander поставщик уже лежит в `astra/product`. Агент может обратиться к нему через тот же адрес `/mcp`, по которому программа показывает граф и каталог сборки. Поставщик и импортёр работают без Python и Node.js.
 
 ## Вызов из LMX Commander
 
-В [общей сборке](../../docs/runtime_server/native/README.md) Commander сам принимает запросы HTTP. Путь к программе Astra укажите в `LMX_MCP_ARGV`, путь к проекту в `LMX_MCP_ROOT`, а ключ сеанса в `LMX_AI_TOKEN`. После согласования версии протокола клиент получает на [одном адресе](../../docs/runtime_server/TEXT_API.md#development-adapter) команды приложения и инструменты Astra.
+В [общей сборке](../../docs/runtime_server/native/README.md) Commander сам принимает запросы HTTP. Путь к программе Astra укажите в `LMX_MCP_ARGV`, путь к проекту в `LMX_MCP_ROOT`, а ключ сеанса в `LMX_MCP_TOKEN`. После согласования версии протокола клиент получает на [одном адресе](../../docs/runtime_server/TEXT_API.md#development-adapter) команды приложения и инструменты Astra.
 
 Текстовый клиент передаёт ключ в заголовке `Authorization: Bearer <ключ>`. По `GET` он получает описание, по `POST` передаёт сообщение LMX. Повторный `initialize` уже открытого сеанса не допускается. Для проверки подключения запросите `tools/list` и вызовите `service_status` через `tools/call`. [Проверка с действующей Astra](../../docs/runtime_server/native/check.sh) также читает правило и проверяет примеры документации.
 

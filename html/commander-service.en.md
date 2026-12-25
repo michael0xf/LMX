@@ -34,7 +34,7 @@ The [service.lm2 module](../docs/com.mtk.map/lmx_commander/examples/service.lm2)
 ```lm2
 HelpSite:
     import: @layout
-    import: @http
+    import: http.*
     raw :@
     return: int
     handle:
@@ -45,7 +45,7 @@ HelpSite:
         key :@char http.route\getUnder(req "/help/")
         if: key != 0
             return: HelpDemo\source\use(0 req key 0)
-        return: HelpAgent\request\serve(req)
+        return: HelpMcp\request\serve(req)
     ---
     article:
         req :@Request
@@ -72,7 +72,7 @@ To run the application yourself, use `cd "$D/help"` and run `./product/lmx`. The
 
 The third line is the complete URL for the [agent client](commander.en.md#chat). The call to `http.endpoint\listen` opens the port and associates it with the list view. Thus `select` moves the cursor in the list the user sees.
 
-The [handler](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/native/server.lm2) serves the description and accepts LMX messages at `/agent`. The [`ai` package](operators/basic.en.md#agent-api) parses each message. The L3 program checks whether the operation may proceed and whether an answer already exists for this request ID. The `HelpSite\handle` method shown above serves articles and exports.
+The [handler](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/native/server.lm2) serves the description and accepts LMX messages at `/mcp`. The [`mcp` package](operators/basic.en.md#mcp-api) parses each message. The L3 program checks whether the operation may proceed and whether an answer already exists for this request ID. The `HelpSite\handle` method shown above serves articles and exports.
 
 The [startup settings](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/native/README.md) let you specify the network address, port and command that launches an MCP provider. The application connects to the provider itself. The agent keeps using the same URL.
 

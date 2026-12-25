@@ -1,5 +1,5 @@
 """The door of tools/lmx_dev/door.py: the protocol against a stand-in program (fake_door.py), and one real program with the door
-(counts.lm2, built into build/door_send/counts or given by LMX_DOOR_COUNTS; skipped where there is no product)."""
+(counter.lm2 in lmx-dev/libraries/door/examples, product given by LMX_DOOR_COUNTER; skipped where there is no product)."""
 from __future__ import annotations
 
 import os
@@ -80,10 +80,10 @@ class StandInTest(unittest.TestCase):
         self.assertTrue(any("value :int 2" in line for line in second["held"][0]["lines"]))
 
     def test_program_arguments_pass_through_and_the_program_prints_them(self):
-        self.door.start(self.folder, args=("Door\\answered()",), command=[sys.executable, "-I", "-B", str(FAKE)])
+        self.door.start(self.folder, args=("door.answered()",), command=[sys.executable, "-I", "-B", str(FAKE)])
         got = self.door.send(document("look"), timeout=5)
         self.assertEqual(got["answer_name"], "look")
-        self.assertIn("argv: Door\\answered()", got["output"])
+        self.assertIn("argv: door.answered()", got["output"])
 
     def test_the_program_ends_and_the_waiting_document_is_answered_refused(self):
         self.start_fake()
@@ -139,12 +139,12 @@ class StandInTest(unittest.TestCase):
 
 
 class RealProgramTest(unittest.TestCase):
-    """counts.lm2 with its door: look answers the count, change sets it, stop ends the program with exit 0."""
+    """counter.lm2 with door.answered(): look answers the count, change sets it, stop ends the program with exit 0."""
 
     def setUp(self):
-        self.folder = Path(os.environ.get("LMX_DOOR_COUNTS") or (REPO / "build" / "door_send" / "counts"))
+        self.folder = Path(os.environ.get("LMX_DOOR_COUNTER") or os.environ.get("LMX_DOOR_COUNTS") or (REPO / "build" / "door_send" / "counts"))
         if not (self.folder / PROGRAM).is_file():
-            self.skipTest("no product %s in %s (build counts.lm2, or set LMX_DOOR_COUNTS)" % (PROGRAM, self.folder))
+            self.skipTest("no product %s in %s (build counter.lm2, or set LMX_DOOR_COUNTER)" % (PROGRAM, self.folder))
         self.door = Door(REPO)
 
     def tearDown(self):
@@ -158,6 +158,10 @@ class RealProgramTest(unittest.TestCase):
         change = self.door.send("change:\n    return: int\n    run:\n        Counter\\n := 5\n"
                                 "        return: Counter\\n\n\nend: change\n", timeout=10)
         self.assertEqual(change["answer_name"], "change")
+        if os.environ.get("LMX_DOOR_COUNTER"):
+            told = self.door.send("readback:\n    run:\n        door.tell(Counter\\n)\nend: readback\n", timeout=10)
+            self.assertEqual(told["answer_name"], "readback")
+            self.assertIn("    value :int 5", told["answer"])
         stop = self.door.send("stop:\n    return: int\n    run:\n        Counter\\n := -5\n        return: 0\n\nend: stop\n",
                               timeout=10)
         self.assertEqual(stop["answer_name"], "stop")

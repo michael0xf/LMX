@@ -12,7 +12,7 @@ assert.equal(process.argv.length, 3, 'policy.mjs BUILD_DIRECTORY')
 const from = resolve(process.argv[2])
 const cwd = mkdtempSync(resolve(tmpdir(), 'lmx-owner-'))
 const env = {...process.env, PATH: ''}
-for (const key of Object.keys(env)) if (/^LMX_(AI|MCP)_/.test(key)) delete env[key]
+for (const key of Object.keys(env)) if (/^LMX_MCP_/.test(key)) delete env[key]
 
 async function run(expected) {
     const app = spawn('./product/lmx', [], {cwd, env, stdio: ['ignore', 'pipe', 'inherit']})
@@ -23,7 +23,7 @@ async function run(expected) {
         assert.match((await lines.next()).value, /F5/)
         const port = Number((await lines.next()).value)
         const url = (await lines.next()).value
-        assert.equal(url, 'http://127.0.0.1:' + port + '/agent')
+        assert.equal(url, 'http://127.0.0.1:' + port + '/mcp')
         const send = async (id, command, status) => {
             const response = await fetch(url, {
                 method: 'POST', headers: {'Content-Type': 'application/lmx'},

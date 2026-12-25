@@ -1,0 +1,228 @@
+include: "<errno.h>"
+include: "<fcntl.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<strings.h>"
+include: "<unistd.h>"
+include: "<arpa/inet.h>"
+include: "<sys/socket.h>"
+include: "<sys/select.h>"
+include: "<llhttp.h>"
+
+# Synchronous POSIX transport for the separate peer process. One exchange
+# has one deadline, even if the other end sends one byte at a time.
+MixPeer:
+    import: @layout
+    ready:
+        fd :int
+        writing :int
+        deadline :uint64_t
+        return: int
+        wait:
+            if: fd < 0 || fd >= c.FD_SETSIZE
+                return: 0
+            while: 1
+                now :uint64_t Platform.uint64_t\read()
+                if: now = 0U || now >= deadline
+                    return: 0
+                remaining :uint64_t deadline - now
+                span :c.timespec sys.c\zero(c.timespec)
+                span\tv_sec := remaining / 1000U
+                span\tv_nsec := (remaining % 1000U) * 1000000U
+                group :c.fd_set sys.c\zero(c.fd_set)
+                c.FD_SET(fd @group)
+                count :int 0
+                if: writing
+                    count := c.pselect(fd + 1, 0, @group, 0, @span, 0)
+                else:
+                    count := c.pselect(fd + 1, @group, 0, 0, @span, 0)
+                if: count < 0 && c.errno = c.EINTR
+                    continue
+                return: count > 0
+            return: 0
+    os:
+        mac:
+            network:
+                fd :int
+                bytes :@char
+                return: int
+                prepare:
+                    bytes[0] := 16
+                    bytes[1] := c.AF_INET
+                    yes :int 1
+                    return: c.setsockopt(fd c.SOL_SOCKET c.SO_NOSIGPIPE @yes sizeof(int)) = 0
+                ---
+            flags:
+                return: int
+                send:
+                    return: 0
+                ---
+            ---
+        default:
+            network:
+                fd :int
+                bytes :@char
+                return: int
+                prepare:
+                    family :c.sa_family_t c.AF_INET
+                    c.memcpy(bytes @family sizeof(c.sa_family_t))
+                    return: 1
+                ---
+            flags:
+                return: int
+                send:
+                    return: c.MSG_NOSIGNAL
+                ---
+            ---
+    local:
+        fd :int
+        port :int
+        deadline :uint64_t
+        return: int
+        connect:
+            # sockaddr_in in the Linux and Darwin ABI. The only address is
+            # IPv4 loopback. No hostname, URL or redirect from a message.
+            words :[4]uint32_t
+            bytes :@char (cast: (@char) @words[0])
+            c.memset(bytes 0 16U)
+            if: MixPeer.network\prepare(fd bytes) = 0
+                return: 0
+            service :c.in_port_t c.htons(port)
+            c.memcpy(bytes + 2U, @service, sizeof(c.in_port_t))
+            if: c.inet_pton(c.AF_INET, "127.0.0.1", bytes + 4U) != 1
+                return: 0
+            if: c.fcntl(fd c.F_SETFD c.FD_CLOEXEC) != 0 || c.fcntl(fd c.F_SETFL c.O_NONBLOCK) != 0
+                return: 0
+            if: c.connect(fd (cast: (@) bytes) 16U) = 0
+                return: 1
+            if: c.errno != c.EINPROGRESS || MixPeer.ready\wait(fd 1 deadline) = 0
+                return: 0
+            err :int 0
+            n :c.socklen_t sizeof(int)
+            return: c.getsockopt(fd c.SOL_SOCKET c.SO_ERROR @err @n) = 0 && err = 0
+    write:
+        fd :int
+        deadline :uint64_t
+        bytes :@char
+        size :size_t
+        return: int
+        all:
+            offset :size_t 0U
+            while: offset < size
+                if: MixPeer.ready\wait(fd 1 deadline) = 0
+                    return: 0
+                sent :longlong (cast: (longlong) c.send(fd, bytes + offset, size - offset, MixPeer.flags\send()))
+                if: sent < 0LL && (c.errno = c.EINTR || c.errno = c.EAGAIN || c.errno = c.EWOULDBLOCK)
+                    continue
+                if: sent <= 0LL
+                    return: 0
+                offset += (cast: (size_t) sent)
+            return: 1
+    post:
+        port :int
+        token :@char
+        body :@char
+        return: @char
+        send:
+            if: port < 1 || port > 65535 || token = 0 || body = 0 || token[0] = 0
+                return: 0
+            if: c.strspn(token "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~+/=") != c.strlen(token)
+                return: 0
+            n :size_t c.strlen(body)
+            if: n = 0U || n > 131072U
+                return: 0
+            head :[4096]char
+            length :int c.snprintf(@head[0] 4096U "POST /wwm HTTP/1.1\r\nHost: 127.0.0.1:%d\r\nAuthorization: Bearer %s\r\nContent-Type: application/lmx\r\nContent-Length: %zu\r\nConnection: close\r\n\r\n" port token n)
+            if: length <= 0 || length >= 4096
+                return: 0
+            fd :int c.socket(c.AF_INET c.SOCK_STREAM 0)
+            if: fd < 0
+                return: 0
+            deadline :uint64_t Platform.uint64_t\read() + 5000U
+            result :@char 0
+            if: MixPeer.local\connect(fd port deadline) && MixPeer.write\all(fd deadline @head[0] (cast: (size_t) length)) && MixPeer.write\all(fd deadline body n)
+                result := MixPeer.reply\read(fd deadline)
+            c.close(fd)
+            return: result
+    # llhttp validates the entire frame. Accept a single HTTP/1.1 200 with
+    # explicit length, no upgrade or transfer coding, and one LMX media type.
+    frame:
+        parser :@c.llhttp_t
+        return: int
+        head:
+            if: http.frame\head(parser) != 0 || c.llhttp_get_status_code(parser) != 200
+                return: -1
+            if: (parser\flags & c.F_CONTENT_LENGTH) = 0 || parser\content_length = 0U || parser\content_length > 4194304U
+                return: -1
+            return: 0
+    content:
+        packet :@char
+        return: @char
+        copy:
+            p :@char c.strstr(packet "\r\n")
+            if: p = 0
+                return: 0
+            p := p + 2U
+            found :int 0
+            while: p[0] != 13
+                line :@char c.strstr(p "\r\n")
+                if: line = 0
+                    return: 0
+                line[0] := 0
+                if: c.strncasecmp(p "Content-Type:" 13U) = 0
+                    value :@char p + 13U
+                    value := value + c.strspn(value " \t")
+                    if: found || c.strcasecmp(value "application/lmx") != 0
+                        return: 0
+                    found := 1
+                p := line + 2U
+            if: found = 0 || p[1] != 10
+                return: 0
+            return: c.strdup(p + 2U)
+    response:
+        fd :int
+        deadline :uint64_t
+        packet :@char
+        return: @char
+        read:
+            settings :c.llhttp_settings_t sys.c\zero(c.llhttp_settings_t)
+            parser :c.llhttp_t sys.c\zero(c.llhttp_t)
+            c.llhttp_settings_init(@settings)
+            settings\on_headers_complete := @(MixPeer\frame\head)
+            settings\on_message_complete := @(http\frame\complete)
+            c.llhttp_init(@parser c.HTTP_RESPONSE @settings)
+            size :size_t 0U
+            limit :size_t 4210688U
+            while: size < limit
+                if: MixPeer.ready\wait(fd 0 deadline) = 0
+                    return: 0
+                got :longlong (cast: (longlong) c.recv(fd, packet + size, limit - size, 0))
+                if: got < 0LL && (c.errno = c.EINTR || c.errno = c.EAGAIN || c.errno = c.EWOULDBLOCK)
+                    continue
+                if: got <= 0LL
+                    return: 0
+                n :size_t (cast: (size_t) got)
+                if: c.memchr(packet + size, 0, n) != 0
+                    return: 0
+                rc :int c.llhttp_execute(@parser, packet + size, n)
+                size += n
+                if: rc = c.HPE_OK
+                    continue
+                if: rc != c.HPE_PAUSED || c.llhttp_get_error_pos(@parser) != packet + size
+                    return: 0
+                packet[size] := 0
+                return: MixPeer.content\copy(packet)
+            return: 0
+    reply:
+        fd :int
+        deadline :uint64_t
+        return: @char
+        read:
+            # 4 MiB body + 16 KiB framing budget and a terminating zero.
+            packet :@char (cast: (@char) c.malloc(4210689U))
+            if: packet = 0
+                return: 0
+            body :@char MixPeer.response\read(fd deadline packet)
+            c.free(packet)
+            return: body

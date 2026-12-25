@@ -36,10 +36,10 @@ class DocumentationTests(unittest.TestCase):
                 guide = (ROOT / f"html/commander.{lang}.md").read_text(encoding="utf-8")
                 instructions = guide.split('<a id="agents">')[1]
                 self.assertNotIn("menus.lmx", instructions)
-                for part in ("GET", "POST", "tools/list", "tools/call", source, "#agent-api"):
+                for part in ("GET", "POST", "tools/list", "tools/call", source, "#mcp-api"):
                     self.assertIn(part, instructions)
                 basic = (ROOT / f"html/operators/basic.{lang}.md").read_text(encoding="utf-8")
-                self.assertIn(samples[0], basic.split('<a id="agent-api">')[1])
+                self.assertIn(samples[0], basic.split('<a id="mcp-api">')[1])
                 result = check_examples(ROOT, [f"html/commander-service.{lang}.md"])
                 self.assertEqual((result["total"], result["result"]), (2, "accepted"))
 

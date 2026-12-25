@@ -1,9 +1,14 @@
 include: "<string.h>"
 
-# Native adapter for the ai package. One owner supplies a provider and its
-# opaque handle. No program graph, tool names, routes or credentials are global.
-ai:
+# Decode a single LMX message. The application supplies its synchronous
+# handler and the context in which to interpret the expression.
+door:
     import: @layout
+    # Local, trusted input only. Enabling it is independent of message parsing.
+    return: int
+    answered:
+        return: Door.answered()
+    ---
     Shape:
         client :@
         arena :@KernelArena
@@ -32,7 +37,7 @@ ai:
                 doc :@P0Document Reader\arena_source_count\read(arena source size)
                 if: doc != 0
                     if: doc\code = 0 && Builder\arena_root\graph(arena doc\root) = 0
-                        result := ai.envelope\dispatch(arena doc\root client receive)
+                        result := door.envelope\dispatch(arena doc\root client receive)
                     Document\document\close(doc)
             Arena\arena\release(arena)
             return: result
@@ -58,7 +63,7 @@ ai:
                 i := i + 1U
             return: result
         text:
-            field :@KernelLmx ai.field\read(arena node name)
+            field :@KernelLmx door.field\read(arena node name)
             if: field = 0 || length(field) != 1U
                 return: 0
             asked :c.CellAsked sys.c\zero(c.CellAsked)
@@ -93,62 +98,14 @@ ai:
         dispatch:
             if: root = 0 || length(root) != 1U || receive = 0
                 return: 0
-            packet :@KernelLmx ai.field\read(arena root "message")
+            packet :@KernelLmx door.field\read(arena root "message")
             if: packet = 0 || length(packet) != 2U
                 return: 0
             id :[33]char
-            name :@KernelLmx ai.field\text(arena packet "id")
-            if: ai.token\copy(name @id[0]) = 0
+            name :@KernelLmx door.field\text(arena packet "id")
+            if: door.token\copy(name @id[0]) = 0
                 return: 0
-            action :@KernelLmx ai.field\read(arena packet "expression")
+            action :@KernelLmx door.field\read(arena packet "expression")
             if: action = 0 || length(action) != 1U
                 return: 0
             return: receive(client arena action @id[0])
-    # A method is an opaque provider name (including slash or dots).
-    # Protocol adapters can reuse this for any method, without a name list.
-    invocation:
-        arena :@KernelArena
-        call :@KernelLmx
-        parameters :@@KernelLmx
-        return: @KernelLmx
-        read:
-            method :@KernelLmx ai.field\text(arena call "method")
-            if: method = 0 || length(method) = 0U || parameters = 0
-                return: 0
-            params :@KernelLmx ai.field\read(arena call "params")
-            if: params = 0
-                if: length(call) != 1U
-                    return: 0
-            else:
-                if: length(call) != 2U
-                    return: 0
-            parameters@ := params
-            return: method
-    # The restricted tools/call profile accepts a name and optional arguments.
-    # Never convert a missing or malformed name into a default action.
-    tool:
-        arena :@KernelArena
-        params :@KernelLmx
-        arguments :@@KernelLmx
-        return: @KernelLmx
-        read:
-            name :@KernelLmx ai.field\text(arena params "name")
-            if: name = 0 || length(name) = 0U || arguments = 0
-                return: 0
-            args :@KernelLmx ai.field\read(arena params "arguments")
-            if: args = 0
-                if: length(params) != 1U
-                    return: 0
-            else:
-                if: length(params) != 2U
-                    return: 0
-            arguments@ := args
-            return: name
-    # The caller has already selected a permitted root on the owner's turn.
-    # A refusal to serialize it must never be replaced with a partial dump.
-    graph:
-        arena :@KernelArena
-        node :@KernelLmx
-        return: @KernelLmx
-        dump:
-            return: sys.toLmx(arena node)

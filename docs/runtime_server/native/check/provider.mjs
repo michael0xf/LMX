@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {randomUUID} from 'node:crypto'
 import {createInterface} from 'node:readline'
 
-assert.equal('LMX_AI_TOKEN' in process.env, false, 'HTTP credential leaked to the provider')
+assert.equal('LMX_MCP_TOKEN' in process.env, false, 'HTTP credential leaked to the provider')
 assert.equal('LMX_MCP_ARGV' in process.env, false, 'MCP launch options leaked to the provider')
 let toolName = 'echo_' + randomUUID()
 const cursor = randomUUID()

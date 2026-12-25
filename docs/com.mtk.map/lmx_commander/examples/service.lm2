@@ -1,6 +1,6 @@
 HelpSite:
     import: @layout
-    import: @http
+    import: http.*
     raw :@
     return: int
     handle:
@@ -11,7 +11,7 @@ HelpSite:
         key :@char http.route\getUnder(req "/help/")
         if: key != 0
             return: HelpDemo\source\use(0 req key 0)
-        return: HelpAgent\request\serve(req)
+        return: HelpMcp\request\serve(req)
     ---
     article:
         req :@Request

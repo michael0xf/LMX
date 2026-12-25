@@ -1,21 +1,20 @@
 # A synchronous application profile. The reader builds data only. The owner
 # admits one expression, replies once and retains no pointer into the packet.
-HelpAgent:
+HelpMcp:
     import: @layout
-    import: @ai
-    import: @http
+    import: http.*
     import: @MixaList
     request:
         req :@Request
         return: int
         serve:
-            if: http.route\get(req "/agent")
-                return: HelpAgent\file\send(req "endpoint.md" "text/plain; charset=utf-8")
-            if: http.route\get(req "/agent/catalogue")
-                return: HelpAgent\file\send(req "keys.sqlite" "application/vnd.sqlite3")
-            if: http.route\get(req "/agent/build")
-                return: HelpAgent\file\send(req "build.sqlite" "application/vnd.sqlite3")
-            if: http.route\get(req "/agent/graph")
+            if: http.route\get(req "/mcp")
+                return: HelpMcp\file\send(req "endpoint.md" "text/plain; charset=utf-8")
+            if: http.route\get(req "/mcp/catalogue")
+                return: HelpMcp\file\send(req "keys.sqlite" "application/vnd.sqlite3")
+            if: http.route\get(req "/mcp/build")
+                return: HelpMcp\file\send(req "build.sqlite" "application/vnd.sqlite3")
+            if: http.route\get(req "/mcp/graph")
                 if: req\query != 0 && c.strcmp(req\query "root=panel") = 0
                     return: HelpGraph\live\dump(req)
                 name :[65]char
@@ -27,14 +26,14 @@ HelpAgent:
                 if: req\query != 0
                     return: http.reply\text(req 400 "Expected key")
                 return: HelpDemo\source\use(0 req 0 0)
-            if: http.route\post(req "/agent") = 0
+            if: http.route\post(req "/mcp") = 0
                 return: 0
             media :@char http.header\get(req "Content-Type")
             if: media = 0 || c.strcasecmp(media "application/lmx") != 0
                 return: http.reply\text(req 415 "Expected application/lmx")
             if: req\size = 0U || req\size > 8192U || c.memchr(req\body 0 req\size) != 0
                 return: http.reply\text(req 400 "Expected one LMX message (1..8192 bytes)")
-            result :int ai.message\send(req\body, req\size, (cast: (@) req), @(HelpAgent\message\dispatch))
+            result :int door.message\send(req\body, req\size, (cast: (@) req), @(HelpMcp\message\dispatch))
             if: result < 0
                 return: http.reply\text(req 500 "Cannot start reader")
             if: result = 0 && req\sent = 0
@@ -64,19 +63,19 @@ HelpAgent:
         return: int
         dispatch:
             req :@Request http.request\read(client)
-            call :@KernelLmx ai.field\read(arena action "invoke")
+            call :@KernelLmx door.field\read(arena action "invoke")
             if: call != 0
-                return: HelpAgent\bridge\invoke(req arena call id)
-            op :@KernelLmx ai.field\read(arena action "catalogue")
+                return: HelpMcp\bridge\invoke(req arena call id)
+            op :@KernelLmx door.field\read(arena action "catalogue")
             if: op != 0
-                return: HelpAgent\operation\apply(req arena op id "catalogue")
-            op := ai.field\read(arena action "current")
+                return: HelpMcp\operation\apply(req arena op id "catalogue")
+            op := door.field\read(arena action "current")
             if: op != 0
-                return: HelpAgent\operation\apply(req arena op id "current")
-            op := ai.field\read(arena action "select")
+                return: HelpMcp\operation\apply(req arena op id "current")
+            op := door.field\read(arena action "select")
             if: op != 0
-                return: HelpAgent\operation\apply(req arena op id "select")
-            return: HelpAgent\error\send(req id 422 "unsupported")
+                return: HelpMcp\operation\apply(req arena op id "select")
+            return: HelpMcp\error\send(req id 422 "unsupported")
     # Two spellings, one admission and one effect. A tools/call cannot reach
     # anything that is unavailable directly to the same caller.
     bridge:
@@ -87,7 +86,7 @@ HelpAgent:
         return: int
         invoke:
             params :@KernelLmx 0
-            method :@KernelLmx ai.invocation\read(arena call @params)
+            method :@KernelLmx mcp.invocation\read(arena call @params)
             if: method = 0
                 return: 0
             if: MixaData\word\same(method "tools/list")
@@ -97,13 +96,13 @@ HelpAgent:
                 c.snprintf(@listed[0] 768U "message:\n    correlation: \"%s\"\n    expression:\n        result:\n            tool:\n                name: \"current\"\n                effect: \"read\"\n            tool:\n                name: \"select\"\n                effect: \"write\"\n                required: \"key\"\n            tool:\n                name: \"catalogue\"\n                effect: \"read\"\n                optional: \"key\"\n" id)
                 return: http.reply\document(req 200 @listed[0])
             if: MixaData\word\same(method "tools/call") = 0
-                return: HelpAgent\error\send(req id 422 "unsupported")
+                return: HelpMcp\error\send(req id 422 "unsupported")
             name :[33]char
             args :@KernelLmx 0
-            target :@KernelLmx ai.tool\read(arena params @args)
-            if: ai.token\copy(target @name[0]) = 0
+            target :@KernelLmx mcp.tool\read(arena params @args)
+            if: door.token\copy(target @name[0]) = 0
                 return: 0
-            return: HelpAgent\operation\apply(req arena args id @name[0])
+            return: HelpMcp\operation\apply(req arena args id @name[0])
     operation:
         req :@Request
         arena :@KernelArena
@@ -119,15 +118,15 @@ HelpAgent:
                 return: HelpCatalogue\query\send(req arena args id)
             view :@View (cast: (@View) req\userData)
             if: view = 0
-                return: HelpAgent\error\send(req id 503 "noPanel")
+                return: HelpMcp\error\send(req id 503 "noPanel")
             if: c.strcmp(name "current") = 0 && size = 0U
                 return: HelpDemo\source\use(view req 0 id)
             if: c.strcmp(name "select") = 0 && size = 1U
                 key :[33]char
-                value :@KernelLmx ai.field\text(arena args "key")
-                if: ai.token\copy(value @key[0])
+                value :@KernelLmx door.field\text(arena args "key")
+                if: door.token\copy(value @key[0])
                     return: HelpDemo\source\use(view req @key[0] id)
-            return: HelpAgent\error\send(req id 422 "unsupported")
+            return: HelpMcp\error\send(req id 422 "unsupported")
     error:
         req :@Request
         id :@char
@@ -157,15 +156,15 @@ HelpAgent:
                 name :@KernelLmx MixaData\string\get(arena item "key")
                 if: (key = 0 && view\focus = count) || (key != 0 && MixaData\word\same(name key))
                     if: index >= 0
-                        return: HelpAgent\error\send(req id 409 "ambiguous")
+                        return: HelpMcp\error\send(req id 409 "ambiguous")
                     index := count
                     chosen := name
                 count := count + 1
             if: index < 0
-                return: HelpAgent\error\send(req id 404 "missing")
+                return: HelpMcp\error\send(req id 404 "missing")
             token :[33]char
-            if: ai.token\copy(chosen @token[0]) = 0
-                return: HelpAgent\error\send(req id 409 "invalidKey")
+            if: door.token\copy(chosen @token[0]) = 0
+                return: HelpMcp\error\send(req id 409 "invalidKey")
             if: key != 0
                 view\count := count
                 view\focus := index

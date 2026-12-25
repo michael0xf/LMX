@@ -5,8 +5,7 @@ include: "<string.h>"
 HelpCatalogue:
     import: @layout
     import: @Sqlite
-    import: @ai
-    import: @http
+    import: http.*
     field:
         writer :@c.sqlite3_str
         value :@char
@@ -88,7 +87,7 @@ HelpCatalogue:
         id :@char
         return: int
         send:
-            key :@KernelLmx ai.field\text(arena operation "key")
+            key :@KernelLmx door.field\text(arena operation "key")
             if: operation != 0 && length(operation) != 0U
                 if: length(operation) != 1U || key = 0 || length(key) = 0U || length(key) > 2048U || c.memchr(key\storage 0 length(key)) != 0
                     return: http.reply\text(req 400 "Expected catalogue or catalogue with one key")

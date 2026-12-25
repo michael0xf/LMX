@@ -1,6 +1,6 @@
 # Messages
 
-[All operator groups](../operators.en.md) · [Application text API](basic.en.md#agent-api)
+[All operator groups](../operators.en.md) · [Application text API](basic.en.md#mcp-api)
 
 Group: `message`.
 

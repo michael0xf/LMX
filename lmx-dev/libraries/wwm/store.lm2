@@ -1,0 +1,179 @@
+include: "<cJSON.h>"
+include: "<string.h>"
+include: "<stdlib.h>"
+
+# A receipt and a document change share one commit. A retry can read the
+# original result even after a later revision or an owner restart.
+MixStore:
+    import: @MixDirectory
+    envelope:
+        id :@char
+        value :@c.cJSON
+        return: @char
+        render:
+            if: value = 0
+                return: 0
+            json :@char c.cJSON_PrintUnformatted(value)
+            literal :@char MessageValues.literal\quote(json)
+            c.cJSON_free(json)
+            if: literal = 0
+                return: 0
+            body :@char c.sqlite3_mprintf("message:\n    correlation: \"%s\"\n    expression:\n        result:\n            json: %s\n" id literal)
+            c.free(literal)
+            if: body = 0
+                return: 0
+            copy :@char c.strdup(body)
+            c.sqlite3_free(body)
+            return: copy
+    problem:
+        id :@char
+        issue :@char
+        return: @char
+        reply:
+            obj :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddBoolToObject(obj "ok" 0)
+            c.cJSON_AddStringToObject(obj "error" issue)
+            body :@char MixStore.envelope\render(id obj)
+            c.cJSON_Delete(obj)
+            return: body
+    member:
+        s :@Service
+        id :@char
+        return: @char
+        describe:
+            base :@char MixDirectory.read\one(s\db "SELECT base FROM services WHERE name=?1" s\name 0)
+            host :@char MixDirectory.read\one(s\db "SELECT host FROM services WHERE name=?1" s\name 0)
+            if: base = 0 || host = 0
+                c.free(base)
+                c.free(host)
+                return: 0
+            obj :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddBoolToObject(obj "ok" 1)
+            c.cJSON_AddStringToObject(obj "service" s\name)
+            c.cJSON_AddStringToObject(obj "owner" host)
+            c.cJSON_AddStringToObject(obj "base" base)
+            c.cJSON_AddBoolToObject(obj "node" (c.strcmp(s\name host) = 0))
+            body :@char MixStore.envelope\render(id obj)
+            c.cJSON_Delete(obj)
+            c.free(base)
+            c.free(host)
+            return: body
+    target:
+        s :@Service
+        args :@c.cJSON
+        id :@char
+        return: @char
+        resolve:
+            if: MixBranch.request\resolve(s\db args) = 0
+                return: 0
+            path :@char MixCursor.string\read(args "path")
+            if: path != 0
+                return: MixDirectory.route\longest(s\db path)
+            # A service may acquire a branch later. Retrying an earlier
+            # creation must still reach the owner selected for that id.
+            if: MixDirectory.change\write(s\db "INSERT OR IGNORE INTO creations SELECT name,?2,host FROM services WHERE name=?1" s\peer id 0 0) = 0
+                return: 0
+            return: MixDirectory.read\one(s\db "SELECT host FROM creations WHERE peer=?1 AND id=?2" s\peer id)
+    validation:
+        args :@c.cJSON
+        return: @char
+        check:
+            op :@char MixCursor.string\read(args "op")
+            if: op = 0
+                return: "invalidRequest"
+            if: c.strcmp(op "create") = 0 || c.strcmp(op "node") = 0
+                if: MixCursor.field\get(args "path") != 0
+                    return: "badPath"
+                return: 0
+            path :@char MixCursor.string\read(args "path")
+            if: path = 0 || c.strlen(path) > 8192U || MixPath.text\canonical(path) = 0
+                return: "badPath"
+            return: 0
+    record:
+        s :@Service
+        args :@c.cJSON
+        id :@char
+        return: @char
+        apply:
+            db :@ s\db
+            path :@char MixCursor.string\read(args "path")
+            doc :@c.cJSON 0
+            if: path = 0
+                doc := c.cJSON_CreateObject()
+            else:
+                text :@char MixDirectory.read\one(db "SELECT state FROM own.documents WHERE path=?1" path 0)
+                if: text = 0
+                    return: 0
+                if: text[0] = 0
+                    c.free(text)
+                    return: MixStore.problem\reply(id "missingDocument")
+                doc := MessageValues.raw\object(text)
+                c.free(text)
+            if: doc = 0
+                return: 0
+            answer :@c.cJSON MixCursor.operation\apply(doc s\peer args)
+            allocated :@char 0
+            ok :int 1
+            if: c.cJSON_IsTrue(MixCursor.field\get(answer "ok"))
+                if: path = 0
+                    base :@char MixDirectory.read\one(db "SELECT base FROM services WHERE name=?1" s\name 0)
+                    if: base != 0
+                        allocated := MixDirectory.branch\allocate(db base 0)
+                        c.free(base)
+                    path := allocated
+                if: c.strcmp(MixCursor.string\read(args "op") "snapshot") != 0
+                    stored :@char c.cJSON_PrintUnformatted(doc)
+                    if: stored = 0 || path = 0 || MixDirectory.change\write(db "INSERT INTO own.documents VALUES(?1,?2) ON CONFLICT(path) DO UPDATE SET state=excluded.state" path stored 0 0) = 0
+                        ok := 0
+                    c.cJSON_free(stored)
+                if: path = 0 || c.cJSON_AddStringToObject(answer "path" path) = 0 || c.cJSON_AddStringToObject(answer "owner" s\name) = 0
+                    ok := 0
+            c.free(allocated)
+            body :@char 0
+            if: ok
+                body := MixStore.envelope\render(id answer)
+            c.cJSON_Delete(answer)
+            c.cJSON_Delete(doc)
+            return: body
+    request:
+        s :@Service
+        id :@char
+        args :@c.cJSON
+        input :@char
+        return: @char
+        execute:
+            db :@ s\db
+            if: Sqlite.db_text_to_int\exec(db "BEGIN IMMEDIATE") != 0
+                return: 0
+            body :@char MixStore.request\once(s id args input)
+            if: body = 0 || Sqlite.db_text_to_int\exec(db "COMMIT") != 0
+                Sqlite.db_text_to_int\exec(db "ROLLBACK")
+                c.free(body)
+                return: 0
+            return: body
+        once:
+            db :@ s\db
+            source :@char MixDirectory.read\one(db "SELECT source FROM own.receipts WHERE peer=?1 AND id=?2" s\peer id)
+            if: source = 0
+                return: 0
+            if: source[0] != 0
+                same :int c.strcmp(source input)
+                c.free(source)
+                if: same != 0
+                    return: MixStore.problem\reply(id "idConflict")
+                return: MixDirectory.read\one(db "SELECT reply FROM own.receipts WHERE peer=?1 AND id=?2" s\peer id)
+            c.free(source)
+            target :@char MixStore.target\resolve(s args id)
+            if: target = 0
+                return: MixStore.problem\reply(id "noRoute")
+            current :int c.strcmp(target s\name)
+            c.free(target)
+            if: current != 0
+                return: MixStore.problem\reply(id "wrongOwner")
+            body :@char MixStore.record\apply(s args id)
+            if: body = 0
+                return: 0
+            if: MixDirectory.change\write(db "INSERT INTO own.receipts VALUES(?1,?2,?3,?4)" s\peer id input body) = 0
+                c.free(body)
+                return: 0
+            return: body

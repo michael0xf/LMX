@@ -2,12 +2,11 @@ include: "<cJSON.h>"
 
 # A single synchronous loan into L3. The session owns all pending RPCs,
 # including those for which the HTTP connection has already gone away.
-ai_dispatch:
-    import: @ai_wire
-    import: @ai_owner
+mcp_dispatch:
+    import: @mcp_wire
+    import: @mcp_owner
     import: @layout
-    import: @http
-    import: @ai
+    import: http.*
     Call:
         req :@ 0
         arena :@ 0
@@ -31,7 +30,7 @@ ai_dispatch:
             if: c.strcmp(method "tools/list") = 0
                 return: 1
             if: c.strcmp(method "tools/call") = 0
-                return: ai_discovery.source\route(session ai_wire.text\get(params "name"))
+                return: mcp_discovery.source\route(session mcp_wire.text\get(params "name"))
             if: c.strcmp(method "receipt/read") = 0
                 return: 4
             if: c.strcmp(method "events/read") = 0
@@ -59,16 +58,16 @@ ai_dispatch:
         item :@c.cJSON
         return: int
         result:
-            state :int ai_wire.number\get(item "state")
+            state :int mcp_wire.number\get(item "state")
             if: state = 4
                 buffer :[320]char
                 c.snprintf(@buffer[0] 320U "message:\n    correlation: \"%s\"\n    expression:\n        result:\n            json: \"\\173\\\"pending\\\":true,\\\"requestId\\\":\\\"%s\\\"}\"\n" id item\string)
                 return: http.reply\document(req 200 @buffer[0])
             if: state = 3
-                return: HelpAgent.error\send(req id 409 "outcomeUnknown")
+                return: HelpMcp.error\send(req id 409 "outcomeUnknown")
             if: state != 1 && state != 5
-                return: HelpAgent.error\send(req id 404 "unknownRequest")
-            local :@char ai_wire.text\get(item "local")
+                return: HelpMcp.error\send(req id 404 "unknownRequest")
+            local :@char mcp_wire.text\get(item "local")
             if: local != 0
                 # The response was captured before any network write. On
                 # receipt/read only the outer correlation is different.
@@ -77,16 +76,16 @@ ai_dispatch:
                     text :@char c.sqlite3_mprintf("message:\n    correlation: \"%s\"%s" id start)
                     if: text = 0
                         return: 0
-                    sent :int http.reply\document(req ai_wire.number\get(item "status") text)
+                    sent :int http.reply\document(req mcp_wire.number\get(item "status") text)
                     c.sqlite3_free(text)
                     return: sent
-                return: http.reply\text(req ai_wire.number\get(item "status") local)
-            value :@char ai_wire.text\get(item "result")
+                return: http.reply\text(req mcp_wire.number\get(item "status") local)
+            value :@char mcp_wire.text\get(item "result")
             title :@char "result"
             if: value = 0
-                value := ai_wire.text\get(item "error")
+                value := mcp_wire.text\get(item "error")
                 title := "failure"
-            literal :@char ai_params.literal\quote(value)
+            literal :@char MessageValues.literal\quote(value)
             if: literal = 0
                 return: 0
             suffix :@char ""
@@ -108,19 +107,19 @@ ai_dispatch:
             # Calls to local tools use the same handlers as direct fields.
             # Convert the validated optional key to a DATA-only envelope.
             if: job\method = 0
-                return: HelpAgent.message\dispatch((cast: (@) req) job\arena job\action job\id)
+                return: HelpMcp.message\dispatch((cast: (@) req) job\arena job\action job\id)
             params :@c.cJSON job\params
-            args :@c.cJSON ai_wire.field\get(params "arguments")
-            name :@char ai_wire.text\get(params "name")
+            args :@c.cJSON mcp_wire.field\get(params "arguments")
+            name :@char mcp_wire.text\get(params "name")
             if: name = 0 || (args != 0 && c.cJSON_IsObject(args) = 0)
-                return: HelpAgent.error\send(req job\id 422 "arguments")
-            key :@char ai_wire.text\get(args "key")
+                return: HelpMcp.error\send(req job\id 422 "arguments")
+            key :@char mcp_wire.text\get(args "key")
             n :int c.cJSON_GetArraySize(args)
             if: n = 0
-                return: HelpAgent.operation\apply(req job\arena 0 job\id name)
+                return: HelpMcp.operation\apply(req job\arena 0 job\id name)
             if: n != 1 || key = 0
-                return: HelpAgent.error\send(req job\id 422 "key")
-            quoted :@char ai_params.literal\quote(key)
+                return: HelpMcp.error\send(req job\id 422 "key")
+            quoted :@char MessageValues.literal\quote(key)
             if: quoted = 0
                 return: 0
             # name was resolved in the owner-controlled native catalogue.
@@ -128,21 +127,21 @@ ai_dispatch:
             c.free(quoted)
             if: text = 0
                 return: 0
-            sent :int ai.message\send(text, c.strlen(text), (cast: (@) req), @(HelpAgent.message\dispatch))
+            sent :int door.message\send(text, c.strlen(text), (cast: (@) req), @(HelpMcp.message\dispatch))
             c.sqlite3_free(text)
             return: sent
         capture:
             req :@Request http.request\read(job\req)
             req\savedBody := 0
             req\capture := 1
-            ok :int ai_dispatch.local\run(session job)
+            ok :int mcp_dispatch.local\run(session job)
             req\capture := 0
             req\sent := 0
             if: ok = 0 || req\savedBody = 0
                 c.free(req\savedBody)
-                return: ai_wire.status\set(session job\ticket 3)
+                return: mcp_wire.status\set(session job\ticket 3)
             c.cJSON_AddNumberToObject(job\ticket "status" req\savedStatus)
-            state :int ai_wire.data\save(session job\ticket "local" req\savedBody)
+            state :int mcp_wire.data\save(session job\ticket "local" req\savedBody)
             c.free(req\savedBody)
             req\savedBody := 0
             return: state
@@ -152,19 +151,19 @@ ai_dispatch:
         return: int
         call:
             if: session\online = 0
-                return: ai_wire.status\set(session job\ticket 3)
+                return: mcp_wire.status\set(session job\ticket 3)
             session\sequence := session\sequence + 1
             serial :int session\sequence
             c.cJSON_AddNumberToObject(job\ticket "rpc" serial)
-            if: ai_wire.send\message(session job\method job\params serial) = 0
-                return: ai_wire.status\set(session job\ticket 3)
+            if: mcp_wire.send\message(session job\method job\params serial) = 0
+                return: mcp_wire.status\set(session job\ticket 3)
             if: job\background
                 return: 4
             until :uint64_t Platform.uint64_t\read() + 5000U
-            while: ai_wire.number\get(job\ticket "state") = 4 && Platform.uint64_t\read() < until
-                if: ai_wire.io\poll(session) <= 0
+            while: mcp_wire.number\get(job\ticket "state") = 4 && Platform.uint64_t\read() < until
+                if: mcp_wire.io\poll(session) <= 0
                     c.usleep(1000U)
-            return: ai_wire.number\get(job\ticket "state")
+            return: mcp_wire.number\get(job\ticket "state")
     # Reached only from the interpreter via the consumed L3 permit.
     effect:
         client :@
@@ -181,25 +180,25 @@ ai_dispatch:
                 return: 0
             session\used := session\used + source\size
             if: operation = 2
-                return: ai_dispatch.local\capture(session job)
+                return: mcp_dispatch.local\capture(session job)
             if: operation = 3
-                return: ai_dispatch.rpc\call(session job)
+                return: mcp_dispatch.rpc\call(session job)
             body :@c.cJSON 0
             if: operation = 1
                 body := c.cJSON_Duplicate(session\listing 1)
             if: operation = 4 || operation = 6
-                target :@char ai_wire.text\get(job\params "requestId")
-                prior :@c.cJSON ai_wire.field\get(session\ledger target)
+                target :@char mcp_wire.text\get(job\params "requestId")
+                prior :@c.cJSON mcp_wire.field\get(session\ledger target)
                 if: prior != 0 && prior != item
                     if: operation = 4
-                        return: ai_dispatch.receipt\copy(session item prior)
-                    if: ai_events.cancel\send(session prior job\params)
+                        return: mcp_dispatch.receipt\copy(session item prior)
+                    if: mcp_events.cancel\send(session prior job\params)
                         body := c.cJSON_CreateObject()
                         c.cJSON_AddBoolToObject(body "sent" 1)
             if: operation = 5
-                body := ai_events.read\page(session job\params)
+                body := mcp_events.read\page(session job\params)
             if: operation = 7
-                if: ai_events.reply\submit(session job\params)
+                if: mcp_events.reply\submit(session job\params)
                     body := c.cJSON_CreateObject()
                     c.cJSON_AddBoolToObject(body "sent" 1)
             if: operation = 8
@@ -211,13 +210,13 @@ ai_dispatch:
             if: operation = 9
                 body := c.cJSON_CreateObject()
             if: operation = 10
-                if: ai_wire.send\message(session job\method job\params 0)
+                if: mcp_wire.send\message(session job\method job\params 0)
                     body := c.cJSON_CreateObject()
                     c.cJSON_AddBoolToObject(body "sent" 1)
             if: body = 0
-                return: ai_wire.data\save(session item "error" "\173\"message\":\"Invalid parameters or unavailable action\"}")
+                return: mcp_wire.data\save(session item "error" "\173\"message\":\"Invalid parameters or unavailable action\"}")
             json :@char c.cJSON_PrintUnformatted(body)
-            state :int ai_wire.data\save(session item "result" json)
+            state :int mcp_wire.data\save(session item "result" json)
             c.cJSON_free(json)
             c.cJSON_Delete(body)
             return: state
@@ -227,23 +226,23 @@ ai_dispatch:
         prior :@c.cJSON
         return: int
         copy:
-            state :int ai_wire.number\get(prior "state")
+            state :int mcp_wire.number\get(prior "state")
             if: state = 3
-                return: ai_wire.status\set(session item 3)
+                return: mcp_wire.status\set(session item 3)
             if: state = 4
                 json :[120]char
                 c.snprintf(@json[0] 120U "\173\"pending\":true,\"requestId\":\"%s\"}" prior\string)
-                return: ai_wire.data\save(session item "result" @json[0])
-            local :@char ai_wire.text\get(prior "local")
+                return: mcp_wire.data\save(session item "result" @json[0])
+            local :@char mcp_wire.text\get(prior "local")
             if: local != 0
-                c.cJSON_AddNumberToObject(item "status" ai_wire.number\get(prior "status"))
-                return: ai_wire.data\save(session item "local" local)
+                c.cJSON_AddNumberToObject(item "status" mcp_wire.number\get(prior "status"))
+                return: mcp_wire.data\save(session item "local" local)
             key :@char "result"
-            if: ai_wire.text\get(prior key) = 0
+            if: mcp_wire.text\get(prior key) = 0
                 key := "error"
             if: state = 5
-                ai_wire.status\set(session item 3)
-            return: ai_wire.data\save(session item key ai_wire.text\get(prior key))
+                mcp_wire.status\set(session item 3)
+            return: mcp_wire.data\save(session item key mcp_wire.text\get(prior key))
     message:
         client :@
         arena :@KernelArena
@@ -254,19 +253,19 @@ ai_dispatch:
             req :@Request http.request\read(client)
             session :@Session (cast: (@Session) req\session)
             job :@Call (cast: (@Call) session\job)
-            node :@KernelLmx ai.field\read(arena action "invoke")
+            node :@KernelLmx door.field\read(arena action "invoke")
             params :@ 0
             method :@char 0
             background :int 0
             if: node != 0
-                params := ai_params.invoke\read(arena node)
+                params := mcp_params.invoke\read(arena node)
                 if: params = 0
-                    return: HelpAgent.error\send(req id 422 "invoke")
-                method := ai_params.string\copy(ai.field\text(arena node "method"))
-                background := ai_params.flag\background(arena node)
+                    return: HelpMcp.error\send(req id 422 "invoke")
+                method := MessageValues.string\copy(door.field\text(arena node "method"))
+                background := mcp_params.flag\background(arena node)
                 if: method = 0
                     c.cJSON_Delete(params)
-                    return: HelpAgent.error\send(req id 422 "method")
+                    return: HelpMcp.error\send(req id 422 "method")
             job\req := req
             job\arena := arena
             job\action := action
@@ -274,7 +273,7 @@ ai_dispatch:
             job\params := params
             job\method := method
             job\background := background
-            status :int ai_dispatch.exchange\run(session job)
+            status :int mcp_dispatch.exchange\run(session job)
             job\req := 0
             job\arena := 0
             job\action := 0
@@ -291,12 +290,12 @@ ai_dispatch:
         return: int
         run:
             req :@Request http.request\read(job\req)
-            old :@c.cJSON ai_wire.field\get(session\ledger job\id)
-            operation :int ai_dispatch.port\lookup(session job\method job\params)
+            old :@c.cJSON mcp_wire.field\get(session\ledger job\id)
+            operation :int mcp_dispatch.port\lookup(session job\method job\params)
             previous :int 0
             if: old != 0
-                previous := ai_wire.number\get(old "state")
-                raw :@char ai_wire.text\get(old "body")
+                previous := mcp_wire.number\get(old "state")
+                raw :@char mcp_wire.text\get(old "body")
                 if: raw = 0 || c.strcmp(raw req\body) != 0
                     previous := 2
             capacity :int 1
@@ -305,22 +304,22 @@ ai_dispatch:
             job\ticket := c.cJSON_CreateObject()
             if: job\ticket = 0
                 return: http.reply\text(req 503 "Cannot allocate receipt")
-            decision :int ai_owner.request\send((cast: (@OwnerState) session\owner), operation, 1, previous, capacity, (cast: (@) job), @(ai_dispatch.effect\apply))
+            decision :int mcp_owner.request\send((cast: (@OwnerState) session\owner), operation, 1, previous, capacity, (cast: (@) job), @(mcp_dispatch.effect\apply))
             if: decision > 0
-                return: ai_dispatch.send\result(req job\id job\ticket)
+                return: mcp_dispatch.send\result(req job\id job\ticket)
             # A borrowed callback may already have recorded a receipt, even
             # if the interpreter encountered an error after dispatch.
-            after :@c.cJSON ai_wire.field\get(session\ledger job\id)
+            after :@c.cJSON mcp_wire.field\get(session\ledger job\id)
             if: (cast: (@) after) != job\ticket
                 c.cJSON_Delete(job\ticket)
             if: decision = -2 || decision = -7 || decision = -4
-                return: ai_dispatch.send\result(req job\id old)
+                return: mcp_dispatch.send\result(req job\id old)
             if: decision = -3
-                return: HelpAgent.error\send(req job\id 409 "idConflict")
+                return: HelpMcp.error\send(req job\id 409 "idConflict")
             if: decision = -6
-                return: HelpAgent.error\send(req job\id 422 "unsupported")
+                return: HelpMcp.error\send(req job\id 422 "unsupported")
             if: decision = -1
-                return: HelpAgent.error\send(req job\id 403 "denied")
+                return: HelpMcp.error\send(req job\id 403 "denied")
             if: decision = -5
-                return: HelpAgent.error\send(req job\id 503 "receiptLimit")
-            return: HelpAgent.error\send(req job\id 500 "ownerRefused")
+                return: HelpMcp.error\send(req job\id 503 "receiptLimit")
+            return: HelpMcp.error\send(req job\id 500 "ownerRefused")

@@ -1,0 +1,193 @@
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<cJSON.h>"
+
+# The front end chooses an owner from the local directory. Never accept a
+# port, host, sender or storage location from the message. The owner cannot
+# forward, and checks the binding again in the same turn as the edit.
+MixExchange:
+    import: @MixDirectory
+    import: http.*
+    import: @layout
+    key:
+        secret :@char
+        return: int
+        generate:
+            bytes :[32]byte
+            if: c.getentropy(@bytes[0] 32U) != 0
+                return: 0
+            alphabet :@char "0123456789abcdef"
+            i :int 0
+            while: i < 32
+                secret[2 * i] := alphabet[bytes[i] / 16]
+                secret[2 * i + 1] := alphabet[bytes[i] % 16]
+                i += 1
+            secret[64] := 0
+            return: 1
+    relay:
+        s :@Service
+        host :@char
+        id :@char
+        input :@char
+        return: @char
+        send:
+            endpoint :@char MixDirectory.read\one(s\db "SELECT port FROM services WHERE name=?1 AND name=host" host 0)
+            if: endpoint = 0
+                return: 0
+            port :int c.atoi(endpoint)
+            c.free(endpoint)
+            if: port <= 0
+                return: MixStore.problem\reply(id "ownerOffline")
+            # One outstanding turn per front end. A fresh one-use ticket only
+            # identifies the calling service at THIS owner. Do not relay its
+            # external WWM credential, even to a previous port of the owner.
+            secret :[65]char
+            if: MixExchange.key\generate(@secret[0]) = 0 || MixDirectory.change\write(s\db "INSERT OR REPLACE INTO ticket VALUES(?1,?2,?3)" s\name host @secret[0] 0) = 0
+                return: 0
+            body :@char wwm.post\send(port @secret[0] input)
+            MixDirectory.change\write(s\db "DELETE FROM ticket WHERE peer=?1 AND secret=?2" s\name @secret[0] 0 0)
+            prefix :[96]char
+            n :int c.snprintf(@prefix[0] 96U "message:\n    correlation: \"%s\"\n    expression:\n        result:\n" id)
+            if: body = 0 || n < 1 || n >= 96 || c.strncmp(body @prefix[0] (cast: (size_t) n)) != 0
+                c.free(body)
+                return: MixStore.problem\reply(id "outcomeUnknown")
+            return: body
+    route:
+        s :@Service
+        id :@char
+        args :@c.cJSON
+        input :@char
+        return: @char
+        send:
+            op :@char MixCursor.string\read(args "op")
+            if: s\port = 0 && op != 0 && (c.strcmp(op "branch") = 0 || c.strcmp(op "attach") = 0 || c.strcmp(op "detach") = 0)
+                return: MixBranch.operation\apply(s args id input)
+            problem :@char MixStore.validation\check(args)
+            if: problem != 0
+                return: MixStore.problem\reply(id problem)
+            if: c.strcmp(MixCursor.string\read(args "op") "node") = 0
+                if: s\port != 0
+                    return: MixStore.problem\reply(id "invalidRequest")
+                return: MixStore.member\describe(s id)
+            if: s\port != 0
+                return: MixStore.request\execute(s id args input)
+            host :@char MixStore.target\resolve(s args id)
+            if: host = 0
+                return: MixStore.problem\reply(id "noRoute")
+            output :@char MixExchange.relay\send(s host id input)
+            c.free(host)
+            return: output
+    message:
+        client :@
+        arena :@KernelArena
+        action :@KernelLmx
+        id :@char
+        return: int
+        handle:
+            req :@Request http.request\read(client)
+            s :@Service (cast: (@Service) req\userData)
+            call :@KernelLmx door.field\read(arena action "wwm")
+            if: call = 0
+                return: http.reply\text(req 422 "Expected a wwm expression")
+            raw :@KernelLmx door.field\read(arena call "paramsJson")
+            args :@c.cJSON 0
+            if: raw = 0
+                args := MessageValues.tree\object(arena call 0)
+            else:
+                if: length(call) = 1U
+                    encoded :@char MessageValues.string\copy(MessageValues.marks\literal(arena raw))
+                    args := MessageValues.raw\object(encoded)
+                    c.free(encoded)
+            if: args = 0
+                return: http.reply\text(req 422 "Expected wwm parameters")
+            input :@char c.strndup(req\body req\size)
+            output :@char 0
+            if: input != 0
+                output := MixExchange.route\send(s id args input)
+                c.free(input)
+            c.cJSON_Delete(args)
+            if: output = 0
+                return: http.reply\text(req 503 "Cannot confirm result. Retry the identical request.")
+            sent :int http.reply\document(req 200 output)
+            c.free(output)
+            return: sent
+    access:
+        s :@Service
+        req :@Request
+        return: @char
+        peer:
+            p :@char req\headers
+            token :@char 0
+            media :int 0
+            while: p[0] != 0
+                value :@char p + c.strlen(p) + 1U
+                if: c.strcasecmp(p "Authorization") = 0
+                    if: token != 0 || c.strncmp(value "Bearer " 7U) != 0
+                        return: 0
+                    token := value + 7U
+                if: c.strcasecmp(p "Origin") = 0 || c.strcasecmp(p "Sec-Fetch-Site") = 0
+                    return: 0
+                if: c.strcasecmp(p "Content-Type") = 0
+                    if: media
+                        return: 0
+                    media := 1
+                p := value + c.strlen(value) + 1U
+            if: token = 0
+                return: 0
+            if: s\port = 0
+                n :size_t c.strlen(s\token)
+                if: c.strlen(token) != n
+                    return: 0
+                other :@char s\token
+                diff :int 0
+                i :size_t 0U
+                while: i < n
+                    diff := diff | (token[i] ^ other[i])
+                    i += 1U
+                if: diff != 0
+                    return: 0
+                return: c.strdup(s\name)
+            if: c.strlen(token) != 64U
+                return: 0
+            return: MixDirectory.read\one(s\db "DELETE FROM ticket WHERE host=?1 AND secret=?2 RETURNING peer" s\name token)
+    httpCall:
+        s :@Service
+        req :@Request
+        return: int
+        process:
+            if: s\port = 0 && http.route\post(req "/finish")
+                http.control\drain(req)
+                return: http.reply\text(req 200 "finished")
+            if: s\port = 0 && http.route\get(req "/wwm")
+                return: http.reply\text(req 200 "POST /wwm application/lmx. Use a new id per request. Replay the same bytes to recover an edit.\nmessage:\n    id: \"new\"\n    expression:\n        wwm:\n            op: \"create\"\n            cells: [\"Hello\" \"Mix\"]\n\nop=node returns the default base. branch gives this service an independent branch. attach(parent[,slot]) returns a second path. detach(path) removes that link. create returns path. Include path for open(position,bias=left|right), snapshot([cursor]), move(cursor,position), edit(cursor,baseRevision,remove,cells) and close(cursor). Positions count cells from zero. Read the result JSON in expression.result.json.\n")
+            if: http.route\post(req "/wwm") = 0
+                return: 0
+            media :@char http.header\get(req "Content-Type")
+            if: media = 0 || c.strcasecmp(media "application/lmx") != 0
+                return: http.reply\text(req 415 "Expected application/lmx")
+            if: req\size > 131072U
+                return: http.reply\text(req 413 "Request too large")
+            rc :int door.message\send(req\body, req\size, (cast: (@) req), @(MixExchange\message\handle))
+            if: req\sent = 0
+                return: http.reply\text(req 400 "Expected one message")
+            return: rc
+    client:
+        raw :@
+        return: int
+        handle:
+            req :@Request http.request\read(raw)
+            s :@Service (cast: (@Service) req\userData)
+            http.response\header(req "Cache-Control" "no-store")
+            if: req\query != 0
+                return: http.reply\text(req 400 "Unexpected query")
+            name :@char MixExchange.access\peer(s req)
+            if: name = 0 || name[0] = 0
+                c.free(name)
+                return: http.reply\text(req 403 "Access denied")
+            s\peer := name
+            result :int MixExchange.httpCall\process(s req)
+            s\peer := 0
+            c.free(name)
+            return: result

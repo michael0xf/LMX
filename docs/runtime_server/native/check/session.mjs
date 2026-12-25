@@ -11,8 +11,8 @@ import {fileURLToPath} from 'node:url'
 
 assert.equal(process.argv.length, 3, 'session.mjs BUILD_DIRECTORY')
 const env = {...process.env}
-for (const key of Object.keys(env)) if (/^LMX_(AI|MCP)_/.test(key)) delete env[key]
-env.LMX_AI_TOKEN = randomBytes(24).toString('hex')
+for (const key of Object.keys(env)) if (/^LMX_MCP_/.test(key)) delete env[key]
+env.LMX_MCP_TOKEN = randomBytes(24).toString('hex')
 env.LMX_MCP_ARGV = JSON.stringify([process.execPath, fileURLToPath(new URL('provider.mjs', import.meta.url))])
 env.LMX_MCP_CAPABILITIES = JSON.stringify({roots: {}})
 const app = spawn('./product/lmx', [], {cwd: resolve(process.argv[2]), env, stdio: ['ignore', 'pipe', 'inherit']})
@@ -21,8 +21,8 @@ const exited = once(app, 'close')
 const deadline = setTimeout(() => app.kill('SIGKILL'), 60000)
 let port, sequence = 0
 
-async function http(body, path = '/agent', status = 200) {
-    const headers = {Authorization: 'Bearer ' + env.LMX_AI_TOKEN}
+async function http(body, path = '/mcp', status = 200) {
+    const headers = {Authorization: 'Bearer ' + env.LMX_MCP_TOKEN}
     if (body != null) {
         headers['Content-Type'] = 'application/lmx'
         headers['Content-Length'] = Buffer.byteLength(body)
@@ -47,7 +47,7 @@ async function invoke(method, params = {}, options = {}) {
     const message = 'message:\n    id: "' + id + '"\n    expression:\n        invoke:\n' +
         '            method: "' + method + '"\n            paramsJson: ' + literal + '\n' +
         (background ? '            background: true\n' : '')
-    const reply = await http(message, '/agent', status)
+    const reply = await http(message, '/mcp', status)
     assert(reply.includes('correlation: "' + id + '"'), method)
     if (status !== 200) return reply
     assert(reply.includes(failure ? 'failure:' : 'result:'), reply.slice(0, 240))
@@ -63,7 +63,7 @@ try {
     assert.match((await lines.next()).value, /F5/)
     port = Number((await lines.next()).value)
     assert(Number.isInteger(port) && port > 0 && port < 65536)
-    assert.equal((await lines.next()).value, 'http://127.0.0.1:' + port + '/agent')
+    assert.equal((await lines.next()).value, 'http://127.0.0.1:' + port + '/mcp')
     const description = await http()
     const listing = await invoke('tools/list')
     assert.equal(listing.providerCount, 2)

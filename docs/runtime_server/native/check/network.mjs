@@ -15,24 +15,24 @@ const cwd = resolve(process.argv[2])
 const host = '127.0.0.2'
 const token = randomBytes(24).toString('hex')
 const base = {...process.env}
-for (const key of Object.keys(base)) if (/^LMX_(AI|MCP)_/.test(key)) delete base[key]
-base.LMX_AI_BIND = host
+for (const key of Object.keys(base)) if (/^LMX_MCP_/.test(key)) delete base[key]
+base.LMX_MCP_BIND = host
 
 function refuse(options, status) {
     const test = spawnSync('./product/lmx', [], {
         cwd, env: {...base, ...options}, encoding: 'utf8', timeout: 15000, killSignal: 'SIGKILL'
     })
     assert.equal(test.status, status, 'startup should refuse ' + Object.keys(options).join(', '))
-    assert(!test.stdout.includes('/agent'), 'refused startup printed an endpoint')
+    assert(!test.stdout.includes('/mcp'), 'refused startup printed an endpoint')
     assert(!test.stdout.includes(token) && !test.stderr.includes(token))
 }
 
 refuse({}, 9)
-refuse({LMX_AI_TOKEN: 'short'}, 9)
-refuse({LMX_AI_TOKEN: token + ' invalid'}, 9)
-refuse({LMX_AI_TOKEN: token, LMX_AI_BIND: '127.0.0.999'}, 6)
-refuse({LMX_AI_TOKEN: token, LMX_AI_PORT: '65536'}, 6)
-refuse({LMX_AI_TOKEN: token, LMX_AI_PORT: '12x'}, 6)
+refuse({LMX_MCP_TOKEN: 'short'}, 9)
+refuse({LMX_MCP_TOKEN: token + ' invalid'}, 9)
+refuse({LMX_MCP_TOKEN: token, LMX_MCP_BIND: '127.0.0.999'}, 6)
+refuse({LMX_MCP_TOKEN: token, LMX_MCP_PORT: '65536'}, 6)
+refuse({LMX_MCP_TOKEN: token, LMX_MCP_PORT: '12x'}, 6)
 console.log('Startup OK: rejected missing or invalid credentials, address and port')
 
 // Keep the same port occupied on 127.0.0.1. An accidental bind to that
@@ -41,7 +41,7 @@ const guard = createServer(socket => socket.destroy())
 guard.listen(0, '127.0.0.1')
 await once(guard, 'listening')
 const port = guard.address().port
-const env = {...base, LMX_AI_PORT: String(port), LMX_AI_TOKEN: token}
+const env = {...base, LMX_MCP_PORT: String(port), LMX_MCP_TOKEN: token}
 const app = spawn('./product/lmx', [], {cwd, env, stdio: ['ignore', 'pipe', 'inherit']})
 const exited = once(app, 'close')
 const deadline = setTimeout(() => app.kill('SIGKILL'), 30000)
@@ -75,22 +75,22 @@ async function exchange(path, status, auth = {}, body) {
 try {
     assert.match((await lines.next()).value, /F5/)
     assert.equal((await lines.next()).value, String(port))
-    assert.equal((await lines.next()).value, 'http://' + host + ':' + port + '/agent')
-    for (const path of ['/agent', '/agent/graph?root=panel', '/agent/catalogue', '/agent/build', '/help/view']) {
+    assert.equal((await lines.next()).value, 'http://' + host + ':' + port + '/mcp')
+    for (const path of ['/mcp', '/mcp/graph?root=panel', '/mcp/catalogue', '/mcp/build', '/help/view']) {
         await exchange(path, 403)
     }
     const wrong = bearer.slice(0, -1) + (bearer.endsWith('a') ? 'b' : 'a')
-    await exchange('/agent', 403, {Authorization: wrong})
-    await exchange('/agent', 403, {Authorization: [bearer, bearer]})
-    await exchange('/agent', 403, {...allowed, Origin: 'null'})
-    await exchange('/agent', 403, {...allowed, 'Sec-Fetch-Site': 'same-origin'})
+    await exchange('/mcp', 403, {Authorization: wrong})
+    await exchange('/mcp', 403, {Authorization: [bearer, bearer]})
+    await exchange('/mcp', 403, {...allowed, Origin: 'null'})
+    await exchange('/mcp', 403, {...allowed, 'Sec-Fetch-Site': 'same-origin'})
     await exchange('/finish', 403, {}, '')
     const select = 'message:\n    id: "choose"\n    expression:\n        select:\n            key: "view"\n'
-    await exchange('/agent', 403, {Authorization: wrong}, select)
-    assert((await exchange('/agent', 200, allowed)).includes('tools/list'))
-    const panel = async () => (await exchange('/agent/graph?root=panel', 200, allowed)).toString()
+    await exchange('/mcp', 403, {Authorization: wrong}, select)
+    assert((await exchange('/mcp', 200, allowed)).includes('tools/list'))
+    const panel = async () => (await exchange('/mcp/graph?root=panel', 200, allowed)).toString()
     assert.match(await panel(), /focus :int 1/)
-    await exchange('/agent', 200, allowed, select)
+    await exchange('/mcp', 200, allowed, select)
     assert.match(await panel(), /focus :int 0/)
     await exchange('/finish', 200, allowed, '')
     assert.deepEqual(await exited, [0, null])

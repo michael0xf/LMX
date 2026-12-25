@@ -5,12 +5,12 @@ include: "<stdio.h>"
 
 # The application owns its socket, the owner graph and one negotiated
 # session. Command lines and credentials are taken only from startup settings.
-ai_server:
-    import: @ai_wire
-    import: @ai_owner
-    import: @ai_stdio
+mcp_server:
+    import: @mcp_wire
+    import: @mcp_owner
+    import: @mcp_stdio
     import: @layout
-    import: @http
+    import: http.*
     import: @MixaList
     auth:
         session :@Session
@@ -66,10 +66,10 @@ ai_server:
         req :@Request
         return: int
         send:
-            doc :@char ai_server.file\read("endpoint.md")
+            doc :@char mcp_server.file\read("endpoint.md")
             if: doc = 0
                 return: http.reply\text(req 503 "No description")
-            info :@char ai_server.file\read("session.md")
+            info :@char mcp_server.file\read("session.md")
             if: info = 0
                 Memory.address\free(doc)
                 return: http.reply\text(req 503 "No session description")
@@ -98,17 +98,17 @@ ai_server:
             session :@Session (cast: (@Session) req\session)
             http.response\header(req "Cache-Control" "no-store")
             http.response\header(req "X-Content-Type-Options" "nosniff")
-            if: ai_server.auth\allowed(session req) = 0
+            if: mcp_server.auth\allowed(session req) = 0
                 return: http.reply\text(req 403 "Access denied")
-            if: http.route\matches(req "/agent") = 0
+            if: http.route\matches(req "/mcp") = 0
                 return: HelpSite.handle(raw)
             if: req\query != 0
                 return: http.reply\text(req 400 "Use the supplied address")
-            if: session\dirty && ai_discovery.tools\refresh(session) = 0
+            if: session\dirty && mcp_discovery.tools\refresh(session) = 0
                 return: http.reply\text(req 503 "Discovery failed")
-            if: http.route\get(req "/agent")
-                return: ai_server.describe\send(session req)
-            if: http.route\post(req "/agent") = 0
+            if: http.route\get(req "/mcp")
+                return: mcp_server.describe\send(session req)
+            if: http.route\post(req "/mcp") = 0
                 return: 0
             media :@char http.header\get(req "Content-Type")
             if: media = 0 || c.strcasecmp(media "application/lmx") != 0
@@ -117,7 +117,7 @@ ai_server:
                 return: http.reply\text(req 413 "Expected at most 128 KiB")
             if: req\size = 0U || c.memchr(req\body 0 req\size) != 0
                 return: http.reply\text(req 400 "Expected one message")
-            result :int ai.message\send(req\body, req\size, raw, @(ai_dispatch.message\dispatch))
+            result :int door.message\send(req\body, req\size, raw, @(mcp_dispatch.message\dispatch))
             if: req\sent = 0
                 if: result != 0
                     return: http.reply\text(req 500 "Owner failed")
@@ -139,26 +139,26 @@ ai_server:
                 number := c.atoi(port)
             http.Request\session := (cast: (@) session)
             http.Request\maximum := 139264
-            return: http.endpoint\listen(ip, number, @(ai_server.request\handle), (cast: (@) @(MixaList.View)))
+            return: http.endpoint\listen(ip, number, @(mcp_server.request\handle), (cast: (@) @(MixaList.View)))
     service:
         session :@Session
         ip :@char
         command :@char
         return: int
         run:
-            if: ai_discovery.provider\open(session command) = 0
+            if: mcp_discovery.provider\open(session command) = 0
                 c.fputs("Cannot initialize MCP session\n" c.stderr)
                 return: 8
-            port :int ai_server.options\listen(session ip c.getenv("LMX_AI_PORT"))
+            port :int mcp_server.options\listen(session ip c.getenv("LMX_MCP_PORT"))
             if: port = 0
                 c.fputs("Expected the IPv4 address of a local interface and a valid port\n" c.stderr)
                 return: 6
-            c.printf("%d\nhttp://%s:%d/agent\n" port ip port)
+            c.printf("%d\nhttp://%s:%d/mcp\n" port ip port)
             c.fflush(c.stdout)
             c.dyad_setUpdateTimeout(0.01)
             while: http.loop\poll() > 0
                 round :int 0
-                while: round < 16 && ai_wire.io\poll(session) > 0
+                while: round < 16 && mcp_wire.io\poll(session) > 0
                     round := round + 1
             if: http.loop\close() = 0
                 return: 7
@@ -166,24 +166,24 @@ ai_server:
     start:
         return: int
         run:
-            session :@Session @(ai_wire.Session)
-            session\process := (cast: (@) @(ai_stdio.Process))
-            session\owner := (cast: (@) @(ai_owner.OwnerState))
-            session\job := (cast: (@) @(ai_dispatch.Call))
-            ip :@char c.getenv("LMX_AI_BIND")
+            session :@Session @(mcp_wire.Session)
+            session\process := (cast: (@) @(mcp_stdio.Process))
+            session\owner := (cast: (@) @(mcp_owner.OwnerState))
+            session\job := (cast: (@) @(mcp_dispatch.Call))
+            ip :@char c.getenv("LMX_MCP_BIND")
             if: ip = 0
                 ip := "127.0.0.1"
             provider :@char c.getenv("LMX_MCP_ARGV")
-            token :@char c.getenv("LMX_AI_TOKEN")
+            token :@char c.getenv("LMX_MCP_TOKEN")
             if: token = 0 && (provider != 0 || c.strcmp(ip "127.0.0.1") != 0)
-                c.fputs("Set LMX_AI_TOKEN for MCP or network access\n" c.stderr)
+                c.fputs("Set LMX_MCP_TOKEN for MCP or network access\n" c.stderr)
                 return: 9
             if: token != 0
                 n :size_t c.strlen(token)
                 if: n < 32U || n > 256U || c.strspn(token "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._~-") != n
                     return: 9
                 session\token := c.strdup(token)
-                if: session\token = 0 || c.unsetenv("LMX_AI_TOKEN") != 0
+                if: session\token = 0 || c.unsetenv("LMX_MCP_TOKEN") != 0
                     return: 9
             command :@char 0
             if: provider != 0
@@ -192,13 +192,13 @@ ai_server:
                     return: 9
             result :int HelpDemo.source\use(@(MixaList.View) 0 0 0)
             if: result = 0
-                if: ai_owner.start\open((cast: (@OwnerState) session\owner), "text_api.lmx") = 0
+                if: mcp_owner.start\open((cast: (@OwnerState) session\owner), "text_api.lmx") = 0
                     c.fputs("Cannot load L3 text_api.lmx\n" c.stderr)
                     result := 10
                 else:
-                    result := ai_server.service\run(session ip command)
-                    ai_wire.io\close(session)
-                    ai_owner.start\close((cast: (@OwnerState) session\owner))
+                    result := mcp_server.service\run(session ip command)
+                    mcp_wire.io\close(session)
+                    mcp_owner.start\close((cast: (@OwnerState) session\owner))
             c.free(command)
             c.free(session\token)
             session\token := 0

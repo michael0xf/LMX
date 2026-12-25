@@ -1,6 +1,6 @@
 # Структуры и граф
 
-[Все группы операторов](../operators.ru.md) · [Текстовый API приложения](basic.ru.md#agent-api)
+[Все группы операторов](../operators.ru.md) · [Текстовый API приложения](basic.ru.md#mcp-api)
 
 Группа: `graph`.
 

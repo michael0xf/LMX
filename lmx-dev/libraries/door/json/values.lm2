@@ -1,0 +1,335 @@
+include: "<cJSON.h>"
+include: "<string.h>"
+include: "<stdlib.h>"
+
+# Data codec for the text adapter. No name resolution, interpolation or calls
+# on behalf of the document. A successful read transfers one cJSON object.
+MessageValues:
+    import: @layout
+    string:
+        value :@KernelLmx
+        return: @char
+        # Convert a length-bearing byte string to owned C text. Never truncate
+        # an argument (especially a key or path) at an embedded zero.
+        copy:
+            if: value = 0
+                return: 0
+            n :size_t length(value)
+            if: n != 0U && c.memchr(value\storage 0 n) != 0
+                return: 0
+            text :@char (cast: (@char) c.malloc(n + 1U))
+            if: text != 0
+                if: n != 0U
+                    c.memcpy(text value\storage n)
+                text[n] := 0
+            return: text
+    literal:
+        text :@char
+        return: @char
+        # Caller frees the complete LMX literal. Opening braces must survive
+        # the next Reader pass as data, including a brace followed by digits.
+        quote:
+            if: text = 0
+                return: 0
+            n :size_t c.strlen(text)
+            if: n > ((cast: (size_t) -1) - 3U) / 4U
+                return: 0
+            out :@char (cast: (@char) c.malloc(4U * n + 3U))
+            if: out = 0
+                return: 0
+            out[0] := '"'
+            size_t: i := 0U, j := 1U
+            while: i < n
+                ch :char text[i]
+                i := i + 1U
+                if: ch = '"' || ch = '\\'
+                    out[j] := '\\'
+                    j := j + 1U
+                if: ch = 10 || ch = 13 || ch = 9 || ch = 8 || ch = 12
+                    out[j] := '\\'
+                    j := j + 1U
+                    if: ch = 10
+                        ch := 'n'
+                    if: ch = 13
+                        ch := 'r'
+                    if: ch = 9
+                        ch := 't'
+                    if: ch = 8
+                        ch := 'b'
+                    if: ch = 12
+                        ch := 'f'
+                if: ch = 123 || (cast: (byte) ch) < 32U
+                    out[j] := '\\'
+                    out[j + 1U] := (cast: (char) (48 + ch / 64))
+                    out[j + 2U] := (cast: (char) (48 + ((ch / 8) % 8)))
+                    out[j + 3U] := (cast: (char) (48 + (ch % 8)))
+                    j := j + 4U
+                else:
+                    out[j] := ch
+                    j := j + 1U
+            out[j] := '"'
+            out[j + 1U] := 0
+            return: out
+    # cJSON normally reprints numbers from double. Preserve decimal and long
+    # integer tokens before that round trip. Only an entire validated JSON
+    # numeral can enter Raw. Ordinary cursor values remain cJSON numbers.
+    number:
+        value :@c.cJSON
+        token :@char
+        return: size_t
+        keep:
+            p :@char token
+            if: p[0] = '-'
+                p := p + 1U
+            if: p[0] < '0' || p[0] > '9'
+                return: 0U
+            if: p[0] = '0'
+                p := p + 1U
+            else:
+                while: p[0] >= '0' && p[0] <= '9'
+                    p := p + 1U
+            whole :size_t (cast: (size_t) (p - token))
+            if: p[0] = '.'
+                p := p + 1U
+                if: p[0] < '0' || p[0] > '9'
+                    return: 0U
+                while: p[0] >= '0' && p[0] <= '9'
+                    p := p + 1U
+            if: p[0] = 'e' || p[0] = 'E'
+                p := p + 1U
+                if: p[0] = '+' || p[0] = '-'
+                    p := p + 1U
+                if: p[0] < '0' || p[0] > '9'
+                    return: 0U
+                while: p[0] >= '0' && p[0] <= '9'
+                    p := p + 1U
+            if: p[0] != 0 && p[0] != ',' && p[0] != ']' && p[0] != 125 && p[0] != 32 && p[0] != 9 && p[0] != 10 && p[0] != 13
+                return: 0U
+            n :size_t (cast: (size_t) (p - token))
+            if: n != whole || n > 15U
+                digits :@char (cast: (@char) c.cJSON_malloc(n + 1U))
+                if: digits = 0
+                    return: 0U
+                c.memcpy(digits token n)
+                digits[n] := 0
+                value\valuestring := digits
+                value\type := c.cJSON_Raw
+            return: n
+    json:
+        root :@c.cJSON
+        depth :int
+        cursor :@@char
+        return: int
+        # cJSON preserves insertion order. Walk the parsed tree and the
+        # numeric tokens in the same order, skipping names and quoted data.
+        valid:
+            if: depth > 48 || root = 0
+                return: 0
+            if: c.cJSON_IsNumber(root)
+                p :@char cursor@
+                while: p[0] != 0 && p[0] != '-' && (p[0] < '0' || p[0] > '9')
+                    if: p[0] = '"'
+                        p := p + 1U
+                        while: p[0] != '"'
+                            if: p[0] = 0
+                                return: 0
+                            if: p[0] = '\\' && p[1] != 0
+                                p := p + 1U
+                            p := p + 1U
+                    p := p + 1U
+                count :size_t MessageValues.number\keep(root p)
+                cursor@ := p + count
+                return: count != 0U
+            item :@c.cJSON root\child
+            while: item != 0
+                if: c.cJSON_IsObject(root) && c.cJSON_GetObjectItemCaseSensitive(root item\string) != item
+                    return: 0
+                if: MessageValues.json\valid(item, depth + 1, cursor) = 0
+                    return: 0
+                item := item\next
+            return: 1
+    raw:
+        text :@char
+        return: @c.cJSON
+        # cJSON strings are NUL-terminated. A JSON escape that decodes to a
+        # zero would silently discard the tail. Reject it before parsing.
+        object:
+            if: text = 0
+                return: 0
+            cursor :@char text
+            int: quoted := 0, nesting := 0
+            while: cursor[0] != 0
+                ch :char cursor[0]
+                if: ch = '"'
+                    quoted := 1 - quoted
+                else:
+                    if: quoted
+                        if: (cast: (byte) ch) < 32U
+                            return: 0
+                        if: ch = '\\'
+                            cursor := cursor + 1U
+                            if: cursor[0] = 0
+                                return: 0
+                            if: cursor[0] = 'u'
+                                # cJSON 1.7.19 can turn an invalid hex word into a NUL.
+                                i :size_t 1U
+                                while: i <= 4U
+                                    if: Literal\character_to_int\digit(cursor[i]) < 0
+                                        return: 0
+                                    i := i + 1U
+                                if: c.strncmp(cursor "u0000" 5U) = 0
+                                    return: 0
+                                cursor := cursor + 4U
+                    else:
+                        if: (cast: (byte) ch) < 32U && ch != 9 && ch != 10 && ch != 13
+                            return: 0
+                        if: ch = 123 || ch = '['
+                            nesting := nesting + 1
+                            if: nesting > 48
+                                return: 0
+                        if: ch = 125 || ch = ']'
+                            nesting := nesting - 1
+                            if: nesting < 0
+                                return: 0
+                cursor := cursor + 1U
+            if: quoted || nesting != 0
+                return: 0
+            obj :@c.cJSON c.cJSON_ParseWithOpts(text 0 1)
+            cursor := text
+            if: c.cJSON_IsObject(obj) && MessageValues.json\valid(obj 0 @cursor)
+                return: obj
+            c.cJSON_Delete(obj)
+            return: 0
+    atom:
+        arena :@KernelArena
+        cell :@CellAsked
+        return: @c.cJSON
+        read:
+            if: cell\kind = Printer\field\atom
+                if: Printer\arena_name_word\equals(arena cell\name "true")
+                    return: c.cJSON_CreateTrue()
+                if: Printer\arena_name_word\equals(arena cell\name "false")
+                    return: c.cJSON_CreateFalse()
+                if: Printer\arena_name_word\equals(arena cell\name "null")
+                    return: c.cJSON_CreateNull()
+                return: 0
+            if: cell\kind != Printer\field\literal
+                return: 0
+            if: cell\family = Types\arena_to_ref_lmx\characters(arena)
+                if: Arrays\arena_description\dense(arena cell\type) != Types\arena_to_ref_lmx\character(arena)
+                    return: 0
+                text :@char MessageValues.string\copy((cast: (@KernelLmx) cell\value))
+                if: text = 0
+                    return: 0
+                word :@c.cJSON c.cJSON_CreateString(text)
+                c.free(text)
+                return: word
+            # The literal spelling must parse as one complete JSON number.
+            number :@char MessageValues.string\copy(cell\name)
+            if: number = 0
+                return: 0
+            parsed :@c.cJSON c.cJSON_ParseWithOpts(number 0 1)
+            if: c.cJSON_IsNumber(parsed) && MessageValues.number\keep(parsed number) = c.strlen(number)
+                c.free(number)
+                return: parsed
+            c.free(number)
+            c.cJSON_Delete(parsed)
+            return: 0
+    tree:
+        arena :@KernelArena
+        node :@KernelLmx
+        depth :int
+        return: @c.cJSON
+        # A list consists of literal values. Nested data of arbitrary JSON
+        # shape may also be sent as the single paramsJson string.
+        list:
+            if: depth > 48
+                return: 0
+            slots :@@ (cast: (@@) node\storage)
+            result :@c.cJSON c.cJSON_CreateArray()
+            if: result = 0
+                return: 0
+            i :size_t 0U
+            marked :int 0
+            while: i < length(node)
+                cell :c.CellAsked sys.c\zero(c.CellAsked)
+                Graph\cell_asked\fill(arena slots + i @cell)
+                if: cell\kind = Printer\field\string_mark && marked
+                    i := i + 1U
+                    continue
+                marked := cell\kind = Printer\field\literal && cell\family = Types\arena_to_ref_lmx\characters(arena)
+                value :@c.cJSON MessageValues.atom\read(arena @cell)
+                if: value = 0 || c.cJSON_AddItemToArray(result value) = 0
+                    c.cJSON_Delete(value)
+                    c.cJSON_Delete(result)
+                    return: 0
+                i := i + 1U
+            return: result
+        object:
+            if: depth > 48
+                return: 0
+            slots :@@ (cast: (@@) node\storage)
+            result :@c.cJSON c.cJSON_CreateObject()
+            if: result = 0
+                return: 0
+            i :size_t 0U
+            while: i < length(node)
+                cell :c.CellAsked sys.c\zero(c.CellAsked)
+                Graph\cell_asked\fill(arena slots + i @cell)
+                if: cell\kind != Printer\field\frame || cell\name = 0 || Printer\arena_name\composite(arena cell\name)
+                    c.cJSON_Delete(result)
+                    return: 0
+                name :@char MessageValues.string\copy(cell\name)
+                if: name = 0 || name[0] = 0 || c.cJSON_GetObjectItemCaseSensitive(result name) != 0
+                    c.free(name)
+                    c.cJSON_Delete(result)
+                    return: 0
+                value :@c.cJSON MessageValues.tree\field(arena, (cast: (@KernelLmx) cell\value), depth + 1)
+                ok :int c.cJSON_AddItemToObject(result name value)
+                c.free(name)
+                if: ok = 0
+                    c.cJSON_Delete(value)
+                    c.cJSON_Delete(result)
+                    return: 0
+                i := i + 1U
+            return: result
+        field:
+            if: depth > 48
+                return: 0
+            if: length(node) = 0U
+                return: c.cJSON_CreateObject()
+            cell :c.CellAsked sys.c\zero(c.CellAsked)
+            Graph\cell_asked\fill(arena (cast: (@@) node\storage) @cell)
+            if: cell\kind = Printer\field\frame
+                return: MessageValues.tree\object(arena node depth)
+            if: length(node) = 1U
+                if: cell\kind = Printer\field\square && Printer\arena_name_word\equals(arena cell\name "[")
+                    return: MessageValues.tree\list(arena (cast: (@KernelLmx) cell\value) depth)
+                return: MessageValues.atom\read(arena @cell)
+            if: MessageValues.marks\literal(arena node) = 0
+                return: 0
+            return: MessageValues.atom\read(arena @cell)
+    # The Reader stores the complete string and may append string_mark cells
+    # for braces even in escaped JSON. Never enter those mark subgraphs.
+    marks:
+        arena :@KernelArena
+        field :@KernelLmx
+        return: @KernelLmx
+        literal:
+            if: field = 0 || length(field) = 0U
+                return: 0
+            slots :@@ (cast: (@@) field\storage)
+            first :c.CellAsked sys.c\zero(c.CellAsked)
+            Graph\cell_asked\fill(arena slots @first)
+            if: first\kind != Printer\field\literal || first\family != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            if: Arrays\arena_description\dense(arena first\type) != Types\arena_to_ref_lmx\character(arena)
+                return: 0
+            i :size_t 1U
+            while: i < length(field)
+                mark :c.CellAsked sys.c\zero(c.CellAsked)
+                Graph\cell_asked\fill(arena slots + i @mark)
+                if: mark\kind != Printer\field\string_mark
+                    return: 0
+                i := i + 1U
+            return: (cast: (@KernelLmx) first\value)

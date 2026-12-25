@@ -1,6 +1,6 @@
 # Astra на LMX
 
-[Commander](../../../docs/runtime_server/native/README.md) и редактор могут работать с одним и тем же поставщиком. Редактор запускает его по MCP через стандартные потоки. Commander делает это сам и принимает от агента сообщения LMX на адресе `/agent`. В обоих случаях каждому процессу принадлежат свой каталог рабочих файлов и свой отчёт о документации.
+[Commander](../../../docs/runtime_server/native/README.md) и редактор могут работать с одним и тем же поставщиком. Редактор запускает его по MCP через стандартные потоки. Commander делает это сам и принимает от агента сообщения LMX на адресе `/mcp`. В обоих случаях каждому процессу принадлежат свой каталог рабочих файлов и свой отчёт о документации.
 
 ## Подключение
 
@@ -29,7 +29,7 @@ CC=gcc sh tools/astra_mcp/native/build.sh "$D/tool" "$D/astra"
 CC=gcc sh docs/runtime_server/native/build.sh "$D/tool" "$D/help"
 export LMX_MCP_ROOT="$PWD"
 export LMX_MCP_ARGV='["./astra/product/lmx"]'
-export LMX_AI_TOKEN
+export LMX_MCP_TOKEN
 (cd "$D/help" && ./product/lmx)
 ```
 

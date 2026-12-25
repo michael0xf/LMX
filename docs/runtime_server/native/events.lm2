@@ -3,17 +3,17 @@ include: "<cJSON.h>"
 # The sequence belongs to this session. A dropped prefix is visible even
 # when the next event has not arrived yet. Never reuse a provider id from
 # an HTTP parameter. Resolve the server's actual id in the stored envelope.
-ai_events:
-    import: @ai_wire
+mcp_events:
+    import: @mcp_wire
     read:
         session :@Session
         params :@c.cJSON
         return: @c.cJSON
         page:
-            member :@c.cJSON ai_wire.field\get(params "cursor")
+            member :@c.cJSON mcp_wire.field\get(params "cursor")
             cursor :int 0
             if: member != 0
-                cursor := ai_wire.number\get(params "cursor")
+                cursor := mcp_wire.number\get(params "cursor")
                 if: c.cJSON_GetNumberValue(member) != (cast: (double) cursor) || cursor < 0 || cursor > session\cursor
                     return: 0
             events :@c.cJSON session\events
@@ -24,12 +24,12 @@ ai_events:
             i :int 0
             while: i < n
                 entry :@c.cJSON c.cJSON_GetArrayItem(events i)
-                number :int ai_wire.number\get(entry "number")
+                number :int mcp_wire.number\get(entry "number")
                 if: number > cursor
                     record :@c.cJSON c.cJSON_CreateObject()
                     c.cJSON_AddNumberToObject(record "number" number)
-                    c.cJSON_AddItemToObject(record "packet" c.cJSON_CreateRaw(ai_wire.text\get(entry "packet")))
-                    if: c.cJSON_IsTrue(ai_wire.field\get(entry "needsReply"))
+                    c.cJSON_AddItemToObject(record "packet" c.cJSON_CreateRaw(mcp_wire.text\get(entry "packet")))
+                    if: c.cJSON_IsTrue(mcp_wire.field\get(entry "needsReply"))
                         c.cJSON_AddBoolToObject(record "needsReply" 1)
                     c.cJSON_AddItemToArray(items record)
                 i := i + 1
@@ -40,22 +40,22 @@ ai_events:
         params :@c.cJSON
         return: int
         submit:
-            n :int ai_wire.number\get(params "number")
-            if: n <= 0 || c.cJSON_GetNumberValue(ai_wire.field\get(params "number")) != (cast: (double) n)
+            n :int mcp_wire.number\get(params "number")
+            if: n <= 0 || c.cJSON_GetNumberValue(mcp_wire.field\get(params "number")) != (cast: (double) n)
                 return: 0
             events :@c.cJSON session\events
             i :int n - (session\cursor - c.cJSON_GetArraySize(events)) - 1
             if: i < 0
                 return: 0
             entry :@c.cJSON c.cJSON_GetArrayItem(events i)
-            if: c.cJSON_IsTrue(ai_wire.field\get(entry "needsReply")) = 0
+            if: c.cJSON_IsTrue(mcp_wire.field\get(entry "needsReply")) = 0
                 return: 0
-            value :@c.cJSON ai_wire.field\get(params "result")
-            err :@c.cJSON ai_wire.field\get(params "error")
+            value :@c.cJSON mcp_wire.field\get(params "result")
+            err :@c.cJSON mcp_wire.field\get(params "error")
             if: (value = 0 && err = 0) || (value != 0 && err != 0)
                 return: 0
-            request :@c.cJSON ai_params.raw\object(ai_wire.text\get(entry "packet"))
-            id :@c.cJSON ai_wire.field\get(request "id")
+            request :@c.cJSON MessageValues.raw\object(mcp_wire.text\get(entry "packet"))
+            id :@c.cJSON mcp_wire.field\get(request "id")
             sent :int 0
             if: id != 0
                 response :@c.cJSON c.cJSON_CreateObject()
@@ -65,7 +65,7 @@ ai_events:
                     c.cJSON_AddItemReferenceToObject(response "error" err)
                 else:
                     c.cJSON_AddItemReferenceToObject(response "result" value)
-                sent := ai_wire.output\write(session response)
+                sent := mcp_wire.output\write(session response)
                 c.cJSON_Delete(response)
             c.cJSON_Delete(request)
             if: sent
@@ -77,16 +77,16 @@ ai_events:
         params :@c.cJSON
         return: int
         send:
-            number :int ai_wire.number\get(target "rpc")
-            if: number <= 0 || ai_wire.number\get(target "state") != 4
+            number :int mcp_wire.number\get(target "rpc")
+            if: number <= 0 || mcp_wire.number\get(target "state") != 4
                 return: 0
             payload :@c.cJSON c.cJSON_CreateObject()
             c.cJSON_AddNumberToObject(payload "requestId" number)
-            reason :@char ai_wire.text\get(params "reason")
+            reason :@char mcp_wire.text\get(params "reason")
             if: reason != 0
                 c.cJSON_AddStringToObject(payload "reason" reason)
-            sent :int ai_wire.send\message(session "notifications/cancelled" payload 0)
+            sent :int mcp_wire.send\message(session "notifications/cancelled" payload 0)
             c.cJSON_Delete(payload)
             if: sent
-                ai_wire.status\set(session target 3)
+                mcp_wire.status\set(session target 3)
             return: sent

@@ -34,7 +34,7 @@ document:
 ```lm2
 HelpSite:
     import: @layout
-    import: @http
+    import: http.*
     raw :@
     return: int
     handle:
@@ -45,7 +45,7 @@ HelpSite:
         key :@char http.route\getUnder(req "/help/")
         if: key != 0
             return: HelpDemo\source\use(0 req key 0)
-        return: HelpAgent\request\serve(req)
+        return: HelpMcp\request\serve(req)
     ---
     article:
         req :@Request
@@ -72,7 +72,7 @@ HelpSite:
 
 В третьей строке программа печатает полный адрес для [клиента агента](commander.ru.md#chat). Вызов `http.endpoint\listen` открывает порт и связывает его с представлением списка. Поэтому `select` передвигает курсор в том же списке, который видит пользователь.
 
-[Обработчик](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/native/server.lm2) принимает на `/agent` запрос описания и сообщения LMX. [Пакет `ai`](operators/basic.ru.md#agent-api) разбирает каждое сообщение. Программа на L3 проверяет, можно ли выполнить запрос и есть ли уже ответ с таким идентификатором. Запросы статей и выгрузок обслуживает показанный выше метод `HelpSite\handle`.
+[Обработчик](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/native/server.lm2) принимает на `/mcp` запрос описания и сообщения LMX. [Пакет `mcp`](operators/basic.ru.md#mcp-api) разбирает каждое сообщение. Программа на L3 проверяет, можно ли выполнить запрос и есть ли уже ответ с таким идентификатором. Запросы статей и выгрузок обслуживает показанный выше метод `HelpSite\handle`.
 
 В [параметрах запуска](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/native/README.md) можно указать сетевой адрес, порт и команду запуска поставщика MCP. Приложение само открывает соединение с поставщиком. Адрес для агента остаётся прежним.
 

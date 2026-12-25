@@ -23,8 +23,8 @@ const bootstrap = process.argv[3] === '--bootstrap'
 const development = bootstrap || process.argv[3] === '--development'
 const token = randomBytes(24).toString('hex')
 const env = {...process.env}
-for (const key of Object.keys(env)) if (/^LMX_(AI|MCP)_/.test(key)) delete env[key]
-env.LMX_AI_TOKEN = token
+for (const key of Object.keys(env)) if (/^LMX_MCP_/.test(key)) delete env[key]
+env.LMX_MCP_TOKEN = token
 env.LMX_MCP_ROOT = resolve('.')
 env.LMX_MCP_ARGV = JSON.stringify([resolve(cwd, 'astra/product/lmx')])
 env.PATH = ''
@@ -62,7 +62,7 @@ function packet(id, expression) {
     return 'message:\n    id: "' + id + '"\n    expression:\n        ' + expression + '\n'
 }
 async function post(id, expression) {
-    const text = (await exchange('/agent', packet(id, expression))).toString()
+    const text = (await exchange('/mcp', packet(id, expression))).toString()
     assert(text.includes('correlation: "' + id + '"'), 'missing correlation for ' + id)
     assert(text.includes('result:'), 'no result for ' + id + ' ' + text.slice(0, 240))
     return text
@@ -97,7 +97,7 @@ async function checkBootstrap(body) {
     assert.equal(rejected.structuredContent.execution, 'protocolError')
 
     const signal = AbortSignal.timeout(620000)
-    const send = async message => result((await exchange('/agent', message, 200, token, signal)).toString())
+    const send = async message => result((await exchange('/mcp', message, 200, token, signal)).toString())
     const pending = await send(body)
     assert.equal(pending.pending, true)
     assert.equal(pending.requestId, 'build-seed')
@@ -128,13 +128,13 @@ try {
     const port = Number((await lines.next()).value)
     address = (await lines.next()).value
     assert(Number.isInteger(port) && port > 0 && port < 65536)
-    assert.equal(address, 'http://127.0.0.1:' + port + '/agent')
-    for (const path of ['/agent', '/agent/graph', '/agent/catalogue', '/agent/build']) {
+    assert.equal(address, 'http://127.0.0.1:' + port + '/mcp')
+    for (const path of ['/mcp', '/mcp/graph', '/mcp/catalogue', '/mcp/build']) {
         await exchange(path, null, 'denied', '')
     }
-    await exchange('/agent', packet('wrong', 'select:\n            key: "view"'), 'denied', 'wrong')
+    await exchange('/mcp', packet('wrong', 'select:\n            key: "view"'), 'denied', 'wrong')
     await exchange('/finish', '', 'denied', '')
-    const description = (await exchange('/agent')).toString()
+    const description = (await exchange('/mcp')).toString()
     assert(!description.includes(token))
     const list = 'invoke:\n            method: "tools/list"'
     const initial = await post('discovery', list)
@@ -145,7 +145,7 @@ try {
         assert(tools.some(t => t.name === name && t.inputSchema), 'missing schema: ' + name)
     }
     assert.equal(await post('discovery', list), initial)
-    await exchange('/agent', packet('discovery', 'invoke:\n            method: "ping"'), 409)
+    await exchange('/mcp', packet('discovery', 'invoke:\n            method: "ping"'), 409)
 
     const rule = await tool('get_spec_rule', 'topic: "runtime.text_api"\n                    max_chars: 8000')
     assert.equal(rule.status, 'found')
@@ -153,7 +153,7 @@ try {
     const service = await tool('service_status')
     assert.equal(service.server.implementation, 'astra-mcp-lmx')
     assert.equal(service.server.stale, false)
-    const file = await tool('check_file', 'file: "lmx-dev/libraries/ai/ai.lm2"\n                    phase: "syntax"')
+    const file = await tool('check_file', 'file: "lmx-dev/libraries/mcp/mcp.lm2"\n                    phase: "syntax"')
     assert.equal(file.result, 'accepted')
     const samples = await tool('check_doc_examples', 'files: ["html/commander-service.ru.md"]')
     assert.equal(samples.result, 'accepted')
@@ -161,9 +161,9 @@ try {
     const examples = readFileSync('tools/astra_mcp/native/README.md', 'utf8')
     const packets = [...examples.matchAll(/^```lmx\n([\s\S]*?)^```$/gm)].map(m => m[1])
     assert(packets.length >= 2)
-    const built = result((await exchange('/agent', packets[0])).toString())
+    const built = result((await exchange('/mcp', packets[0])).toString())
     assert.equal(built.structuredContent.files, 1)
-    const found = result((await exchange('/agent', packets[1])).toString())
+    const found = result((await exchange('/mcp', packets[1])).toString())
     assert.equal(found.structuredContent.items[0].name, 'LmxTextEndpoint')
     const background = 'invoke:\n            method: "tools/call"\n            background: true\n' +
         '            params:\n                name: "get_spec_rule"\n                arguments:\n' +
@@ -182,13 +182,13 @@ try {
 
     const before = await post('first', 'current:')
     assert(before.includes('key: "copy"'))
-    assert.match((await exchange('/agent/graph?root=panel')).toString(), /focus :int 1/)
+    assert.match((await exchange('/mcp/graph?root=panel')).toString(), /focus :int 1/)
     await post('choose', 'select:\n            key: "view"')
     assert((await post('second', 'current:')).includes('key: "view"'))
-    assert.match((await exchange('/agent/graph?root=panel')).toString(), /focus :int 0/)
-    assert((await exchange('/agent/graph?key=copy')).includes('F5'))
+    assert.match((await exchange('/mcp/graph?root=panel')).toString(), /focus :int 0/)
+    assert((await exchange('/mcp/graph?key=copy')).includes('F5'))
     assert((await post('lookup', 'catalogue:\n            key: "copy"')).includes('count: 1'))
-    for (const [path, db] of [['/agent/catalogue', 'keys.sqlite'], ['/agent/build', 'build.sqlite']]) {
+    for (const [path, db] of [['/mcp/catalogue', 'keys.sqlite'], ['/mcp/build', 'build.sqlite']]) {
         const bytes = await exchange(path)
         assert(bytes.subarray(0, 16).equals(Buffer.from('SQLite format 3\0')))
         assert(bytes.equals(readFileSync(resolve(cwd, db))), db)

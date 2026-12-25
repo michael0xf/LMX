@@ -4,8 +4,7 @@ include: "<stdio.h>"
 # parent. A temporary one-slot root preserves it without adding siblings.
 HelpGraph:
     import: @layout
-    import: @ai
-    import: @http
+    import: http.*
     # One absolute byte interval, inclusive, with an optional upper bound.
     # Reject overflows before either a pointer or a count is calculated.
     interval:
@@ -91,7 +90,7 @@ HelpGraph:
             slot :@@ (cast: (@@) root\storage)
             # The writer saves a reference to a node owned elsewhere. Obtain a
             # detached copy from its complete text instead of moving the node.
-            body :@KernelLmx ai.graph\dump(arena node)
+            body :@KernelLmx mcp.graph\dump(arena node)
             if: body = 0
                 return: http.reply\text(req 500 "Cannot export graph")
             detached :@KernelLmx sys.fromLmx(arena body)
@@ -100,7 +99,7 @@ HelpGraph:
             slot[0] := (cast: (@) detached)
             if: Names\arena_slot_bytes_count\bind(arena slot label Memory\text\measure(label)) != 0
                 return: http.reply\text(req 500 "No graph name")
-            text :@KernelLmx ai.graph\dump(arena root)
+            text :@KernelLmx mcp.graph\dump(arena root)
             if: text = 0
                 return: http.reply\text(req 500 "Cannot export graph")
             return: HelpGraph\export\send(req, (cast: (@char) text\storage), length(text))
@@ -146,7 +145,7 @@ HelpGraph:
             if: snapshot = 0
                 Ownership\arena\release(donor)
                 return: http.reply\text(req 500 "Cannot copy panel")
-            text :@KernelLmx ai.graph\dump(donor snapshot)
+            text :@KernelLmx mcp.graph\dump(donor snapshot)
             if: text = 0
                 Ownership\arena\release(donor)
                 return: http.reply\text(req 500 "Cannot export panel")

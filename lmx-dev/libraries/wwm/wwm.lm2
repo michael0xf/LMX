@@ -1,0 +1,112 @@
+include: "<sys/socket.h>"
+include: "<sys/wait.h>"
+include: "<errno.h>"
+include: "<unistd.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<dyad.h>"
+
+# Both sides are ordinary LMX HTTP applications. A node is an optional
+# document handler of the service. Its local I/O process can answer even
+# while the public listener is waiting for a different owner's response.
+wwm:
+    import: @MixDirectory
+    import: http.*
+    # A service may also act as a client. The caller owns the returned
+    # bytes and releases them with c.free after reading the reply.
+    post:
+        port :int
+        token :@char
+        body :@char
+        return: @char
+        send:
+            return: MixPeer.post\send(port token body)
+    connection:
+        s :@Service
+        return: int
+        open:
+            s\db := Sqlite.path_to_ref\open("world.sqlite")
+            if: s\db = 0
+                return: 0
+            return: Sqlite.db_text_to_int\exec(s\db "PRAGMA busy_timeout=3000") = 0
+        listen:
+            http.Request\maximum := 139264
+            port :int http.application\listen(0, @(MixExchange.client\handle), (cast: (@) s))
+            c.dyad_setUpdateTimeout(0.02)
+            return: port
+    owner:
+        s :@Service
+        channel :int
+        return: int
+        serve:
+            if: wwm.connection\open(s) = 0
+                return: 3
+            database :[96]char
+            c.snprintf(@database[0] 96U "%s.documents.sqlite" s\name)
+            if: MixDirectory.change\write(s\db "ATTACH DATABASE ?1 AS own" @database[0] 0 0 0) = 0
+                return: 4
+            if: Sqlite.db_text_to_int\exec(s\db "CREATE TABLE IF NOT EXISTS own.documents(path TEXT PRIMARY KEY,state TEXT NOT NULL);CREATE TABLE IF NOT EXISTS own.receipts(peer TEXT,id TEXT,source TEXT NOT NULL,reply TEXT NOT NULL,PRIMARY KEY(peer,id))") != 0
+                return: 5
+            port :int wwm.connection\listen(s)
+            if: port = 0
+                return: 6
+            s\port := port
+            number :[16]char
+            c.snprintf(@number[0] 16U "%d" port)
+            if: MixDirectory.change\write(s\db "UPDATE services SET port=?2 WHERE name=?1" s\name @number[0] 0 0) = 0
+                return: 7
+            if: c.write(channel "1" 1U) = 1
+                while: http.loop\poll() > 0
+                    byteRead :char 0
+                    rc :longlong (cast: (longlong) c.recv(channel @byteRead 1U c.MSG_DONTWAIT))
+                    if: rc >= 0LL || (c.errno != c.EAGAIN && c.errno != c.EINTR)
+                        break
+            MixDirectory.change\write(s\db "UPDATE services SET port=0 WHERE name=?1" s\name 0 0 0)
+            Sqlite.db_to_int\close(s\db)
+            http.loop\close()
+            return: 0
+    front:
+        s :@Service
+        return: int
+        serve:
+            if: wwm.connection\open(s) = 0
+                return: 8
+            port :int wwm.connection\listen(s)
+            if: port = 0
+                return: 9
+            c.printf("%d\n" port)
+            c.fflush(c.stdout)
+            while: http.loop\poll() > 0
+                continue
+            http.loop\close()
+            Sqlite.db_to_int\close(s\db)
+            return: 0
+    start:
+        return: int
+        run:
+            s :@Service @(MixDirectory.Service)
+            if: MixDirectory.setup\start(s) = 0
+                c.fputs("Check LMX_WWM_HOME, LMX_WWM_SERVICE, LMX_WWM_TOKEN and the node reservation.\n" c.stderr)
+                return: 2
+            ends :[2]int
+            if: c.socketpair(c.AF_UNIX c.SOCK_STREAM 0 @ends[0]) != 0
+                return: 3
+            pid :int c.fork()
+            if: pid = 0
+                c.close(ends[0])
+                c._exit(wwm.owner\serve(s ends[1]))
+            if: pid < 0
+                return: 3
+            c.close(ends[1])
+            ready :char 0
+            result :int 4
+            if: c.read(ends[0] @ready 1U) = 1
+                result := wwm.front\serve(s)
+            c.close(ends[0])
+            status :int 0
+            while: c.waitpid(pid @status 0) < 0
+                if: c.errno != c.EINTR
+                    return: 5
+            if: status != 0
+                return: 6
+            return: result

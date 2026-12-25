@@ -16,7 +16,7 @@ os:
     default:
         include: "<unistd.h>"
 
-ai_stdio:
+mcp_stdio:
     Process:
         child :int 0
         fd :int -1
@@ -82,14 +82,14 @@ ai_stdio:
             if: s = 0 || s\child != 0 || argv = 0 || argv[0] = 0
                 return: 0
             ends :[2]int
-            if: ai_stdio.pair\create(@ends[0]) = 0
+            if: mcp_stdio.pair\create(@ends[0]) = 0
                 return: 0
             child :int 0
             if: ends[0] > 2 && ends[1] > 2
                 actions :c.posix_spawn_file_actions_t sys.c\zero(c.posix_spawn_file_actions_t)
                 if: c.posix_spawn_file_actions_init(@actions) = 0
                     if: c.posix_spawn_file_actions_addclose(@actions ends[0]) = 0 && c.posix_spawn_file_actions_adddup2(@actions ends[1] 0) = 0 && c.posix_spawn_file_actions_adddup2(@actions ends[1] 1) = 0 && c.posix_spawn_file_actions_addclose(@actions ends[1]) = 0
-                        if: c.posix_spawnp(@child, argv[0], @actions, 0, argv, ai_stdio.env\get()) != 0
+                        if: c.posix_spawnp(@child, argv[0], @actions, 0, argv, mcp_stdio.env\get()) != 0
                             child := 0
                     c.posix_spawn_file_actions_destroy(@actions)
             c.close(ends[1])
@@ -107,7 +107,7 @@ ai_stdio:
             s\input := (cast: (@char) c.malloc(4194306U))
             s\output := (cast: (@char) c.malloc(4194305U))
             if: s\input = 0 || s\output = 0
-                ai_stdio.io\close(s)
+                mcp_stdio.io\close(s)
                 return: 0
             return: 1
     io:
@@ -145,11 +145,11 @@ ai_stdio:
             return: 0
         # One pump never waits for the peer. At most one send per call.
         flush:
-            if: ai_stdio.io\alive(s) = 0
+            if: mcp_stdio.io\alive(s) = 0
                 return: 0
             if: s\sent = s\size
                 return: 1
-            wrote :longlong (cast: (longlong) c.send(s\fd, s\output + s\sent, s\size - s\sent, ai_stdio.flags\send()))
+            wrote :longlong (cast: (longlong) c.send(s\fd, s\output + s\sent, s\size - s\sent, mcp_stdio.flags\send()))
             if: wrote < 0LL && (c.errno = c.EINTR || c.errno = c.EAGAIN || c.errno = c.EWOULDBLOCK)
                 return: 1
             if: wrote <= 0LL
@@ -168,7 +168,7 @@ ai_stdio:
         # Retain any following lines. A broken frame makes the stream unusable.
         return: @char
         read:
-            if: ai_stdio.io\flush(s) = 0
+            if: mcp_stdio.io\flush(s) = 0
                 return: 0
             incoming :@char s\input
             fetched :int 0
@@ -222,7 +222,7 @@ ai_stdio:
         line :@char
         return: int
         send:
-            if: line = 0 || ai_stdio.io\flush(s) = 0
+            if: line = 0 || mcp_stdio.io\flush(s) = 0
                 return: -1
             bytes :size_t c.strlen(line)
             if: bytes = 0U || bytes > 4194304U || c.memchr(line 10 bytes) != 0 || c.memchr(line 13 bytes) != 0
@@ -238,6 +238,6 @@ ai_stdio:
             outgoing :@char s\output
             outgoing[s\size] := 10
             s\size := s\size + 1U
-            if: ai_stdio.io\flush(s) = 0
+            if: mcp_stdio.io\flush(s) = 0
                 return: -1
             return: 1

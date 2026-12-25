@@ -235,10 +235,22 @@ Each actor has a [conversion table](../LMX_semantics.en.md#conversion-context) i
 
 [Message exchange and ownership](message.en.md#base-message-operations)
 
-<a id="agent-api"></a>
-### The `ai` package. A text interface to an application
+<a id="door-api"></a>
+### Receiving messages with `door`
 
-The client starts with the address of the running application. A `GET` request returns a description of the available data, operations and message formats. A `POST` to the same address carries one LMX [message](message.en.md#base-message-operations) in UTF-8 with the content type `application/lmx`.
+[The `door` package](../../lmx-dev/libraries/door/README.md) reads a `message` and passes its expression to a method selected by the application. The [Mix editor](#wwm-api) and the [agent interface](#mcp-api) use the same message format. Each has its own handler, permissions and receipts.
+
+**Local client.** In the [counter example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/door/examples/counter.lm2), `door.answered()` accepts complete LMX documents from standard input. The owner executes them on its turn. Within a document, `door.tell(x)` sends the value of `x` to the caller. This input is for trusted programs allowed to execute code. The HTTP handler at `/mcp` checks each request against the permitted operations.
+
+<a id="wwm-api"></a>
+### Shared Mix documents
+
+The [World Wide Mix service](../../docs/com.mtk.map/http/shared/README.md) accepts LMX messages at `/wwm`. The application calls `wwm.start\run()`. An editor opens a document by its numeric path. For example, `3.17.4.1` identifies the document and cursor position 1 identifies the gap between its first two cells. [Attaching a branch](../../lmx-dev/libraries/wwm/README.md) gives the same data an additional path.
+
+<a id="mcp-api"></a>
+### The `mcp` package. A text interface to an application
+
+The client starts with the address of the running application. Commander serves its LMX text interface at `/mcp`. A `GET` request returns a description of the available data, operations and message formats. A `POST` to the same address carries one LMX [message](message.en.md#base-message-operations) in UTF-8 with the content type `application/lmx`.
 
 For instance, ask the [Commander keyboard reference](../commander.en.md#chat) which article is selected.
 
@@ -255,22 +267,22 @@ The reply repeats the request identifier in `correlation`. Its `expression` cont
 
 | Task | Reference application request |
 | --- | --- |
-| Look up articles in SQLite | `POST /agent` with a `catalogue` expression. An optional `key` restricts the lookup to a single article. |
-| Download the article database or the build's method catalogue | `GET /agent/catalogue` or `GET /agent/build`. Run SQL on the downloaded copy. |
-| Export the current document, one article or the panel state | `GET /agent/graph`, `GET /agent/graph?key=view` or `GET /agent/graph?root=panel`. To resume a download, send `Range` and supply the previous `ETag` in `If-Match`. |
-| Discover or call tools | `POST /agent` with an `invoke` expression. Take `method` from the description. For `tools/call`, put `name` and `arguments` inside `params`. |
+| Look up articles in SQLite | `POST /mcp` with a `catalogue` expression. An optional `key` restricts the lookup to a single article. |
+| Download the article database or the build's method catalogue | `GET /mcp/catalogue` or `GET /mcp/build`. Run SQL on the downloaded copy. |
+| Export the current document, one article or the panel state | `GET /mcp/graph`, `GET /mcp/graph?key=view` or `GET /mcp/graph?root=panel`. To resume a download, send `Range` and supply the previous `ETag` in `If-Match`. |
+| Discover or call tools | `POST /mcp` with an `invoke` expression. Take `method` from the description. For `tools/call`, put `name` and `arguments` inside `params`. |
 
 **Calling an MCP tool.** In an L3 session `tools/list` returns tool descriptions as a JSON string in `result.json`. Choose a name from `tools` and prepare `arguments` according to its `inputSchema`. Send `tools/call` as in the [catalogue example](../../docs/com.mtk.map/lmx_commander/examples/endpoint.md). The application contacts the provider.
 
 For a long operation add `background: true` beside `method`. On receiving `pending`, call `receipt/read` with the original ID in `params.requestId`. Give the receipt request a new `id`. Call `events/read` to receive notifications and [requests from the provider](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/native/README.md).
 
-**Using the package.** Add `import: @ai` to the L2 module. The [request handler](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/native/server.lm2) calls `ai.message\send(req\body, req\size, raw, @(ai_dispatch.message\dispatch))`. The first two arguments give the document address and byte count. The last two supply the application context and method.
+**Using the package.** Set `packages: door mcp` in the recipe. Qualified names work without an import. Use `import: mcp.*` to bring the package names into scope. The [request handler](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/native/server.lm2) calls `door.message\send(req\body, req\size, raw, @(mcp_dispatch.message\dispatch))`. The first two arguments give the document address and byte count. The last two supply the application context and method.
 
-- `ai.message\send` reads a complete message and calls the method once with the context, temporary arena, expression and identifier. It returns −1 if arena or type setup fails, 0 if decoding fails and the method's result when called.
-- `ai.field\read` selects a unique named field. `ai.field\text` reads a string literal. `ai.invocation\read` extracts the method name and parameters. `ai.tool\read` extracts the tool name and arguments. The application decides whether to proceed.
-- `ai.graph\dump(arena node)` returns the text of a permitted node using [`sys.toLmx`](sys.en.md). The [graph export example](../../docs/com.mtk.map/lmx_commander/examples/graph.lm2) shows how to serve it in parts.
+- `door.message\send` reads a complete message and calls the method once with the context, temporary arena, expression and identifier. It returns −1 if arena or type setup fails, 0 if decoding fails and the method's result when called.
+- `door.field\read` selects a unique named field. `door.field\text` reads a string literal. `mcp.invocation\read` extracts the method name and parameters. `mcp.tool\read` extracts the tool name and arguments. The application decides whether to proceed.
+- `mcp.graph\dump(arena node)` returns the text of a permitted node using [`sys.toLmx`](sys.en.md). The [graph export example](../../docs/com.mtk.map/lmx_commander/examples/graph.lm2) shows how to serve it in parts.
 
-[Package source](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/ai/ai.lm2) · [Agent exchange](../LMX_semantics.en.md#edit-api-chat-cycle) · [Shared interface and MCP](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/TEXT_API.md)
+[Package source](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/mcp/mcp.lm2) · [Agent exchange](../LMX_semantics.en.md#edit-api-chat-cycle) · [Shared interface and MCP](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/TEXT_API.md)
 
 ## 9. The L2 machine interface
 

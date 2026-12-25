@@ -3,7 +3,7 @@ include: "<stdio.h>"
 # Run as a separate product. The live server uses the same owner.lm2 and
 # text_api.lmx. An unbound port would leave the counter at zero.
 OwnerTest:
-    import: @ai_owner
+    import: @mcp_owner
     provider:
         client :@
         operation :int
@@ -14,43 +14,43 @@ OwnerTest:
             return: operation + 10
     return: int
     run:
-        state :@OwnerState @(ai_owner.OwnerState)
-        if: ai_owner.start\open(state "text_api.lmx") != 1
+        state :@OwnerState @(mcp_owner.OwnerState)
+        if: mcp_owner.start\open(state "text_api.lmx") != 1
             return: 1
         calls :int 0
         client :@ (cast: (@) @calls)
-        if: ai_owner.request\send(state 37 1 0 1 client @(OwnerTest\provider\invoke)) != 47 || calls != 1
+        if: mcp_owner.request\send(state 37 1 0 1 client @(OwnerTest\provider\invoke)) != 47 || calls != 1
             return: 2
         # An identical retry still reads the old receipt when no more will fit.
-        if: ai_owner.request\send(state 37 1 1 0 client @(OwnerTest\provider\invoke)) != -2
+        if: mcp_owner.request\send(state 37 1 1 0 client @(OwnerTest\provider\invoke)) != -2
             return: 3
-        if: ai_owner.request\send(state 37 1 2 1 client @(OwnerTest\provider\invoke)) != -3
+        if: mcp_owner.request\send(state 37 1 2 1 client @(OwnerTest\provider\invoke)) != -3
             return: 4
-        if: ai_owner.request\send(state 37 1 3 1 client @(OwnerTest\provider\invoke)) != -4
+        if: mcp_owner.request\send(state 37 1 3 1 client @(OwnerTest\provider\invoke)) != -4
             return: 5
-        if: ai_owner.request\send(state 37 1 4 1 client @(OwnerTest\provider\invoke)) != -7
+        if: mcp_owner.request\send(state 37 1 4 1 client @(OwnerTest\provider\invoke)) != -7
             return: 6
-        if: ai_owner.request\send(state 37 1 5 1 client @(OwnerTest\provider\invoke)) != -2
+        if: mcp_owner.request\send(state 37 1 5 1 client @(OwnerTest\provider\invoke)) != -2
             return: 7
-        if: ai_owner.request\send(state 37 0 1 1 client @(OwnerTest\provider\invoke)) != -1
+        if: mcp_owner.request\send(state 37 0 1 1 client @(OwnerTest\provider\invoke)) != -1
             return: 8
-        if: ai_owner.request\send(state 37 0 0 1 client @(OwnerTest\provider\invoke)) != -1
+        if: mcp_owner.request\send(state 37 0 0 1 client @(OwnerTest\provider\invoke)) != -1
             return: 9
-        if: ai_owner.request\send(state 37 1 0 0 client @(OwnerTest\provider\invoke)) != -5
+        if: mcp_owner.request\send(state 37 1 0 0 client @(OwnerTest\provider\invoke)) != -5
             return: 10
-        if: ai_owner.request\send(state 0 1 0 1 client @(OwnerTest\provider\invoke)) != -6
+        if: mcp_owner.request\send(state 0 1 0 1 client @(OwnerTest\provider\invoke)) != -6
             return: 11
-        if: ai_owner.request\send(state 37 1 6 1 client @(OwnerTest\provider\invoke)) != 0 || calls != 1
+        if: mcp_owner.request\send(state 37 1 6 1 client @(OwnerTest\provider\invoke)) != 0 || calls != 1
             return: 12
         # An uncertain result may finish late. Nothing can reopen either kind
         # of final receipt, even if cancellation races the response.
-        if: ai_owner.result\settle(state 4 4) != 4 || ai_owner.result\settle(state 4 3) != 3 || ai_owner.result\settle(state 3 4) != 3
+        if: mcp_owner.result\settle(state 4 4) != 4 || mcp_owner.result\settle(state 4 3) != 3 || mcp_owner.result\settle(state 3 4) != 3
             return: 13
-        if: ai_owner.result\settle(state 3 1) != 5 || ai_owner.result\settle(state 5 3) != 5 || ai_owner.result\settle(state 5 1) != 5
+        if: mcp_owner.result\settle(state 3 1) != 5 || mcp_owner.result\settle(state 5 3) != 5 || mcp_owner.result\settle(state 5 1) != 5
             return: 14
-        if: ai_owner.result\settle(state 4 1) != 1 || ai_owner.result\settle(state 1 3) != 1 || ai_owner.result\settle(state 0 1) != 0
+        if: mcp_owner.result\settle(state 4 1) != 1 || mcp_owner.result\settle(state 1 3) != 1 || mcp_owner.result\settle(state 0 1) != 0
             return: 15
-        if: ai_owner.start\close(state) != 1 || ai_owner.request\send(state 37 1 0 1 client @(OwnerTest\provider\invoke)) != 0 || calls != 1
+        if: mcp_owner.start\close(state) != 1 || mcp_owner.request\send(state 37 1 0 1 client @(OwnerTest\provider\invoke)) != 0 || calls != 1
             return: 16
         c.printf("L3 owner OK: callback count %d, admission, replay, conflict, capacity, pending, unknown, late, closed\n" calls)
         return: 0

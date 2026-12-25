@@ -5,9 +5,9 @@ include: "<unistd.h>"
 
 # One negotiated session on the listener's lane. Everything retained after
 # the message callback returns belongs either to this store or to the child.
-ai_wire:
-    import: @ai_owner
-    import: @ai_stdio
+mcp_wire:
+    import: @mcp_owner
+    import: @mcp_stdio
     import: @layout
     Session:
         process :@ 0
@@ -38,13 +38,13 @@ ai_wire:
         key :@char
         return: @char
         get:
-            return: c.cJSON_GetStringValue(ai_wire.field\get(object key))
+            return: c.cJSON_GetStringValue(mcp_wire.field\get(object key))
     number:
         object :@c.cJSON
         key :@char
         return: int
         get:
-            node :@c.cJSON ai_wire.field\get(object key)
+            node :@c.cJSON mcp_wire.field\get(object key)
             if: c.cJSON_IsNumber(node) = 0
                 return: 0
             return: node\valueint
@@ -55,10 +55,10 @@ ai_wire:
         outcome :int
         return: int
         set:
-            slot :@c.cJSON ai_wire.field\get(ticket "state")
+            slot :@c.cJSON mcp_wire.field\get(ticket "state")
             if: slot = 0
                 return: 0
-            state :int ai_owner.result\settle((cast: (@OwnerState) session\owner), slot\valueint outcome)
+            state :int mcp_owner.result\settle((cast: (@OwnerState) session\owner), slot\valueint outcome)
             if: state = 0
                 state := 3
             c.cJSON_SetNumberHelper(slot state)
@@ -71,11 +71,11 @@ ai_wire:
         return: int
         save:
             if: value = 0 || session\used + c.strlen(value) > 50331648U
-                return: ai_wire.status\set(session ticket 3)
+                return: mcp_wire.status\set(session ticket 3)
             if: c.cJSON_AddStringToObject(ticket key value) = 0
-                return: ai_wire.status\set(session ticket 3)
+                return: mcp_wire.status\set(session ticket 3)
             session\used := session\used + c.strlen(value)
-            return: ai_wire.status\set(session ticket 1)
+            return: mcp_wire.status\set(session ticket 1)
     # Incoming notifications are not replies. Keep the JSON-RPC envelope
     # and the provider's id on reverse requests so the client can respond.
     event:
@@ -84,7 +84,7 @@ ai_wire:
         raw :@char
         return: int
         push:
-            method :@char ai_wire.text\get(packet "method")
+            method :@char mcp_wire.text\get(packet "method")
             if: method = 0
                 return: 0
             if: c.strcmp(method "notifications/tools/list_changed") = 0
@@ -93,13 +93,13 @@ ai_wire:
             entry :@c.cJSON c.cJSON_CreateObject()
             c.cJSON_AddNumberToObject(entry "number" session\cursor)
             c.cJSON_AddStringToObject(entry "packet" raw)
-            if: ai_wire.field\get(packet "id") != 0
+            if: mcp_wire.field\get(packet "id") != 0
                 c.cJSON_AddBoolToObject(entry "needsReply" 1)
             c.cJSON_AddItemToArray(session\events entry)
             session\eventBytes := session\eventBytes + c.strlen(raw)
             while: c.cJSON_GetArraySize(session\events) > 256 || session\eventBytes > 4194304U
                 head :@c.cJSON c.cJSON_GetArrayItem(session\events 0)
-                session\eventBytes := session\eventBytes - c.strlen(ai_wire.text\get(head "packet"))
+                session\eventBytes := session\eventBytes - c.strlen(mcp_wire.text\get(head "packet"))
                 c.cJSON_DeleteItemFromArray(session\events 0)
             return: 1
     ticket:
@@ -109,7 +109,7 @@ ai_wire:
         find:
             item :@c.cJSON c.cJSON_GetArrayItem(session\ledger 0)
             while: item != 0
-                if: ai_wire.number\get(item "rpc") = serial
+                if: mcp_wire.number\get(item "rpc") = serial
                     return: item
                 item := item\next
             return: 0
@@ -119,26 +119,26 @@ ai_wire:
         raw :@char
         return: int
         take:
-            version :@char ai_wire.text\get(packet "jsonrpc")
+            version :@char mcp_wire.text\get(packet "jsonrpc")
             if: version = 0 || c.strcmp(version "2.0") != 0
                 return: 0
-            if: ai_wire.field\get(packet "method") != 0
-                return: ai_wire.event\push(session packet raw)
-            serial :int ai_wire.number\get(packet "id")
-            if: serial <= 0 || c.cJSON_GetNumberValue(ai_wire.field\get(packet "id")) != (cast: (double) serial)
+            if: mcp_wire.field\get(packet "method") != 0
+                return: mcp_wire.event\push(session packet raw)
+            serial :int mcp_wire.number\get(packet "id")
+            if: serial <= 0 || c.cJSON_GetNumberValue(mcp_wire.field\get(packet "id")) != (cast: (double) serial)
                 return: 0
-            answer :@c.cJSON ai_wire.field\get(packet "result")
-            error :@c.cJSON ai_wire.field\get(packet "error")
+            answer :@c.cJSON mcp_wire.field\get(packet "result")
+            error :@c.cJSON mcp_wire.field\get(packet "error")
             if: (answer = 0 && error = 0) || (answer != 0 && error != 0)
                 return: 0
             # Only initialize and the paged discovery use the synchronous slot.
-            if: serial = ai_wire.number\get(session\incoming "id")
+            if: serial = mcp_wire.number\get(session\incoming "id")
                 c.cJSON_AddItemToObject(session\incoming "reply" c.cJSON_Duplicate(packet 1))
                 return: 1
-            item :@c.cJSON ai_wire.ticket\find(session serial)
+            item :@c.cJSON mcp_wire.ticket\find(session serial)
             if: item = 0
                 return: 0
-            before :int ai_wire.number\get(item "state")
+            before :int mcp_wire.number\get(item "state")
             if: before != 4 && before != 3
                 return: 0
             key :@char "result"
@@ -146,7 +146,7 @@ ai_wire:
                 answer := error
                 key := "error"
             value :@char c.cJSON_PrintUnformatted(answer)
-            ai_wire.data\save(session item key value)
+            mcp_wire.data\save(session item key value)
             c.cJSON_free(value)
             return: 1
     io:
@@ -155,18 +155,18 @@ ai_wire:
         poll:
             if: session\online = 0
                 return: 0
-            line :@char ai_stdio.input\read((cast: (@Process) session\process))
+            line :@char mcp_stdio.input\read((cast: (@Process) session\process))
             if: line = 0
-                if: ai_stdio.io\alive((cast: (@Process) session\process))
+                if: mcp_stdio.io\alive((cast: (@Process) session\process))
                     return: 0
-                ai_wire.io\lost(session)
+                mcp_wire.io\lost(session)
                 return: -1
-            packet :@c.cJSON ai_params.raw\object(line)
-            ok :int ai_wire.consume\take(session packet line)
+            packet :@c.cJSON MessageValues.raw\object(line)
+            ok :int mcp_wire.consume\take(session packet line)
             c.cJSON_Delete(packet)
             c.free(line)
             if: ok = 0
-                ai_wire.io\lost(session)
+                mcp_wire.io\lost(session)
                 return: -1
             return: 1
         lost:
@@ -174,12 +174,12 @@ ai_wire:
             session\dirty := 1
             item :@c.cJSON c.cJSON_GetArrayItem(session\ledger 0)
             while: item != 0
-                if: ai_wire.number\get(item "state") = 4
-                    ai_wire.status\set(session item 3)
+                if: mcp_wire.number\get(item "state") = 4
+                    mcp_wire.status\set(session item 3)
                 item := item\next
             return: 1
         close:
-            ai_stdio.io\close((cast: (@Process) session\process))
+            mcp_stdio.io\close((cast: (@Process) session\process))
             c.cJSON_Delete(session\hello)
             c.cJSON_Delete(session\listing)
             c.cJSON_Delete(session\ledger)
@@ -195,7 +195,7 @@ ai_wire:
             wire :@char c.cJSON_PrintUnformatted(packet)
             if: wire = 0
                 return: 0
-            ok :int ai_stdio.line\send((cast: (@Process) session\process), wire)
+            ok :int mcp_stdio.line\send((cast: (@Process) session\process), wire)
             c.cJSON_free(wire)
             return: ok = 1
     send:
@@ -211,7 +211,7 @@ ai_wire:
                 c.cJSON_AddNumberToObject(obj "id" serial)
             c.cJSON_AddStringToObject(obj "method" method)
             c.cJSON_AddItemReferenceToObject(obj "params" params)
-            ok :int ai_wire.output\write(session obj)
+            ok :int mcp_wire.output\write(session obj)
             c.cJSON_Delete(obj)
             return: ok
     sync:
@@ -222,15 +222,15 @@ ai_wire:
         ask:
             session\sequence := session\sequence + 1
             serial :int session\sequence
-            if: ai_wire.send\message(session method params serial) = 0
+            if: mcp_wire.send\message(session method params serial) = 0
                 return: 0
             session\incoming := c.cJSON_CreateObject()
             c.cJSON_AddNumberToObject(session\incoming "id" serial)
             until :uint64_t Platform.uint64_t\read() + 10000U
             reply :@ 0
             while: Platform.uint64_t\read() < until && session\online != 0
-                done :int ai_wire.io\poll(session)
-                reply := ai_wire.field\get(session\incoming "reply")
+                done :int mcp_wire.io\poll(session)
+                reply := mcp_wire.field\get(session\incoming "reply")
                 if: reply != 0
                     break
                 if: done = 0
@@ -239,5 +239,5 @@ ai_wire:
             c.cJSON_Delete(session\incoming)
             session\incoming := 0
             if: value = 0
-                ai_wire.io\lost(session)
+                mcp_wire.io\lost(session)
             return: value

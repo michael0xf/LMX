@@ -1,0 +1,11 @@
+# A local example for a trusted client on standard input. Stop on a negative
+# count or after thirty seconds. The input handler runs on the owner's turn.
+Counter:
+    n :int 0
+    return: int
+    run:
+        until :uint64_t Platform.uint64_t\read() + 30000U
+        while: Counter\n >= 0 && Platform.uint64_t\read() < until
+            door.answered()
+        return: 0
+Counter\run()

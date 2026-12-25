@@ -103,14 +103,14 @@ For a text-only model, the chat client handles the connection. It gives the mode
 
 **Connecting over a network.** Commander accepts HTTP requests itself. The default address `127.0.0.1` is suitable for a client on the same computer.
 
-To connect from another computer, start Commander with a network address assigned to the host and a port, for example `LMX_AI_BIND=192.168.1.20` and `LMX_AI_PORT=8080`. If the client can reach that address and port, it connects directly to `http://192.168.1.20:8080/agent`. For network access or MCP, set `LMX_AI_TOKEN` and [configure the key in the client](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/native/README.md). Send the key only over a protected connection.
+To connect from another computer, start Commander with a network address assigned to the host and a port, for example `LMX_MCP_BIND=192.168.1.20` and `LMX_MCP_PORT=8080`. If the client can reach that address and port, it connects directly to `http://192.168.1.20:8080/mcp`. For network access or MCP, set `LMX_MCP_TOKEN` and [configure the key in the client](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/native/README.md). Send the key only over a protected connection.
 
 <a id="live"></a>
 ### Checking the result
 
 Initially the cursor is on the second row, **F5**. The agent learns this by calling `current`. It finds the key `view` in the catalogue, passes it to `select` and calls `current` again. The reply now gives `view` and row 1. The panel graph provides an independent check. Its `focus` field changes from 1 to 0 because indices start at zero.
 
-The SQLite catalogue records the articles at build time. Moving the cursor leaves it unchanged. To see the current text of an article, request it from the live document. A second database describes the program. For example, it can tell you which method reads an agent's message. The [`ai` package reference](operators/basic.en.md#agent-api) gives both database addresses and explains how to retrieve the graph.
+The SQLite catalogue records the articles at build time. Moving the cursor leaves it unchanged. To see the current text of an article, request it from the live document. A second database describes the program. For example, it can tell you which method reads an agent's message. The [`mcp` package reference](operators/basic.en.md#mcp-api) gives both database addresses and explains how to retrieve the graph.
 
 <a id="mcp"></a>
 ### Connecting over MCP

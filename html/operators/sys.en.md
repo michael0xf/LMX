@@ -1,6 +1,6 @@
 # System operators
 
-[All operator groups](../operators.en.md) · [Application text API](basic.en.md#agent-api)
+[All operator groups](../operators.en.md) · [Application text API](basic.en.md#mcp-api)
 
 The `sys` group works with the program graph itself. Start by inspecting [types and fields](graph.en.md#base-graph-composition). To save the state, convert the graph to text. Before executing code, [check its requirements](../LMX_semantics.en.md#system-receivers).
 

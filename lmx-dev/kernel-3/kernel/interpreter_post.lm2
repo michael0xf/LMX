@@ -135,22 +135,25 @@ immutable:
             arena :@KernelArena
             slot :@@
             return: int
-            # whether the cell is `Door.tell`, named or called: a name of the kernel stands in a document by the dot, as in a program
+            # whether the cell is `door.tell`, named or called: a name of the kernel stands in a document by the dot, as in a program
             tells:
                 word :@KernelLmx Names\arena_slot\lookup(arena slot)
                 if: word = 0
                     return: 0
+                if: Printer\arena_name_word\equals(arena word "door.tell")
+                    return: 1
+                # Documents sent by an earlier client.
                 return: Printer\arena_name_word\equals(arena word "Door.tell")
         ---
         state_actuals_to_int:
             state :@InterpreterState
             actuals :@KernelLmx
             return: int
-            # the statement `Door.tell(x)`: a value of any TYPE that has a text, a text as written, an Array
+            # the statement `door.tell(x)`: a value of any TYPE that has a text, a text as written, an Array
             told:
                 arena :@KernelArena state\arena
                 if: length(actuals) != 1U
-                    return: Interpreter\state_rule_to_int\refuse(state "Door.tell takes one value")
+                    return: Interpreter\state_rule_to_int\refuse(state "door.tell takes one value")
                 valued :@@ (cast: (@@) actuals\storage)
                 written :@KernelLmx (cast: (@KernelLmx) valued@)
                 record :@byte 0
@@ -168,9 +171,9 @@ immutable:
                     if: answer\type = 0
                         record := Exchange\arena_state_value_to_ref_byte\travelled(arena state answer)
                         if: record = 0
-                            return: Interpreter\state_rule_to_int\refuse(state "Door.tell: this value has no text")
+                            return: Interpreter\state_rule_to_int\refuse(state "door.tell: this value has no text")
                 if: Door\state_value_record\tell(state answer record) != 0
-                    return: Interpreter\state_rule_to_int\refuse(state "Door.tell: no document of an agent is served here")
+                    return: Interpreter\state_rule_to_int\refuse(state "door.tell: no document of an agent is served here")
                 answer\type := 0
                 return: Interpreter\flows\next
         ---
@@ -317,7 +320,7 @@ immutable:
                 # the agent whose document this is: the value goes out by the door
                 if: answer != 0 && InterpreterPost\arena_slot_to_int\tells(arena slot) != 0
                     if: wait\document = 0
-                        return: Interpreter\state_rule_to_int\refuse(state "Door.tell: no document of an agent is served here")
+                        return: Interpreter\state_rule_to_int\refuse(state "door.tell: no document of an agent is served here")
                     wait\door := 1
                     input :@DoorInput (cast: (@DoorInput) arena\door)
                     input\later := 1

@@ -3,7 +3,7 @@
 <a id="runtime-mcp"></a>
 ## Входы сервера
 
-[Рабочая сборка](TEXT_API.md#development-adapter) принимает сообщения LMX по HTTP. По отношению к дочернему процессу приложение выступает клиентом MCP. [Согласование](native/discover.lm2) выполняется один раз по stdio, версия `2025-11-25`. Адрес `/agent` принимает `application/lmx`. Клиент JSON-RPC может подключиться к [Astra](../../tools/astra_mcp/README.md) напрямую по stdio.
+[Рабочая сборка](TEXT_API.md#development-adapter) принимает сообщения LMX по HTTP. По отношению к дочернему процессу приложение выступает клиентом MCP. [Согласование](native/discover.lm2) выполняется один раз по stdio, версия `2025-11-25`. Адрес `/mcp` принимает `application/lmx`. Клиент JSON-RPC может подключиться к [Astra](../../tools/astra_mcp/README.md) напрямую по stdio.
 
 По [общему договору](API.md#runtime-operations) все три входа должны передавать операции одному владельцу. Подключение поставщика модели для `ask` — отдельная возможность. [Проект адаптеров](src/boundaries.lmx) · [Сопоставление операций](TEXT_API_PARITY.md#methods).
 

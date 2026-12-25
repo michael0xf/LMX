@@ -1,0 +1,65 @@
+include: "<stddef.h>"
+
+# (в) A LATER FIELD OF THE PRINTED STRUCTURE FROM A DIRECT CELL (coder's addition, fable_pc slice 4): `Shared\p := @(Shared\cell)` with cell declared after p;
+# the writer prints `@(\cell)` from a direct cell. The round trip as in case 1. Expected exit 0.
+StaticPrintLaterField:
+    import: @layout
+    return: int
+    Shared:
+        p :@int 0
+        cell :int 10
+    lookup:
+        arena :@KernelArena
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        find:
+            cells :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: at < length(structure)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+    ---
+    read_target:
+        cell :@KernelLmx
+        return: @
+        address:
+            slots :@@ (cast: (@@) cell)
+            return: slots[0]
+    ---
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        Shared\p := @(Shared\cell)
+        Shared\p@ := 20
+        if: Shared\cell != 20
+            return: 1
+        first :@KernelLmx sys.toLmx(arena @Shared)
+        root :@KernelLmx sys.fromLmx(arena first)
+        if: root = 0
+            return: 4
+        second :@KernelLmx sys.toLmx(arena root)
+        if: length(first) != length(second)
+            return: 2
+        if: Memory\left_right_count\compare((cast: (@char) first\storage) (cast: (@char) second\storage) length(first)) != 0
+            return: 3
+        holder :@KernelLmx StaticPrintLaterField\lookup\find(arena root "Shared")
+        if: holder = 0
+            return: 5
+        p2 :@KernelLmx StaticPrintLaterField\lookup\find(arena holder "p")
+        if: p2 = 0
+            return: 8
+        target2 :@KernelLmx StaticPrintLaterField\lookup\find(arena holder "cell")
+        if: target2 = 0
+            return: 9
+        if: StaticPrintLaterField\read_target\address(p2) != (cast: (@) target2)
+            return: 6
+        restored :@int (cast: (@int) StaticPrintLaterField\read_target\address(p2))
+        restored@ := 33
+        check :@int (cast: (@int) (cast: (@) target2))
+        if: check@ != 33
+            return: 7
+        return: 0
+    end: StaticPrintLaterField

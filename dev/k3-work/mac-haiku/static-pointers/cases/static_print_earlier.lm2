@@ -1,0 +1,70 @@
+include: "<stddef.h>"
+
+# (а) THE TARGET IS DECLARED EARLIER, A BARE NAME (fable_pc, slice 4; coder, 25 December 2026): `p := @cell` in Shared's own method stores the record of the
+# sibling cell declared before it; the writer prints it as `@(\cell)`. The round trip as in case 1. Expected exit 0.
+StaticPrintEarlier:
+    import: @layout
+    return: int
+    Shared:
+        cell :int 10
+        p :@int 0
+        aim:
+            return: int
+            store:
+                p := @cell
+                return: 0
+    lookup:
+        arena :@KernelArena
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        find:
+            cells :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: at < length(structure)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+    ---
+    read_target:
+        cell :@KernelLmx
+        return: @
+        address:
+            slots :@@ (cast: (@@) cell)
+            return: slots[0]
+    ---
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        Shared\aim\store()
+        Shared\p@ := 20
+        if: Shared\cell != 20
+            return: 1
+        first :@KernelLmx sys.toLmx(arena @Shared)
+        root :@KernelLmx sys.fromLmx(arena first)
+        if: root = 0
+            return: 4
+        second :@KernelLmx sys.toLmx(arena root)
+        if: length(first) != length(second)
+            return: 2
+        if: Memory\left_right_count\compare((cast: (@char) first\storage) (cast: (@char) second\storage) length(first)) != 0
+            return: 3
+        holder :@KernelLmx StaticPrintEarlier\lookup\find(arena root "Shared")
+        if: holder = 0
+            return: 5
+        p2 :@KernelLmx StaticPrintEarlier\lookup\find(arena holder "p")
+        if: p2 = 0
+            return: 8
+        target2 :@KernelLmx StaticPrintEarlier\lookup\find(arena holder "cell")
+        if: target2 = 0
+            return: 9
+        if: StaticPrintEarlier\read_target\address(p2) != (cast: (@) target2)
+            return: 6
+        restored :@int (cast: (@int) StaticPrintEarlier\read_target\address(p2))
+        restored@ := 33
+        check :@int (cast: (@int) (cast: (@) target2))
+        if: check@ != 33
+            return: 7
+        return: 0
+    end: StaticPrintEarlier

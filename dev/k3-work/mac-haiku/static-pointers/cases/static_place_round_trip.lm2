@@ -1,26 +1,66 @@
 include: "<stddef.h>"
 
-# (1) A POINTER TO THE PLACE OF A PRIMITIVE (the author, 25 December 2026: the builder computes static addresses; DESIGN-STATIC-POINTERS.md slice 2).
-# `p :@int @(Shared\cell)` is the record of the place `cell` (a static path, condition 1), not a copy of its value: the store through p reaches cell.
-# sys.toLmx prints the graph, sys.fromLmx reads it back, and the second print equals the first (the proof of the whole). Expected exit 0.
+# (1) A POINTER TO THE PLACE OF A PRIMITIVE, with the read through the restored record (opus, 25 December 2026): `p :@int @(Shared\cell)` is the record of the
+# place cell; the store through p reaches cell; sys.toLmx prints, sys.fromLmx restores, the restored record is found by name (lookup), its address is the address of
+# the restored cell, a store through that address reaches the restored cell, and the second print equals the first. Expected exit 0. Writing by name into the restored
+# pointer is not expressible (the restored graph has no program names): a note in README, not a step here.
 StaticPlaceRoundTrip:
     import: @layout
     return: int
     Shared:
         cell :int 10
         p :@int @(Shared\cell)
+    lookup:
+        arena :@KernelArena
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        find:
+            cells :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: at < length(structure)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+    ---
+    read_target:
+        cell :@KernelLmx
+        return: @
+        address:
+            slots :@@ (cast: (@@) cell)
+            return: slots[0]
+    ---
     run:
         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
         Shared\p@ := 20
         if: Shared\cell != 20
             return: 1
         first :@KernelLmx sys.toLmx(arena @Shared)
-        graph :@KernelLmx sys.fromLmx(arena first)
-        if: graph = 0
+        root :@KernelLmx sys.fromLmx(arena first)
+        if: root = 0
             return: 4
-        second :@KernelLmx sys.toLmx(arena graph)
+        second :@KernelLmx sys.toLmx(arena root)
         if: length(first) != length(second)
             return: 2
         if: Memory\left_right_count\compare((cast: (@char) first\storage) (cast: (@char) second\storage) length(first)) != 0
             return: 3
+        holder :@KernelLmx StaticPlaceRoundTrip\lookup\find(arena root "Shared")
+        if: holder = 0
+            return: 5
+        p2 :@KernelLmx StaticPlaceRoundTrip\lookup\find(arena holder "p")
+        if: p2 = 0
+            return: 8
+        target2 :@KernelLmx StaticPlaceRoundTrip\lookup\find(arena holder "cell")
+        if: target2 = 0
+            return: 9
+        if: StaticPlaceRoundTrip\read_target\address(p2) != (cast: (@) target2)
+            return: 6
+        restored :@int (cast: (@int) StaticPlaceRoundTrip\read_target\address(p2))
+        restored@ := 33
+        check :@int (cast: (@int) (cast: (@) target2))
+        if: check@ != 33
+            return: 7
         return: 0
+    end: StaticPlaceRoundTrip

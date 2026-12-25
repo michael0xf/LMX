@@ -1154,3 +1154,26 @@ the build — the author's third condition); a name an import gives while a near
 lower in the text (the nearer wins though it is not there yet at the ask). When the builder switches: the kernel's
 C byte-equal, the table, and a number of the rows whose printed graph changes (`pair`, `sys.toLmx`).
 The plain mend «the search stops at the nearer place» is byte-equal too and goes as one change with mac-opus's.
+
+**The transition is green on 216 and accepted to lay (coder, b94e0c6bdf, his runs; 25 Dec).** The translator asks
+F first, F answers through `import: @X`, the search stops at the nearer declaration that is a place in F and in
+the translator: the kernel's C byte-equal, generations equal, the table of 958 rows with 0 mismatches. Calls of one
+translation 2 323 → 2 358 M, +1.5 %; by method (M): the hash of the address 9.3, the place in the list's table
+7.5, `modifier` 7.5, the level's list search 7.4, `characters` 5.4, reading the list 4.2, the cell's name 3.8,
+`brought` 3.8, `value_type_of` 3.7, `found` 1.07; the old search was cheaper by about 25. `modifier` and
+`characters` come from `found`'s walk of the root: the memo of the import's source does not fire (its mark `kept`
+is never called). Condition: that memo does not go into the common code as it is — out of the laid change, back as
+a step of its own after 217. The memo's key is word + root (his correction; the translator's `exposed` finds the
+source by one word at the root).
+On 217 (his check for Opus): `(i)name` chooses a PLACE among the declarations of a level by its own search, no new
+«name → Structure» search, F untouched; when an occurrence number appears for a Structure it enters F as one more
+input. Still owed before the builder calls F: three cases as programs, then `import: K.*`.
+
+**The memo mended; the transition is now cheaper than today (coder, 216, 7898447f6a, his runs; 25 Dec).** The cause
+of the memo that never fired: a success is taken from the root's list before the memo, and a FAILURE was not
+remembered, so every failed `found` walked the kernel's hundred files with `immutable:` again. With the failure
+remembered: calls of one translation 2 323 → 2 313 M (−0.45 %), the kernel's C byte-equal, generations equal;
+`found` 346 thousand as today, the failure remembered once. My caution stands as a comment at the memo: a
+remembered failure is right for a pass over a finished tree (the translator) and not for the builder's, where a
+name may be declared lower — also inside a modifier block at the root, which does not change the root's length;
+a fourth builder's case with it (an import's source below the ask, under `immutable:`). Opus lays 7898447f6a.

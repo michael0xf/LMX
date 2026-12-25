@@ -1852,3 +1852,49 @@ bearers, the same one twice is one; `K.*` still a retreat).
 (`Interpreter state_group_method_to_int started` calls `found`); there is no check after a machine call inside a
 frame — «after every return» meant that each return ages the lists, so the next entry asks. K, the free names of a
 method, is not counted yet; he counts it before building.
+
+## 51. A C struct tag in a TYPE's place (Opus's question from Astra's port of the Commander, 25 Dec; D, mine)
+
+`s :c.stat`, `p :c.pollfd`, `w :c.winsize`: C wants `struct pollfd`, the kernel writes `pollfd`. Today
+l1_text.lm2 :86-92 holds a LIST of two (`struct_tag`: timespec, dirent), asked at five places (l1_emit_decl.lm2
+:333, :481; l1_emit_expr.lm2 :1249, :1333, :1522). Opus's three ways: (a) a name the program also calls is a tag
+in a TYPE's place; (b) the kernel reads the header; (c) a header of the program's own with a typedef, `c.NcPollfd`.
+
+Ruled, no question to the author (his word of the day: «если вводите новые решения то делайте их общими»):
+- the door `c.T` writes T as it stands, so T is a name of C's ORDINARY identifiers — a typedef. A tag is not in
+  that space (`stat` alone is the function). (a) makes one door name mean two C things: wrong at the root;
+- the place where a program states what it knows of a C type exists and is ours: a foreign entry of a layout
+  (layout.lm2 :14-20 `timespec:` with `foreign: "<time.h>"` and fields, `time_t:` with `scalar: longlong`; a
+  program's own layout in tests/layout_scalar.lm2). It holds the header, the kind, the fields; it lacks the exact
+  C NAME where that is not the entry's own — the fact the list supplies from the side. So:
+  `pollfd:` / `foreign: "<poll.h>" "struct pollfd"` / fields. C text in a string has the precedent of the author's
+  `C:`; with no second argument the C name is the entry's name. The program uses the record by its LMX name; the
+  emitter prints the stated name; the five callers ask the entry; the list goes. General: union and enum tags, a
+  record known only by a typedef (`div_t`), a name that is also a function, a platform's spelling under `os:`;
+- (c) is right today and stays right (a typedef name is a C type name); (b) is not needed.
+Proof for the mend: the kernel's ready C byte-equal. Rows: a program's own entry for `struct tm` (declared, zeroed,
+a field read, its address handed to C); `div_t` with no C name; a wrong field TYPE refused by the C compiler. I
+rule the place of the fact, not the letter of its line. Work is Opus's to order.
+
+## 52. What one step of the interpreter pays with (speed's TURN.md, 216, 25 Dec; his measure; ruled, D mine)
+
+One step `StepBox\a := 1; i := i + 1U` under `while: i < N`: about 35 µs, some 2 000 calls. Own time: the name of
+a cell 13.5 % (107 look-ups in the hash table of all addresses), the kind of a cell 13.3 % (116 asks, 81 of them
+repeating one of the last eight nodes), `type_of` 5.8 % (363), the data name `StepBox\a` resolved anew about 15 %.
+His proposal: keep by the code cell its kind, the sign's row, the type of a literal, and for a name its target.
+Ruled: yes, with —
+0. first, with no memory at all: do not ask the same cell twice on one visit (pass what was found); measure;
+1. where it lives, in the author's two words: the interpreter's run state, a frame — arena memory of the running
+   Thread, not the graph, never printed; only the Thread's own cells, every other ask the old road (speed's and
+   Opus's point: a finding is written at a read, and a Thread writes only its own);
+2. a finding is about the RECORD a cell held and is used only while the cell holds that record — one comparison of
+   the cell's pointer at use, for code cells as for data cells. So a store is seen whoever made it; :3343 is leaned
+   on only for a record of code rewritten in place. Values are read from the record, never kept;
+3. names by the counters by spelling (a renamed atom of the code is a Names event on its old spelling:
+   interpreter_kept keeps 508);
+4. the parent chain and the levels at the ENTRY of a method (:3341);
+5. sound only if no address is given to another record inside a run but at collection, revert and join — the
+   allocator proof, owed;
+and no hash by the cell's address on the hot road: findings reached by position.
+No «one mark set by every write»: native L2 tracks neither reads nor writes (:1542). His «turn» is a step of the
+loop, not the Thread's turn. Tools (perf, valgrind) may be installed by the author's word of the day.

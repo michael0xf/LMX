@@ -1,0 +1,35 @@
+include: "<stddef.h>"
+
+# moveField, case 1: into an empty element. Item is in Former's cell 0 and its parent is Former; moveField(item box 1) puts it into Box's
+# empty cell 1, its parent becomes Box, and Former's cell 0 is emptied. 0 where all are right; 1..4 name the check that failed.
+MF01:
+    import: @layout
+    Item:
+        value :int 1
+    Former:
+        cell :@ 0
+    Box:
+        first :@ 0
+        second :@ 0
+    return: int
+    run:
+        item :lmx @Item
+        former :lmx @Former
+        box :lmx @Box
+        sys.changeParent(item former)
+        itemp :@KernelLmx (cast: (@KernelLmx) @Item)
+        formerp :@KernelLmx (cast: (@KernelLmx) @Former)
+        boxp :@KernelLmx (cast: (@KernelLmx) @Box)
+        fcells :@@ (cast: (@@) formerp\storage)
+        fcells[0] := (cast: (@) @Item)
+        moveField(item box 1)
+        bcells :@@ (cast: (@@) boxp\storage)
+        if: bcells[1] != (cast: (@) @Item)
+            return: 1
+        if: itemp\parent != boxp
+            return: 2
+        if: fcells[0] != 0
+            return: 3
+        if: bcells[0] != 0
+            return: 4
+        return: 0

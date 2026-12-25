@@ -1,0 +1,32 @@
+include: "<stddef.h>"
+
+# moveField, case 4: from a parent that holds the Structure nowhere. Item's parent is Former, but Former's cells do not hold Item (cell 0 is 0);
+# moveField(item box 0) puts Item into Box's cell 0, its parent becomes Box, and Former keeps its 0 (nothing to empty). 0 where all are right.
+MF04:
+    import: @layout
+    Item:
+        value :int 1
+    Former:
+        cell :@ 0
+    Box:
+        first :@ 0
+        second :@ 0
+    return: int
+    run:
+        item :lmx @Item
+        former :lmx @Former
+        box :lmx @Box
+        sys.changeParent(item former)
+        itemp :@KernelLmx (cast: (@KernelLmx) @Item)
+        formerp :@KernelLmx (cast: (@KernelLmx) @Former)
+        boxp :@KernelLmx (cast: (@KernelLmx) @Box)
+        moveField(item box 0)
+        bcells :@@ (cast: (@@) boxp\storage)
+        fcells :@@ (cast: (@@) formerp\storage)
+        if: bcells[0] != (cast: (@) @Item)
+            return: 1
+        if: itemp\parent != boxp
+            return: 2
+        if: fcells[0] != 0
+            return: 3
+        return: 0

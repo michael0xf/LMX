@@ -1,0 +1,17 @@
+# case	test file	entry	expected exit	note (the words of a refusal, or the case's meaning)
+MF01	mf01.lm2	MF01\run	0	into an empty element
+MF02	mf02.lm2	MF02\run	0	into an occupied element: the old occupant keeps its parent
+MF03	mf03.lm2	MF03\run	0	from a parent of 0
+MF04	mf04.lm2	MF04\run	0	from a parent that holds the Structure nowhere
+MF05	mf05.lm2	MF05\run	0	within one parent
+MF06	mf06.lm2	MF06\run	0	onto its own slot: nothing changes
+MF07	mf07.lm2	MF07\run	16	refused: a move of a field held twice in its former parent
+MF08	mf08.lm2	MF08\run	16	refused: a move of a field into itself or into a descendant
+MF09	mf09.lm2	MF09\run	16	refused: a move of a field into itself or into a descendant
+MF10	mf10.lm2	MF10\run	16	refused: a move of a field past the length of its new parent
+MF11	mf11.lm2	MF11\run	16	refused: a move of a field past the length of its new parent (a negative index)
+MF12	mf12.lm2	MF12\run	16	refused: a dereference of a null pointer (a null parent)
+MF13	mf13.lm2	MF13\run	0	the program's own method moveField is its own: the word is not taken
+MF14	mf14.lm2	MF14\run	11	refused by the translator: moveField takes three arguments
+MF15	mf15.lm2	MF15\run	0	within one parent into an occupied cell: the occupant is put out, keeps its parent
+INTERP	interpreter_movefield.lm2	InterpreterMoveField\run	0	the fifteen cases through the interpreter, one answer each: the value 0, or the words of the refusal (make_interpreter_test.py)

@@ -1,0 +1,26 @@
+include: "<stddef.h>"
+
+# moveField, case 7: a Structure held twice in its former parent. Former's cells 0 and 1 both hold Item; moveField(item box 0) is refused
+# by words before anything is written (exit 16, the words of the refusal). The lines after it are not reached.
+MF07:
+    import: @layout
+    Item:
+        value :int 1
+    Former:
+        first :@ 0
+        second :@ 0
+    Box:
+        first :@ 0
+        second :@ 0
+    return: int
+    run:
+        item :lmx @Item
+        former :lmx @Former
+        box :lmx @Box
+        sys.changeParent(item former)
+        formerp :@KernelLmx (cast: (@KernelLmx) @Former)
+        fcells :@@ (cast: (@@) formerp\storage)
+        fcells[0] := (cast: (@) @Item)
+        fcells[1] := (cast: (@) @Item)
+        moveField(item box 0)
+        return: 1

@@ -1,0 +1,18 @@
+# fifth: a method names bare a pointer place that was declared without a value and stored into: it reads what was stored
+include: "<stddef.h>"
+
+Shared:
+    cell :int 6
+    p :@int
+    use:
+        return: int
+        one:
+            return: p@
+
+StoreBare:
+    import: @layout
+    return: int
+    run:
+        Shared\p := @(Shared\cell)
+        return: (cast: (int) (Shared\use\one() != 6))
+end: StoreBare

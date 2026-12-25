@@ -1,0 +1,20 @@
+# fifth: a path goes through a pointer field of the graph that a store has written
+include: "<stddef.h>"
+
+Model:
+    v :int 3
+    w :int 8
+
+Shared:
+    link :@Model
+
+StoreThrough:
+    import: @layout
+    return: int
+    run:
+        Shared\link := @Model
+        if: Shared\link\v != 3
+            return: 1
+        Shared\link\w := 9
+        return: (cast: (int) (Model\w != 9))
+end: StoreThrough

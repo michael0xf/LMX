@@ -12,3 +12,12 @@ A path read of a pointer declared without a value is no longer refused at transl
 store made, or stops the program by words (:3522). Cases: store_read (two stores, read back, through a changed cell), store_unread (abort with the words;
 the input and method names are empty for a path read), copy_path_stored PASS (the made Thread's copy aims at its own cell). 138 of 138 named, plus
 store_unread. NOT yet: a method that names such a place bare (the head places); a path THROUGH a written pointer field (slice 3); `owed`/`aimed` out (4).
+
+## Next, found and NOT mended (25 December, over join205; cases store_bare, store_through are red, not to lay)
+- **store_bare** (run stores `Shared\p`, then calls a method that names `p` bare): exit 139. The CALLER reads the hidden input at its head
+  (`lm_h1 = …place_declared_to_ref_chosen(…p…)`), before the store in its own body, and passes it on; the empty record read so is garbage. fable_pc's rule
+  («filled when first needed; at the head only where no call and no store can run before») is not what the compiled hidden input does. It wants the
+  input filled at first need (or a mark that it is filled) wherever a store can precede — the walk's input heads, not the store.
+- **store_through** (`link :@Model`, `Shared\link := @Model`): still 11 «no value to be written»: my test of «an empty record that is a pointer's» does not
+  take a Structure pointer; not looked into.
+- Calls not counted (speed's calls.sh) for slices 1 and 2: they were shared before opus asked.

@@ -1,0 +1,688 @@
+# BINDING THE NATIVE ROWS AT A START (mac-sonnet, 23 December 2026; fable_pc's form, on the end of dev/k3-actors/fable/SLJIT-RUNTIME-BACKEND-20261223.md). The path of
+# a method, `Module\group\method`, stands in its row of the constant table of the C, beside the entry and the shape; the saved text of the graph holds no table. At
+# the start, after the graph is built and before the program's first turn, each path is walked by its names, and the method it reaches gets its row in the arena's
+# native table: a Structure `{row :size_t N}`. Only then is the graph certainly the one the native code is the projection of. A path that reaches nothing, or more
+# than one Structure, binds nothing: that method is interpreted; it is no error of the start, and no neighbour is bound in its place.
+# A path of the program's own module begins with the word `lm_program__` (opus, 23 December): the word is taken off and the first step is looked for among the
+# program's cells of the root, from the arena's system_end; a path without it is looked for among the kernel's cells only, before system_end. So a program's
+# module never gets the kernel's row for the same name, nor the other way. Whoever calls at a start tells the arena where the system's cells end.
+immutable:
+    NativeRows:
+        import: @layout
+        arena_base_bytes_count_from_to_found_met:
+            arena :@KernelArena
+            base :@KernelLmx
+            const: bytes :@char
+            count :size_t
+            # the cells of base the first step is looked for in
+            from :size_t
+            to :size_t
+            found :@@KernelLmx
+            met :@size_t
+            return: int
+            # the Structures that the steps written in bytes reach from base, by every cell that bears a step's name (a module stands in several cells); the last one
+            # met in found, how many in met. 0, or 1 where memory is short
+            reached:
+                cut :size_t 0U
+                while: cut < count && bytes[cut] != '\\'
+                    cut := cut + 1U
+                word :@KernelLmx Names\arena_bytes_count\intern(arena bytes cut)
+                if: word = 0
+                    return: 1
+                cells :@@ (cast: (@@) base\storage)
+                each :size_t from
+                while: each < to && each < length(base)
+                    if: Names\arena_slot\lookup(arena cells + each) = word && cells[each] != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
+                        under :@KernelLmx (cast: (@KernelLmx) cells[each])
+                        if: cut = count
+                            found@ := under
+                            met@ := met@ + 1U
+                        else:
+                            past :size_t cut + 1U
+                            rest :@char bytes + past
+                            if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena under rest count - past 0U length(under) found met) != 0
+                                return: 1
+                    # a block of a modifier stands between a structure and the modules under it
+                    if: cells[each] != 0 && Names\arena_slot\lookup(arena cells + each) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + each) "immutable") != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
+                        inside :@KernelLmx (cast: (@KernelLmx) cells[each])
+                        if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena inside bytes count 0U length(inside) found met) != 0
+                            return: 1
+                    # the methods of an `os:` stand in its branches: the one of the platform this program is built for, or default's, by the name of this step
+                    if: cells[each] != 0 && Names\arena_slot\lookup(arena cells + each) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + each) "os") != 0 && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena)
+                        platform :@char Target\target\name()
+                        standing :@KernelLmx Modifiers\arena_os_target_name_to_ref_lmx\branch(arena (cast: (@KernelLmx) cells[each]) Names\arena_bytes_count\intern(arena platform Memory\text\measure(platform)) word)
+                        if: standing != 0
+                            if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena standing bytes count 0U length(standing) found met) != 0
+                                return: 1
+                    each := each + 1U
+                return: 0
+        ---
+        arena_base_from_to_word_names_modules_count_to_int:
+            arena :@KernelArena
+            base :@KernelLmx
+            from :size_t
+            to :size_t
+            # the interned word `immutable`
+            opened :@KernelLmx
+            names :@@KernelLmx
+            modules :@@KernelLmx
+            count :@size_t
+            return: int
+            # the named Structures in the cells from..to of base, a block of a modifier opened: into names and modules where they are given, counted in count. 0
+            listed:
+                cells :@@ (cast: (@@) base\storage)
+                at :size_t from
+                while: at < to && at < length(base)
+                    if: cells[at] != 0 && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+                        name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                        under :@KernelLmx (cast: (@KernelLmx) cells[at])
+                        if: name = opened
+                            NativeRows\arena_base_from_to_word_names_modules_count_to_int\listed(arena under 0U length(under) opened names modules count)
+                        else:
+                            if: name != 0
+                                if: modules != 0
+                                    names[count@] := name
+                                    modules[count@] := under
+                                count@ := count@ + 1U
+                            ---
+                        ---
+                    at := at + 1U
+                return: 0
+        ---
+        arena_root_from_to_to_int:
+            arena :@KernelArena
+            root :@KernelLmx
+            # the cells of the root whose modules' rows are bound by this call: all of them is (0, length). The kernel's and the program's can be two calls, so that
+            # something that closes the kernel's items stands between them (speed's seal)
+            from :size_t
+            to :size_t
+            # how many cells of the root, from the first, are the system's (what main was written with): the number is of this root, not of the arena for all its life
+            system_items :size_t
+            return: int
+            # the rows of the unit's two constant tables whose modules stand in the cells from..to of the root, bound to the method the path reaches, at a start: the kernel's rows are numbered 0..K-1, the
+            # program's from K. The modules of the two sides are listed once; a row then looks among them by its first name. 0, or 1 where memory is short
+            bound:
+                # a row is read by the very struct its table is printed with (c.lm_native_row), never by a mirror of it: a tool of an earlier make prints an earlier row
+                kernel :@c.lm_native_row (cast: (@c.lm_native_row) c.lm_native_rows)
+                kernel_count :size_t ((cast: (@size_t) c.lm_native_row_count))@
+                program :@c.lm_native_row (cast: (@c.lm_native_row) c.lm_program_rows)
+                program_count :size_t ((cast: (@size_t) c.lm_program_row_count))@
+                opened :@KernelLmx Names\arena_bytes_count\intern(arena "immutable" 9U)
+                # the range cut at the end of the system's cells: a kernel's path looks only before it, a program's only from it
+                kernel_to :size_t to
+                if: kernel_to > system_items
+                    kernel_to := system_items
+                program_from :size_t from
+                if: program_from < system_items
+                    program_from := system_items
+                size_t: kernels := 0U, programs := 0U
+                NativeRows\arena_base_from_to_word_names_modules_count_to_int\listed(arena root from kernel_to opened 0 0 @kernels)
+                NativeRows\arena_base_from_to_word_names_modules_count_to_int\listed(arena root program_from to opened 0 0 @programs)
+                total :size_t kernels + programs
+                names :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(total + 1U sizeof(@)))
+                modules :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(total + 1U sizeof(@)))
+                failed :int 0
+                if: names = 0 || modules = 0 || opened = 0
+                    failed := 1
+                if: failed = 0
+                    size_t: filled := 0U
+                    NativeRows\arena_base_from_to_word_names_modules_count_to_int\listed(arena root from kernel_to opened names modules @filled)
+                    NativeRows\arena_base_from_to_word_names_modules_count_to_int\listed(arena root program_from to opened names modules @filled)
+                lead_word :@char "lm_program__"
+                at :size_t 0U
+                while: failed = 0 && at < kernel_count + program_count
+                    row :@c.lm_native_row kernel + at
+                    if: at >= kernel_count
+                        row := program + (at - kernel_count)
+                    if: row\path != 0
+                        path :@char row\path
+                        count :size_t Memory\text\measure(path)
+                        lead :size_t 0U
+                        while: lead < 12U && lead < count && path[lead] = lead_word[lead]
+                            lead := lead + 1U
+                        size_t: first_module := 0U, past_module := kernels
+                        if: lead = 12U
+                            first_module := kernels
+                            past_module := total
+                        else:
+                            lead := 0U
+                        cut :size_t lead
+                        while: cut < count && path[cut] != '\\'
+                            cut := cut + 1U
+                        start :@char path + lead
+                        first :@KernelLmx Names\arena_bytes_count\intern(arena start cut - lead)
+                        method :@KernelLmx 0
+                        met :size_t 0U
+                        each :size_t first_module
+                        while: failed = 0 && each < past_module && cut < count
+                            if: names[each] = first
+                                past :size_t cut + 1U
+                                rest :@char path + past
+                                if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena modules[each] rest count - past 0U length(modules[each]) @method @met) != 0
+                                    failed := 1
+                                ---
+                            each := each + 1U
+                        # the group of a method that stands in the module itself is the module, and its path says the name twice, `Done\\Done\\go`: the C name is made so
+                        twice :size_t cut - lead
+                        if: failed = 0 && met = 0U && cut + 1U + twice < count && path[cut + 1U + twice] = '\\' && Memory\left_right_count\compare(start path + cut + 1U twice) = 0
+                            each := first_module
+                            while: failed = 0 && each < past_module
+                                if: names[each] = first
+                                    direct :size_t cut + twice + 2U
+                                    if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena modules[each] path + direct count - direct 0U length(modules[each]) @method @met) != 0
+                                        failed := 1
+                                    ---
+                                each := each + 1U
+                            ---
+                        if: failed = 0 && met = 1U
+                            failed := NativeRows\arena_method_number\kept(arena method at)
+                        ---
+                    at := at + 1U
+                Memory\address\free(names)
+                Memory\address\free(modules)
+                return: failed
+        ---
+        source_destination_from_to_to_int:
+            source :@KernelArena
+            destination :@KernelArena
+            old :@KernelLmx
+            made :@KernelLmx
+            return: int
+            # THE ROW OF A COPIED METHOD: the copy of a method in another arena is run by the same machine code where that code is handed no graph (`takes` bit 1): the
+            # code of a method that reads the graph reads it by the places of the program's root, and the copy stands elsewhere, so it gets no row and is interpreted
+            carried:
+                held :@KernelLmx Tables\arena_key\native(source old)
+                if: held = 0 || length(held) != 1U || held\storage = 0
+                    return: 0
+                cells :@@ (cast: (@@) held\storage)
+                named :@KernelLmx Names\arena_slot\lookup(source cells)
+                if: named = 0 || length(named) != 3U || Memory\left_right_count\compare((cast: (@char) named\storage) "row" 3U) != 0
+                    return: 0
+                number :size_t ((cast: (@size_t) cells[0]))@
+                kernel_count :size_t ((cast: (@size_t) c.lm_native_row_count))@
+                rows :@KernelNativeRow (cast: (@KernelNativeRow) c.lm_native_rows)
+                at :size_t number
+                if: at >= kernel_count
+                    at := at - kernel_count
+                    if: at >= ((cast: (@size_t) c.lm_program_row_count))@
+                        return: 0
+                    rows := (cast: (@KernelNativeRow) c.lm_program_rows)
+                row :@KernelNativeRow rows + at
+                if: (row\takes & 1U) != 0U
+                    return: 0
+                return: NativeRows\arena_method_number\kept(destination made number)
+        ---
+        arena_method_number:
+            arena :@KernelArena
+            method :@KernelLmx
+            number :size_t
+            return: int
+            # the row {row :size_t number} of method, in the arena's native table; 0, or 1 where memory is short
+            kept:
+                row :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                sized :@KernelLmx Literal\arena_spelled\system(arena "size_t")
+                number_name :@KernelLmx Names\arena_bytes_count\intern(arena "row" 3U)
+                value :size_t number
+                record :@byte Records\arena_description_source\write(arena sized (cast: (@) @value))
+                if: row = 0 || sized = 0 || number_name = 0 || record = 0
+                    return: 1
+                cells :@@ (cast: (@@) row\storage)
+                cells[0] := (cast: (@) record)
+                if: Names\arena_slot_record\rename(arena cells number_name) != 0
+                    return: 1
+                return: Tables\arena_key_value\native(arena method row)
+        ---
+        arena_root_bytes_count_number:
+            arena :@KernelArena
+            root :@KernelLmx
+            const: bytes :@char
+            count :size_t
+            number :size_t
+            system_items :size_t
+            return: int
+            # row number of the constant table, whose path stands in bytes, bound to the method the path reaches from root; 0 done or nothing to bind, 1 where
+            # memory is short
+            installed:
+                method :@KernelLmx 0
+                met :size_t 0U
+                # whose module the path names: the program's where it begins with the word, else the kernel's
+                word :@char "lm_program__"
+                lead :size_t 0U
+                while: lead < 12U && lead < count && bytes[lead] = word[lead]
+                    lead := lead + 1U
+                from :size_t 0U
+                to :size_t system_items
+                if: lead = 12U
+                    from := system_items
+                    to := length(root)
+                else:
+                    lead := 0U
+                rest :@char bytes + lead
+                if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena root rest count - lead from to @method @met) != 0
+                    return: 1
+                if: met != 1U
+                    return: 0
+                return: NativeRows\arena_method_number\kept(arena method number)
+        ---
+        state_slot_to_int:
+            state :@InterpreterState
+            slot :@@
+            return: int
+            # THE CALLS OF C IN THE INTERPRETER (mac; C-CALLS-DESIGN). 1 where the cell at slot is a call of C, `c.name(…)`
+            c_door:
+                arena :@KernelArena state\arena
+                if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                    return: 0
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: name = 0 || length(name) < 3U
+                    return: 0
+                return: (cast: (int) (Memory\left_right_count\compare((cast: (@char) name\storage) "c." 2U) = 0))
+            # 1 where the operation at slot is a comparison of a call of C with a written number
+            c_compares:
+                arena :@KernelArena state\arena
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(holder) != 2U
+                    return: 0
+                row :@ExpressionSign Operations\list_name_to_ref_sign\row(state\list Names\arena_address\lookup(arena (cast: (@) holder)))
+                if: row = 0 || row\kind != Operations\kinds\comparison
+                    return: 0
+                walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                if: walking = 0
+                    return: 0
+                operands :@@ (cast: (@@) holder\storage)
+                called :@@ Walk\state_grouped_to_ref_ref\left(walking operands)
+                if: NativeRows\state_slot_to_int\c_door(state called) = 0 || Walk\state_slot_to_int\spelled(walking operands + 1U) = 0
+                    return: 0
+                number :@KernelLmx Names\arena_slot\lookup(arena operands + 1U)
+                first :char ((cast: (@char) number\storage))@
+                return: (cast: (int) (first != '"' && first != '\''))
+            # the comparison that c_compares told: its value, an int, in the answer
+            c_compared:
+                arena :@KernelArena state\arena
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                operands :@@ (cast: (@@) holder\storage)
+                walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                called :@@ Walk\state_grouped_to_ref_ref\left(walking operands)
+                tail :@LowerText LowerOut\to_ref_text\new()
+                if: tail = 0
+                    return: Interpreter\flows\memory
+                flow :int Interpreter\flows\memory
+                if: LowerOut\text_char_to_int\put(tail ' ') = 0 && LowerOut\text_lmx_to_int\add(tail Names\arena_address\lookup(arena (cast: (@) holder))) = 0 && LowerOut\text_char_to_int\put(tail ' ') = 0 && LowerOut\text_lmx_to_int\add(tail Names\arena_slot\lookup(arena operands + 1U)) = 0 && LowerOut\text_char_to_int\put(tail '\0') = 0
+                    flow := NativeRows\state_slot_char_char_to_int\c_made(state called "int" tail\bytes)
+                LowerOut\text_to_int\release(tail)
+                return: flow
+        ---
+        state_slot_char_char_to_int:
+            state :@InterpreterState
+            slot :@@
+            result :@char
+            tail :@char
+            return: int
+            # THE CALL OF C at slot through the row of its key, made as the walk made the key (kernel/walk.lm2, state_slot_char_char_to_int): the actuals computed, each
+            # written into a place of its class, the wrapper called; only from a frame of the program's own text. result is "void" or "int", tail the comparison or 0
+            c_made:
+                arena :@KernelArena state\arena
+                if: Interpreter\frame_top_to_int\owned(state\frame state\own_top) = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a call of what is not one method of the program is not interpreted yet")
+                rows :@KernelCRow (cast: (@KernelCRow) c.lm_program_c_rows)
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                key :@LowerText LowerOut\to_ref_text\new()
+                actuals :@@ (cast: (@@) Memory\count_size\allocate(length(holder) + 65U sizeof(@)))
+                held :@@ (cast: (@@) Memory\count_size\allocate(length(holder) + 65U sizeof(@)))
+                if: walking = 0 || key = 0 || actuals = 0 || held = 0
+                    return: Interpreter\flows\memory
+                cells :@@ (cast: (@@) holder\storage)
+                flow :int Interpreter\flows\next
+                if: LowerOut\text_word_to_int\add(key result) != 0
+                    flow := Interpreter\flows\memory
+                count :size_t 0U
+                # a call of C that is an actual of this one is written into the key as the program writes it, «c.NAME(» its actuals «)», and its actuals go to the thunk with the
+                # others (walk.lm2 c_call)
+                i :size_t 0U
+                depth :size_t 0U
+                now :@@ cells
+                now_length :size_t length(holder)
+                under :@@ (cast: (@@) Memory\count_size\allocate(8U sizeof(@)))
+                under_length :@size_t (cast: (@size_t) Memory\count_size\allocate(8U sizeof(size_t)))
+                under_at :@size_t (cast: (@size_t) Memory\count_size\allocate(8U sizeof(size_t)))
+                if: under = 0 || under_length = 0 || under_at = 0
+                    return: Interpreter\flows\memory
+                while: flow = Interpreter\flows\next && (i < now_length || depth > 0U)
+                    if: i >= now_length
+                        depth := depth - 1U
+                        now := (cast: (@@) under[depth])
+                        now_length := under_length[depth]
+                        i := under_at[depth]
+                        if: LowerOut\text_word_to_int\add(key " )") != 0
+                            flow := Interpreter\flows\memory
+                        continue
+                    cell :@@ now + i
+                    i := i + 1U
+                    field :int Printer\arena_place\field(arena cell)
+                    if: field = Printer\field\mark || field = Printer\field\string_mark || field = Printer\field\disabled_mark || field = Printer\field\comment || Walk\state_slot_to_int\disabled(walking cell) != 0
+                        continue
+                    if: LowerOut\text_char_to_int\put(key ' ') != 0
+                        flow := Interpreter\flows\memory
+                        continue
+                    word :@KernelLmx Names\arena_slot\lookup(arena cell)
+                    if: field = Printer\field\atom && word != 0 && length(word) > 2U && Memory\left_right_count\compare((cast: (@char) word\storage) "c." 2U) = 0
+                        if: LowerOut\text_lmx_to_int\add(key word) != 0
+                            flow := Interpreter\flows\memory
+                        continue
+                    zero :@@ Walk\state_grouped_to_ref_ref\left(walking cell)
+                    casted :int 0
+                    if: Printer\arena_place\field(arena zero) = Printer\field\frame && Names\arena_slot\lookup(arena zero) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena zero) "cast") != 0 && length((cast: (@KernelLmx) zero@)) = 2U
+                        casted := 1
+                        zero := Walk\state_grouped_to_ref_ref\left(walking (cast: (@@) (cast: (@KernelLmx) zero@)\storage) + 1U)
+                    inner :@KernelLmx Names\arena_slot\lookup(arena zero)
+                    if: casted = 0 && depth < 8U && Printer\arena_place\field(arena zero) = Printer\field\frame && inner != 0 && length(inner) > 2U && Memory\left_right_count\compare((cast: (@char) inner\storage) "c." 2U) = 0
+                        if: LowerOut\text_lmx_to_int\add(key inner) != 0 || LowerOut\text_char_to_int\put(key '(') != 0
+                            flow := Interpreter\flows\memory
+                            continue
+                        within :@KernelLmx (cast: (@KernelLmx) zero@)
+                        under[depth] := (cast: (@) now)
+                        under_length[depth] := now_length
+                        under_at[depth] := i
+                        depth := depth + 1U
+                        now := (cast: (@@) within\storage)
+                        now_length := length(within)
+                        i := 0U
+                        continue
+                    if: count >= length(holder) + 64U
+                        flow := Interpreter\state_rule_to_int\refuse(state "a call of C with this many actuals in its actuals is not interpreted yet")
+                        continue
+                    nought :int Walk\state_slot_to_int\written_zero(walking zero)
+                    if: nought != 0 && casted = 0
+                        if: LowerOut\text_lmx_to_int\add(key Names\arena_slot\lookup(arena zero)) != 0
+                            flow := Interpreter\flows\memory
+                        continue
+                    flow := Interpreter\state_slot_to_int\computed(state cell)
+                    if: flow != Interpreter\flows\next
+                        continue
+                    answer :@StaticValue state\answer
+                    if: answer\state != Static\states\known
+                        flow := Interpreter\state_rule_to_int\refuse(state "an argument of a call of C that has no value")
+                        continue
+                    type :@KernelLmx answer\type
+                    # a numeral with a suffix says its TYPE itself (`16U`), which the value does not keep
+                    if: Walk\state_slot_to_int\spelled(walking cell) != 0 && word != 0 && length(word) > 1U
+                        last :char ((cast: (@char) word\storage))[length(word) - 1U]
+                        first :char ((cast: (@char) word\storage))@
+                        if: ((first >= '0' && first <= '9') || first = '-') && (last = 'u' || last = 'U' || last = 'l' || last = 'L')
+                            radix :uint 0U
+                            magnitude_read :ulonglong 0ULL
+                            suffix :int 0
+                            if: Literal\text_count_radix_value_suffix\integer((cast: (@char) word\storage) length(word) @radix @magnitude_read @suffix) = 1
+                                said :@KernelLmx Literal\arena_radix_value_suffix\target(arena radix magnitude_read suffix)
+                                if: said != 0
+                                    type := said
+                    # a fraction as written is a double to C, as the walk keys it
+                    if: casted = 0 && Walk\state_slot_to_int\written_fraction(walking zero) != 0
+                        type := Literal\arena_spelled\system(arena "double")
+                    if: type = 0
+                        if: answer\floating != 0
+                            type := Literal\arena_spelled\system(arena "double")
+                        else:
+                            type := Literal\arena_spelled\system(arena "int")
+                    if: nought != 0 && casted != 0
+                        if: LowerOut\text_word_to_int\add(key "0:") != 0 || Walk\state_model_text_to_int\spelled(walking type key) != 0
+                            flow := Interpreter\state_rule_to_int\refuse(state "a TYPE of an argument of a call of C that has no spelling")
+                        continue
+                    from :size_t key\used
+                    if: Walk\state_type_text_to_int_class\written(walking type key) != 0
+                        flow := Interpreter\state_rule_to_int\refuse(state "a TYPE of an argument of a call of C that has no spelling")
+                        continue
+                    if: key\used > from && key\bytes[from] = '@'
+                        place :@@ (cast: (@@) Memory\count_size\allocate(1U sizeof(@)))
+                        if: place = 0
+                            flow := Interpreter\flows\memory
+                            continue
+                        # a method's address leaves the interpreter as its machine code, never as the address of its node (the rule of an input of a method, state_type_value_to_longlong)
+                        lost :longlong Interpreter\state_type_value_to_longlong\bare(state Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena "@byte" 5U)) answer)
+                        if: lost = -1LL
+                            Memory\address\free(place)
+                            flow := Interpreter\state_rule_to_int\refuse(state "the address of a method that has no machine code here cannot go where its TYPE is lost")
+                            continue
+                        if: lost != 0LL
+                            answer\magnitude := (cast: (ulonglong) lost)
+                        place@ := (cast: (@) (cast: (uintptr_t) answer\magnitude))
+                        held[count] := (cast: (@) place)
+                        actuals[count] := (cast: (@) place)
+                    else:
+                        class_name :@char (cast: (@char) Memory\count_size\allocate(key\used - from + 1U 1U))
+                        if: class_name = 0
+                            flow := Interpreter\flows\memory
+                            continue
+                        Memory\destination_source_count\copy(class_name key\bytes + from key\used - from)
+                        record :@byte Interpreter\state_type_value_to_ref_byte\record(state Literal\arena_spelled\system(arena class_name) answer)
+                        Memory\address\free(class_name)
+                        if: record = 0
+                            flow := Interpreter\state_rule_to_int\refuse(state "an argument of a call of C of this TYPE is not interpreted yet")
+                            continue
+                        actuals[count] := (cast: (@) record)
+                    count := count + 1U
+                if: flow = Interpreter\flows\next && ((tail != 0 && LowerOut\text_word_to_int\add(key tail) != 0) || LowerOut\text_char_to_int\put(key '\0') != 0)
+                    flow := Interpreter\flows\memory
+                found :@KernelCRow 0
+                taken_by :@KernelCRow 0
+                number :size_t 0U
+                while: flow = Interpreter\flows\next && found = 0
+                    one :@KernelCRow rows + number
+                    number := number + 1U
+                    if: one\name = 0
+                        break
+                    if: Memory\text\measure(one\name) != length(name) - 2U || Memory\left_right_count\compare(one\name (cast: (@char) name\storage) + 2U length(name) - 2U) != 0
+                        continue
+                    if: result[0] != '*'
+                        if: Memory\text\measure(one\key) = key\used - 1U && Memory\left_right_count\compare(one\key key\bytes key\used - 1U) = 0
+                            found := one
+                        continue
+                    # a value that is taken: every row of the name with these actuals whose result is some TYPE; the text takes it in one TYPE
+                    measured :size_t Memory\text\measure(one\key)
+                    cut :size_t 0U
+                    while: cut < measured && one\key[cut] != ' '
+                        cut := cut + 1U
+                    if: (cut = 4U && Memory\left_right_count\compare(one\key "void" 4U) = 0) || measured - cut != key\used - 2U || Memory\left_right_count\compare(one\key + cut key\bytes + 1U key\used - 2U) != 0
+                        continue
+                    if: taken_by != 0
+                        flow := Interpreter\state_rule_to_int\refuse(state "a call of C whose value the program's text takes in two TYPEs: which of them here the interpreter cannot tell")
+                        continue
+                    taken_by := one
+                if: flow = Interpreter\flows\next && result[0] = '*'
+                    found := taken_by
+                if: flow = Interpreter\flows\next && found = 0 && result[0] != '*'
+                    other :size_t 0U
+                    alike :size_t 0U
+                    while: rows[other]\name != 0
+                        one_of :@KernelCRow rows + other
+                        other := other + 1U
+                        if: Memory\text\measure(one_of\name) != length(name) - 2U || Memory\left_right_count\compare(one_of\name (cast: (@char) name\storage) + 2U length(name) - 2U) != 0
+                            continue
+                        if: NativeRows\text_text_count_to_int\bare(one_of\key key\bytes key\used - 1U) != 0
+                            found := one_of
+                            alike := alike + 1U
+                    if: alike > 1U
+                        found := 0
+                if: flow = Interpreter\flows\next && found = 0
+                    flow := Interpreter\state_rule_to_int\refuse(state "a call of a function of C that the program's own text does not call this way")
+                if: flow = Interpreter\flows\next
+                    thunks :@@ (cast: (@@) Memory\count_size\allocate(1U sizeof(@)))
+                    shaped :@KernelNativeRow (cast: (@KernelNativeRow) Memory\count_size\allocate(1U sizeof(KernelNativeRow)))
+                    answered :@byte (cast: (@byte) Memory\count_size\allocate(64U 1U))
+                    failed :@byte (cast: (@byte) Memory\count_size\allocate(64U 1U))
+                    if: thunks = 0 || shaped = 0 || answered = 0 || failed = 0
+                        flow := Interpreter\flows\memory
+                    else:
+                        thunks[0] := found\thunk
+                        if: Calls\row_thunks_count_actuals_result_failure_graph\call(shaped thunks 1U actuals (cast: (@) answered) (cast: (@) failed) 0) != 0
+                            flow := Interpreter\state_rule_to_int\refuse(state "a call of C did not run")
+                        else:
+                            # what a function of C may have changed in the graph is read again
+                            Interpreter\state_heads_to_int\dropped(state)
+                            value :@StaticValue state\answer
+                            Memory\destination_value_count\fill(value 0 sizeof(StaticValue))
+                            if: result[0] = '*'
+                                flow := NativeRows\state_slot_char_char_to_int\c_read(state slot found\key (cast: (@char) answered))
+                            else:
+                                if: Memory\text\measure(result) = 3U
+                                    told :int ((cast: (@int) answered))@
+                                    value\state := Static\states\known
+                                    value\type := Literal\arena_spelled\system(arena "int")
+                                    if: told < 0
+                                        value\negative := 1
+                                        value\magnitude := (cast: (ulonglong) (0 - (cast: (longlong) told)))
+                                    else:
+                                        value\magnitude := (cast: (ulonglong) told)
+                                else:
+                                    value\state := Static\states\none
+                    Memory\address\free(thunks)
+                    Memory\address\free(shaped)
+                    Memory\address\free(answered)
+                    Memory\address\free(failed)
+                Memory\address\free(under)
+                Memory\address\free(under_length)
+                Memory\address\free(under_at)
+                j :size_t 0U
+                while: j < length(holder) + 64U
+                    Memory\address\free(held[j])
+                    j := j + 1U
+                Memory\address\free(held)
+                Memory\address\free(actuals)
+                LowerOut\text_to_int\release(key)
+                return: flow
+            # the value of a call of C that was taken, from the place its thunk wrote: the TYPE is the first word of the row's key (tail), slot unused
+            c_read:
+                arena :@KernelArena state\arena
+                stars :size_t 0U
+                while: tail != 0 && result[stars] = '@'
+                    stars := stars + 1U
+                length_of :size_t 0U
+                while: result[stars + length_of] != ' ' && result[stars + length_of] != 0
+                    length_of := length_of + 1U
+                base :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena result + stars length_of))
+                if: base != 0 && stars != 0U
+                    base := Builder\arena_type_count\pointers(arena base stars 0)
+                # a pointer to a TYPE of C that the registry does not hold (`@c.sljit_compiler`): all the interpreter keeps of it is that it is a pointer, the TYPE `@`, which
+                # every pointer place takes (passes)
+                if: base = 0 && stars != 0U
+                    base := Types\arena_to_ref_lmx\pointer(arena)
+                if: base = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a value of this TYPE from a call of C is not interpreted yet")
+                return: Interpreter\state_type_record_value_to_int\loaded(state base (cast: (@byte) tail) state\answer)
+        ---
+        # the size of the C TYPE `word` (`c.T`), from the row the program wrote for it (walk.lm2 state_sized_to_int); 0 where it wrote none
+        # 1 where the key of a row is the key asked for, each «@c.T» of the row read as the bare «@» (the interpreter holds no TYPE of C behind a pointer)
+        text_text_count_to_int:
+            row :@char
+            key :@char
+            count :size_t
+            return: int
+            bare:
+                i :size_t 0U
+                j :size_t 0U
+                while: row[i] != '\0' && j < count
+                    if: row[i] != key[j]
+                        return: 0
+                    if: row[i] = '@' && row[i + 1U] = 'c' && row[i + 2U] = '.' && (j + 1U >= count || key[j + 1U] != 'c')
+                        i := i + 1U
+                        while: row[i] != '\0' && row[i] != ' '
+                            i := i + 1U
+                        j := j + 1U
+                        continue
+                    i := i + 1U
+                    j := j + 1U
+                return: (cast: (int) (row[i] = '\0' && j = count))
+        ---
+        state_word_value_to_int:
+            state :@InterpreterState
+            word :@char
+            value :@StaticValue
+            return: int
+            # THE VALUE OF THE NAME OF C `word` now, by its row `word value` (walk.lm2 state_valued_to_int): 0 and value holds it, in the system TYPE of the kind and width that C
+            # gives the name; 1 where the program has no such row
+            c_valued:
+                arena :@KernelArena state\arena
+                rows :@KernelCRow (cast: (@KernelCRow) c.lm_program_c_rows)
+                at :size_t 0U
+                while: rows[at]\name != 0
+                    if: c.strcmp(rows[at]\name word) = 0 && c.strcmp(rows[at]\key "value") = 0
+                        break
+                    at := at + 1U
+                if: rows[at]\name = 0
+                    return: 1
+                thunks :@@ (cast: (@@) Memory\count_size\allocate(1U sizeof(@)))
+                shaped :@KernelNativeRow (cast: (@KernelNativeRow) Memory\count_size\allocate(1U sizeof(KernelNativeRow)))
+                answered :@byte (cast: (@byte) Memory\count_size\allocate(64U 1U))
+                failed :@byte (cast: (@byte) Memory\count_size\allocate(64U 1U))
+                read :int 1
+                if: thunks != 0 && shaped != 0 && answered != 0 && failed != 0
+                    thunks[0] := rows[at]\thunk
+                    if: Calls\row_thunks_count_actuals_result_failure_graph\call(shaped thunks 1U 0 (cast: (@) answered) (cast: (@) failed) 0) = 0
+                        head :@size_t (cast: (@size_t) answered)
+                        kind :size_t head[0]
+                        width :size_t head[1]
+                        Memory\destination_value_count\fill(value 0 sizeof(StaticValue))
+                        value\state := Static\states\known
+                        if: kind = 2U
+                            wide_told :@ldouble (cast: (@ldouble) (answered + 16U))
+                            value\floating := 2
+                            value\floated := wide_told@
+                            value\type := Literal\arena_spelled\system(arena "ldouble")
+                            if: width = sizeof(double)
+                                value\type := Literal\arena_spelled\system(arena "double")
+                            if: width = sizeof(float)
+                                value\type := Literal\arena_spelled\system(arena "float")
+                        else:
+                            if: kind = 0U
+                                told :@longlong (cast: (@longlong) (answered + 16U))
+                                value\type := Literal\arena_spelled\system(arena "longlong")
+                                if: width = sizeof(int)
+                                    value\type := Literal\arena_spelled\system(arena "int")
+                                if: told@ < 0LL
+                                    value\negative := 1
+                                    value\magnitude := (cast: (ulonglong) (0LL - told@))
+                                else:
+                                    value\magnitude := (cast: (ulonglong) told@)
+                            else:
+                                unsigned_told :@ulonglong (cast: (@ulonglong) (answered + 16U))
+                                value\type := Literal\arena_spelled\system(arena "ulonglong")
+                                if: width = sizeof(int)
+                                    value\type := Literal\arena_spelled\system(arena "uint")
+                                value\magnitude := unsigned_told@
+                        read := 0
+                Memory\address\free(thunks)
+                Memory\address\free(shaped)
+                Memory\address\free(answered)
+                Memory\address\free(failed)
+                return: read
+        ---
+        state_word_to_size_t:
+            state :@InterpreterState
+            word :@char
+            return: size_t
+            c_sized:
+                rows :@KernelCRow (cast: (@KernelCRow) c.lm_program_c_rows)
+                at :size_t 0U
+                while: rows[at]\name != 0
+                    if: c.strcmp(rows[at]\name word) = 0 && c.strcmp(rows[at]\key "sizeof") = 0
+                        break
+                    at := at + 1U
+                if: rows[at]\name = 0
+                    return: 0U
+                thunks :@@ (cast: (@@) Memory\count_size\allocate(1U sizeof(@)))
+                shaped :@KernelNativeRow (cast: (@KernelNativeRow) Memory\count_size\allocate(1U sizeof(KernelNativeRow)))
+                answered :@byte (cast: (@byte) Memory\count_size\allocate(64U 1U))
+                failed :@byte (cast: (@byte) Memory\count_size\allocate(64U 1U))
+                size :size_t 0U
+                if: thunks != 0 && shaped != 0 && answered != 0 && failed != 0
+                    thunks[0] := rows[at]\thunk
+                    if: Calls\row_thunks_count_actuals_result_failure_graph\call(shaped thunks 1U 0 (cast: (@) answered) (cast: (@) failed) 0) = 0
+                        size := (cast: (@size_t) answered)@
+                Memory\address\free(thunks)
+                Memory\address\free(shaped)
+                Memory\address\free(answered)
+                Memory\address\free(failed)
+                return: size
+end: NativeRows

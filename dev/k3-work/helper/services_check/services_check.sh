@@ -164,9 +164,9 @@ chain_orders_catalogue() {
 }
 chain_commander() {
   # the Commander's whole check (by Astra) builds the Commander itself, then runs its PTY and L2 tests; it needs python3.
-  # Its own limit: COMMANDER_TIMEOUT seconds, default 1800. The stress run of the file operations is a separate part.
-  ( LIMIT=${COMMANDER_TIMEOUT:-1800}; service commander "$N/check.sh" "$(reason python)" "" sh "$N/check.sh" "$TOOL" ) &
-  ( service commander_operations_stress "$N/tests/operations.sh" "" "" env LMX_FS_STRESS=100000 sh "$N/tests/operations.sh" "$TOOL" ) &
+  # check.sh passes the environment on, so the 100 000-file stress of the file operations is switched on here.
+  # Its own limit: COMMANDER_TIMEOUT seconds, default 1800.
+  ( LIMIT=${COMMANDER_TIMEOUT:-1800}; service commander "$N/check.sh" "$(reason python)" "" env LMX_FS_STRESS=100000 LMX_TEST_100K=1 sh "$N/check.sh" "$TOOL" ) &
   wait
 }
 
@@ -176,7 +176,7 @@ wait
 
 # the summary: the builds, then the parts, in a fixed order; a part with no result is not run
 BUILDS="build-generator build-server build-wwm build-stock build-orders build-orders_catalogue"
-SERVICES="server provider wwm wwm_stress cursors service-package stock orders orders_catalogue commander commander_operations_stress"
+SERVICES="server provider wwm wwm_stress cursors service-package stock orders orders_catalogue commander"
 : > "$OUT/summary.txt"
 for key in $BUILDS $SERVICES; do
   if [ -s "$RESULTS/$key" ]; then cat "$RESULTS/$key"; else echo "$key not run 0 s: no result was written"; fi | tee -a "$OUT/summary.txt"

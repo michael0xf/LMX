@@ -9,15 +9,18 @@ Rows of the second count that now give their value by the interpreter: `call_res
 Translator words: `h :Holder` as an input names the rule; `return: int` in CODE says «a return of a TYPE word is no value».
 Not yet: `call_result_more` (`p :@T`), `c_type_result` (a result of a C struct TYPE).
 
-## Proven, on macOS over 215
-The full proof: generations equal, interpreter_check 0 failed, MAIN SAME, 38 of 38 cases of the build's checks, 118 of 118 refused_* and
-interpreter_* rows (with root_place_formal), 180 rows of the own count without a wrong value.
+## What was proven, and what was not (macOS, over 215)
+1. **The full proof, with an earlier test in `body()`**: generations equal, interpreter_check 0 failed, MAIN SAME, 38 of 38 cases of the
+   build's checks, 118 of 118 refused_* and interpreter_* rows (with root_place_formal), 180 rows of the own count without a wrong value.
+2. **`body()` was changed after it.** The earlier test ran the whole search for the marker on every call written `f: a b`, and that search is
+   long: `family_types` passed the 20 s of the count. Now it first asks cheaply whether the group holds a declaration of that name.
+3. **The final file, by the long way** (the kernel compiled from the patched sources with the case), with `../iterate-native` laid too, all as
+   their rows expect: call_result, family_types (25 s with its translation), family_types_control, type_of_name, sys_priority, lmx_places,
+   iterate_book, iterate_named, iterate_square, iterate_twice, piece_call, double_control, double_family, array_input, end_without_value,
+   returned_value. **Generations, the refusals and the whole count were not run on the final file.** Prove it again over 216.
 
-**After that proof one place changed**: how `body()` recognises a block `T: a b` (names alone, not a statement's word, then a cheap search for
-`T :lmx`; before, the whole marker search ran on every call written `f: a b`, and it is long). Checked after the change: `call_result` 0,
-`family_types` 0. The generations and the tables were **not** run again (disk and time before the 16:00 stop).
+A case of the count built the short way takes the interpreter from the tool, not from the folder's files. Two of my checks after the change
+were of that kind and checked nothing, and what I said from them, that 215 itself takes 67 s on `family_types`, was wrong: what was measured
+was this share's earlier `body()`.
 
-`family_types` and `family_types_control` passed the 20 s of the own count by time, not by value: by 215 itself `family_types` takes about 67 s of
-processor on this Mac this evening.
-
-Calls of translating the kernel: main 2305003567, with this share 2301352713.
+Calls of translating the kernel, with the earlier `body()`: main 2305003567, with this share 2301352713.

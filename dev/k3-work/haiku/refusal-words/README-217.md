@@ -76,3 +76,15 @@ Tree: kernel 215 (`fd4d6a9c3`) with apply v5 (main `2d67d29e7`), built in WSL as
 - Logs (scratchpad, WSL run folder `/tmp/k3-coder-haiku-217b`): `gen-217b.log`, `acc-217b.log`, `run-217b.log`.
 
 This closes the 217 item of 25 December for the parted form with the particular sentences. The result is for lay-over over 216 (Opus lays 217 last): the 216 base still has to take apply v5 (and the table, tests and kernel files it writes).
+
+## Result over 216 (haiku, 25 December 2026, about 16:46)
+
+Base: kernel 216 on main, `db1799ad2` (the walk has grown by about 330 lines of others). Patch: apply v5 over that base, `PATCH-216-v5-20261225.diff` in this folder (10 files, repository paths; it applies cleanly to `db1799ad2`, checked through a temporary index). sha256 `b7d6d46f427249bf2846516db4dd5274cf3b07b5a032b08b87972cbae3f7c8e9`; shared as commit `8c6595f74`.
+
+Checks, on the tool 216 (`/home/mtk/k3-tool/lmx`), product 2 of the patched tree:
+- Generations: `GENERATIONS EQUAL`.
+- Acceptance: `127 of 127 PASS`: the 125 cases of 217, and the two new refusal rows of 216 (`root_scope`, `root_kept`; expected `refused:15`, no words).
+- Speed's four interpreter cases (`interpreter_slot_replaced`, `interpreter_method_replaced`, `interpreter_cell_next_turn`, `interpreter_context_next_turn`), their rows in `kernel-3/acceptance-rows-speed-interpreter.tsv`: `4 of 4 PASS`.
+- New form notes on 216: none. The `note(state …)` calls are 456 on 215 and on 216; the walk's form notes stay at 423 (apply v5 gives each its sentence). The calls in `reader.lm2` (`Reader\state_list_event_to_int`) and `unit.lm2` (`Unit\arena_refused_word_node_to_int`) are other helpers and do not print the form head.
+
+Logs (scratchpad, `v216/`): `gen-216.log`, `acc-216.log`, `speed-216.log`, `chain-216.log`.

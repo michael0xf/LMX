@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        name :[]char sys.name(кот)
+        return: (cast: (int) length(name))

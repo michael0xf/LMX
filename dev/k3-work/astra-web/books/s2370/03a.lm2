@@ -1,0 +1,9 @@
+Original:
+    value :int 4
+List:
+    a :lmx @Original
+    b :lmx @Original
+Probe:
+    return: int
+    run:
+        return: (cast: (int) sys.indexof(@Original 1 @List))

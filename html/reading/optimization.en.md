@@ -95,11 +95,7 @@ Successive points reduce the chosen error; the illustration does not guarantee a
 
 <a id="reading-quote-1"></a>
 
-Once the feasible set is known, what is the optimization task?
-
-> the selection of a best element
-
-[the selection of a best element…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
+[Choosing the best feasible solution](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text) requires a criterion. A change of objective can change the preferred solution even when the available choices stay the same.
 
 Two routes are 8 and 10 km long. At speeds of 16 and 25 km/h respectively, they take 30 and 24 minutes. Minimizing [distance](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-content) selects the first route. Minimizing travel time selects the second.
 
@@ -118,11 +114,7 @@ Differences between the model and observations determine the fitting objective.
 
 <a id="reading-quote-2"></a>
 
-An objective connects candidate inputs to scores that a search can compare.
-
-> maximizing or minimizing a real function
-
-[maximizing or minimizing a real function…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
+[An objective function assigns a](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text) number to each candidate. Depending on the problem, we seek its smallest or largest value over the feasible set.
 
 The minimum of (x − 3)² on the real line is 0 at x = 3. Restrict the search to the interval from 0 to 2. The best admissible input is now 2, and the function value there is 1.
 
@@ -145,9 +137,7 @@ Two illustrative descent paths end in different valleys. The right endpoint has 
 
 <a id="reading-quote-4"></a>
 
-> The reason for algorithm termination:
-
-[The reason for algorithm termination…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html#:~:text=The%20reason%20for%20algorithm%20termination).
+[Along with the point it](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html#:~:text=The%20reason%20for%20algorithm%20termination) found, a solver reports why it stopped. Meeting a tolerance and running out of iterations give different grounds for trusting the result.
 
 Restrict the [search for a minimum](../read.html?doc=html/operators/math-optimize.en.md&lang=en#purpose-operations) of `(x − 3)²` to the interval from 0 to 2. The correct answer, `x = 2`, lies on the boundary. The slope is still negative, but another step to the right is forbidden. Check which steps were available alongside the reported reason for stopping.
 
@@ -202,9 +192,7 @@ When a line is too simple, a [spline, a curve of coordinated pieces](../read.htm
 
 <a id="reading-quote-3"></a>
 
-> The L-BFGS method solves the unconstrainted minimization problem
-
-[The L-BFGS method solves the unconstrainted minimization problem…](https://www.chokkan.org/software/liblbfgs/#:~:text=The%20L-BFGS%20method%20solves%20the%20unconstrainted%20minimization%20problem).
+[L-BFGS minimises a function without](https://www.chokkan.org/software/liblbfgs/#:~:text=The%20L-BFGS%20method%20solves%20the%20unconstrainted%20minimization%20problem) constraints on its parameters. When fitting a line, it can adjust the slope and intercept to reduce the sum of squared residuals.
 
 
 <a id="reading-example-optimization-lmx-2"></a>
@@ -358,19 +346,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Mathematical optimization — [the selection of a best element…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
+1. [Mathematical optimization](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Mathematical optimization — [maximizing or minimizing a real function…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
+2. [Mathematical optimization](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. libLBFGS: introduction — [The L-BFGS method solves the unconstrainted minimization problem…](https://www.chokkan.org/software/liblbfgs/#:~:text=The%20L-BFGS%20method%20solves%20the%20unconstrainted%20minimization%20problem).
+3. [libLBFGS: introduction](https://www.chokkan.org/software/liblbfgs/#:~:text=The%20L-BFGS%20method%20solves%20the%20unconstrainted%20minimization%20problem).
 
 <a id="reading-source-4"></a>
 
-4. SciPy: least\_squares result status — [The reason for algorithm termination…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html#:~:text=The%20reason%20for%20algorithm%20termination).
+4. [SciPy: least\_squares result status](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html#:~:text=The%20reason%20for%20algorithm%20termination).
 
 <details>
 <summary>Related materials (67)</summary>

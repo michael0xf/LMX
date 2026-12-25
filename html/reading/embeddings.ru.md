@@ -45,11 +45,7 @@ Feature space — пространство числовых признаков, 
 
 <a id="reading-quote-1"></a>
 
-Какие слова модель считает более похожими при сравнении по расстоянию?
-
-> слова, которые ближе друг к другу в векторном пространстве
-
-перевод [слова, которые ближе друг к другу в векторном…](https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1391467987#mw-content-text).
+[Если сходство слов измеряют расстоянием](https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1391467987#mw-content-text) между их векторами, ближайшие точки соответствуют самым похожим словам по оценке модели. Результат зависит от выбора меры расстояния.
 
 Пусть трём словам соответствуют точки A(1, 1), B(1, 3) и C(4, 1). При измерении [расстояния по прямой](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) от A до B получим 2, а от A до C получим 3. Из двух кандидатов ближе B.
 
@@ -72,9 +68,7 @@ Encoder — способ получить представление целог�
 
 <a id="reading-quote-3"></a>
 
-> Превращает неотрицательные целые индексы в dense vectors фиксированного размера.
-
-перевод [Превращает…](https://keras.io/api/layers/core_layers/embedding/#embedding-class).
+[Номер слова в словаре указывает](https://keras.io/api/layers/core_layers/embedding/#embedding-class) на строку таблицы. Заменив каждый номер соответствующей строкой из 64 чисел, из пяти слов получим пять векторов одинаковой длины.
 
 
 ## Что теряется при усреднении векторов
@@ -129,9 +123,7 @@ Vector database хранит представления и помогает ис
 
 <a id="reading-quote-2"></a>
 
-> Вычисляет cosine distance между vectors a и b.
-
-перевод [Вычисляет cosine distance между vectors a и b…](https://alexgarcia.xyz/sqlite-vec/api-reference.html#vec-distance-cosine-a-b).
+[Чтобы получить косинусное расстояние между](https://alexgarcia.xyz/sqlite-vec/api-reference.html#vec-distance-cosine-a-b) двумя ненулевыми векторами, из единицы вычитают косинус угла между ними. У сонаправленных векторов оно равно нулю даже при разной длине.
 
 
 <a id="reading-example-embeddings-lmx-2"></a>
@@ -226,15 +218,15 @@ math.linear\linmath\vec3_scale(step direction 2.0)
 
 <a id="reading-source-1"></a>
 
-1. Word embedding — перевод [слова, которые ближе друг к другу в векторном…](https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1391467987#mw-content-text).
+1. [Word embedding](https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1391467987#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. sqlite-vec: cosine distance — перевод [Вычисляет cosine distance между vectors a и b…](https://alexgarcia.xyz/sqlite-vec/api-reference.html#vec-distance-cosine-a-b).
+2. [sqlite-vec: cosine distance](https://alexgarcia.xyz/sqlite-vec/api-reference.html#vec-distance-cosine-a-b).
 
 <a id="reading-source-3"></a>
 
-3. Keras: Embedding layer — перевод [Превращает…](https://keras.io/api/layers/core_layers/embedding/#embedding-class).
+3. [Keras: Embedding layer](https://keras.io/api/layers/core_layers/embedding/#embedding-class).
 
 <details>
 <summary>Связанные материалы (9)</summary>

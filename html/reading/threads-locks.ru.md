@@ -261,11 +261,7 @@ Thread — отдельная последовательность исполн�
 
 <a id="reading-quote-1"></a>
 
-Что именно планировщик может выбрать для исполнения?
-
-> наименьшая последовательность программных инструкций
-
-перевод [наименьшая последовательность программных инструкций…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=In%20computer%20science%2C%20a%20thread%20of%20execution).
+[Планировщик может приостановить один поток](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=In%20computer%20science%2C%20a%20thread%20of%20execution) и передать процессор другому. Такое переключение возможно даже между чтением числа из памяти и записью результата вычисления.
 
 Работая с общим счётчиком, два потока могут прочитать одну и ту же пятёрку и оба записать шестёрку. Сравните с [порядком событий](events-async.ru.md#reading-content) при поочерёдной обработке двух запросов.
 
@@ -298,20 +294,14 @@ Thread — отдельная последовательность исполн�
 
 <a id="reading-quote-2"></a>
 
-Что общего у потоков, выполняющих одну программу?
-
-> потоки одного процесса совместно используют его исполняемый код
-
-перевод [потоки одного процесса совместно используют его исполняемый код…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=The%20multiple%20threads%20of%20a%20given%20process).
+[Потоки одного процесса могут пользоваться](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=The%20multiple%20threads%20of%20a%20given%20process) одним экземпляром машинного кода. При этом каждый поток помнит своё место в вычислении и хранит собственные данные вызова.
 
 Два потока могут одновременно выполнять одну и ту же функцию поиска. Первый уже дошёл до конца своей строки, а второй только начал. Место в программе, на котором остановился каждый из них, хранится отдельно.
 
 
 <a id="reading-quote-5"></a>
 
-> Все методы выполняются атомарно.
-
-перевод [Все методы…](https://docs.python.org/3/library/threading.html#:~:text=All%20methods%20are%20executed%20atomically.).
+[Захват блокировки — одна неделимая](https://docs.python.org/3/library/threading.html#:~:text=All%20methods%20are%20executed%20atomically.) операция. Если два потока одновременно попытаются захватить свободную блокировку, успеха добьётся только один из них.
 
 Здесь речь о методах самой блокировки. Чтобы два потока не взяли одну и ту же пятёрку за исходное значение, каждый удерживает блокировку от чтения до записи включительно.
 
@@ -368,9 +358,7 @@ Notification пробуждает ожидающего участника, но 
 
 <a id="reading-quote-4"></a>
 
-> После такого возврата условие следует проверить снова.
-
-перевод [После такого…](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#DESCRIPTION).
+[К моменту](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#DESCRIPTION), когда разбуженный поток вновь захватит мьютекс, другой поток уже может забрать последнее задание. Перед чтением нужно ещё раз убедиться, что очередь не пуста.
 
 
 ## Какое действие должно быть неделимым
@@ -379,9 +367,7 @@ Atomicity означает неделимость выбранной опера�
 
 <a id="reading-quote-3"></a>
 
-> pthread_mutex_unlock() освобождает mutex, на который указывает аргумент mutex.
-
-перевод [pthread\_mutex\_unlock() освобождает mutex, на который указывает аргумент mutex…](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION).
+[Закончив менять общую очередь](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION), поток освобождает мьютекс. Теперь один из ожидающих потоков может захватить его и продолжить работу с очередью.
 
 
 <a id="reading-example-threads-locks-mutex"></a>
@@ -1162,23 +1148,23 @@ os.thread\cute_sync\cute_semaphore_post(@available)
 
 <a id="reading-source-1"></a>
 
-1. Thread (computing) — перевод [наименьшая последовательность программных инструкций…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=In%20computer%20science%2C%20a%20thread%20of%20execution).
+1. [Thread (computing)](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=In%20computer%20science%2C%20a%20thread%20of%20execution).
 
 <a id="reading-source-2"></a>
 
-2. Thread (computing) — перевод [потоки одного процесса совместно используют его исполняемый код…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=The%20multiple%20threads%20of%20a%20given%20process).
+2. [Thread (computing)](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=The%20multiple%20threads%20of%20a%20given%20process).
 
 <a id="reading-source-3"></a>
 
-3. POSIX — pthread\_mutex\_lock / unlock — перевод [pthread\_mutex\_unlock() освобождает mutex, на который указывает аргумент mutex…](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION).
+3. [POSIX — pthread\_mutex\_lock / unlock](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION).
 
 <a id="reading-source-4"></a>
 
-4. POSIX — pthread\_cond\_wait — перевод [После такого…](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#DESCRIPTION).
+4. [POSIX — pthread\_cond\_wait](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#DESCRIPTION).
 
 <a id="reading-source-5"></a>
 
-5. Python — Lock objects — перевод [Все методы…](https://docs.python.org/3/library/threading.html#:~:text=All%20methods%20are%20executed%20atomically.).
+5. [Python — Lock objects](https://docs.python.org/3/library/threading.html#:~:text=All%20methods%20are%20executed%20atomically.).
 
 <details>
 <summary>Связанные материалы (204)</summary>

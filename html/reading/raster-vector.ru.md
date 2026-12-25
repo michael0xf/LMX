@@ -88,20 +88,14 @@
 
 <a id="reading-quote-1"></a>
 
-Как подготовить поверхность к отрисовке?
-
-> отдельные многоугольники разбивают на треугольники
-
-перевод [отдельные многоугольники разбивают на треугольники…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#Triangle_rasterization).
+[При подготовке поверхности к рисованию](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#Triangle_rasterization) её часто разбивают на треугольники. Три вершины, не лежащие на одной прямой, задают плоскую грань, а из многих таких граней можно собрать сложную поверхность.
 
 Проведите диагональ прямоугольника. Два треугольника получат общее ребро. Если оба закрасят лежащую на нём точку полупрозрачной краской, на рисунке получится шов. Так возникает задача о [правиле закраски](graphics-pipeline.ru.md#reading-content).
 
 
 <a id="reading-quote-5"></a>
 
-> прописные буквы означают абсолютные координаты, строчные — относительные
-
-перевод [прописные буквы…](https://www.w3.org/TR/SVG2/paths.html#:~:text=uppercase%20means%20absolute%20coordinates%2C%20lowercase%20means%20relative%20coordinates).
+[В описании пути SVG регистр](https://www.w3.org/TR/SVG2/paths.html#:~:text=uppercase%20means%20absolute%20coordinates%2C%20lowercase%20means%20relative%20coordinates) буквы команды задаёт способ отсчёта координат. Прописная буква задаёт положение в текущей системе координат, строчная — смещение от текущей точки.
 
 В [SVG](../read.html?doc=html/operators/image-svg.ru.md&lang=ru#purpose-operations) путь `M 10 20 l 5 0` начинается в точке (10, 20). Строчная `l` прибавляет смещение (5, 0), конец отрезка — (15, 20). Заменим её на `L`. Теперь точка назначения задана прямо, и отрезок уйдёт к (5, 0). Так в одной строке встретились [точка и вектор](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content).
 
@@ -124,11 +118,7 @@ Rasterizer — часть системы, выполняющая rasterization, 
 
 <a id="reading-quote-2"></a>
 
-Какую задачу решает растеризация?
-
-> отображение геометрии сцены на пиксели
-
-перевод [отображение геометрии сцены на пиксели…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#3D_images).
+[Растеризация определяет](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#3D_images), какие точки пиксельной сетки покрывает фигура. Результат зависит и от размеров фигуры, и от разрешения сетки.
 
 На двух экранах одна и та же линия длиной 2 см займёт разное число пикселей. При 40 пикселях на сантиметр её длина составит 80 пикселей, при 60 — уже 120.
 
@@ -177,9 +167,7 @@ Compositing соединяет новую фигуру с уже нарисов�
 
 <a id="reading-quote-4"></a>
 
-> SVG использует «painters model» при rendering.
-
-перевод [SVG использует…](https://www.w3.org/TR/SVG2/render.html#:~:text=SVG%20uses%20a%20%22painters%20model%22%20of%20rendering).
+[Если в SVG поверх синего](https://www.w3.org/TR/SVG2/render.html#:~:text=SVG%20uses%20a%20%22painters%20model%22%20of%20rendering) круга нарисовать непрозрачный красный квадрат, общая часть фигур станет красной. Если последним нарисовать непрозрачный синий круг, она будет синей.
 
 
 <a id="reading-example-raster-vector-lmx-1"></a>
@@ -215,9 +203,7 @@ ViewBox задаёт логическую область координат SVG,
 
 <a id="reading-quote-3"></a>
 
-> Всё содержимое SVG рисуется внутри SVG viewports.
-
-перевод [Всё содержимое SVG рисуется внутри SVG viewports…](https://www.w3.org/TR/SVG2/coords.html#Introduction).
+[Если поместить рисунок SVG с](https://www.w3.org/TR/SVG2/coords.html#Introduction) координатами от 0 до 100 по обеим осям в окно 300 × 300 пикселей, одной единице рисунка будут соответствовать три пикселя. Точка (50, 50) окажется в центре окна.
 
 
 <a id="reading-example-raster-vector-lmx-2"></a>
@@ -367,23 +353,23 @@ Tessellator возвращает две triangles; полная программ
 
 <a id="reading-source-1"></a>
 
-1. Rasterisation — перевод [отдельные многоугольники разбивают на треугольники…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#Triangle_rasterization).
+1. [Rasterisation](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#Triangle_rasterization).
 
 <a id="reading-source-2"></a>
 
-2. Rasterisation — перевод [отображение геометрии сцены на пиксели…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#3D_images).
+2. [Rasterisation](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#3D_images).
 
 <a id="reading-source-3"></a>
 
-3. SVG 2: coordinate systems — перевод [Всё содержимое SVG рисуется внутри SVG viewports…](https://www.w3.org/TR/SVG2/coords.html#Introduction).
+3. [SVG 2: coordinate systems](https://www.w3.org/TR/SVG2/coords.html#Introduction).
 
 <a id="reading-source-4"></a>
 
-4. SVG 2 — The painters model — перевод [SVG использует…](https://www.w3.org/TR/SVG2/render.html#:~:text=SVG%20uses%20a%20%22painters%20model%22%20of%20rendering).
+4. [SVG 2 — The painters model](https://www.w3.org/TR/SVG2/render.html#:~:text=SVG%20uses%20a%20%22painters%20model%22%20of%20rendering).
 
 <a id="reading-source-5"></a>
 
-5. SVG 2 — Paths — перевод [прописные буквы…](https://www.w3.org/TR/SVG2/paths.html#:~:text=uppercase%20means%20absolute%20coordinates%2C%20lowercase%20means%20relative%20coordinates).
+5. [SVG 2 — Paths](https://www.w3.org/TR/SVG2/paths.html#:~:text=uppercase%20means%20absolute%20coordinates%2C%20lowercase%20means%20relative%20coordinates).
 
 <details>
 <summary>Связанные материалы (56)</summary>

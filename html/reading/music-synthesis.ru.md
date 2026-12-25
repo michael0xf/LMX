@@ -34,20 +34,14 @@ Protocol — согласованные правила сообщений — п
 
 <a id="reading-quote-1"></a>
 
-Для каких задач применяют MIDI?
-
-> для воспроизведения, редактирования и записи музыки
-
-перевод [для воспроизведения, редактирования и записи музыки…](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text).
+[Запись MIDI позволяет отредактировать отдельное](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text) действие исполнителя и затем воспроизвести всю последовательность с этой поправкой. Например, можно сдвинуть момент нажатия клавиши.
 
 У регулятора на клавиатуре можно записать положение и момент изменения. Такая [запись события](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content) позволяет впоследствии передвинуть момент изменения, не редактируя отдельные отсчёты звуковой волны.
 
 
 <a id="reading-quote-4"></a>
 
-> MIDI является языком описания музыки в цифровой (binary) форме.
-
-перевод [MIDI…](https://midi.org/about-midi-part-3midi-messages#:~:text=MIDI%20is%20a%20music%20description%20language%20in%20digital%20%28binary%29%20form).
+[В сообщении MIDI можно указать](https://midi.org/about-midi-part-3midi-messages#:~:text=MIDI%20is%20a%20music%20description%20language%20in%20digital%20%28binary%29%20form), какую клавишу нажали и с какой скоростью. Чтобы получить звуковую волну, эти сведения нужно передать инструменту или синтезатору.
 
 
 ## Тембр складывается из нескольких частей
@@ -76,11 +70,7 @@ Envelope показывает изменение уровня ноты во вр
 
 <a id="reading-quote-2"></a>
 
-Какие сведения передаёт событие MIDI?
-
-> задаёт музыкальные указания, например высоту ноты, время её исполнения и скорость нажатия клавиши
-
-перевод [задаёт музыкальные указания, например высоту ноты, время её…](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text).
+[В записи MIDI у события](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text) нажатия есть своё место во времени. Само сообщение указывает номер клавиши и скорость нажатия.
 
 Два исполнителя могут нажать одну клавишу с разной скоростью. При воспроизведении инструмент может учесть эту разницу, выбрав для более резкого нажатия другой образец звука.
 
@@ -133,9 +123,7 @@ TinySoundFont из следующей цитаты как раз выполня�
 
 <a id="reading-quote-3"></a>
 
-> TinySoundFont — software synthesizer, использующий банки SoundFont2.
-
-перевод [TinySoundFont — software synthesizer, использующий банки SoundFont2…](https://github.com/schellingb/TinySoundFont#overview).
+[Синтезатор TinySoundFont берёт образцы звучания](https://github.com/schellingb/TinySoundFont#overview) инструментов из банка SoundFont 2. Сменив инструмент в банке, можно услышать одну и ту же партию в другом тембре.
 
 
 <a id="reading-example-music-synthesis-lmx-2"></a>
@@ -263,19 +251,19 @@ Buffer в 22 050 frames хранит полсекунды mono; full font lifecy
 
 <a id="reading-source-1"></a>
 
-1. MIDI — перевод [для воспроизведения, редактирования и записи музыки…](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text).
+1. [MIDI](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. MIDI — перевод [задаёт музыкальные указания, например высоту ноты, время её…](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text).
+2. [MIDI](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. TinySoundFont: overview — перевод [TinySoundFont — software synthesizer, использующий банки SoundFont2…](https://github.com/schellingb/TinySoundFont#overview).
+3. [TinySoundFont: overview](https://github.com/schellingb/TinySoundFont#overview).
 
 <a id="reading-source-4"></a>
 
-4. MIDI Association — MIDI Messages — перевод [MIDI…](https://midi.org/about-midi-part-3midi-messages#:~:text=MIDI%20is%20a%20music%20description%20language%20in%20digital%20%28binary%29%20form).
+4. [MIDI Association — MIDI Messages](https://midi.org/about-midi-part-3midi-messages#:~:text=MIDI%20is%20a%20music%20description%20language%20in%20digital%20%28binary%29%20form).
 
 <details>
 <summary>Связанные материалы (6)</summary>

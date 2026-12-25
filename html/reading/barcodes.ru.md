@@ -242,11 +242,7 @@ QR, quick-response code, и Data Matrix — разные форматы двум
 
 <a id="reading-quote-1"></a>
 
-Что видно на изображении QR-кода?
-
-> квадраты в квадратной сетке с опорными метками
-
-перевод [квадраты в квадратной сетке с опорными метками…](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text).
+[В QR-коде светлые и тёмные](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text) клетки образуют квадратную сетку. Часть клеток отведена под метки, по которым считыватель находит код и определяет его ориентацию.
 
 Поверните лист на четверть оборота. Три крупные угловые метки повернутся вместе с сеткой. По их взаимному расположению программа может определить ориентацию [изображения](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-content) до чтения данных.
 
@@ -269,11 +265,7 @@ QR, quick-response code, и Data Matrix — разные форматы двум
 
 <a id="reading-quote-2"></a>
 
-Что сообщает штрихкод на этикетке?
-
-> содержит сведения о том предмете, на который нанесена маркировка
-
-перевод [содержит сведения о том предмете, на который нанесена…](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text).
+[Штрихкод на товаре часто содержит](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text) только идентификатор. Остальные сведения о товаре программа получает по этому номеру.
 
 Две упаковки одного товара могут нести одинаковый код. Сканер прочтёт номер товара, а цену касса найдёт в каталоге. При изменении цены этикетки с этим кодом останутся пригодными.
 
@@ -300,9 +292,7 @@ QR, quick-response code, и Data Matrix — разные форматы двум
 
 <a id="reading-quote-4"></a>
 
-> QR Code поддерживает error correction…
-
-перевод [QR Code…](https://www.qrcode.com/en/about/error_correction.html#:~:text=QR%20Code%20has%20error%20correction%20capability).
+[В QR-коде вместе с сообщением](https://www.qrcode.com/en/about/error_correction.html#:~:text=QR%20Code%20has%20error%20correction%20capability) записаны данные для исправления ошибок. Если часть этикетки стёрлась, возможность восстановить текст зависит от числа повреждённых кодовых слов и выбранного уровня защиты.
 
 
 <a id="reading-example-barcodes-lmx-1"></a>
@@ -343,9 +333,7 @@ Module относится к самому знаку, а pixel — к сетке
 
 <a id="reading-quote-3"></a>
 
-> Тёмная или светлая клетка символа QR Code.
-
-перевод [Тёмная или светлая клетка символа QR Code…](https://www.nayuki.io/page/qr-code-generator-library#terminology).
+[Минимальная ячейка сетки QR-кода называется](https://www.nayuki.io/page/qr-code-generator-library#terminology) модулем. Она бывает тёмной или светлой и при выводе может занимать несколько пикселей по каждой стороне.
 
 Уменьшим масштаб с четырёх до двух [пикселей](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) на сторону модуля. У кода версии 1 сама сетка без полей займёт `42 × 42` вместо `84 × 84`. При [чтении кода](../read.html?doc=html/operators/image-barcode.ru.md&lang=ru#purpose-decoding) в обоих случаях нужно восстановить одну и ту же сетку из 21 ряда модулей.
 
@@ -647,19 +635,19 @@ Data Matrix создаёт собственный symbol; полный прим�
 
 <a id="reading-source-1"></a>
 
-1. QR code — перевод [квадраты в квадратной сетке с опорными метками…](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text).
+1. [QR code](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. QR code — перевод [содержит сведения о том предмете, на который нанесена…](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text).
+2. [QR code](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. QR Code generator: module — перевод [Тёмная или светлая клетка символа QR Code…](https://www.nayuki.io/page/qr-code-generator-library#terminology).
+3. [QR Code generator: module](https://www.nayuki.io/page/qr-code-generator-library#terminology).
 
 <a id="reading-source-4"></a>
 
-4. QRcode.com — Error Correction Feature — перевод [QR Code…](https://www.qrcode.com/en/about/error_correction.html#:~:text=QR%20Code%20has%20error%20correction%20capability).
+4. [QRcode.com — Error Correction Feature](https://www.qrcode.com/en/about/error_correction.html#:~:text=QR%20Code%20has%20error%20correction%20capability).
 
 <details>
 <summary>Связанные материалы (214)</summary>

@@ -34,11 +34,7 @@ Frame может показывать один шаг, следующий — д
 
 <a id="reading-quote-1"></a>
 
-Как определяют sprite?
-
-> двумерное растровое изображение, включённое в более крупную сцену
-
-перевод [двумерное растровое изображение, включённое в более крупную сцену…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
+[Спрайт — отдельная плоская картинка](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text) в составе сцены. Её можно перемещать независимо от фона.
 
 Указатель на [карте](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-content) можно оставить посередине окна, пока карта движется под ним. Для этого достаточно задавать положение указателя относительно окна, а положение объектов карты относительно её начала.
 
@@ -57,27 +53,19 @@ Frame может показывать один шаг, следующий — д
 
 <a id="reading-quote-2"></a>
 
-От чего зависит, сколько отдельных изображений удастся вывести одновременно?
-
-> разные устройства поддерживают разное число спрайтов
-
-перевод [разные устройства поддерживают разное число спрайтов…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
+[Устройство с аппаратной поддержкой спрайтов](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text) может ограничивать их количество и на всём экране, и в отдельной строке. Поэтому иногда важнее расположение картинок, чем их общее число.
 
 Пусть устройство выводит до восьми спрайтов в одной строке. Девятый спрайт может целиком помещаться на экране, но если он пересекает ту же строку, предел уже превышен.
 
 
 <a id="reading-quote-4"></a>
 
-> Node, показывающий 2D texture.
-
-перевод [Node, показывающий…](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html#:~:text=A%20node%20that%20displays%20a%202D%20texture).
+[В Godot узел `Sprite2D` выводит](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html#:~:text=A%20node%20that%20displays%20a%202D%20texture) изображение из текстуры. Два таких узла могут пользоваться одной текстурой и показывать её в разных местах сцены.
 
 
 <a id="reading-quote-5"></a>
 
-> Область для отрисовки атласа.
-
-перевод [Область для…](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html#:~:text=The%20region%20used%20to%20draw%20the%20atlas.).
+[Для вывода отдельной картинки из](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html#:~:text=The%20region%20used%20to%20draw%20the%20atlas.) атласа выбирают её левый верхний угол, ширину и высоту. Эти координаты отсчитывают внутри атласа.
 
 Параметр region указывает на прямоугольник внутри общей картинки. Персонаж может двигаться по экрану, пока программа читает один и тот же участок атласа.
 
@@ -164,9 +152,7 @@ Counters подтверждают три submissions и одну созданн�
 
 <a id="reading-quote-3"></a>
 
-> Подходит, например, для упаковки rectangular textures в atlas. Поворот не выполняется.
-
-перевод [Подходит, например, для упаковки rectangular textures в atlas…](https://github.com/nothings/stb/blob/master/stb_rect_pack.h#L1-L13).
+[При упаковке изображений в атлас](https://github.com/nothings/stb/blob/master/stb_rect_pack.h#L1-L13) без поворота каждое изображение сохраняет свою ширину и высоту. Свободное место должно подходить сразу по обоим размерам.
 
 У [упаковки](../read.html?doc=html/operators/image-sprite.ru.md&lang=ru#purpose-packing) есть простая проверка. Прямоугольник 3 × 5 занимает всего 15 ячеек, а на листе 5 × 4 их 20. И всё же он не поместится без поворота. Даже для одной картинки общей площади недостаточно, чтобы принять решение.
 
@@ -289,23 +275,23 @@ image.sprite\cute_aseprite\cute_aseprite_free(sprite)
 
 <a id="reading-source-1"></a>
 
-1. Sprite (computer graphics) — перевод [двумерное растровое изображение, включённое в более крупную сцену…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
+1. [Sprite (computer graphics)](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Sprite (computer graphics) — перевод [разные устройства поддерживают разное число спрайтов…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
+2. [Sprite (computer graphics)](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. stb\_rect\_pack — перевод [Подходит, например, для упаковки rectangular textures в atlas…](https://github.com/nothings/stb/blob/master/stb_rect_pack.h#L1-L13).
+3. [stb\_rect\_pack](https://github.com/nothings/stb/blob/master/stb_rect_pack.h#L1-L13).
 
 <a id="reading-source-4"></a>
 
-4. Godot Engine — Sprite2D — перевод [Node, показывающий…](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html#:~:text=A%20node%20that%20displays%20a%202D%20texture).
+4. [Godot Engine — Sprite2D](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html#:~:text=A%20node%20that%20displays%20a%202D%20texture).
 
 <a id="reading-source-5"></a>
 
-5. Godot — AtlasTexture — перевод [Область для…](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html#:~:text=The%20region%20used%20to%20draw%20the%20atlas.).
+5. [Godot — AtlasTexture](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html#:~:text=The%20region%20used%20to%20draw%20the%20atlas.).
 
 <details>
 <summary>Связанные материалы (6)</summary>

@@ -34,20 +34,14 @@ Musical events control an instrument; an audible waveform appears after voices a
 
 <a id="reading-quote-1"></a>
 
-What is MIDI used for?
-
-> for playing, editing, and recording music
-
-[for playing, editing, and recording music…](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text).
+[A MIDI recording lets you](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text) edit one action and replay the sequence with that change. For instance, you can move a keystroke earlier or later.
 
 A keyboard control can report its position and the time it changed. This [event record](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content) lets an editor shift the change in time without editing individual waveform samples.
 
 
 <a id="reading-quote-4"></a>
 
-> MIDI is a music description language in digital (binary) form.
-
-[MIDI…](https://midi.org/about-midi-part-3midi-messages#:~:text=MIDI%20is%20a%20music%20description%20language%20in%20digital%20%28binary%29%20form).
+[A MIDI message can specify](https://midi.org/about-midi-part-3midi-messages#:~:text=MIDI%20is%20a%20music%20description%20language%20in%20digital%20%28binary%29%20form) which key was pressed and how fast. An instrument or synthesizer turns that information into a sound wave.
 
 
 ## A timbre has several ingredients
@@ -76,11 +70,7 @@ An envelope shows the note’s level over time, not its underlying oscillation f
 
 <a id="reading-quote-2"></a>
 
-Performance gestures become events; a separate sound-producing device interprets them.
-
-> specifies musical instructions, such as a note's pitch, timing and velocity
-
-[specifies musical instructions, such as a note's pitch…](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text).
+[A note-on event has a](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text) time in a MIDI sequence. The message itself specifies the key number and the velocity of the keystroke.
 
 Two players can strike the same key at different speeds. During playback an instrument can respond by selecting a different sample for the sharper strike.
 
@@ -133,9 +123,7 @@ TinySoundFont in the next quotation performs the software-synthesizer role using
 
 <a id="reading-quote-3"></a>
 
-> TinySoundFont is a software synthesizer using SoundFont2 sound bank files.
-
-[TinySoundFont is a software synthesizer using SoundFont2 sound…](https://github.com/schellingb/TinySoundFont#overview).
+[TinySoundFont synthesizes audio from instrument](https://github.com/schellingb/TinySoundFont#overview) samples in a SoundFont 2 bank. Selecting another instrument lets you hear the same part with a different timbre.
 
 
 <a id="reading-example-music-synthesis-lmx-2"></a>
@@ -263,19 +251,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. MIDI — [for playing, editing, and recording music…](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text).
+1. [MIDI](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. MIDI — [specifies musical instructions, such as a note's pitch…](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text).
+2. [MIDI](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. TinySoundFont: overview — [TinySoundFont is a software synthesizer using SoundFont2 sound…](https://github.com/schellingb/TinySoundFont#overview).
+3. [TinySoundFont: overview](https://github.com/schellingb/TinySoundFont#overview).
 
 <a id="reading-source-4"></a>
 
-4. MIDI Association — MIDI Messages — [MIDI…](https://midi.org/about-midi-part-3midi-messages#:~:text=MIDI%20is%20a%20music%20description%20language%20in%20digital%20%28binary%29%20form).
+4. [MIDI Association — MIDI Messages](https://midi.org/about-midi-part-3midi-messages#:~:text=MIDI%20is%20a%20music%20description%20language%20in%20digital%20%28binary%29%20form).
 
 <details>
 <summary>Related materials (6)</summary>

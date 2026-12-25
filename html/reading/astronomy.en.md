@@ -69,11 +69,7 @@ A direction is expressed relative to the observer’s local horizon.
 
 <a id="reading-quote-1"></a>
 
-What does astronomy study?
-
-> studies celestial objects and the phenomena
-
-[studies celestial objects and the phenomena…](https://en.wikipedia.org/w/index.php?title=Astronomy&oldid=1391000421#mw-content-text).
+[Astronomers study celestial objects through](https://en.wikipedia.org/w/index.php?title=Astronomy&oldid=1391000421#mw-content-text) observable events. Changes in a star’s light over time can reveal the motion of a companion.
 
 During a planetary transit we measure how the star’s brightness changes. If the [time series](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content) drops from 100 to 99 arbitrary units, the depth of the dip is 1%.
 
@@ -92,9 +88,7 @@ The two schematic clocks refer to one instant but use different time scales. The
 
 <a id="reading-quote-2"></a>
 
-> TT = TAI + 32.184
-
-[TT = TAI + 32.184…](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
+[Terrestrial Time (TT) runs 32.184](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184) seconds ahead of International Atomic Time (TAI). At 12:00:00 TAI the same instant reads 12:00:32.184 TT.
 
 
 ## A date becomes a continuous number
@@ -115,9 +109,7 @@ Prediction uses compatible model parameters and a specified time.
 
 <a id="reading-quote-3"></a>
 
-> Julian dates are widely used as time variables within astronomical software.
-
-[Julian…](https://aa.usno.navy.mil/data/JulianDate#:~:text=Julian%20dates%20are%20widely%20used).
+[To find the time between](https://aa.usno.navy.mil/data/JulianDate#:~:text=Julian%20dates%20are%20widely%20used) observations, subtract their Julian dates on the same uniform time scale. A difference of 0.25 days means six hours, even across a change of calendar date.
 
 
 <a id="reading-example-astronomy-lmx-1"></a>
@@ -769,15 +761,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Astronomy — [studies celestial objects and the phenomena…](https://en.wikipedia.org/w/index.php?title=Astronomy&oldid=1391000421#mw-content-text).
+1. [Astronomy](https://en.wikipedia.org/w/index.php?title=Astronomy&oldid=1391000421#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. USNO: Terrestrial Time (seconds) — [TT = TAI + 32.184…](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
+2. [USNO: Terrestrial Time (seconds)](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
 
 <a id="reading-source-3"></a>
 
-3. USNO: Julian date converter notes — [Julian…](https://aa.usno.navy.mil/data/JulianDate#:~:text=Julian%20dates%20are%20widely%20used).
+3. [USNO: Julian date converter notes](https://aa.usno.navy.mil/data/JulianDate#:~:text=Julian%20dates%20are%20widely%20used).
 
 <details>
 <summary>Related materials (33)</summary>

@@ -16,3 +16,5 @@ PROGRAM="$N/program.lm2" APP_PACKAGE="$N" EXTRA_PACKAGES="ai sqlite" BUILD_CATAL
 # process is needed for graph access, SQLite or the HTTP application at run time.
 sh "$V/commander_catalogue.sh" "$1" "$2"
 cp "$E/keys.lmx" "$E/endpoint.md" "$N/session.md" docs/runtime_server/src/text_api.lmx "$2/"
+# The optional development session can be enabled at launch without installing a second toolchain.
+sh tools/astra_mcp/native/build.sh "$1" "$2/astra"

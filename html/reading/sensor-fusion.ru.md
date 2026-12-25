@@ -254,11 +254,7 @@ Sensor — устройство, превращающее физическое �
 
 <a id="reading-quote-1"></a>
 
-Какую роль в измерительной системе играет датчик?
-
-> воспринимает сигнал или внешнее воздействие и реагирует на него
-
-перевод [воспринимает сигнал или внешнее воздействие и реагирует на…](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text).
+[Датчик превращает изменение физической величины](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text) в сигнал, доступный измерительной системе. Чтобы сопоставить показания нескольких датчиков, нужно знать, как каждый из них откалиброван.
 
 Один термометр показывает 20 °C, другой 23 °C. При проверке второй завышал показания на 2 °C. После поправки остаются 20 и 21 °C. Их [среднее](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-example-measure-filters) при равных весах равно 20,5 °C.
 
@@ -277,9 +273,7 @@ Prediction продвигает модель во времени, а update уч
 
 <a id="reading-quote-3"></a>
 
-> Настройки по умолчанию не дают работающего filter.
-
-перевод [Настройки по…](https://filterpy.readthedocs.io/en/latest/kalman/KalmanFilter.html#filterpy.kalman.KalmanFilter).
+[Перед первым расчётом фильтру Калмана](https://filterpy.readthedocs.io/en/latest/kalman/KalmanFilter.html#filterpy.kalman.KalmanFilter) задают, как меняется состояние и что именно измеряет датчик. Задайте также неопределённость начальной оценки и величину помех, чтобы фильтр мог определить вес нового измерения.
 
 
 ## Посчитать одну поправку вручную
@@ -312,9 +306,7 @@ Q16.16 задаёт постоянный шаг чисел; [floating-point ме
 
 <a id="reading-quote-2"></a>
 
-> libfixkalman — библиотека вычисления Kalman filter для microcontrollers.
-
-перевод [libfixkalman — библиотека вычисления Kalman filter для microcontrollers…](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
+[Фильтр Калмана можно выполнять на](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library) самом микроконтроллере. В библиотеке `libfixkalman` для расчётов используют числа с фиксированной точкой.
 
 
 <a id="reading-example-sensor-fusion-lmx-1"></a>
@@ -647,15 +639,15 @@ Matrix multiplication даёт (8,15); это linear transform, а не Kalman m
 
 <a id="reading-source-1"></a>
 
-1. Sensor — перевод [воспринимает сигнал или внешнее воздействие и реагирует на…](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text).
+1. [Sensor](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. libfixkalman: overview — перевод [libfixkalman — библиотека вычисления Kalman filter для microcontrollers…](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
+2. [libfixkalman: overview](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
 
 <a id="reading-source-3"></a>
 
-3. FilterPy: setting the Kalman model — перевод [Настройки по…](https://filterpy.readthedocs.io/en/latest/kalman/KalmanFilter.html#filterpy.kalman.KalmanFilter).
+3. [FilterPy: setting the Kalman model](https://filterpy.readthedocs.io/en/latest/kalman/KalmanFilter.html#filterpy.kalman.KalmanFilter).
 
 <details>
 <summary>Связанные материалы (167)</summary>

@@ -77,11 +77,7 @@ Node имеет место в дереве; его имя и attributes позв
 
 <a id="reading-quote-1"></a>
 
-Зачем описывать структуру документа?
-
-> для хранения, передачи и восстановления данных
-
-перевод [для хранения, передачи и восстановления данных…](https://en.wikipedia.org/wiki/XML#:~:text=Extensible%20Markup%20Language%20%28XML%29%20is%20a%20markup%20language).
+[Документ XML сохраняет связи между](https://en.wikipedia.org/wiki/XML#:~:text=Extensible%20Markup%20Language%20%28XML%29%20is%20a%20markup%20language) частями записи благодаря вложенности элементов. Другая программа при чтении может восстановить и сами значения, и их место в общей структуре.
 
 В накладной у каждой позиции своя цена. Получатель восстанавливает вложенность элементов и узнаёт, какая цена относится к какому товару. В [электронной таблице](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content) ту же связь обычно передают расположением в одной строке.
 
@@ -110,9 +106,7 @@ Parser разбирает документ. Он может построить �
 
 <a id="reading-quote-2"></a>
 
-> XML присваивает данным метки, распределяет их по категориям и задаёт их структуру.
-
-перевод [XML присваивает данным метки, распределяет их по категориям…](https://en.wikipedia.org/wiki/XML#:~:text=As%20a%20markup%20language%2C%20XML%20labels).
+> [XML присваивает данным метки](https://en.wikipedia.org/wiki/XML#:~:text=As%20a%20markup%20language%2C%20XML%20labels), распределяет их по категориям и задаёт их структуру.
 
 В расписании могут быть два времени с одинаковым значением 12:30. Одно относится к прибытию первого поезда, другое к отправлению второго. Название элемента подсказывает, что произошло, а его место в дереве — с каким поездом.
 
@@ -137,9 +131,7 @@ Root — корень дерева, parent — родительский node, ch
 
 <a id="reading-quote-3"></a>
 
-> XML document имеет логическую и физическую структуру.
-
-перевод [XML document имеет логическую и физическую структуру…](https://www.w3.org/TR/xml/#sec-well-formed).
+[У документа XML есть логическая](https://www.w3.org/TR/xml/#sec-well-formed) структура из вложенных элементов и физическая запись в одном или нескольких источниках. Одно и то же дерево элементов можно записать разными способами.
 
 Элемент `<title>Луна</title>` может остаться тем же самым после перехода с UTF-8 на UTF-16. Физическая запись изменится. Эту разницу можно проверить, сравнив [кодировки](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content), а затем прочитав оба документа и сравнив тексты заголовков.
 
@@ -3117,15 +3109,15 @@ ezxml_error относится к parser diagnostic, а не к последни
 
 <a id="reading-source-1"></a>
 
-1. XML — перевод [для хранения, передачи и восстановления данных…](https://en.wikipedia.org/wiki/XML#:~:text=Extensible%20Markup%20Language%20%28XML%29%20is%20a%20markup%20language).
+1. [XML](https://en.wikipedia.org/wiki/XML#:~:text=Extensible%20Markup%20Language%20%28XML%29%20is%20a%20markup%20language).
 
 <a id="reading-source-2"></a>
 
-2. XML — перевод [XML присваивает данным метки, распределяет их по категориям…](https://en.wikipedia.org/wiki/XML#:~:text=As%20a%20markup%20language%2C%20XML%20labels).
+2. [XML](https://en.wikipedia.org/wiki/XML#:~:text=As%20a%20markup%20language%2C%20XML%20labels).
 
 <a id="reading-source-3"></a>
 
-3. XML 1.0 — Well-Formed XML Documents — перевод [XML document имеет логическую и физическую структуру…](https://www.w3.org/TR/xml/#sec-well-formed).
+3. [XML 1.0 — Well-Formed XML Documents](https://www.w3.org/TR/xml/#sec-well-formed).
 
 <details>
 <summary>Связанные материалы (20)</summary>

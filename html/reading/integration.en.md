@@ -41,31 +41,21 @@ Rectangle areas approximate the integral over the chosen interval.
 
 <a id="reading-quote-1"></a>
 
-The terminology varies, but the common task is estimating a definite accumulated value.
-
-> calculating the numerical value of a definite integral
-
-[calculating the numerical value of a definite integral…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
+[Numerical integration estimates a definite](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text) integral from values of the function at individual points. For example, speedometer readings can yield an estimate of the distance travelled.
 
 Suppose speed increases uniformly from 0 to 6 metres per second over two seconds. The graph encloses a triangle with base 2 and height 6. Its area, `2 × 6 / 2 = 6`, gives the distance in metres. This is a handy first check on [numerical integration](../read.html?doc=html/operators/math-integrate.en.md&lang=en#purpose-quadrature) of speed along a [path](../read.html?doc=html/reading/splines.en.md&lang=en#reading-content).
 
 
 <a id="reading-quote-2"></a>
 
-The geometric area problem explains the historical word quadrature and its broader numerical use.
-
-> finding a square with the same area as a given plane figure
-
-[finding a square with the same area as…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
+[The original problem of quadrature](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text) was to construct a square equal in area to a given figure. In numerical work a quadrature rule approximates a definite integral.
 
 A rectangle with sides 2 and 8 has area 16. A square of equal area has side 4. The perimeters differ, 20 for the rectangle and 16 for the square.
 
 
 <a id="reading-quote-5"></a>
 
-> using the composite trapezoidal rule
-
-[using the…](https://numpy.org/doc/stable/reference/generated/numpy.trapezoid.html#:~:text=using%20the%20composite%20trapezoidal%20rule).
+[When only sampled values of](https://numpy.org/doc/stable/reference/generated/numpy.trapezoid.html#:~:text=using%20the%20composite%20trapezoidal%20rule) a function are available, the trapezoidal rule can approximate the integral. It uses the arithmetic mean of the endpoint values on each interval.
 
 The composite rule joins neighbouring points with straight lines and sums the trapezoid areas over all intervals. Start with a single interval.
 
@@ -127,9 +117,7 @@ With three positions on each axis, a full grid contains 3, 3 × 3 and 3 × 3 × 
 
 <a id="reading-quote-4"></a>
 
-> Compute a definite integral using fixed-order Gaussian quadrature.
-
-[Compute a…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html#scipy.integrate.fixed_quad).
+[A fixed-order Gaussian quadrature rule](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html#scipy.integrate.fixed_quad) uses a predetermined number of nodes. Multiply the function value at each node by its weight and add the products.
 
 
 <a id="reading-example-integration-lmx-1"></a>
@@ -208,9 +196,7 @@ A callback is a function the library calls at the inputs it needs; here it suppl
 
 <a id="reading-quote-3"></a>
 
-> Compute a definite integral.
-
-[Compute a definite integral…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html#:~:text=Compute%20a%20definite%20integral.).
+[A definite integral can have](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html#:~:text=Compute%20a%20definite%20integral.) an infinite limit of integration. As the right endpoint moves farther out, the area under a decreasing curve can approach a finite value.
 
 
 <a id="reading-example-integration-lmx-3"></a>
@@ -998,23 +984,23 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Numerical integration — [calculating the numerical value of a definite integral…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
+1. [Numerical integration](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Numerical integration — [finding a square with the same area as…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
+2. [Numerical integration](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. SciPy: quad / QUADPACK — [Compute a definite integral…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html#:~:text=Compute%20a%20definite%20integral.).
+3. [SciPy: quad / QUADPACK](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html#:~:text=Compute%20a%20definite%20integral.).
 
 <a id="reading-source-4"></a>
 
-4. SciPy: fixed-order quadrature — [Compute a…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html#scipy.integrate.fixed_quad).
+4. [SciPy: fixed-order quadrature](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html#scipy.integrate.fixed_quad).
 
 <a id="reading-source-5"></a>
 
-5. NumPy — trapezoid — [using the…](https://numpy.org/doc/stable/reference/generated/numpy.trapezoid.html#:~:text=using%20the%20composite%20trapezoidal%20rule).
+5. [NumPy — trapezoid](https://numpy.org/doc/stable/reference/generated/numpy.trapezoid.html#:~:text=using%20the%20composite%20trapezoidal%20rule).
 
 <details>
 <summary>Related materials (9)</summary>

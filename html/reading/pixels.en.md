@@ -744,20 +744,14 @@ Each cell is one pixel; coloured groups show an image assembled from individual 
 
 <a id="reading-quote-1"></a>
 
-The same grid idea can represent a camera image, an artistic canvas or a geographic surface.
-
-> a two-dimensional array of squares, each called a cell or pixel
-
-[a two-dimensional array of squares, each called a…](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model).
+[A raster image consists of](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model) rows of pixels. A row and a column identify any pixel in the image.
 
 A 384 × 192 image contains 73,728 pixels. At three bytes per pixel the colours alone take 221,184 bytes. A [video sequence](video-frames.en.md#reading-content) needs a time for each frame as well.
 
 
 <a id="reading-quote-4"></a>
 
-> Data is stored as a one-dimensional array in the RGBA order.
-
-[Data…](https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data#:~:text=Data%20is%20stored%20as%20a%20one%2Ddimensional%20array%20in%20the%20RGBA%20order.).
+> [Data is stored as a](https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data#:~:text=Data%20is%20stored%20as%20a%20one%2Ddimensional%20array%20in%20the%20RGBA%20order.) one-dimensional array in the RGBA order.
 
 Consider `ImageData.data` on a canvas three pixels wide. The first row takes 12 [array](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) elements. In the second row the first red component is at index 12, the next at 16 and the second pixel’s opacity at 19. We are counting elements from zero. Converting to bytes requires the [element size](../read.html?doc=html/LMX_semantics.en.md&lang=en#arrays).
 
@@ -788,11 +782,7 @@ Compressed data becomes pixels before image scaling operates on it.
 
 <a id="reading-quote-2"></a>
 
-A grid cell needs an interpretation as well as a value; colour is one possible meaning.
-
-> A single numeric value is then stored for each pixel.
-
-[A single numeric value is then stored for…](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model).
+[A map of a single](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model) quantity, such as water depth, needs only one number per cell. The display software can assign colours later.
 
 On a depth map, 12 might mean 12 metres. Changing the palette makes the cell lighter or darker while the depth stays the same.
 
@@ -853,9 +843,7 @@ The next example starts with grayscale, an image whose single channel specifies 
 
 <a id="reading-quote-3"></a>
 
-> An alpha value of 0 means fully transparent.
-
-[An alpha value of 0 means fully transparent…](https://www.w3.org/TR/png-3/#:~:text=An%20alpha%20value%20of%200%20means%20fully%20transparent.).
+[A pixel with zero opacity](https://www.w3.org/TR/png-3/#:~:text=An%20alpha%20value%20of%200%20means%20fully%20transparent.) lets the background show through completely. A red pixel and a blue one with zero alpha therefore look alike on the same background.
 
 
 <a id="reading-example-pixels-lmx-2"></a>
@@ -2741,19 +2729,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Raster graphics — [a two-dimensional array of squares, each called a…](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model).
+1. [Raster graphics](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model).
 
 <a id="reading-source-2"></a>
 
-2. Raster graphics — [A single numeric value is then stored for…](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model).
+2. [Raster graphics](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model).
 
 <a id="reading-source-3"></a>
 
-3. PNG Specification: alpha — [An alpha value of 0 means fully transparent…](https://www.w3.org/TR/png-3/#:~:text=An%20alpha%20value%20of%200%20means%20fully%20transparent.).
+3. [PNG Specification: alpha](https://www.w3.org/TR/png-3/#:~:text=An%20alpha%20value%20of%200%20means%20fully%20transparent.).
 
 <a id="reading-source-4"></a>
 
-4. ImageData.data — MDN Web Docs — [Data…](https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data#:~:text=Data%20is%20stored%20as%20a%20one%2Ddimensional%20array%20in%20the%20RGBA%20order.).
+4. [ImageData.data — MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data#:~:text=Data%20is%20stored%20as%20a%20one%2Ddimensional%20array%20in%20the%20RGBA%20order.).
 
 <details>
 <summary>Related materials (673)</summary>

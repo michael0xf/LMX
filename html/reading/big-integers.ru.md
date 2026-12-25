@@ -358,11 +358,7 @@ Big integer — целое число, для которого библиоте�
 
 <a id="reading-quote-1"></a>
 
-Чем ограничена длина числа, если разряды можно добавлять по мере надобности?
-
-> ограничена лишь доступной памятью компьютера
-
-перевод [ограничена лишь доступной памятью компьютера…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
+[У целого числа произвольной точности](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text) разряды можно добавлять по мере надобности. В конце концов размер числа ограничит доступная память.
 
 Сколько разрядов добавит единица к числу `999999`? Десятичная запись вырастет на один знак, двоичная сохранит 20 разрядов. Проверьте, между какими степенями двойки лежат оба числа. Поэтому при [преобразовании числа в текст](../read.html?doc=html/operators/number-bigint.ru.md&lang=ru#purpose-conversion) размер строки и размер числа в памяти вычисляют по-разному.
 
@@ -381,11 +377,7 @@ Modular arithmetic сохраняет остаток от деления на mo
 
 <a id="reading-quote-2"></a>
 
-Как хранить целое число, если заранее неизвестно, сколько разрядов ему понадобится?
-
-> такие реализации обычно используют массивы цифр переменной длины
-
-перевод [такие реализации обычно используют массивы цифр переменной длины…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
+[Длинное целое можно хранить в](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text) массиве разрядов. Чем больше основание системы счисления, тем меньше ячеек понадобится для того же числа.
 
 В системе счисления с основанием 1000 число 2 005 017 можно хранить в трёх [ячейках массива](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content). От старшего разряда к младшему в них записаны 2, 5 и 17. Для печати последние две группы дополняют нулями слева до трёх цифр.
 
@@ -445,9 +437,7 @@ Rational number — дробь, представленная целыми numera
 
 <a id="reading-quote-3"></a>
 
-> Int представляет signed integer произвольной точности.
-
-перевод [Int представляет signed integer произвольной точности…](https://pkg.go.dev/math/big#Int).
+[В языке Go тип `big.Int`](https://pkg.go.dev/math/big#Int) хранит целое число произвольной точности со знаком. Если взять два таких числа для числителя и знаменателя, можно хранить точную дробь, даже когда её числитель уже не помещается в машинное слово.
 
 
 <a id="reading-example-big-integers-lmx-2"></a>
@@ -486,9 +476,7 @@ Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
 
 <a id="reading-quote-4"></a>
 
-> Освободить память, занятую x.
-
-перевод [Освободить память, занятую…](https://gmplib.org/gmp-man-6.2.0.pdf#page=36).
+[В библиотеке GMP после последнего](https://gmplib.org/gmp-man-6.2.0.pdf#page=36) обращения к большому целому `x` вызывают `mpz_clear(x)`. Вызов освобождает память, которую библиотека отвела под разряды этого числа.
 
 
 <a id="reading-example-big-integers-lmx-3"></a>
@@ -1431,19 +1419,19 @@ to_radix выбирает систему счисления 10; clear завер
 
 <a id="reading-source-1"></a>
 
-1. Arbitrary-precision arithmetic — перевод [ограничена лишь доступной памятью компьютера…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
+1. [Arbitrary-precision arithmetic](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Arbitrary-precision arithmetic — перевод [такие реализации обычно используют массивы цифр переменной длины…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
+2. [Arbitrary-precision arithmetic](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. Go math/big: Int — перевод [Int представляет signed integer произвольной точности…](https://pkg.go.dev/math/big#Int).
+3. [Go math/big: Int](https://pkg.go.dev/math/big#Int).
 
 <a id="reading-source-4"></a>
 
-4. GNU MP: integer initialization and clearing — перевод [Освободить память, занятую…](https://gmplib.org/gmp-man-6.2.0.pdf#page=36).
+4. [GNU MP: integer initialization and clearing](https://gmplib.org/gmp-man-6.2.0.pdf#page=36).
 
 <details>
 <summary>Связанные материалы (328)</summary>

@@ -170,11 +170,7 @@ The protocol coordinates access to the shared medium; messages compete for finit
 
 <a id="reading-quote-1"></a>
 
-What do shared buses such as CAN let the devices do?
-
-> allow microcontrollers and devices to communicate with each other
-
-[allow microcontrollers and devices to communicate with each…](https://en.wikipedia.org/wiki/CAN_bus#:~:text=A%20controller%20area%20network%20%28CAN%20bus%29%20is%20a%20vehicle%20bus%20standard).
+[A shared bus lets several](https://en.wikipedia.org/wiki/CAN_bus#:~:text=A%20controller%20area%20network%20%28CAN%20bus%29%20is%20a%20vehicle%20bus%20standard) devices exchange messages over a common link. A control system can connect sensors, controllers and actuators to that bus.
 
 One message tells us the controller issued a command to close a valve. A separate message from a sensor reports the position of the valve. The distinction matters in a [feedback loop](feedback-control.en.md#reading-content).
 
@@ -199,9 +195,7 @@ This schematic frame separates identification or priority, data and error detect
 
 Arbitration coordinates simultaneous attempts, and receiving a frame is distinct from deciding whether to use it.
 
-> Frames are received by all devices, including by the transmitting device.
-
-[Frames are received by all devices, including by…](https://en.wikipedia.org/wiki/CAN_bus#:~:text=For%20each%20device%2C%20the%20data%20in%20a%20frame%20is%20transmitted%20serially).
+> [Frames are received by all](https://en.wikipedia.org/wiki/CAN_bus#:~:text=For%20each%20device%2C%20the%20data%20in%20a%20frame%20is%20transmitted%20serially) devices, including by the transmitting device.
 
 Receiving a frame and acting on it are separate events. A receiver uses the identifier to decide which data it needs.
 
@@ -234,9 +228,7 @@ The call takes a protocol address under the API’s rules. Printed labels such a
 
 <a id="reading-quote-3"></a>
 
-> nanoMODBUS is a small C library that implements the Modbus protocol.
-
-[nanoMODBUS is a small C library that implements…](https://github.com/debevv/nanoMODBUS#readme).
+[To get a meter reading](https://github.com/debevv/nanoMODBUS#readme) over Modbus, a controller requests the value of a particular register. The nanoMODBUS library builds the request and parses the reply.
 
 
 <a id="reading-example-fieldbus-registers"></a>
@@ -481,15 +473,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. CAN bus — [allow microcontrollers and devices to communicate with each…](https://en.wikipedia.org/wiki/CAN_bus#:~:text=A%20controller%20area%20network%20%28CAN%20bus%29%20is%20a%20vehicle%20bus%20standard).
+1. [CAN bus](https://en.wikipedia.org/wiki/CAN_bus#:~:text=A%20controller%20area%20network%20%28CAN%20bus%29%20is%20a%20vehicle%20bus%20standard).
 
 <a id="reading-source-2"></a>
 
-2. CAN bus — [Frames are received by all devices, including by…](https://en.wikipedia.org/wiki/CAN_bus#:~:text=For%20each%20device%2C%20the%20data%20in%20a%20frame%20is%20transmitted%20serially).
+2. [CAN bus](https://en.wikipedia.org/wiki/CAN_bus#:~:text=For%20each%20device%2C%20the%20data%20in%20a%20frame%20is%20transmitted%20serially).
 
 <a id="reading-source-3"></a>
 
-3. nanoMODBUS — README — [nanoMODBUS is a small C library that implements…](https://github.com/debevv/nanoMODBUS#readme).
+3. [nanoMODBUS — README](https://github.com/debevv/nanoMODBUS#readme).
 
 <details>
 <summary>Related materials (111)</summary>

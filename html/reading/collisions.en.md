@@ -139,22 +139,14 @@ Intersecting bounds call for a closer test; they do not establish contact betwee
 
 <a id="reading-quote-1"></a>
 
-Which questions does collision detection answer?
-
-> if, when, and where two or more objects intersect
-
-[if, when, and where two or more objects…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#mw-content-text).
+[For moving objects we often](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#mw-content-text) need the time and place of first contact. Testing only at the start and end of a step can miss a collision in between.
 
 At the start of a [frame](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-content) a ball is to the left of a thin partition. At the end it is on the right. Testing only the endpoints can miss the contact. Finding its time requires examining the motion between them.
 
 
 <a id="reading-quote-2"></a>
 
-A broad phase earns its speed by cheaply excluding pairs that cannot need a detailed test.
-
-> no further collision test is needed
-
-[no further collision test is needed…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#Broad_phase).
+[A circle or rectangle can](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#Broad_phase) enclose a complex shape. If two such bounds neither touch nor overlap, there is no need to compare the detailed outlines.
 
 Circles of radii 2 and 3 with centres 8 units apart leave a gap of 3. Whatever shapes lie inside the circles cannot touch at that instant.
 
@@ -181,9 +173,7 @@ Pair selection, geometric testing and physical response solve different problems
 
 <a id="reading-quote-4"></a>
 
-> Polygons are solid and never hollow.
-
-[Polygons are…](https://box2d.org/documentation/md_collision.html#:~:text=Polygons%20are%20solid%20and%20never%20hollow).
+[A Box2D polygon occupies the](https://box2d.org/documentation/md_collision.html#:~:text=Polygons%20are%20solid%20and%20never%20hollow) whole region inside its outline. To let a ball pass through a frame, build it from four narrow rectangles and leave the middle open.
 
 
 <a id="reading-example-measure-collisions"></a>
@@ -253,9 +243,7 @@ Distance is another useful question before contact occurs. In the next fragment,
 
 <a id="reading-quote-3"></a>
 
-> Calculate the intersection of two rectangles.
-
-[Calculate the intersection of two rectangles…](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection#:~:text=Calculate%20the%20intersection%20of%20two%20rectangles.).
+[To intersect two axis-aligned rectangles](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection#:~:text=Calculate%20the%20intersection%20of%20two%20rectangles.), find the overlap of their intervals along each axis. A gap on either axis means the rectangles do not intersect.
 
 One rectangle spans 0 to 6 horizontally and the other 4 to 9. If both run from 0 to 3 vertically, the [intersection](../read.html?doc=html/operators/geo-collision.en.md&lang=en#purpose-intersection) has width 2 and area 6. The same calculation tells us how much of a [sprite](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) lies inside a window.
 
@@ -608,19 +596,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Collision detection — [if, when, and where two or more objects…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#mw-content-text).
+1. [Collision detection](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Collision detection — [no further collision test is needed…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#Broad_phase).
+2. [Collision detection](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#Broad_phase).
 
 <a id="reading-source-3"></a>
 
-3. SDL\_GetRectIntersection — [Calculate the intersection of two rectangles…](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection#:~:text=Calculate%20the%20intersection%20of%20two%20rectangles.).
+3. [SDL\_GetRectIntersection](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection#:~:text=Calculate%20the%20intersection%20of%20two%20rectangles.).
 
 <a id="reading-source-4"></a>
 
-4. Box2D — Collision / Polygons — [Polygons are…](https://box2d.org/documentation/md_collision.html#:~:text=Polygons%20are%20solid%20and%20never%20hollow).
+4. [Box2D — Collision / Polygons](https://box2d.org/documentation/md_collision.html#:~:text=Polygons%20are%20solid%20and%20never%20hollow).
 
 <details>
 <summary>Related materials (103)</summary>

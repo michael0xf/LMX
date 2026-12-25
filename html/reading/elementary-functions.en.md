@@ -142,11 +142,7 @@ The curve shows a positive exponential: its rate of change grows with its value.
 
 <a id="reading-quote-1"></a>
 
-Which property of the exponential gives its instantaneous growth rate from the current value alone?
-
-> has a derivative everywhere equal to its value
-
-[has a derivative everywhere equal to its value…](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text).
+[The derivative of `exp(x)` equals](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text) the function itself at every point. The height of its graph therefore gives the slope of the tangent.
 
 At x = 0 the exponential is 1, so its slope there is also 1. The tangent line gives 1.01 at x = 0.01. This gives a first approximate step in solving the [differential equation](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content) y′ = y.
 
@@ -177,18 +173,14 @@ In this decimal teaching example, the inputs are first rounded to seven decimal 
 
 <a id="reading-quote-2"></a>
 
-> log1p(x) = log(1+x)
-
-[log1p(x) = log(1+x)…](https://netlib.org/cephes/doubldoc.html#unity).
+[The function `log1p(x)` computes the](https://netlib.org/cephes/doubldoc.html#unity) natural logarithm of one plus `x`. Passing a small increment separately lets the calculation retain its contribution.
 
 Take `x = 2⁻⁵⁴`. With [binary64](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content) rounding to nearest, `1 + x` becomes `1`. Then `log(1 + x)` gives zero. Pass the increment itself to the [function](../read.html?doc=html/operators/math.en.md&lang=en#purpose-transcendental) `log1p` and we get a positive number very close to `x`.
 
 
 <a id="reading-quote-3"></a>
 
-> Compute `exp(x) - 1`.
-
-[Compute \`exp(x) - 1\`…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.expm1.html#scipy.special.expm1).
+[For small `x`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.expm1.html#scipy.special.expm1), `exp(x)` may round to 1. The function `expm1(x)` computes `exp(x) − 1` directly to preserve the small increment.
 
 
 <a id="reading-example-elementary-functions-lmx-1"></a>
@@ -634,15 +626,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Exponential function — [has a derivative everywhere equal to its value…](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text).
+1. [Exponential function](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Cephes: unity functions — [log1p(x) = log(1+x)…](https://netlib.org/cephes/doubldoc.html#unity).
+2. [Cephes: unity functions](https://netlib.org/cephes/doubldoc.html#unity).
 
 <a id="reading-source-3"></a>
 
-3. SciPy: expm1 — [Compute \`exp(x) - 1\`…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.expm1.html#scipy.special.expm1).
+3. [SciPy: expm1](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.expm1.html#scipy.special.expm1).
 
 <details>
 <summary>Related materials (106)</summary>

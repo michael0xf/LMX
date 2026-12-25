@@ -305,11 +305,7 @@ ADC, analog-to-digital converter, превращает непрерывный э
 
 <a id="reading-quote-1"></a>
 
-Как записывается звуковая волна?
-
-> кодируется в виде непрерывной последовательности числовых отсчётов
-
-перевод [кодируется в виде непрерывной последовательности числовых отсчётов…](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text).
+[При цифровой записи измеряют уровень](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text) сигнала через равные промежутки времени. Значение одного такого измерения называют отсчётом.
 
 Соседние отсчёты расположены в определённом порядке. При 8000 отсчётов в секунду между ними проходит 125 микросекунд. Чтобы восстановить этот интервал, нужно знать и [частоту записи](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-content).
 
@@ -336,11 +332,7 @@ Mono содержит один channel, stereo — два, обычно левы
 
 <a id="reading-quote-2"></a>
 
-Что можно делать со звуком после его преобразования в числа?
-
-> записывать, редактировать, изменять и копировать с помощью компьютеров
-
-перевод [записывать, редактировать, изменять и копировать с помощью компьютеров…](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text).
+[Звуковой редактор переводит выбранный на](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text) шкале времени отрезок в диапазон номеров отсчётов. Этот диапазон можно скопировать, удалить или перенести в другое место записи.
 
 При частоте 48 000 отсчётов в секунду пауза длиной четверть секунды занимает 12 000 отсчётов на канал. Для удаления паузы в стереозаписи вырезают один и тот же интервал в обоих каналах.
 
@@ -417,9 +409,7 @@ return: frames * 1000 / rate
 
 <a id="reading-quote-3"></a>
 
-> Frame содержит по одному sample каждого channel.
-
-перевод [Frame содержит по одному sample каждого channel…](https://miniaud.io/docs/manual/index.html#:~:text=A%20%22frame%22%20is%20one%20sample%20for%20each%20channel.).
+[В стереозаписи один звуковой кадр](https://miniaud.io/docs/manual/index.html#:~:text=A%20%22frame%22%20is%20one%20sample%20for%20each%20channel.) содержит два отсчёта за один и тот же момент времени. Из 100 таких кадров получится 100 отсчётов левого канала и 100 правого.
 
 
 <a id="reading-example-digital-audio-lmx-2"></a>
@@ -2466,15 +2456,15 @@ Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
 
 <a id="reading-source-1"></a>
 
-1. Digital audio — перевод [кодируется в виде непрерывной последовательности числовых отсчётов…](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text).
+1. [Digital audio](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Digital audio — перевод [записывать, редактировать, изменять и копировать с помощью компьютеров…](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text).
+2. [Digital audio](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. miniaudio: frames and samples — перевод [Frame содержит по одному sample каждого channel…](https://miniaud.io/docs/manual/index.html#:~:text=A%20%22frame%22%20is%20one%20sample%20for%20each%20channel.).
+3. [miniaudio: frames and samples](https://miniaud.io/docs/manual/index.html#:~:text=A%20%22frame%22%20is%20one%20sample%20for%20each%20channel.).
 
 <details>
 <summary>Связанные материалы (238)</summary>

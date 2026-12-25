@@ -1373,20 +1373,14 @@ The receiver reconstructs values according to the format, not the sender’s mem
 
 <a id="reading-quote-1"></a>
 
-Serialization and deserialization are opposite directions across the same representation boundary.
-
-> extracting a data structure from a series of bytes
-
-[extracting a data structure from a series of…](https://en.wikipedia.org/wiki/Serialization#:~:text=This%20process%20of%20serializing%20an%20object%20is%20also%20called).
+[During deserialization the receiver reconstructs](https://en.wikipedia.org/wiki/Serialization#:~:text=This%20process%20of%20serializing%20an%20object%20is%20also%20called) a data structure from the transmitted bytes. The format tells it where one field ends and how to read the next.
 
 A byte length at the start of a message tells the reader how much space to set aside for a string. Counting characters is a separate step that requires [decoding the text](unicode-text.en.md#reading-content).
 
 
 <a id="reading-quote-5"></a>
 
-> Specify the exact byte order, size, and alignment.
-
-[Specify the…](https://docs.python.org/3/library/struct.html#:~:text=Specify%20the%20exact%20byte%20order%2C%20size%2C%20and%20alignment.).
+[To read a number from](https://docs.python.org/3/library/struct.html#:~:text=Specify%20the%20exact%20byte%20order%2C%20size%2C%20and%20alignment.) a message, the receiver needs its size and byte order. Alignment rules determine where the next field begins.
 
 Let the length occupy two bytes, with the text immediately after it and no padding for alignment. With the high byte first, `00 03` means a length of 3. With the low byte first, the same pair promises 768 bytes. The readers will disagree before they finish the name.
 
@@ -1413,20 +1407,14 @@ This is a schematic tagged record; exact tags and lengths depend on the chosen f
 
 <a id="reading-quote-2"></a>
 
-Portable wire formats must define representation instead of inheriting the sender’s in-memory arrangement.
-
-> copying the memory layout of the data structure cannot work reliably for all architectures
-
-[copying the memory layout of the data structure…](https://en.wikipedia.org/wiki/Serialization#:~:text=For%20some%20of%20these%20features%20to%20be%20useful).
+[Two processors can store the](https://en.wikipedia.org/wiki/Serialization#:~:text=For%20some%20of%20these%20features%20to%20be%20useful) same number differently, and two compilers can leave different gaps between fields. A shared representation lets both ends interpret a transmitted record consistently.
 
 Suppose a record contains the address of a station name. On another machine that number no longer points to the name. Send the text itself or a station number from a shared directory.
 
 
 <a id="reading-quote-6"></a>
 
-> ordered from most significant to least significant
-
-[ordered from…](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/ByteOrder.html#:~:text=ordered%20from%20most%20significant%20to%20least%20significant).
+[One way to send a](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/ByteOrder.html#:~:text=ordered%20from%20most%20significant%20to%20least%20significant) two-byte unsigned integer is to send the number of complete groups of 256 first. The second byte then holds the remainder.
 
 This describes big-endian byte order. As in ordinary decimal notation, the position with the greater weight comes first.
 
@@ -1477,9 +1465,7 @@ The header declares six payload bytes, but input ended after four. Two empty pos
 
 <a id="reading-quote-4"></a>
 
-> Never re-use a tag number.
-
-[Never re-use…](https://protobuf.dev/best-practices/dos-donts/#dont-re-use-a-tag-number).
+[Stored messages can outlive several](https://protobuf.dev/best-practices/dos-donts/#dont-re-use-a-tag-number) revisions of a numbered schema. Reusing the number of a former weight field for price could make a reader mistake an old weight for a price.
 
 
 ## A header promises the following values
@@ -1488,9 +1474,7 @@ CMP is a C library for MessagePack. In the example, the writer stores encoding s
 
 <a id="reading-quote-3"></a>
 
-> CMP is a C implementation of the MessagePack serialization format.
-
-[CMP is a C implementation of the MessagePack…](https://github.com/camgunz/cmp#readme).
+[A MessagePack value starts with](https://github.com/camgunz/cmp#readme) an indication of its type. CMP can write an integer, a string and an array in sequence, and the reader can recover the types as it goes.
 
 
 <a id="reading-example-binary-messages-array"></a>
@@ -3665,27 +3649,27 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Serialization — [extracting a data structure from a series of…](https://en.wikipedia.org/wiki/Serialization#:~:text=This%20process%20of%20serializing%20an%20object%20is%20also%20called).
+1. [Serialization](https://en.wikipedia.org/wiki/Serialization#:~:text=This%20process%20of%20serializing%20an%20object%20is%20also%20called).
 
 <a id="reading-source-2"></a>
 
-2. Serialization — [copying the memory layout of the data structure…](https://en.wikipedia.org/wiki/Serialization#:~:text=For%20some%20of%20these%20features%20to%20be%20useful).
+2. [Serialization](https://en.wikipedia.org/wiki/Serialization#:~:text=For%20some%20of%20these%20features%20to%20be%20useful).
 
 <a id="reading-source-3"></a>
 
-3. CMP — MessagePack implementation — [CMP is a C implementation of the MessagePack…](https://github.com/camgunz/cmp#readme).
+3. [CMP — MessagePack implementation](https://github.com/camgunz/cmp#readme).
 
 <a id="reading-source-4"></a>
 
-4. Protocol Buffers — Don’t Re-use a Tag Number — [Never re-use…](https://protobuf.dev/best-practices/dos-donts/#dont-re-use-a-tag-number).
+4. [Protocol Buffers — Don’t Re-use a Tag Number](https://protobuf.dev/best-practices/dos-donts/#dont-re-use-a-tag-number).
 
 <a id="reading-source-5"></a>
 
-5. Python — struct, Applications — [Specify the…](https://docs.python.org/3/library/struct.html#:~:text=Specify%20the%20exact%20byte%20order%2C%20size%2C%20and%20alignment.).
+5. [Python — struct, Applications](https://docs.python.org/3/library/struct.html#:~:text=Specify%20the%20exact%20byte%20order%2C%20size%2C%20and%20alignment.).
 
 <a id="reading-source-6"></a>
 
-6. Java SE — ByteOrder.BIG\_ENDIAN — [ordered from…](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/ByteOrder.html#:~:text=ordered%20from%20most%20significant%20to%20least%20significant).
+6. [Java SE — ByteOrder.BIG\_ENDIAN](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/ByteOrder.html#:~:text=ordered%20from%20most%20significant%20to%20least%20significant).
 
 <details>
 <summary>Related materials (1276)</summary>

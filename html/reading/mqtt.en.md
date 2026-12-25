@@ -281,11 +281,7 @@ The broker matches a publication topic against interested clients’ subscriptio
 
 <a id="reading-quote-1"></a>
 
-Which devices particularly benefit from keeping traffic small?
-
-> devices with resource constraints or limited network bandwidth
-
-[devices with resource constraints or limited network bandwidth…](https://en.wikipedia.org/wiki/MQTT#:~:text=MQTT%20is%20a%20lightweight%2C%20publish%E2%80%93subscribe).
+[A remote sensor may have](https://en.wikipedia.org/wiki/MQTT#:~:text=MQTT%20is%20a%20lightweight%2C%20publish%E2%80%93subscribe) little memory and a link that carries only a few short messages per minute. MQTT helps keep the overhead of regular readings small.
 
 A sensor reports once a minute. Cutting ten bytes from each [message](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content) saves 14,400 bytes over 1,440 reports per day. Connection setup is a separate cost.
 
@@ -308,11 +304,7 @@ A naming hierarchy groups messages; payload meaning and access permissions are d
 
 <a id="reading-quote-2"></a>
 
-A participant can publish measurements and subscribe to commands, but each publication names one topic.
-
-> Each client can both produce and receive data
-
-[Each client can both produce and receive data…](https://en.wikipedia.org/wiki/MQTT#:~:text=Each%20client%20can%20both%20produce%20and%20receive%20data).
+[A single MQTT client can](https://en.wikipedia.org/wiki/MQTT#:~:text=Each%20client%20can%20both%20produce%20and%20receive%20data) publish messages and subscribe to messages from other participants.
 
 A greenhouse controller publishes the temperature and receives a desired setpoint. A single client can use separate topics for the two messages.
 
@@ -345,9 +337,7 @@ For [sensor fusion](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#re
 
 <a id="reading-quote-3"></a>
 
-> This repository contains the coreMQTT library, an MQTT v5.0 client optimized for a low memory footprint.
-
-[This repository contains the coreMQTT library, an MQTT…](https://github.com/FreeRTOS/coreMQTT#readme).
+[A controller with little memory](https://github.com/FreeRTOS/coreMQTT#readme) can publish sensor readings and receive commands over MQTT. The compact coreMQTT client library is designed for such devices.
 
 
 <a id="reading-example-mqtt-packet-id"></a>
@@ -691,15 +681,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. MQTT — [devices with resource constraints or limited network bandwidth…](https://en.wikipedia.org/wiki/MQTT#:~:text=MQTT%20is%20a%20lightweight%2C%20publish%E2%80%93subscribe).
+1. [MQTT](https://en.wikipedia.org/wiki/MQTT#:~:text=MQTT%20is%20a%20lightweight%2C%20publish%E2%80%93subscribe).
 
 <a id="reading-source-2"></a>
 
-2. MQTT — [Each client can both produce and receive data…](https://en.wikipedia.org/wiki/MQTT#:~:text=Each%20client%20can%20both%20produce%20and%20receive%20data).
+2. [MQTT](https://en.wikipedia.org/wiki/MQTT#:~:text=Each%20client%20can%20both%20produce%20and%20receive%20data).
 
 <a id="reading-source-3"></a>
 
-3. coreMQTT — Client Library — [This repository contains the coreMQTT library, an MQTT…](https://github.com/FreeRTOS/coreMQTT#readme).
+3. [coreMQTT — Client Library](https://github.com/FreeRTOS/coreMQTT#readme).
 
 <details>
 <summary>Related materials (218)</summary>

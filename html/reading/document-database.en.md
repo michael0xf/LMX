@@ -465,18 +465,14 @@ Nesting groups related information; the application contract defines its meaning
 
 Document structure can be queried selectively instead of always returning every field of every record.
 
-> MongoDB supports field, range query and regular-expression searches.
-
-[MongoDB supports field, range query and regular-expression searches…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20implements%20its%20own%20query%20language%20called%20Mongo%20Query%20Language).
+> [MongoDB supports field](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20implements%20its%20own%20query%20language%20called%20Mongo%20Query%20Language), range query and regular-expression searches.
 
 The unique number 17 identifies one record. The inclusive range 17 to 20 allows four numbers. Finding a title by its prefix calls for a [string pattern](patterns-parsing.en.md#reading-content).
 
 
 <a id="reading-quote-4"></a>
 
-> A document is the basic unit of data in MongoDB.
-
-[A document…](https://www.mongodb.com/docs/manual/core/document/).
+[A MongoDB document can hold](https://www.mongodb.com/docs/manual/core/document/) the details of a single order. It can include an order number, a delivery address and a list of items with their quantities.
 
 
 ## Embedding information or leaving a reference
@@ -517,11 +513,7 @@ Every participant in the upper row holds records 1, 2, 3. The lower row distribu
 
 <a id="reading-quote-2"></a>
 
-The chosen shard key influences distribution, so scaling is tied to data and query design.
-
-> MongoDB scales horizontally using sharding.
-
-[MongoDB scales horizontally using sharding…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20scales%20horizontally%20using%20sharding.).
+[When a collection outgrows one](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20scales%20horizontally%20using%20sharding.) server, its documents can be distributed across several machines. MongoDB calls this partitioning technique sharding.
 
 Sharding partitions the documents of one collection. Different servers can be responsible for different partitions.
 
@@ -538,9 +530,7 @@ A borrowed document’s lifetime follows [memory ownership](../read.html?doc=htm
 
 <a id="reading-quote-3"></a>
 
-> The bson objects set in this function are ephemeral and good until the next call.
-
-[The bson objects set in this function are…](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
+[A cursor can reuse the](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle) current buffer for the next document. If the first document will be needed later, copy it before advancing the cursor.
 
 
 <a id="reading-example-document-database-find"></a>
@@ -2454,19 +2444,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. MongoDB — [MongoDB supports field, range query and regular-expression searches…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20implements%20its%20own%20query%20language%20called%20Mongo%20Query%20Language).
+1. [MongoDB](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20implements%20its%20own%20query%20language%20called%20Mongo%20Query%20Language).
 
 <a id="reading-source-2"></a>
 
-2. MongoDB — [MongoDB scales horizontally using sharding…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20scales%20horizontally%20using%20sharding.).
+2. [MongoDB](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20scales%20horizontally%20using%20sharding.).
 
 <a id="reading-source-3"></a>
 
-3. MongoDB C driver — mongoc\_cursor\_next — [The bson objects set in this function are…](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
+3. [MongoDB C driver — mongoc\_cursor\_next](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
 
 <a id="reading-source-4"></a>
 
-4. MongoDB — Documents — [A document…](https://www.mongodb.com/docs/manual/core/document/).
+4. [MongoDB — Documents](https://www.mongodb.com/docs/manual/core/document/).
 
 <details>
 <summary>Related materials (400)</summary>

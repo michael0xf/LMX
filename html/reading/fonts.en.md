@@ -263,20 +263,14 @@ Shaping and positioning connect textual content to the rendered image.
 
 <a id="reading-quote-1"></a>
 
-Readable text depends on coordinated choices of letter forms, size and spacing.
-
-> make written language legible and readable when displayed
-
-[make written language legible and readable when displayed…](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text).
+[The right type size and](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text) style depend on where the text will be read. In source code it is particularly important to distinguish similar characters such as zero and the letter O.
 
 In a [terminal](terminal.en.md#reading-content), `i` and `W` each occupy one column. Commander checks how far the pen advances after each letter when selecting a font.
 
 
 <a id="reading-quote-4"></a>
 
-> HarfBuzz is a text-shaping engine.
-
-[HarfBuzz is…](https://harfbuzz.github.io/what-is-harfbuzz.html#:~:text=HarfBuzz%20is%20a%20text-shaping%20engine).
+[To prepare text for display](https://harfbuzz.github.io/what-is-harfbuzz.html#:~:text=HarfBuzz%20is%20a%20text-shaping%20engine), HarfBuzz selects glyphs from a font for a sequence of characters and calculates the position of each glyph.
 
 The letters `f` and `i` can share a single shape called a ligature. Searching the source [text](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) for `fi` still finds both letters. Counting the [glyphs prepared for display](../read.html?doc=html/operators/text-font.en.md&lang=en#purpose-glyphs) may give just one at that position.
 
@@ -297,11 +291,7 @@ Baseline and advance describe placement; they are distinct from the visible shap
 
 <a id="reading-quote-2"></a>
 
-Arranging existing letter forms and designing those forms are related but distinct activities.
-
-> most typographers do not design typefaces
-
-[most typographers do not design typefaces…](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text).
+[Even with an existing typeface](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text), the typesetter chooses the type size, letter spacing and line length. Each choice affects readability.
 
 A line of ten letters has nine gaps. Add one point to each gap and the line grows by nine points. The letter outlines stay the same.
 
@@ -384,9 +374,7 @@ The FreeType quotation below locates the pen position on the baseline. That matt
 
 <a id="reading-quote-3"></a>
 
-> The pen position is always placed on the baseline.
-
-[The pen position is always placed on the…](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html#:~:text=The%20pen%20position%20is%20always%20placed%20on%20the%20baseline.).
+[In horizontal text the pen](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html#:~:text=The%20pen%20position%20is%20always%20placed%20on%20the%20baseline.) moves along the baseline. The descender of a lowercase “p” extends below that line.
 
 
 <a id="reading-example-fonts-lmx-2"></a>
@@ -683,19 +671,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Typography — [make written language legible and readable when displayed…](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text).
+1. [Typography](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Typography — [most typographers do not design typefaces…](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text).
+2. [Typography](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. FreeType: glyph metrics — [The pen position is always placed on the…](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html#:~:text=The%20pen%20position%20is%20always%20placed%20on%20the%20baseline.).
+3. [FreeType: glyph metrics](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html#:~:text=The%20pen%20position%20is%20always%20placed%20on%20the%20baseline.).
 
 <a id="reading-source-4"></a>
 
-4. HarfBuzz — What is HarfBuzz? — [HarfBuzz is…](https://harfbuzz.github.io/what-is-harfbuzz.html#:~:text=HarfBuzz%20is%20a%20text-shaping%20engine).
+4. [HarfBuzz — What is HarfBuzz?](https://harfbuzz.github.io/what-is-harfbuzz.html#:~:text=HarfBuzz%20is%20a%20text-shaping%20engine).
 
 <details>
 <summary>Related materials (196)</summary>

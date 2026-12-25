@@ -458,11 +458,7 @@ Vector path задаёт контур геометрией, например л�
 
 <a id="reading-quote-1"></a>
 
-Что хранится в файле PDF?
-
-> полное описание документа с фиксированной вёрсткой
-
-перевод [полное описание документа с фиксированной вёрсткой…](https://en.wikipedia.org/wiki/PDF#:~:text=Portable%20Document%20Format%20%28PDF%29%2C%20standardized%20as%20ISO%2032000).
+[В файле PDF положение текста](https://en.wikipedia.org/wiki/PDF#:~:text=Portable%20Document%20Format%20%28PDF%29%2C%20standardized%20as%20ISO%2032000) и рисунков задано для каждой страницы. При увеличении изображения меняется масштаб всей страницы, а расположение её частей сохраняется.
 
 Если сноска стоит внизу третьей страницы, на узком экране она останется на третьей странице. У [веб-страницы](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-content) при изменении ширины окна могут заново распределиться строки и измениться высота абзацев.
 
@@ -483,11 +479,7 @@ Reading order определяет, в какой последовательно
 
 <a id="reading-quote-2"></a>
 
-Для чего в PDF сохраняют сведения о логической структуре страницы?
-
-> обеспечить надёжное извлечение текста и доступность документа
-
-перевод [обеспечить надёжное извлечение текста и доступность документа…](https://en.wikipedia.org/wiki/PDF#:~:text=A%20tagged%20PDF%20%28see%20clause%2014.8%20in%20ISO%2032000%29).
+[По положению строк на странице](https://en.wikipedia.org/wiki/PDF#:~:text=A%20tagged%20PDF%20%28see%20clause%2014.8%20in%20ISO%2032000%29) трудно понять, в каком порядке читать две колонки или где заканчивается примечание. Сведения о логической структуре помогают программам извлечения текста и голосового чтения.
 
 Верхний колонтитул может повторять название книги на каждой странице. Пометка о том, что это элемент оформления, позволяет программе чтения вслух пропустить его и продолжить предложение, начатое на предыдущей странице.
 
@@ -510,9 +502,7 @@ Reading order определяет, в какой последовательно
 
 <a id="reading-quote-4"></a>
 
-> один пункт равен 1/72 дюйма.
-
-перевод [один пункт…](https://pymupdf.readthedocs.io/en/latest/app3.html#:~:text=one%20point%20equals%201%2F72%20inches.).
+[В одном дюйме 72 типографских](https://pymupdf.readthedocs.io/en/latest/app3.html#:~:text=one%20point%20equals%201%2F72%20inches.) пункта. Отрезок длиной 36 пунктов занимает полдюйма при печати в натуральную величину.
 
 Так задана обычная единица длины на странице PDF. Положение текста можно задать в пунктах ещё до выбора принтера.
 
@@ -545,9 +535,7 @@ return: widthInPoints * pixelsPerInch / 72
 
 <a id="reading-quote-3"></a>
 
-> Подходит для встраивания в программы, которым нужен простой вывод PDF.
-
-перевод [Подходит для встраивания в программы, которым нужен простой…](https://github.com/AndreRenaud/PDFGen#pdfgen).
+[Для печати квитанции программа может](https://github.com/AndreRenaud/PDFGen#pdfgen) сама разместить текст и линии на странице и сохранить её в формате PDF. Библиотека PDFGen позволяет встроить эту операцию прямо в приложение.
 
 
 <a id="reading-example-pdf-print-text"></a>
@@ -1055,19 +1043,19 @@ document.pdf\pdfgen\pdf_save(pdf @filename[0])
 
 <a id="reading-source-1"></a>
 
-1. PDF — перевод [полное описание документа с фиксированной вёрсткой…](https://en.wikipedia.org/wiki/PDF#:~:text=Portable%20Document%20Format%20%28PDF%29%2C%20standardized%20as%20ISO%2032000).
+1. [PDF](https://en.wikipedia.org/wiki/PDF#:~:text=Portable%20Document%20Format%20%28PDF%29%2C%20standardized%20as%20ISO%2032000).
 
 <a id="reading-source-2"></a>
 
-2. PDF — перевод [обеспечить надёжное извлечение текста и доступность документа…](https://en.wikipedia.org/wiki/PDF#:~:text=A%20tagged%20PDF%20%28see%20clause%2014.8%20in%20ISO%2032000%29).
+2. [PDF](https://en.wikipedia.org/wiki/PDF#:~:text=A%20tagged%20PDF%20%28see%20clause%2014.8%20in%20ISO%2032000%29).
 
 <a id="reading-source-3"></a>
 
-3. PDFGen — README — перевод [Подходит для встраивания в программы, которым нужен простой…](https://github.com/AndreRenaud/PDFGen#pdfgen).
+3. [PDFGen — README](https://github.com/AndreRenaud/PDFGen#pdfgen).
 
 <a id="reading-source-4"></a>
 
-4. PyMuPDF — Coordinates — перевод [один пункт…](https://pymupdf.readthedocs.io/en/latest/app3.html#:~:text=one%20point%20equals%201%2F72%20inches.).
+4. [PyMuPDF — Coordinates](https://pymupdf.readthedocs.io/en/latest/app3.html#:~:text=one%20point%20equals%201%2F72%20inches.).
 
 <details>
 <summary>Связанные материалы (420)</summary>

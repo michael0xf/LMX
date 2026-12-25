@@ -42,11 +42,7 @@ Setpoint — желаемое значение, measurement — измеренн
 
 <a id="reading-quote-1"></a>
 
-Как меняется работа регулятора, когда показания датчика поступают одно за другим?
-
-> непрерывное управление и автоматическая подстройка
-
-перевод [непрерывное управление и автоматическая подстройка…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
+[При каждом новом измерении регулятор](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text) сравнивает показание датчика с заданным значением. По разности он уточняет управляющее воздействие.
 
 Если передвинуть уставку с 21 до 19 градусов при температуре 18, ошибка уменьшится с трёх градусов до одного. Датчик пока передаёт [то же измерение](fieldbus.ru.md#reading-content).
 
@@ -91,11 +87,7 @@ Derivative реагирует и на быстрый noise. [Filter, обраб�
 
 <a id="reading-quote-2"></a>
 
-Какая величина нужна для расчёта интегральной составляющей регулятора при равных промежутках между измерениями?
-
-> накопленная сумма прошлых ошибок
-
-перевод [накопленная сумма прошлых ошибок…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
+[Интегральная составляющая учитывает](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text), как долго сохранялась ошибка и насколько она была велика. При равных промежутках между измерениями достаточно сложить ошибки с их знаками и умножить сумму на длительность одного промежутка.
 
 Три измерения с интервалом в секунду дали отклонения +3, +2 и −1 градус. Их сумма равна +4. При [интегрировании](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-content) методом прямоугольников с шагом в одну секунду получим 4 градус-секунды. Последнее отклонение уменьшило накопленную величину.
 
@@ -114,9 +106,7 @@ Anti-windup ограничивает или исправляет накопле�
 
 <a id="reading-quote-4"></a>
 
-> Другая распространённая anti-windup стратегия основана на условном интегрировании.
-
-перевод [Другая распространённая…](https://www.mathworks.com/help/simulink/slref/anti-windup-control-using-a-pid-controller.html#:~:text=Another%20common%20anti-windup%20strategy).
+[При условном интегрировании регулятор временно](https://www.mathworks.com/help/simulink/slref/anti-windup-control-using-a-pid-controller.html#:~:text=Another%20common%20anti-windup%20strategy) перестаёт накапливать ошибку, если нагреватель уже работает на пределе и поправка потребовала бы ещё большей мощности. Поправку в сторону уменьшения мощности можно учитывать сразу.
 
 
 <a id="reading-example-feedback-control-lmx-1"></a>
@@ -190,9 +180,7 @@ Sampling period — промежуток между updates — участвуе
 
 <a id="reading-quote-3"></a>
 
-> Каждый PID controller должен иметь отдельную instance structure.
-
-перевод [Каждый PID controller должен иметь отдельную instance structure…](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html#:~:text=A%20separate%20instance%20structure%20must%20be%20defined%20for%20each%20PID%20Controller.).
+[Два нагревателя могут работать по](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html#:~:text=A%20separate%20instance%20structure%20must%20be%20defined%20for%20each%20PID%20Controller.) одному алгоритму, но каждому регулятору нужна собственная память. Иначе при расчёте мощности второго нагревателя в сумму попадут ошибки первого.
 
 
 <a id="reading-example-feedback-control-lmx-3"></a>
@@ -227,19 +215,19 @@ Error 1 даёт output 2, уже без clipping.
 
 <a id="reading-source-1"></a>
 
-1. PID controller — перевод [непрерывное управление и автоматическая подстройка…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
+1. [PID controller](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. PID controller — перевод [накопленная сумма прошлых ошибок…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
+2. [PID controller](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. CMSIS-DSP: PID state — перевод [Каждый PID controller должен иметь отдельную instance structure…](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html#:~:text=A%20separate%20instance%20structure%20must%20be%20defined%20for%20each%20PID%20Controller.).
+3. [CMSIS-DSP: PID state](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html#:~:text=A%20separate%20instance%20structure%20must%20be%20defined%20for%20each%20PID%20Controller.).
 
 <a id="reading-source-4"></a>
 
-4. MathWorks: anti-windup control — перевод [Другая распространённая…](https://www.mathworks.com/help/simulink/slref/anti-windup-control-using-a-pid-controller.html#:~:text=Another%20common%20anti-windup%20strategy).
+4. [MathWorks: anti-windup control](https://www.mathworks.com/help/simulink/slref/anti-windup-control-using-a-pid-controller.html#:~:text=Another%20common%20anti-windup%20strategy).
 
 <details>
 <summary>Связанные материалы (6)</summary>

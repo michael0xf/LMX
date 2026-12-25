@@ -421,20 +421,14 @@ A relative name has meaning only together with its starting directory.
 
 <a id="reading-quote-1"></a>
 
-A file is a managed named unit, while the particular storage mechanism is a separate concern.
-
-> a named collection of data treated as a unit
-
-[a named collection of data treated as a…](https://en.wikipedia.org/wiki/Computer_file#:~:text=A%20computer%20file%20is%20a%20named%20collection%20of%20data).
+[A file system gives a](https://en.wikipedia.org/wiki/Computer_file#:~:text=A%20computer%20file%20is%20a%20named%20collection%20of%20data) collection of data a name. To find the file among others, a program also needs the directory in which the name appears.
 
 The files `src/a.txt` and `tmp/a.txt` share a filename. A [selection of files](../commander.en.md#selection) needs their paths to tell the entries apart.
 
 
 <a id="reading-quote-5"></a>
 
-> including the leading period
-
-[including the…](https://docs.python.org/3/library/os.path.html#:~:text=including%20the%20leading%20period).
+[When the separator belongs to](https://docs.python.org/3/library/os.path.html#:~:text=including%20the%20leading%20period) the extension, `map.png` splits into `map` and `.png`. Concatenating the two parts restores the original name.
 
 This is the convention used by `splitext`. The only dot in `.profile` occurs at the very start. The whole name counts as the stem and the extension is empty.
 
@@ -491,11 +485,7 @@ Reaching an intermediate layer is not necessarily the same as durable storage.
 
 <a id="reading-quote-2"></a>
 
-A filename can suggest interpretation, but the bytes and format rules still determine usable content.
-
-> On some platforms the format is indicated by its filename extension
-
-[On some platforms the format is indicated by…](https://en.wikipedia.org/wiki/Computer_file#:~:text=On%20some%20platforms%20the%20format%20is%20indicated%20by%20its%20filename%20extension).
+[A system can use the](https://en.wikipedia.org/wiki/Computer_file#:~:text=On%20some%20platforms%20the%20format%20is%20indicated%20by%20its%20filename%20extension) filename extension to choose an application to open the file. The extension suggests a format that can be checked against the contents.
 
 Rename `page.txt` to `page.pdf` and the directory listing changes. The file contents stay the same.
 
@@ -540,16 +530,12 @@ Names that look alike can have different [Unicode representations](../read.html?
 
 <a id="reading-quote-3"></a>
 
-> It supports UNIX and Windows path styles on all platforms.
-
-[It supports UNIX and Windows path styles on…](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
+[A server may need to](https://github.com/likle/cwalk#libcwalk---path-library-for-cc) parse file names recorded on a different machine. With cwalk, the program can choose the path conventions independently of its host operating system.
 
 
 <a id="reading-quote-4"></a>
 
-> If the argument is an absolute path, the previous path is ignored.
-
-[If…](https://docs.python.org/3/library/pathlib.html#:~:text=If%20the%20argument%20is%20an%20absolute%20path%2C%20the%20previous%20path%20is%20ignored.).
+[A relative path starts at](https://docs.python.org/3/library/pathlib.html#:~:text=If%20the%20argument%20is%20an%20absolute%20path%2C%20the%20previous%20path%20is%20ignored.) the selected directory. When a path component is absolute, joining starts over from its root.
 
 Try [joining paths](../read.html?doc=html/operators/os-path.en.md&lang=en#purpose-compose) in Unix notation. In Python `PurePosixPath("/sky") / "moon.txt"` gives `/sky/moon.txt`, while `PurePosixPath("/sky") / "/moon.txt"` gives `/moon.txt`. A single character before the name changed the starting point. We can get both paths without the file existing anywhere.
 
@@ -1345,23 +1331,23 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Computer file — [a named collection of data treated as a…](https://en.wikipedia.org/wiki/Computer_file#:~:text=A%20computer%20file%20is%20a%20named%20collection%20of%20data).
+1. [Computer file](https://en.wikipedia.org/wiki/Computer_file#:~:text=A%20computer%20file%20is%20a%20named%20collection%20of%20data).
 
 <a id="reading-source-2"></a>
 
-2. Computer file — [On some platforms the format is indicated by…](https://en.wikipedia.org/wiki/Computer_file#:~:text=On%20some%20platforms%20the%20format%20is%20indicated%20by%20its%20filename%20extension).
+2. [Computer file](https://en.wikipedia.org/wiki/Computer_file#:~:text=On%20some%20platforms%20the%20format%20is%20indicated%20by%20its%20filename%20extension).
 
 <a id="reading-source-3"></a>
 
-3. cwalk — README — [It supports UNIX and Windows path styles on…](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
+3. [cwalk — README](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
 
 <a id="reading-source-4"></a>
 
-4. Python — pathlib, Operators — [If…](https://docs.python.org/3/library/pathlib.html#:~:text=If%20the%20argument%20is%20an%20absolute%20path%2C%20the%20previous%20path%20is%20ignored.).
+4. [Python — pathlib, Operators](https://docs.python.org/3/library/pathlib.html#:~:text=If%20the%20argument%20is%20an%20absolute%20path%2C%20the%20previous%20path%20is%20ignored.).
 
 <a id="reading-source-5"></a>
 
-5. Python — os.path.splitext — [including the…](https://docs.python.org/3/library/os.path.html#:~:text=including%20the%20leading%20period).
+5. [Python — os.path.splitext](https://docs.python.org/3/library/os.path.html#:~:text=including%20the%20leading%20period).
 
 <details>
 <summary>Related materials (342)</summary>

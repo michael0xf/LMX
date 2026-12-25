@@ -90,11 +90,9 @@ additionPriority :int sys.priority("+")
 <a id="operator-read"></a>
 ### Поле после разбора документа
 
-После [разбора JSON](../reading/json.ru.md#reading-example-json-parse) у программы есть документ. При чтении [счётчика](../operators.ru.md#operator-paths) нужны две величины. Первая показывает, удалось ли [найти поле](../reading/json.ru.md#reading-example-json-field). Вторая хранит само число.
+После [разбора JSON](../reading/json.ru.md#reading-example-json-parse) прочитаем [счётчик](../operators.ru.md#operator-paths). Если удалось [найти поле](../reading/json.ru.md#reading-example-json-field), проверим его тип и передадим в `count` само число, а в `present` — единицу. Если поля нет, передадим в `present` ноль.
 
-«Вернуть значение по ключу, если ключ есть в словаре, иначе значение по умолчанию». [Справочник Python, dict.get, перевод](https://docs.python.org/3/library/stdtypes.html#dict.get)
-
-После проверки типа поля этот выбор можно выразить [условным оператором](basic.ru.md#operator-price).
+[Условный оператор](basic.ru.md#operator-price) проверяет `present`. Поэтому даже нулевое значение счётчика сохраняется, а запасное число 42 используется только при отсутствии поля.
 
 ```lmx
 CounterValue:

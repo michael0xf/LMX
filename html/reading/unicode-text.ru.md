@@ -671,20 +671,14 @@ Encoding хранит текст, а font и правила отображени
 
 <a id="reading-quote-1"></a>
 
-Что ещё описывает стандарт?
-
-> Стандарт Unicode охватывает больше, чем просто набор символов
-
-перевод [Стандарт Unicode охватывает больше, чем просто набор символов…](https://en.wikipedia.org/wiki/Unicode#:~:text=The%20Unicode%20character%20repertoire%20is%20synchronized).
+[Юникод присваивает знакам номера и](https://en.wikipedia.org/wiki/Unicode#:~:text=The%20Unicode%20character%20repertoire%20is%20synchronized) описывает свойства, по которым программы обрабатывают текст.
 
 Например, у букв есть свойство регистра. Оно позволяет найти строчную «я» по прописной «Я», даже если [шрифт](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-content) для обеих букв ещё не выбран.
 
 
 <a id="reading-quote-5"></a>
 
-> последовательность от одного до четырёх восьмибитных байтов
-
-перевод [последовательность от…](https://www.unicode.org/faq/utf_bom.html#:~:text=a%20sequence%20of%20one%20to%20four%208%2Dbit%20bytes).
+[В UTF-8 старший бит однобайтовой](https://www.unicode.org/faq/utf_bom.html#:~:text=a%20sequence%20of%20one%20to%20four%208%2Dbit%20bytes) записи равен нулю. Для более длинной записи начальные биты первого байта указывают её полную длину — два, три или четыре байта.
 
 Таков диапазон для одной кодовой точки в UTF-8. Две кодовые точки в записи буквы с ударением нужно считать по отдельности.
 
@@ -735,9 +729,7 @@ Encoding позволяет восстановить code points из bytes, т�
 
 <a id="reading-quote-2"></a>
 
-> Текст в Unicode обрабатывается и хранится в виде двоичных данных
-
-перевод [Текст в Unicode обрабатывается и хранится в виде…](https://en.wikipedia.org/wiki/Unicode#:~:text=Unicode%20text%20is%20processed%20and%20stored%20as%20binary%20data).
+[Номер символа в Юникоде можно](https://en.wikipedia.org/wiki/Unicode#:~:text=Unicode%20text%20is%20processed%20and%20stored%20as%20binary%20data) записать разными последовательностями байтов. Конкретную последовательность определяет кодировка.
 
 У латинской буквы A один и тот же номер `U+0041`. В UTF-8 её запись занимает байт `41`, а в UTF-16 с младшим байтом впереди — два байта `41 00`. Числа здесь записаны в шестнадцатеричной системе.
 
@@ -774,9 +766,7 @@ Normalization — приведение текста к выбранной ста
 
 <a id="reading-quote-4"></a>
 
-> Эквивалентные строки имеют единственное двоичное представление.
-
-перевод [Эквивалентные строки…](https://www.unicode.org/reports/tr15/#:~:text=equivalent%20strings%20have%20a%20unique%20binary%20representation).
+[Букву «ё» можно записать одним](https://www.unicode.org/reports/tr15/#:~:text=equivalent%20strings%20have%20a%20unique%20binary%20representation) знаком или сочетанием «е» с двумя точками сверху. Если привести обе записи к одной форме нормализации и выбрать одну кодировку, их можно сравнить побайтно.
 
 
 ## Сначала проверить, затем разделить
@@ -797,9 +787,7 @@ Segmentation определяет границы единиц текста: grap
 
 <a id="reading-quote-3"></a>
 
-> Определение границ также называется segmentation.
-
-перевод [Определение границ также называется segmentation…](https://www.unicode.org/reports/tr29/#Introduction).
+[Поиск границ слов или графемных](https://www.unicode.org/reports/tr29/#Introduction) кластеров называют сегментацией текста. Установив границы буквы, мы ещё должны выбрать правило сравнения разных её записей.
 
 Положим обе записи `é` в [словарь](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-content). Сравнение по байтам различит два ключа. Если ключи должны совпадать, приведём их [к одной форме](../read.html?doc=html/operators/text-unicode.ru.md&lang=ru#purpose-normalization) и при записи, и при поиске. Само имя можно по-прежнему показывать так, как его ввели.
 
@@ -1840,23 +1828,23 @@ text.utf8\utf8size(accent)
 
 <a id="reading-source-1"></a>
 
-1. Unicode — перевод [Стандарт Unicode охватывает больше, чем просто набор символов…](https://en.wikipedia.org/wiki/Unicode#:~:text=The%20Unicode%20character%20repertoire%20is%20synchronized).
+1. [Unicode](https://en.wikipedia.org/wiki/Unicode#:~:text=The%20Unicode%20character%20repertoire%20is%20synchronized).
 
 <a id="reading-source-2"></a>
 
-2. Unicode — перевод [Текст в Unicode обрабатывается и хранится в виде…](https://en.wikipedia.org/wiki/Unicode#:~:text=Unicode%20text%20is%20processed%20and%20stored%20as%20binary%20data).
+2. [Unicode](https://en.wikipedia.org/wiki/Unicode#:~:text=Unicode%20text%20is%20processed%20and%20stored%20as%20binary%20data).
 
 <a id="reading-source-3"></a>
 
-3. Unicode Standard Annex #29 — Introduction — перевод [Определение границ также называется segmentation…](https://www.unicode.org/reports/tr29/#Introduction).
+3. [Unicode Standard Annex #29 — Introduction](https://www.unicode.org/reports/tr29/#Introduction).
 
 <a id="reading-source-4"></a>
 
-4. Unicode Standard Annex #15 — Normalization Forms — перевод [Эквивалентные строки…](https://www.unicode.org/reports/tr15/#:~:text=equivalent%20strings%20have%20a%20unique%20binary%20representation).
+4. [Unicode Standard Annex #15 — Normalization Forms](https://www.unicode.org/reports/tr15/#:~:text=equivalent%20strings%20have%20a%20unique%20binary%20representation).
 
 <a id="reading-source-5"></a>
 
-5. Unicode FAQ — UTF-8, UTF-16, UTF-32 & BOM — перевод [последовательность от…](https://www.unicode.org/faq/utf_bom.html#:~:text=a%20sequence%20of%20one%20to%20four%208%2Dbit%20bytes).
+5. [Unicode FAQ — UTF-8, UTF-16, UTF-32 & BOM](https://www.unicode.org/faq/utf_bom.html#:~:text=a%20sequence%20of%20one%20to%20four%208%2Dbit%20bytes).
 
 <details>
 <summary>Связанные материалы (586)</summary>

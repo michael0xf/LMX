@@ -1,0 +1,439 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<sys/wait.h>"
+include: "<signal.h>"
+include: "<fcntl.h>"
+include: "<errno.h>"
+include: "<cJSON.h>"
+include: "<utf8proc.h>"
+
+# One stdio connection, one private working set. Requests run in order.
+# The owner keeps processing ping and cancellation during a long walk.
+mcp_server:
+    import: @layout
+    Session:
+        phase :int 0
+        root :@char 0
+        version :@char 0
+        registry :@ 0
+        seen :@ 0
+        pending :@ 0
+        db :@char 0
+        running :@ 0
+        child :int 0
+        output :@ 0
+        cancelled :int 0
+        began :uint64_t 0U
+    ---
+    emit:
+        id :@c.cJSON
+        result :@c.cJSON
+        code :int
+        message :@char
+        return: int
+        send:
+            packet :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(packet "jsonrpc" "2.0")
+            if: id = 0
+                c.cJSON_AddNullToObject(packet "id")
+            else:
+                c.cJSON_AddItemReferenceToObject(packet "id" id)
+            if: result != 0
+                c.cJSON_AddItemToObject(packet "result" result)
+            else:
+                error :@c.cJSON c.cJSON_AddObjectToObject(packet "error")
+                c.cJSON_AddNumberToObject(error "code" code)
+                c.cJSON_AddStringToObject(error "message" message)
+            raw :@char c.cJSON_PrintUnformatted(packet)
+            c.cJSON_Delete(packet)
+            if: raw = 0
+                return: 0
+            # stdin and stdout may share one nonblocking socket.
+            n :size_t c.strlen(raw)
+            raw[n] := 10
+            used :size_t 0U
+            while: used <= n
+                sent :longlong (cast: (longlong) c.write(1, raw + used, n + 1U - used))
+                if: sent < 0LL && (c.errno = c.EAGAIN || c.errno = c.EINTR || c.errno = c.EWOULDBLOCK)
+                    c.usleep(3000U)
+                    continue
+                if: sent <= 0LL
+                    c.cJSON_free(raw)
+                    return: 0
+                used += (cast: (size_t) sent)
+            c.cJSON_free(raw)
+            return: 1
+    report:
+        s :@Session
+        return: @c.cJSON
+        status:
+            obj :@c.cJSON c.cJSON_CreateObject()
+            server :@c.cJSON c.cJSON_AddObjectToObject(obj "server")
+            c.cJSON_AddStringToObject(server "implementation" "astra-mcp-lmx")
+            c.cJSON_AddStringToObject(server "transport" "stdio")
+            c.cJSON_AddStringToObject(server "protocolVersion" s\version)
+            source :@c.cJSON mcp_server.directory\tools(s\root)
+            c.cJSON_AddBoolToObject(server "stale" (source = 0 || c.cJSON_Compare(s\registry source 1) = 0))
+            c.cJSON_Delete(source)
+            c.cJSON_AddBoolToObject(obj "pipelineBusy" (s\child != 0))
+            c.cJSON_AddBoolToObject(obj "catalogue" (c.access(s\db c.R_OK) = 0))
+            runner :@char c.getenv("LMX_MCP_BOOTSTRAP")
+            c.cJSON_AddBoolToObject(obj "bootstrapConfigured" (runner != 0 && runner[0] = '/' && c.access(runner c.X_OK) = 0))
+            checks :@c.cJSON c.cJSON_AddObjectToObject(obj "sourceChecks")
+            c.cJSON_AddStringToObject(checks "name" "kernel-3")
+            c.cJSON_AddBoolToObject(checks "executesProgram" 0)
+            c.cJSON_AddStringToObject(checks "syntax" "Reader")
+            return: obj
+    bootstrap:
+        args :@c.cJSON
+        return: @c.cJSON
+        run:
+            # Only the operator may configure this separately authorized
+            # executable. A client cannot change its path, flags, or grants.
+            program :@char c.getenv("LMX_MCP_BOOTSTRAP")
+            profile :@char mcp_registry.text\get(args "profile")
+            if: program = 0 || program[0] != '/' || c.access(program c.X_OK) != 0
+                return: mcp_registry.reply\unavailable("bootstrap" "No owner-approved build runner configured")
+            if: profile = 0 || (c.strcmp(profile "smoke") != 0 && c.strcmp(profile "selfHost") != 0)
+                return: 0
+            child :int c.fork()
+            if: child = 0
+                c.execl(program program profile (cast: (@char) 0))
+                c._exit(127)
+            if: child < 0
+                return: 0
+            status :int 0
+            while: c.waitpid(child @status 0) < 0
+                if: c.errno != c.EINTR
+                    return: 0
+            out :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(out "operation" "bootstrap")
+            c.cJSON_AddStringToObject(out "profile" profile)
+            c.cJSON_AddNumberToObject(out "waitStatus" status)
+            if: status = 0
+                c.cJSON_AddStringToObject(out "result" "passed")
+                c.cJSON_AddStringToObject(out "execution" "completed")
+            else:
+                c.cJSON_AddStringToObject(out "result" "failed")
+                c.cJSON_AddStringToObject(out "execution" "crash")
+            return: out
+    dispatch:
+        s :@Session
+        name :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        perform:
+            if: c.strcmp(name "get_spec_rule") = 0
+                return: mcp_rules.call\run(s\root args)
+            if: c.strcmp(name "check_file") = 0 || c.strcmp(name "check_docs_edit") = 0 || c.strcmp(name "check_doc_examples") = 0
+                return: mcp_checks.call\run(s\root name args)
+            if: c.strcmp(name "catalogue_build") = 0 || c.strcmp(name "query_catalogue") = 0
+                return: mcp_index.call\run(s\root s\db name args)
+            if: c.strcmp(name "bootstrap") = 0
+                return: mcp_server.bootstrap\run(args)
+            return: 0
+    work:
+        s :@Session
+        return: int
+        launch:
+            if: s\child != 0 || c.cJSON_GetArraySize(s\pending) = 0
+                return: 1
+            s\running := c.cJSON_DetachItemFromArray(s\pending 0)
+            s\output := c.tmpfile()
+            id :@c.cJSON mcp_registry.json\get(s\running "id")
+            if: s\output = 0
+                ok :int mcp_server.emit\send(id 0 -32603 "No result stream")
+                c.cJSON_Delete(s\running)
+                s\running := 0
+                return: ok
+            params :@c.cJSON mcp_registry.json\get(s\running "params")
+            name :@char mcp_registry.text\get(params "name")
+            args :@c.cJSON mcp_registry.json\get(params "arguments")
+            s\cancelled := 0
+            s\began := Platform.uint64_t\read()
+            fd :int c.fileno(s\output)
+            c.fcntl(fd c.F_SETFD c.FD_CLOEXEC)
+            s\child := c.fork()
+            if: s\child = 0
+                if: c.setpgid(0 0) != 0 || c.dup2(2 1) < 0
+                    c._exit(2)
+                c.close(0)
+                if: c.open("/dev/null" c.O_RDONLY) != 0
+                    c._exit(2)
+                payload :@c.cJSON mcp_server.dispatch\perform(s name args)
+                result :@c.cJSON mcp_registry.tool\wrap(payload)
+                if: result = 0
+                    c._exit(3)
+                raw :@char c.cJSON_PrintUnformatted(result)
+                if: raw = 0 || c.strlen(raw) > 4190000U
+                    c._exit(4)
+                left :size_t c.strlen(raw)
+                while: left > 0U
+                    n :longlong (cast: (longlong) c.write(fd raw left))
+                    if: n <= 0LL
+                        c._exit(5)
+                    raw := raw + (cast: (size_t) n)
+                    left -= (cast: (size_t) n)
+                c._exit(0)
+            if: s\child < 0
+                s\child := 0
+                return: mcp_server.done\reply(s 1)
+            c.setpgid(s\child s\child)
+            return: 1
+        poll:
+            if: s\child = 0
+                return: mcp_server.work\launch(s)
+            status :int 0
+            pid :int c.waitpid(s\child @status c.WNOHANG)
+            if: pid = 0
+                if: s\cancelled && Platform.uint64_t\read() - s\began > 500U
+                    c.kill(0 - s\child c.SIGKILL)
+                return: 1
+            if: pid < 0
+                return: c.errno = c.EINTR
+            s\child := 0
+            return: mcp_server.done\reply(s status)
+    done:
+        s :@Session
+        status :int
+        return: int
+        reply:
+            ok :int 1
+            if: s\cancelled = 0
+                id :@c.cJSON mcp_registry.json\get(s\running "id")
+                result :@c.cJSON 0
+                if: status = 0
+                    fd :int c.fileno(s\output)
+                    n :longlong (cast: (longlong) c.lseek(fd 0 c.SEEK_END))
+                    if: n > 0LL && n <= 4190000LL && c.lseek(fd 0 c.SEEK_SET) = 0
+                        size :size_t (cast: (size_t) n)
+                        buf :@char (cast: (@char) c.calloc(size + 1U 1U))
+                        if: buf != 0
+                            if: c.fread(buf 1U size s\output) = size
+                                result := c.cJSON_CreateRaw(buf)
+                            c.free(buf)
+                ok := mcp_server.emit\send(id result -32603 "Worker failed or response too large, request a smaller page")
+            c.fclose(s\output)
+            c.cJSON_Delete(s\running)
+            s\running := 0
+            s\output := 0
+            return: ok
+    cancel:
+        s :@Session
+        id :@c.cJSON
+        return: int
+        request:
+            if: id = 0
+                return: 1
+            if: s\child > 0 && c.cJSON_Compare(id mcp_registry.json\get(s\running "id") 1)
+                if: s\cancelled = 0
+                    s\began := Platform.uint64_t\read()
+                    s\cancelled := 1
+                    c.kill(0 - s\child c.SIGTERM)
+                return: 1
+            i :int 0
+            while: i < c.cJSON_GetArraySize(s\pending)
+                entry :@c.cJSON c.cJSON_GetArrayItem(s\pending i)
+                if: c.cJSON_Compare(id mcp_registry.json\get(entry "id") 1)
+                    c.cJSON_DeleteItemFromArray(s\pending i)
+                    break
+                i += 1
+            return: 1
+    request:
+        s :@Session
+        msg :@c.cJSON
+        return: int
+        accept:
+            if: msg = 0
+                return: mcp_server.emit\send(0 0 -32700 "Expected one UTF-8 JSON object")
+            id :@c.cJSON mcp_registry.json\get(msg "id")
+            rpc :@char mcp_registry.text\get(msg "jsonrpc")
+            method :@char mcp_registry.text\get(msg "method")
+            params :@c.cJSON mcp_registry.json\get(msg "params")
+            if: rpc = 0 || c.strcmp(rpc "2.0") != 0
+                return: mcp_server.emit\send(0 0 -32600 "Expected JSON-RPC 2.0")
+            if: method = 0 && (mcp_registry.json\get(msg "result") != 0 || mcp_registry.json\get(msg "error") != 0)
+                return: 1
+            if: method = 0 || mcp_registry.json\get(msg "result") != 0 || mcp_registry.json\get(msg "error") != 0
+                return: mcp_server.emit\send(0 0 -32600 "Invalid request")
+            if: id = 0
+                if: s\phase = 1 && c.strcmp(method "notifications/initialized") = 0
+                    s\phase := 2
+                if: s\phase = 2 && c.strcmp(method "notifications/cancelled") = 0
+                    return: mcp_server.cancel\request(s mcp_registry.json\get(params "requestId"))
+                return: 1
+            token :@char c.cJSON_PrintUnformatted(id)
+            if: token = 0
+                return: 0
+            if: c.cJSON_IsString(id) = 0 && (c.strspn(token "-0123456789") != c.strlen(token) || token[0] = 0)
+                c.cJSON_free(token)
+                return: mcp_server.emit\send(0 0 -32600 "Use an integer or string id")
+            if: c.strlen(token) > 512U || c.cJSON_GetArraySize(s\seen) >= 65536 || mcp_registry.json\get(s\seen token) != 0
+                c.cJSON_free(token)
+                return: mcp_server.emit\send(id 0 -32600 "Repeated id or connection limit")
+            mark :@c.cJSON c.cJSON_AddBoolToObject(s\seen token 1)
+            c.cJSON_free(token)
+            if: mark = 0
+                return: 0
+            if: params != 0 && c.cJSON_IsObject(params) = 0
+                return: mcp_server.emit\send(id 0 -32602 "Expected object parameters")
+            if: c.strcmp(method "ping") = 0
+                return: mcp_server.emit\send(id c.cJSON_CreateObject() 0 "")
+            if: c.strcmp(method "initialize") = 0
+                if: s\phase != 0
+                    return: mcp_server.emit\send(id 0 -32600 "Already initialized")
+                info :@c.cJSON mcp_registry.json\get(params "clientInfo")
+                ver :@char mcp_registry.text\get(params "protocolVersion")
+                if: ver = 0 || mcp_registry.text\get(info "name") = 0 || mcp_registry.text\get(info "version") = 0 || c.cJSON_IsObject(mcp_registry.json\get(params "capabilities")) = 0
+                    return: mcp_server.emit\send(id 0 -32602 "Expected clientInfo, protocolVersion and capabilities")
+                s\version := "2025-11-25"
+                if: c.strcmp(ver "2025-06-18") = 0
+                    s\version := "2025-06-18"
+                s\phase := 1
+                reply :@c.cJSON c.cJSON_CreateObject()
+                c.cJSON_AddStringToObject(reply "protocolVersion" s\version)
+                c.cJSON_AddObjectToObject(c.cJSON_AddObjectToObject(reply "capabilities") "tools")
+                server :@c.cJSON c.cJSON_AddObjectToObject(reply "serverInfo")
+                c.cJSON_AddStringToObject(server "name" "astra-mcp-lmx")
+                c.cJSON_AddStringToObject(server "version" "1.0")
+                return: mcp_server.emit\send(id reply 0 "")
+            if: s\phase != 2
+                return: mcp_server.emit\send(id 0 -32002 "Finish initialization first")
+            if: c.strcmp(method "tools/list") = 0
+                if: mcp_registry.json\get(params "cursor") != 0
+                    return: mcp_server.emit\send(id 0 -32602 "No more pages")
+                return: mcp_server.emit\send(id c.cJSON_Duplicate(s\registry 1) 0 "")
+            if: c.strcmp(method "tools/call") != 0
+                return: mcp_server.emit\send(id 0 -32601 "Method not found")
+            name :@char mcp_registry.text\get(params "name")
+            spec :@c.cJSON mcp_registry.schema\find(s\registry name)
+            if: spec = 0
+                return: mcp_server.emit\send(id 0 -32602 "Unknown tool")
+            args :@c.cJSON mcp_registry.json\get(params "arguments")
+            if: args = 0
+                args := c.cJSON_AddObjectToObject(params "arguments")
+            if: mcp_registry.inputs\fill(spec args) = 0
+                failure :@c.cJSON c.cJSON_CreateObject()
+                c.cJSON_AddStringToObject(failure "execution" "protocolError")
+                c.cJSON_AddStringToObject(failure "result" "indeterminate")
+                c.cJSON_AddStringToObject(failure "message" "Missing, unknown or incorrectly typed argument")
+                return: mcp_server.emit\send(id mcp_registry.tool\wrap(failure) 0 "")
+            if: c.strcmp(name "service_status") = 0
+                return: mcp_server.emit\send(id mcp_registry.tool\wrap(mcp_server.report\status(s)) 0 "")
+            if: c.cJSON_GetArraySize(s\pending) >= 15
+                return: mcp_server.emit\send(id 0 -32000 "Queue full")
+            if: c.cJSON_AddItemToArray(s\pending c.cJSON_Duplicate(msg 1)) = 0
+                return: 0
+            return: mcp_server.work\launch(s)
+    input:
+        s :@Session
+        buf :@char
+        return: int
+        pump:
+            used :size_t 0U
+            start :size_t 0U
+            flags :int c.fcntl(0 c.F_GETFL 0)
+            if: flags < 0 || c.fcntl(0, c.F_SETFL, flags | c.O_NONBLOCK) < 0
+                return: 1
+            while: 1
+                if: mcp_server.work\poll(s) = 0
+                    return: 1
+                if: used = 8388608U
+                    return: 2
+                count :longlong (cast: (longlong) c.read(0, buf + used, 8388608U - used))
+                if: count = 0
+                    return: 0
+                if: count < 0LL
+                    if: c.errno != c.EAGAIN && c.errno != c.EINTR && c.errno != c.EWOULDBLOCK
+                        return: 1
+                    c.usleep(3000U)
+                    continue
+                i :size_t used
+                used += (cast: (size_t) count)
+                while: i < used
+                    if: buf[i] = 0
+                        return: 2
+                    if: buf[i] = 10
+                        buf[i] := 0
+                        obj :@c.cJSON 0
+                        if: i > start && mcp_files.utf8\valid(buf + start, i - start)
+                            obj := ai_params.raw\object(buf + start)
+                        ok :int mcp_server.request\accept(s obj)
+                        c.cJSON_Delete(obj)
+                        if: ok = 0
+                            return: 1
+                        start := i + 1U
+                    i += 1U
+                if: start != 0U
+                    used -= start
+                    c.memmove(buf buf + start used)
+                    start := 0U
+    directory:
+        root :@char
+        return: @c.cJSON
+        tools:
+            path :@char mcp_files.path\resolve(root "tools/astra_mcp/native/tools.json")
+            if: path = 0
+                return: 0
+            n :size_t 0U
+            bytes :@char mcp_files.path_size\read(path @n)
+            c.free(path)
+            if: bytes = 0
+                return: 0
+            obj :@c.cJSON 0
+            if: mcp_files.utf8\valid(bytes n) && c.strlen(bytes) = n
+                obj := ai_params.raw\object(bytes)
+            c.free(bytes)
+            return: obj
+    start:
+        return: int
+        run:
+            requested :@char c.getenv("LMX_MCP_ROOT")
+            if: requested = 0
+                requested := "."
+            s :@Session @(mcp_server.Session)
+            s\root := c.realpath(requested 0)
+            if: s\root = 0 || c.strcmp(s\root "/") = 0 || c.chdir(s\root) != 0
+                return: 2
+            s\registry := mcp_server.directory\tools(s\root)
+            if: c.cJSON_GetArraySize(mcp_registry.json\get(s\registry "tools")) != 8
+                c.fputs("Set LMX_MCP_ROOT to a checkout containing the native tool registry\n" c.stderr)
+                return: 3
+            s\pending := c.cJSON_CreateArray()
+            s\seen := c.cJSON_CreateObject()
+            folder :@char c.strdup("/tmp/lmx-mcp.XXXXXX")
+            if: folder = 0 || c.mkdtemp(folder) = 0
+                return: 4
+            db :[128]char
+            report :[128]char
+            file :[128]char
+            c.snprintf(@db[0] 128U "%s/catalogue.sqlite" folder)
+            c.snprintf(@report[0] 128U "%s/report" folder)
+            s\db := @db[0]
+            c.setenv("LMX_MCP_REPORT" @report[0] 1)
+            buffer :@char (cast: (@char) c.malloc(8388609U))
+            result :int 1
+            if: buffer != 0 && s\pending != 0 && s\seen != 0
+                result := mcp_server.input\pump(s buffer)
+            if: s\child > 0
+                c.kill(0 - s\child c.SIGKILL)
+                status :int 0
+                c.waitpid(s\child @status 0)
+                c.fclose(s\output)
+            c.unlink(s\db)
+            c.snprintf(@file[0] 128U "%s-journal" s\db)
+            c.unlink(@file[0])
+            c.unlink(@report[0])
+            c.snprintf(@file[0] 128U "%s.new" @report[0])
+            c.unlink(@file[0])
+            c.rmdir(folder)
+            c.free(folder)
+            c.free(s\root)
+            c.free(buffer)
+            c.cJSON_Delete(s\running)
+            c.cJSON_Delete(s\pending)
+            c.cJSON_Delete(s\registry)
+            c.cJSON_Delete(s\seen)
+            return: result

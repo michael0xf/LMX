@@ -223,11 +223,7 @@ Compilation переводит программу в другую форму и�
 
 <a id="reading-quote-1"></a>
 
-В какой момент работает JIT-компилятор?
-
-> компиляция кода во время выполнения программы
-
-перевод [компиляция кода во время выполнения программы…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=Just-in-time%20%28JIT%29%20compilation%20%28also%20dynamic%20translation).
+[Компиляцию отдельного вычисления можно отложить](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=Just-in-time%20%28JIT%29%20compilation%20%28also%20dynamic%20translation) до момента, когда оно понадобится уже работающей программе. Получившиеся машинные команды пригодятся и при следующих обращениях.
 
 При первом вычислении [формулы](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content) в таблице программа может затратить время на её компиляцию. Если меняются только числа в ячейках, готовый код можно вызвать повторно. Поэтому первый расчёт и серию пересчётов полезно измерять отдельно.
 
@@ -244,11 +240,7 @@ Compilation переводит программу в другую форму и�
 
 <a id="reading-quote-2"></a>
 
-Что сопоставляют с затратами на подготовку кода?
-
-> ускорение, полученное благодаря компиляции или повторной компиляции
-
-перевод [ускорение, полученное благодаря компиляции или повторной компиляции…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=A%20system%20implementing%20a%20JIT%20compiler%20typically%20continuously%20analyses).
+[На подготовку машинного кода тоже](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=A%20system%20implementing%20a%20JIT%20compiler%20typically%20continuously%20analyses) уходит время. Выигрыш зависит от того, сколько раз программа воспользуется этим кодом и сколько сэкономит при каждом вызове.
 
 Пусть компиляция занимает 12 миллисекунд и экономит по 3 миллисекунды на вызове. Четыре вызова покроют затраты. На пятом программа выиграет первые 3 миллисекунды.
 
@@ -273,9 +265,7 @@ SLJIT — библиотека, которая принимает низкоур
 
 <a id="reading-quote-3"></a>
 
-> SLJIT — низкоуровневый JIT compiler, независимый от платформы.
-
-перевод [SLJIT — низкоуровневый JIT compiler, независимый от платформы…](https://github.com/zherczeg/sljit#purpose).
+[Программа может во время работы](https://github.com/zherczeg/sljit#purpose) составить последовательность простых операций и поручить библиотеке SLJIT перевод в машинные команды. Одно и то же описание вычисления тогда годится для разных процессоров.
 
 
 <a id="reading-example-jit-executables-status"></a>
@@ -561,15 +551,15 @@ free_compiler завершает жизнь workspace; код учитывает
 
 <a id="reading-source-1"></a>
 
-1. Just-in-time compilation — перевод [компиляция кода во время выполнения программы…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=Just-in-time%20%28JIT%29%20compilation%20%28also%20dynamic%20translation).
+1. [Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=Just-in-time%20%28JIT%29%20compilation%20%28also%20dynamic%20translation).
 
 <a id="reading-source-2"></a>
 
-2. Just-in-time compilation — перевод [ускорение, полученное благодаря компиляции или повторной компиляции…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=A%20system%20implementing%20a%20JIT%20compiler%20typically%20continuously%20analyses).
+2. [Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=A%20system%20implementing%20a%20JIT%20compiler%20typically%20continuously%20analyses).
 
 <a id="reading-source-3"></a>
 
-3. SLJIT — Purpose — перевод [SLJIT — низкоуровневый JIT compiler, независимый от платформы…](https://github.com/zherczeg/sljit#purpose).
+3. [SLJIT — Purpose](https://github.com/zherczeg/sljit#purpose).
 
 <details>
 <summary>Связанные материалы (197)</summary>

@@ -36,11 +36,7 @@ Structural marks become a displayable document structure.
 
 <a id="reading-quote-1"></a>
 
-Markdown aims to preserve readability in its unrendered source, not only in the published output.
-
-> the language be readable as-is
-
-[the language be readable as-is…](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
+[Markdown is designed to be](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability) readable in a plain text editor. Sections and list items are recognizable even before conversion to a web page.
 
 Look for the markers at the start of a heading in a Markdown file. When the file is converted into [HTML](html-dom.en.md#reading-content), the heading becomes a document element.
 
@@ -65,11 +61,7 @@ Illustrative processor A supports the table extension, while processor B leaves 
 
 <a id="reading-quote-2"></a>
 
-Extensions explain why different processors may support different document features despite sharing the Markdown name.
-
-> many Markdown implementations appeared
-
-[many Markdown implementations appeared…](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
+[Markdown processors support different extensions](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly) to the basic syntax. The same source file can therefore look different from one program to another.
 
 To test moving a document, open a small table in both programs. If one displays lines of text with vertical bars, check whether it supports tables and whether that extension is enabled.
 
@@ -98,9 +90,7 @@ Separating blocks and inline parts is a concrete case of [grammar-based parsing]
 
 <a id="reading-quote-3"></a>
 
-> Any sequence of characters is a valid CommonMark document.
-
-[Any sequence of characters is a valid CommonMark…](https://spec.commonmark.org/0.31.2/#characters-and-lines).
+[CommonMark can parse any sequence](https://spec.commonmark.org/0.31.2/#characters-and-lines) of characters. When a line falls outside a markup rule, the punctuation can remain part of the plain text.
 
 Compare `# Moon` with `#Moon`. A space follows the hash in the first case and CommonMark recognizes a heading. The second gives an ordinary paragraph. If a line is missing from a table of contents, inspect the [markup node](../read.html?doc=html/operators/document-markup.en.md&lang=en#purpose-nodes) produced by the parser.
 
@@ -181,15 +171,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Markdown — [the language be readable as-is…](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
+1. [Markdown](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
 
 <a id="reading-source-2"></a>
 
-2. Markdown — [many Markdown implementations appeared…](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
+2. [Markdown](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
 
 <a id="reading-source-3"></a>
 
-3. CommonMark 0.31.2 — Characters and lines — [Any sequence of characters is a valid CommonMark…](https://spec.commonmark.org/0.31.2/#characters-and-lines).
+3. [CommonMark 0.31.2 — Characters and lines](https://spec.commonmark.org/0.31.2/#characters-and-lines).
 
 <details>
 <summary>Related materials (6)</summary>

@@ -1,0 +1,487 @@
+include: "<string.h>"
+include: "<stdlib.h>"
+include: "<stdio.h>"
+
+# Whole reach walk for the two published layouts. Same Unit entry as
+# kernel-3/tests/catalogue_calls.lm2. No translation or execution of a
+# supplied program. The caller owns the database and the transaction.
+mcp_walk:
+    import: @layout
+    import: @Sqlite
+    # An older walk can still have unchanged bytes for every S row even
+    # after a new source has been added. Record and check the names too.
+    scan:
+        root :@char
+        relative :@char
+        statement :@
+        depth :int
+        checking :int
+        seen :@int
+        return: int
+        listing:
+            if: relative = 0 || depth > 32
+                return: 1
+            path :@char mcp_files.path\resolve(root relative)
+            if: path = 0
+                return: 1
+            dir :@ Platform.path\open_directory(path)
+            c.free(path)
+            if: dir = 0
+                suffix :@char c.strrchr(relative '.')
+                if: suffix = 0 || (c.strcasecmp(suffix ".lm2") != 0 && c.strcasecmp(suffix ".lm3") != 0 && c.strcasecmp(suffix ".lmx") != 0)
+                    return: 0
+                if: CatalogueStore.put\text(statement 1 relative 0LL) != 0
+                    return: 1
+                seen@ += 1
+                if: checking = 0
+                    return: CatalogueStore.stepped\write(statement)
+                return: Sqlite.statement_to_int\step(statement) != Sqlite.code\row() || Sqlite.statement_to_int\reset(statement) != Sqlite.code\ok()
+            bad :int 0
+            while: bad = 0
+                name :@char Platform.directory_to_ref_char\next_name(dir)
+                if: name = 0
+                    break
+                if: name[0] = '.' || (depth = 0 && (c.strcmp(name "tests") = 0 || c.strcmp(name "recipe.lm2") = 0))
+                    continue
+                child :@char c.sqlite3_mprintf("%s/%s" relative name)
+                bad := mcp_walk.scan\listing(root child statement depth + 1 checking seen)
+                c.sqlite3_free(child)
+            Platform.directory\close(dir)
+            return: bad
+    listing:
+        root :@char
+        db :@
+        return: int
+        # A read-only operation. Checking both membership and size detects
+        # renamed, deleted and newly added source files.
+        fresh:
+            row :@ Sqlite.db_text_to_ref\prepare(db "select tree,(select count(*) from walk_listing) from walk where id=1")
+            if: row = 0
+                return: 1
+            bad :int 1
+            if: Sqlite.statement_to_int\step(row) = Sqlite.code\row()
+                tree :@char Sqlite.statement_column_to_ref_char\column(row 0)
+                check :@ Sqlite.db_text_to_ref\prepare(db "select 1 from walk_listing where path=?1")
+                if: check != 0 && tree != 0 && (c.strcmp(tree "src") = 0 || c.strcmp(tree "lmx-dev/kernel-3") = 0)
+                    seen :int 0
+                    bad := mcp_walk.scan\listing(root tree check 0 1 @seen) || seen = 0 || seen != c.sqlite3_column_int(row 1)
+                Sqlite.statement_to_int\finalize(check)
+            Sqlite.statement_to_int\finalize(row)
+            return: bad
+    # Check every component and source before Tool loads the tree. A component
+    # must be a single name in the selected kernel, never a relative path.
+    component:
+        root :@char
+        prefix :@char
+        name :@KernelLmx
+        return: int
+        check:
+            if: name = 0 || length(name) = 0U || length(name) > 128U
+                return: 1
+            word :@char CatalogueStore.text\kept((cast: (@char) name\storage) length(name))
+            if: word = 0
+                return: 1
+            folder :[256]char
+            n :int c.snprintf(@folder[0] 256U "%s/%s" prefix word)
+            valid :int CatalogueStore.named\word(word length(name))
+            c.free(word)
+            if: valid = 0 || n <= 0 || n >= 256
+                return: 1
+            absolute :@char mcp_files.path\resolve(root @folder[0])
+            if: absolute = 0
+                return: 1
+            opened :@ Platform.path\open_directory(absolute)
+            c.free(absolute)
+            if: opened = 0
+                return: 1
+            bad :int 0
+            while: bad = 0
+                child :@char Platform.directory_to_ref_char\next_name(opened)
+                if: child = 0
+                    break
+                if: Tool.name_to_int\is_source(child) = 0
+                    continue
+                relative :[4096]char
+                n := c.snprintf(@relative[0] 4096U "%s/%s" @folder[0] child)
+                if: n <= 0 || n >= 4096
+                    bad := 1
+                    break
+                path :@char mcp_files.path\resolve(root @relative[0])
+                if: path = 0 || mcp_files.regular\allowed(path) = 0
+                    bad := 1
+                c.free(path)
+            Platform.directory\close(opened)
+            return: bad
+    source:
+        insert :@
+        number :int
+        relative :@char
+        hash :@char
+        size :longlong
+        return: int
+        store:
+            if: CatalogueStore.put\number(insert 1 0 (cast: (longlong) number)) != 0 || CatalogueStore.put\text(insert 2 relative 0LL) != 0
+                return: 1
+            if: CatalogueStore.put\text(insert 3 hash 0LL) != 0 || CatalogueStore.put\number(insert 4 0 size) != 0
+                return: 1
+            return: CatalogueStore.stepped\write(insert)
+    sources:
+        root :@char
+        insert :@
+        index :@LowerText
+        layout :@LowerText
+        return: int
+        # The path and CRC/size streams are produced as the kernel reads.
+        # The recipe occupies slot zero, followed by the sources in order.
+        save:
+            start :size_t 0U
+            at :size_t 0U
+            order :int 1
+            skip :size_t c.strlen(root)
+            while: start < index\used
+                end :size_t start
+                while: end < index\used && index\bytes[end] != 10
+                    end += 1U
+                stop :size_t at
+                while: stop < layout\used && layout\bytes[stop] != 10
+                    stop += 1U
+                if: end >= index\used || stop >= layout\used || stop < at + 10U || layout\bytes[at + 8U] != 9
+                    return: 1
+                index\bytes[end] := 0
+                layout\bytes[at + 8U] := 0
+                layout\bytes[stop] := 0
+                file :@char index\bytes + start
+                if: c.strncmp(file root skip) != 0 || file[skip] != '/'
+                    return: 1
+                relative :@char file + skip + 1U
+                full :@char mcp_files.path\resolve(root relative)
+                if: full = 0
+                    return: 1
+                c.free(full)
+                size :longlong c.strtoll(layout\bytes + at + 9U 0 10)
+                if: mcp_walk.source\store(insert order relative (layout\bytes + at) size) != 0
+                    return: 1
+                order += 1
+                start := end + 1U
+                at := stop + 1U
+            return: at != layout\used || order <= 1
+    # Read the kernel's own final catalogue, including the type spelling
+    # and the distinction between a call by the root and by an entry stub.
+    row:
+        insert :@
+        line :@char
+        size :size_t
+        fields :int
+        return: int
+        write:
+            from :size_t 2U
+            column :int 1
+            while: from <= size
+                end :size_t from
+                while: end < size && line[end] != 9
+                    end += 1U
+                # The sink belongs to this walk. Its newline also provides
+                # a terminator for the last field. Keep empty result names.
+                line[end] := 0
+                if: column > fields || CatalogueStore.put\text(insert column (line + from) 0LL) != 0
+                    return: 1
+                column += 1
+                from := end + 1U
+            if: column != fields + 1
+                return: 1
+            return: CatalogueStore.stepped\write(insert)
+    graph:
+        db :@
+        state :@WalkState
+        sink :@LowerText
+        return: int
+        store:
+            if: Catalogue.state_outcome_text\walked(state 0 sink) != 0
+                return: 1
+            if: CatalogueStore.db\run(db "create unique index if not exists walk_binding_distinct on binding(module,holder,method,name,level,idx)") != 0
+                return: 1
+            names :@ Sqlite.db_text_to_ref\prepare(db "insert or ignore into binding(module,holder,method,name,level,idx) select ?1,?2,?3,?4,?5,?6 where ?7 in (0,1)")
+            methods :@ Sqlite.db_text_to_ref\prepare(db "insert into method(number,path) values(?1,?2)")
+            calls :@ Sqlite.db_text_to_ref\prepare(db "insert into call(caller,callee) values(?1,?2)")
+            signature :@ Sqlite.db_text_to_ref\prepare(db "insert into signature(method,idx,name,type) values(?1,?2,?3,?4)")
+            outside :@ Sqlite.db_text_to_ref\prepare(db "insert into outside_call(method,origin) select ?1,?2 where not exists(select 1 from outside_call where method=?1 and origin=?2)")
+            kernel :@ Sqlite.db_text_to_ref\prepare(db "insert into kernel_call(caller,path) values(?1,?2)")
+            bad :int names = 0 || methods = 0 || calls = 0 || signature = 0 || outside = 0 || kernel = 0
+            start :size_t 0U
+            reached :size_t 0U
+            sites :size_t 0U
+            ended :int 0
+            while: bad = 0 && start < sink\used
+                end :size_t start
+                while: end < sink\used && sink\bytes[end] != 10
+                    end += 1U
+                line :@char sink\bytes + start
+                size :size_t end - start
+                start := end + 1U
+                if: end = sink\used || size < 2U || ended != 0
+                    bad := 1
+                    break
+                if: line[0] = 'B' && line[1] = '|'
+                    bad := CatalogueStore.rows\names(names line size)
+                    continue
+                if: line[1] != 9
+                    bad := 1
+                    break
+                if: line[0] = 'Q'
+                    reached += 1U
+                    bad := mcp_walk.row\write(methods line size 2)
+                    continue
+                if: line[0] = 'C'
+                    sites += 1U
+                    bad := mcp_walk.row\write(calls line size 2)
+                    continue
+                if: line[0] = 'P'
+                    bad := mcp_walk.row\write(signature line size 4)
+                    continue
+                if: line[0] = 'K'
+                    bad := mcp_walk.row\write(outside line size 2)
+                    continue
+                if: line[0] = 'T'
+                    bad := mcp_walk.row\write(kernel line size 2)
+                    continue
+                if: line[0] = 'R'
+                    ended := 1
+                    continue
+                bad := 1
+            Sqlite.statement_to_int\finalize(names)
+            Sqlite.statement_to_int\finalize(methods)
+            Sqlite.statement_to_int\finalize(calls)
+            Sqlite.statement_to_int\finalize(signature)
+            Sqlite.statement_to_int\finalize(outside)
+            Sqlite.statement_to_int\finalize(kernel)
+            return: bad || ended = 0 || reached != state\reach_count || sites != state\call_count
+    summary:
+        db :@
+        tree :@char
+        entry :@char
+        return: int
+        store:
+            lines :@ Sqlite.db_text_to_ref\prepare(db "select group_concat(path || char(9) || hash || char(10), '') from (select path,hash from walk_source where number>0 order by path)")
+            if: lines = 0
+                return: 1
+            hash :[65]char
+            valid :int 0
+            if: Sqlite.statement_to_int\step(lines) = Sqlite.code\row()
+                bytes :@char Sqlite.statement_column_to_ref_char\column(lines 0)
+                if: bytes != 0 && CatalogueStore.digest\sha256(bytes c.strlen(bytes) @hash[0]) = 0
+                    valid := 1
+            Sqlite.statement_to_int\finalize(lines)
+            if: valid = 0
+                return: 1
+            row :@ Sqlite.db_text_to_ref\prepare(db "insert into walk(id,tree,producer,hash,entries,outcome,errors,unwritten,unknown,indexedAt) values(1,?1,'kernel-3/Unit',?2,?3,0,0,0,'',datetime('now'))")
+            if: row = 0
+                return: 1
+            bad :int CatalogueStore.put\text(row 1 tree 0LL) != 0 || CatalogueStore.put\text(row 2 @hash[0] 0LL) != 0 || CatalogueStore.put\text(row 3 entry 0LL) != 0 || CatalogueStore.stepped\write(row) != 0
+            Sqlite.statement_to_int\finalize(row)
+            return: bad
+    reach:
+        arena :@KernelArena
+        db :@
+        entries :@KernelLmx
+        return: int
+        walk:
+            methods :@LowerText LowerOut.to_ref_text\new()
+            sink :@LowerText LowerOut.to_ref_text\new()
+            if: methods = 0 || sink = 0
+                return: 1
+            arena\catalogue := sink
+            arena\catalogue_whole := 1
+            key :@LowerText 0
+            root :@KernelLmx 0
+            main_text :@LowerText 0
+            checks :@KernelLmx 0
+            outcome :int 0
+            state :@WalkState Unit.arena_entries_methods_tests_lines_to_ref_state\ready(arena entries methods @checks 0 0U @key @root @main_text @outcome 0)
+            bad :int 1
+            if: state != 0
+                if: outcome = 0
+                    outcome := Unit.state_root_key_to_int\from(state root key 0)
+                if: outcome = 0 && length(state\refused) = 0U && length(state\unwritten) = 0U
+                    bad := mcp_walk.graph\store(db state sink)
+                Walk.state_to_int\release(state)
+            arena\catalogue := 0
+            if: main_text != 0
+                LowerOut.text_to_int\release(main_text)
+            if: key != 0
+                LowerOut.text_to_int\release(key)
+            LowerOut.text_to_int\release(methods)
+            LowerOut.text_to_int\release(sink)
+            return: bad
+    # Resolve a method through named child frames, treating a modifier
+    # frame as transparent, just as CatalogueCalls does.
+    lookup:
+        arena :@KernelArena
+        holder :@KernelLmx
+        path :@char
+        return: @KernelLmx
+        method:
+            n :size_t c.strcspn(path "\\")
+            if: n = 0U
+                return: 0
+            word :@char c.strndup(path n)
+            if: word = 0
+                return: 0
+            cells :@@ (cast: (@@) holder\storage)
+            found :@KernelLmx 0
+            i :size_t 0U
+            while: i < length(holder) && found = 0
+                if: Printer.arena_place\field(arena cells + i) = Printer\field\frame
+                    name :@KernelLmx Names.arena_slot\lookup(arena cells + i)
+                    child :@KernelLmx (cast: (@KernelLmx) cells[i])
+                    if: name != 0 && Printer.arena_name_word\equals(arena name word) != 0
+                        if: path[n] = 0
+                            found := child
+                        else:
+                            found := mcp_walk.lookup\method(arena child path + n + 1U)
+                    if: found = 0 && name != 0 && Modifiers.arena_name_to_int\modifier(arena name) != 0
+                        found := mcp_walk.lookup\method(arena child path)
+                i += 1U
+            c.free(word)
+            return: found
+    entries:
+        arena :@KernelArena
+        graph :@KernelLmx
+        entry :@char
+        return: @KernelLmx
+        select:
+            n :size_t 1U
+            if: entry[0] != 0
+                if: c.strlen(entry) > 384U || CatalogueStore.named\path(entry c.strlen(entry)) = 0
+                    return: 0
+                n := 2U
+            items :@KernelLmx RuntimeRecords.arena_parent_count\create_array(arena 0 n)
+            if: items = 0
+                return: 0
+            slots :@@ (cast: (@@) items\storage)
+            slots[0] := (cast: (@) graph)
+            if: n = 2U
+                choice :@KernelLmx mcp_walk.lookup\method(arena graph entry)
+                if: choice = 0
+                    return: 0
+                slots[1] := (cast: (@) choice)
+            return: items
+    program:
+        arena :@KernelArena
+        root :@char
+        db :@
+        prefix :@char
+        components :@KernelLmx
+        file :@char
+        entry :@char
+        insert :@
+        return: int
+        read:
+            i :size_t 0U
+            while: i < length(components)
+                word :@KernelLmx Names.arena_slot\lookup(arena, (cast: (@@) components\storage) + i)
+                if: mcp_walk.component\check(root prefix word) != 0
+                    return: 2
+                i += 1U
+            folder :@char mcp_files.path\resolve(root prefix)
+            if: folder = 0
+                return: 2
+            whole :@LowerText LowerOut.to_ref_text\new()
+            index :@LowerText LowerOut.to_ref_text\new()
+            layout :@LowerText LowerOut.to_ref_text\new()
+            if: whole = 0 || index = 0 || layout = 0
+                c.free(folder)
+                return: 3
+            result :@ 0
+            settled :size_t 0U
+            before :size_t 0U
+            code :int Tool.arena_components_folder_path_whole_index_root\read(arena arena components 0 0 folder file whole index layout 0 @settled @before @result)
+            c.free(folder)
+            if: code = 0
+                if: LowerOut.text_word_to_int\add(index file) != 0 || LowerOut.text_char_to_int\put(index '\n') != 0 || mcp_walk.sources\save(root insert index layout) != 0
+                    code := 5
+            LowerOut.text_to_int\release(index)
+            LowerOut.text_to_int\release(layout)
+            if: code = 0
+                entries :@KernelLmx mcp_walk.entries\select(arena (cast: (@KernelLmx) result) entry)
+                if: entries = 0
+                    code := 6
+                else:
+                    if: mcp_walk.reach\walk(arena db entries) != 0
+                        code := 7
+            LowerOut.text_to_int\release(whole)
+            return: code
+    unit:
+        arena :@KernelArena
+        root :@char
+        db :@
+        prefix :@char
+        recipe :@char
+        program :@char
+        entry :@char
+        return: int
+        read:
+            file :@char mcp_files.path\resolve(root program)
+            if: file = 0 || mcp_files.regular\allowed(file) = 0
+                c.free(file)
+                return: 2
+            raw :@char mcp_rules.source\bytes(root recipe)
+            if: raw = 0
+                c.free(file)
+                return: 2
+            n :size_t c.strlen(raw)
+            document :@KernelLmx L1Graph.arena_bytes_count\read(arena raw n)
+            code :int 4
+            if: document != 0
+                components :@KernelLmx Recipe.arena_root\components(arena document)
+                crc :uint32_t 0U
+                if: components != 0 && length(components) > 0U && Catalogue.crc32\hash(raw n @crc) = 0
+                    hash :[9]char
+                    c.snprintf(@hash[0] 9U "%08x" (cast: (uint) crc))
+                    insert :@ Sqlite.db_text_to_ref\prepare(db "insert into walk_source(number,path,hash,length) values(?1,?2,?3,?4)")
+                    if: insert != 0
+                        if: mcp_walk.source\store(insert 0 recipe @hash[0] (cast: (longlong) n)) = 0
+                            code := mcp_walk.program\read(arena root db prefix components file entry insert)
+                        Sqlite.statement_to_int\finalize(insert)
+            c.free(raw)
+            c.free(file)
+            return: code
+    call:
+        root :@char
+        db :@
+        tree :@char
+        entry :@char
+        return: int
+        run:
+            if: root = 0 || db = 0 || tree = 0 || entry = 0 || Sqlite.db_to_int\get_autocommit(db) != 0
+                return: 1
+            prefix :@char "lmx-dev/kernel-3"
+            recipe :@char "lmx-dev/kernel-3/recipe.lm2"
+            program :@char "lmx-dev/kernel-3/tool-program.lm2"
+            if: c.strcmp(tree "src") = 0
+                prefix := "src/kernel"
+                recipe := "src/tool/recipe.lm2"
+                program := "src/tool/tool-program.lm2"
+            else:
+                if: c.strcmp(tree prefix) != 0
+                    return: 2
+            if: CatalogueStore.db\run(db "delete from walk; delete from walk_source; delete from walk_listing; delete from walk_recipe; delete from method; delete from call; delete from binding; delete from kernel_call; delete from signature; delete from outside_call") != 0
+                return: 4
+            names :@ Sqlite.db_text_to_ref\prepare(db "insert into walk_listing(path) values(?1)")
+            if: names = 0
+                return: 4
+            seen :int 0
+            bad :int mcp_walk.scan\listing(root tree names 0 0 @seen)
+            Sqlite.statement_to_int\finalize(names)
+            if: bad != 0 || seen = 0
+                return: 4
+            home :@KernelArena Thread.item_to_ref_KernelArena\arena(Thread.ref_lmx\current())
+            arena :@KernelArena Message.canonical_chunk_size\open(Types.arena_to_ref_KernelArena\canonical(home), home\chunk_size)
+            if: arena = 0
+                return: 3
+            rc :int mcp_walk.unit\read(arena root db prefix recipe program entry)
+            Arena.arena\release(arena)
+            if: rc != 0
+                return: rc
+            if: CatalogueStore.db\run(db "insert into walk_recipe(path,hash,length) select path,hash,length from walk_source where number=0; delete from walk_source where number=0") != 0
+                return: 4
+            return: mcp_walk.summary\store(db tree entry)

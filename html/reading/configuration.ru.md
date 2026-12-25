@@ -222,11 +222,7 @@ Configuration, или config, — набор параметров работы �
 
 <a id="reading-quote-1"></a>
 
-Как устроена запись настроек в файле INI?
-
-> синтаксис, в котором пары «ключ — значение» объединены в разделы
-
-перевод [синтаксис, в котором пары «ключ — значение» объединены…](https://en.wikipedia.org/wiki/INI_file#:~:text=An%20INI%20file%20is%20a%20configuration%20file).
+[В файле настроек INI заголовок](https://en.wikipedia.org/wiki/INI_file#:~:text=An%20INI%20file%20is%20a%20configuration%20file) раздела задаёт область действия следующих за ним параметров. Каждый из них записывают в виде имени и значения.
 
 Назовём параметр ширины `width`. В разделах «Окно» и «Печать» он встречается дважды. Для поиска настройки [ключом](maps-hashes.ru.md#reading-content) служит пара из имени раздела и имени параметра.
 
@@ -253,18 +249,14 @@ Configuration, или config, — набор параметров работы �
 
 <a id="reading-quote-2"></a>
 
-> Человеку легко читать INI, а программе — разбирать его
-
-перевод [Человеку легко читать INI, а программе — разбирать…](https://en.wikipedia.org/wiki/INI_file#:~:text=Besides%20Windows%20software%2C%20platform-agnostic%20software).
+[Строка настройки в файле INI](https://en.wikipedia.org/wiki/INI_file#:~:text=Besides%20Windows%20software%2C%20platform-agnostic%20software) связывает имя параметра с его значением. По имени человек судит о назначении параметра, а программа находит нужную запись.
 
 Время ожидания можно задать числом 30. Если в имени параметра указать единицу измерения, например `timeout_seconds`, читатель сразу отличит полминуты от тридцати миллисекунд.
 
 
 <a id="reading-quote-4"></a>
 
-> всегда храня их внутри в виде строк
-
-перевод [всегда храня их…](https://docs.python.org/3/library/configparser.html#:~:text=always%20storing%20them%20internally%20as%20strings).
+[При чтении файла настроек можно](https://docs.python.org/3/library/configparser.html#:~:text=always%20storing%20them%20internally%20as%20strings) сначала сохранить каждое значение как текст. Преобразование в число или логическое значение откладывают до обращения к конкретному параметру.
 
 Так поступает `ConfigParser` при чтении INI в Python. Для `mute = false` обычное преобразование непустой строки `bool("false")` даст `True`. Метод `getboolean` знает, что в файле означает слово `false`. При [чтении настроек](../read.html?doc=html/operators/document-config.ru.md&lang=ru#purpose-lookup) полезно проверить и значение, и способ его получения.
 
@@ -293,9 +285,7 @@ Default — значение, выбранное для оговорённого
 
 <a id="reading-quote-3"></a>
 
-> Неуказанные значения недопустимы.
-
-перевод [Неуказанные значения недопустимы…](https://toml.io/en/v1.0.0#keyvalue-pair).
+[В файле настроек TOML после](https://toml.io/en/v1.0.0#keyvalue-pair) знака равенства должно стоять значение. Если подпись пока пуста, её можно задать парой кавычек без текста между ними.
 
 
 <a id="reading-example-configuration-exists"></a>
@@ -581,19 +571,19 @@ document.config\tomlc99\toml_string_in(settings @keyName[0])
 
 <a id="reading-source-1"></a>
 
-1. INI file — перевод [синтаксис, в котором пары «ключ — значение» объединены…](https://en.wikipedia.org/wiki/INI_file#:~:text=An%20INI%20file%20is%20a%20configuration%20file).
+1. [INI file](https://en.wikipedia.org/wiki/INI_file#:~:text=An%20INI%20file%20is%20a%20configuration%20file).
 
 <a id="reading-source-2"></a>
 
-2. INI file — перевод [Человеку легко читать INI, а программе — разбирать…](https://en.wikipedia.org/wiki/INI_file#:~:text=Besides%20Windows%20software%2C%20platform-agnostic%20software).
+2. [INI file](https://en.wikipedia.org/wiki/INI_file#:~:text=Besides%20Windows%20software%2C%20platform-agnostic%20software).
 
 <a id="reading-source-3"></a>
 
-3. TOML v1.0.0 — Key/Value Pair — перевод [Неуказанные значения недопустимы…](https://toml.io/en/v1.0.0#keyvalue-pair).
+3. [TOML v1.0.0 — Key/Value Pair](https://toml.io/en/v1.0.0#keyvalue-pair).
 
 <a id="reading-source-4"></a>
 
-4. Python — ConfigParser, Supported Datatypes — перевод [всегда храня их…](https://docs.python.org/3/library/configparser.html#:~:text=always%20storing%20them%20internally%20as%20strings).
+4. [Python — ConfigParser, Supported Datatypes](https://docs.python.org/3/library/configparser.html#:~:text=always%20storing%20them%20internally%20as%20strings).
 
 <details>
 <summary>Связанные материалы (192)</summary>

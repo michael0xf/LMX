@@ -185,11 +185,7 @@ Names and metadata preserve the roles of individual entries.
 
 <a id="reading-quote-1"></a>
 
-How does ZIP store its contents?
-
-> Each file is stored separately
-
-[Each file is stored separately…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=.ZIP%20files%20are%20archives%20that%20store%20multiple%20files.).
+[Each file in a ZIP](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=.ZIP%20files%20are%20archives%20that%20store%20multiple%20files.) archive has an entry describing how it is stored. That allows a different compression choice for each file.
 
 A ZIP archive can store an already compressed photograph unchanged and [compress](../read.html?doc=html/reading/compression.en.md&lang=en#reading-content) its text description separately. The entry for each file tells the reader which method to use.
 
@@ -238,20 +234,14 @@ Near the end of a ZIP archive, the central directory lists entries and their loc
 
 <a id="reading-quote-2"></a>
 
-A stored directory separates discovering archive contents from reading every entry’s data.
-
-> A directory is placed at the end of a ZIP file.
-
-[A directory is placed at the end of…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=A%20directory%20is%20placed%20at%20the%20end%20of%20a%20ZIP%20file.).
+[A ZIP archive ends with](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=A%20directory%20is%20placed%20at%20the%20end%20of%20a%20ZIP%20file.) a directory. A reader can use it to locate an entry even when thousands of other files precede it.
 
 An archive viewer can list names from the directory without decompressing every file.
 
 
 <a id="reading-quote-3"></a>
 
-> The library consists of microtar.c and microtar.h.
-
-[The library consists of microtar.c and microtar.h…](https://github.com/rxi/microtar#basic-usage).
+[Two microtar files add support](https://github.com/rxi/microtar#basic-usage) for tar archives to a program. The header declares the available functions and the source file implements them.
 
 
 <a id="reading-example-archives-member"></a>
@@ -625,15 +615,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. ZIP (file format) — [Each file is stored separately…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=.ZIP%20files%20are%20archives%20that%20store%20multiple%20files.).
+1. [ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=.ZIP%20files%20are%20archives%20that%20store%20multiple%20files.).
 
 <a id="reading-source-2"></a>
 
-2. ZIP (file format) — [A directory is placed at the end of…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=A%20directory%20is%20placed%20at%20the%20end%20of%20a%20ZIP%20file.).
+2. [ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=A%20directory%20is%20placed%20at%20the%20end%20of%20a%20ZIP%20file.).
 
 <a id="reading-source-3"></a>
 
-3. microtar — Usage — [The library consists of microtar.c and microtar.h…](https://github.com/rxi/microtar#basic-usage).
+3. [microtar — Usage](https://github.com/rxi/microtar#basic-usage).
 
 <details>
 <summary>Related materials (118)</summary>

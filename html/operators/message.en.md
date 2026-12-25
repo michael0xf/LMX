@@ -37,13 +37,11 @@ A Message owns an isolated graph; an executing Message is called a Thread. Posta
 <a id="operator-reply"></a>
 ### Two paths for a single request
 
-A worker must add [three numbers](basic.en.md#operator-loop). The request carries 3, 5 and 7. The reply carries their sum, 15.
+Suppose a worker must add [three numbers](basic.en.md#operator-loop) for a client. One [queue](../reading/arrays-lists.en.md#reading-content) in the diagram carries the numbers 3, 5 and 7 to the worker. The other carries their sum, 15, back to the client.
 
 ![One queue carries 3, 5 and 7 to the worker. The other carries 15 back.](../figures/message-reply.en.svg)
 
-“Remove and return an item from the queue.” [Python reference, Queue.get](https://docs.python.org/3/library/queue.html#queue.Queue.get)
-
-The [queues](../reading/arrays-lists.en.md#reading-content) show the two directions of travel. The worker takes a job and sends the result back. One LMX `post` describes both parts. Suppose `worker` provides a `Sum\add` method with three integer arguments. The `Report\save` method on `client` takes one integer.
+A single `post` describes both directions of the exchange. The `Sum\add` method on `worker` takes three integers. The `Report\save` method on `client` takes one integer and saves the result.
 
 ```lmx
 post:

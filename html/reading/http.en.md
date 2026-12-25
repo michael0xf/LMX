@@ -258,20 +258,14 @@ The status describes the processing outcome; the body carries content when appli
 
 <a id="reading-quote-1"></a>
 
-The response reports an outcome and can carry a representation of the requested resource.
-
-> a request–response protocol in the client–server model
-
-[a request–response protocol in the client–server model…](https://en.wikipedia.org/wiki/HTTP#:~:text=HTTP%20is%20a%20request%E2%80%93response%20protocol%20in%20the%20client%E2%80%93server%20model.).
+[An HTTP exchange begins when](https://en.wikipedia.org/wiki/HTTP#:~:text=HTTP%20is%20a%20request%E2%80%93response%20protocol%20in%20the%20client%E2%80%93server%20model.) a client sends a request. The server responds with the outcome and, where appropriate, the contents of a document.
 
 See `handle` in the [LMX application](../../docs/com.mtk.map/http/app/check/site.lm2). It returns `hello` for `GET /hello` and `Ira` for `GET /hello?name=Ira`. Only the query parameter changes. The path stays the same.
 
 
 <a id="reading-quote-4"></a>
 
-> HTTP is a stateless request/response protocol for exchanging "messages" across a connection.
-
-[HTTP…](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.4).
+[Each HTTP request must make](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.4) sense without a history of earlier requests on the connection. For instance, the client supplies the target address each time it requests a document.
 
 
 ## When an earlier response can be reused
@@ -288,11 +282,7 @@ HTTP rules determine when a stored response may be reused.
 
 <a id="reading-quote-2"></a>
 
-The same HTTP roles serve browsers, crawlers, mobile applications and other automated clients.
-
-> A web browser is an example of a user agent
-
-[A web browser is an example of a…](https://en.wikipedia.org/wiki/HTTP#:~:text=In%20a%20common%20scenario%2C%20a%20web%20browser%20acts%20as%20the%20client).
+[When a reader follows a](https://en.wikipedia.org/wiki/HTTP#:~:text=In%20a%20common%20scenario%2C%20a%20web%20browser%20acts%20as%20the%20client) link, the browser prepares a request on the reader’s behalf. A program that interacts with a server on behalf of a user is called a user agent.
 
 A scheduled program fetching a weather forecast can act as an HTTP client too. A request needs neither a screen nor a keyboard.
 
@@ -321,9 +311,7 @@ Even a successful status needs [JSON validation](../read.html?doc=html/reading/j
 
 <a id="reading-quote-3"></a>
 
-> This function returns a CURLcode indicating success or error.
-
-[This function returns a CURLcode indicating success or…](https://curl.se/libcurl/c/curl_easy_perform.html#description).
+[When downloading a page](https://curl.se/libcurl/c/curl_easy_perform.html#description), libcurl reports whether the transfer succeeded. The server may have successfully sent an error page, so the application checks the HTTP status separately.
 
 
 <a id="reading-example-http-handle"></a>
@@ -1078,19 +1066,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. HTTP — [a request–response protocol in the client–server model…](https://en.wikipedia.org/wiki/HTTP#:~:text=HTTP%20is%20a%20request%E2%80%93response%20protocol%20in%20the%20client%E2%80%93server%20model.).
+1. [HTTP](https://en.wikipedia.org/wiki/HTTP#:~:text=HTTP%20is%20a%20request%E2%80%93response%20protocol%20in%20the%20client%E2%80%93server%20model.).
 
 <a id="reading-source-2"></a>
 
-2. HTTP — [A web browser is an example of a…](https://en.wikipedia.org/wiki/HTTP#:~:text=In%20a%20common%20scenario%2C%20a%20web%20browser%20acts%20as%20the%20client).
+2. [HTTP](https://en.wikipedia.org/wiki/HTTP#:~:text=In%20a%20common%20scenario%2C%20a%20web%20browser%20acts%20as%20the%20client).
 
 <a id="reading-source-3"></a>
 
-3. libcurl — curl\_easy\_perform — [This function returns a CURLcode indicating success or…](https://curl.se/libcurl/c/curl_easy_perform.html#description).
+3. [libcurl — curl\_easy\_perform](https://curl.se/libcurl/c/curl_easy_perform.html#description).
 
 <a id="reading-source-4"></a>
 
-4. RFC 9110 — Messages — [HTTP…](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.4).
+4. [RFC 9110 — Messages](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.4).
 
 <details>
 <summary>Related materials (175)</summary>

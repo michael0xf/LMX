@@ -491,22 +491,14 @@ A regular layout lets an element location be calculated from its index and size.
 
 <a id="reading-quote-1"></a>
 
-Array elements follow a regular representation, making positions meaningful independently of their stored values.
-
-> a data structure consisting of a collection of elements
-
-[a data structure consisting of a collection of…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=In%20computer%20science%2C%20an%20array%20is%20a%20data%20structure).
+[Each item in an array](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=In%20computer%20science%2C%20an%20array%20is%20a%20data%20structure) has a position. Its index is enough to retrieve it even if the program does not yet know its value.
 
 Two adjacent elements can hold equal values. When shifting part of an array to the right, [two slice bounds](../LMX_semantics_guide.en.md#overlapping-slices-example) identify where to read and where to write.
 
 
 <a id="reading-quote-2"></a>
 
-Regular layout turns an index into a location instead of requiring a walk through links.
-
-> can be computed from its index tuple by a mathematical formula
-
-[can be computed from its index tuple by…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=An%20array%20is%20stored%20such%20that%20the%20position).
+[When the rows of a](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=An%20array%20is%20stored%20such%20that%20the%20position) rectangular array are stored consecutively, a single calculation locates any cell. It combines the size of all preceding rows with the offset within the selected row.
 
 A board has eight squares in each row. With zero-based numbering, row 2 and column 5 give square `2 × 8 + 5 = 21`. Exchanging the indices gives a different square, `5 × 8 + 2 = 42`.
 
@@ -550,9 +542,7 @@ A tree stores relationships; reaching a node follows links rather than a single 
 
 <a id="reading-quote-4"></a>
 
-> from either side of the deque
-
-[from either side…](https://docs.python.org/3/library/collections.html#:~:text=from%20either%20side%20of%20the%20deque).
+[A double-ended queue lets you](https://docs.python.org/3/library/collections.html#:~:text=from%20either%20side%20of%20the%20deque) add an item at the front or at the back. You can also remove an item from either end.
 
 Python’s double-ended queue, `deque`, lets us choose an end for each operation. Start with A and B, append C on the right and take A from the left. Put A back at the front and we have the original queue with C at the end. A regular queue only needs two of the four operations.
 
@@ -585,9 +575,7 @@ A suffix is the remainder of a string starting at a chosen position. For banana 
 
 <a id="reading-quote-3"></a>
 
-> libdivsufsort is a software library that implements a lightweight suffix array construction algorithm.
-
-[libdivsufsort is a software library that implements a…](https://github.com/y-256/libdivsufsort#introduction).
+[Imagine writing out every suffix](https://github.com/y-256/libdivsufsort#introduction) of “banana” and sorting the results alphabetically. A suffix array needs only the starting positions in that order.
 
 
 <a id="reading-example-arrays-lists-suffix-sort"></a>
@@ -1520,19 +1508,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Array (data structure) — [a data structure consisting of a collection of…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=In%20computer%20science%2C%20an%20array%20is%20a%20data%20structure).
+1. [Array (data structure)](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=In%20computer%20science%2C%20an%20array%20is%20a%20data%20structure).
 
 <a id="reading-source-2"></a>
 
-2. Array (data structure) — [can be computed from its index tuple by…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=An%20array%20is%20stored%20such%20that%20the%20position).
+2. [Array (data structure)](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=An%20array%20is%20stored%20such%20that%20the%20position).
 
 <a id="reading-source-3"></a>
 
-3. libdivsufsort — Introduction — [libdivsufsort is a software library that implements a…](https://github.com/y-256/libdivsufsort#introduction).
+3. [libdivsufsort — Introduction](https://github.com/y-256/libdivsufsort#introduction).
 
 <a id="reading-source-4"></a>
 
-4. Python — collections.deque — [from either side…](https://docs.python.org/3/library/collections.html#:~:text=from%20either%20side%20of%20the%20deque).
+4. [Python — collections.deque](https://docs.python.org/3/library/collections.html#:~:text=from%20either%20side%20of%20the%20deque).
 
 <details>
 <summary>Related materials (461)</summary>

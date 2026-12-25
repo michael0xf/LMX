@@ -491,22 +491,14 @@
 
 <a id="reading-quote-1"></a>
 
-Из чего состоит массив?
-
-> структура данных, состоящая из набора элементов
-
-перевод [структура данных, состоящая из набора элементов…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=In%20computer%20science%2C%20an%20array%20is%20a%20data%20structure).
+[В массиве каждый элемент занимает](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=In%20computer%20science%2C%20an%20array%20is%20a%20data%20structure) определённое место. Чтобы обратиться к элементу, достаточно знать его номер, даже если содержимое заранее неизвестно.
 
 У соседних элементов могут быть одинаковые значения. Чтобы сдвинуть часть массива вправо, указывают [границы двух срезов](../LMX_semantics_guide.ru.md#overlapping-slices-example). Они определяют, откуда читать и куда писать.
 
 
 <a id="reading-quote-2"></a>
 
-Как определить положение элемента в памяти?
-
-> можно вычислить по набору его индексов с помощью математической формулы
-
-перевод [можно вычислить по набору его индексов с помощью…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=An%20array%20is%20stored%20such%20that%20the%20position).
+[Если строки прямоугольного массива уложены](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=An%20array%20is%20stored%20such%20that%20the%20position) в памяти подряд, до нужной ячейки можно добраться одним вычислением. Сначала учитывают размер всех предшествующих строк, затем смещение внутри выбранной строки.
 
 На доске восемь клеток в каждом ряду. При нумерации с нуля клетка в ряду 2 и столбце 5 имеет номер `2 × 8 + 5 = 21`. Переставим индексы и получим уже другую клетку, `5 × 8 + 2 = 42`.
 
@@ -550,9 +542,7 @@ Tree хранит отношения; путь к узлу определяет�
 
 <a id="reading-quote-4"></a>
 
-> с обоих концов очереди
-
-перевод [с обоих концов…](https://docs.python.org/3/library/collections.html#:~:text=from%20either%20side%20of%20the%20deque).
+[В двусторонней очереди можно добавить](https://docs.python.org/3/library/collections.html#:~:text=from%20either%20side%20of%20the%20deque) элемент в начало или в конец. Извлекать элементы тоже можно с любой из двух сторон.
 
 В Python у `deque`, двусторонней очереди, можно выбирать конец для каждой операции. Пусть в очереди стоят А и Б. Добавим В справа и заберём А слева. Если теперь вернуть А в начало, получится прежняя очередь с В в конце. Для обычной очереди достаточно двух операций из четырёх.
 
@@ -585,9 +575,7 @@ Suffix — остаток строки, начинающийся в выбран
 
 <a id="reading-quote-3"></a>
 
-> libdivsufsort реализует компактный algorithm построения suffix array.
-
-перевод [libdivsufsort реализует компактный algorithm построения suffix array…](https://github.com/y-256/libdivsufsort#introduction).
+[Представим](https://github.com/y-256/libdivsufsort#introduction), что выписали слово «банан» с каждой буквы до конца и расположили получившиеся строки по алфавиту. В суффиксном массиве достаточно хранить номера начальных букв в этом порядке.
 
 
 <a id="reading-example-arrays-lists-suffix-sort"></a>
@@ -1520,19 +1508,19 @@ text.search\libdivsufsort\sa_search((cast: (const: @(text.search\libdivsufsort\s
 
 <a id="reading-source-1"></a>
 
-1. Array (data structure) — перевод [структура данных, состоящая из набора элементов…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=In%20computer%20science%2C%20an%20array%20is%20a%20data%20structure).
+1. [Array (data structure)](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=In%20computer%20science%2C%20an%20array%20is%20a%20data%20structure).
 
 <a id="reading-source-2"></a>
 
-2. Array (data structure) — перевод [можно вычислить по набору его индексов с помощью…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=An%20array%20is%20stored%20such%20that%20the%20position).
+2. [Array (data structure)](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=An%20array%20is%20stored%20such%20that%20the%20position).
 
 <a id="reading-source-3"></a>
 
-3. libdivsufsort — Introduction — перевод [libdivsufsort реализует компактный algorithm построения suffix array…](https://github.com/y-256/libdivsufsort#introduction).
+3. [libdivsufsort — Introduction](https://github.com/y-256/libdivsufsort#introduction).
 
 <a id="reading-source-4"></a>
 
-4. Python — collections.deque — перевод [с обоих концов…](https://docs.python.org/3/library/collections.html#:~:text=from%20either%20side%20of%20the%20deque).
+4. [Python — collections.deque](https://docs.python.org/3/library/collections.html#:~:text=from%20either%20side%20of%20the%20deque).
 
 <details>
 <summary>Связанные материалы (461)</summary>

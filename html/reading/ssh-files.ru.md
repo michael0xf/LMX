@@ -249,11 +249,7 @@ SSH host keys и TLS certificates используют разные trust mechan
 
 <a id="reading-quote-1"></a>
 
-Какую задачу решает SSH?
-
-> защищённая работа сетевых служб через незащищённую сеть
-
-перевод [защищённая работа сетевых служб через незащищённую сеть…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=The%20Secure%20Shell%20%28SSH%29%20protocol%20is%20a%20cryptographic%20network%20protocol).
+[Протокол SSH позволяет работать с](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=The%20Secure%20Shell%20%28SSH%29%20protocol%20is%20a%20cryptographic%20network%20protocol) удалённым узлом по сети, в которой посторонние могут наблюдать за передачей данных. Защищённое соединение используют и для выполнения команд, и для передачи файлов.
 
 При отправке отчёта различайте два результата. Сначала клиент устанавливает соединение с нужным сервером. Затем он обращается к [файлу](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-content). Сервер может принять соединение и отказать в записи в выбранную папку.
 
@@ -272,11 +268,7 @@ SSH host keys и TLS certificates используют разные trust mechan
 
 <a id="reading-quote-2"></a>
 
-В описании SSH перечислены старые службы удалённого входа, в том числе Telnet и rlogin.
-
-> во всех них применяются небезопасные способы проверки подлинности с передачей данных открытым текстом
-
-перевод [во всех них применяются небезопасные способы проверки подлинности…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=SSH%20was%20designed%20for%20Unix-like%20operating%20systems).
+[В старых службах удалённого входа](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=SSH%20was%20designed%20for%20Unix-like%20operating%20systems) команды и ответы могли передаваться по сети в открытом виде. В защищённом соединении SSH обмен между клиентом и сервером зашифрован.
 
 Различайте удалённый терминал и передачу файла. Оба вида работы можно вести через SSH, но у получателя в одном случае открывается сеанс командной строки, в другом передаются данные файла.
 
@@ -305,9 +297,7 @@ Nonblocking operation не удерживает программу в ожида
 
 <a id="reading-quote-3"></a>
 
-> При необходимости блокировки возвращается LIBSSH2_ERROR_EAGAIN.
-
-перевод [При необходимости блокировки возвращается LIBSSH2\_ERROR\_EAGAIN…](https://libssh2.org/libssh2_sftp_read.html#:~:text=It%20returns%20LIBSSH2_ERROR_EAGAIN%20when%20it%20would%20otherwise%20block.).
+[При неблокирующем чтении удалённого файла](https://libssh2.org/libssh2_sftp_read.html#:~:text=It%20returns%20LIBSSH2_ERROR_EAGAIN%20when%20it%20would%20otherwise%20block.) ответ может ещё находиться в пути. Получив указание повторить операцию, программа дожидается готовности соединения и продолжает чтение с прежнего места.
 
 
 <a id="reading-example-ssh-files-read"></a>
@@ -2160,15 +2150,15 @@ net.ssh\libssh2\sftp_close_handle(handle)
 
 <a id="reading-source-1"></a>
 
-1. SSH — перевод [защищённая работа сетевых служб через незащищённую сеть…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=The%20Secure%20Shell%20%28SSH%29%20protocol%20is%20a%20cryptographic%20network%20protocol).
+1. [SSH](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=The%20Secure%20Shell%20%28SSH%29%20protocol%20is%20a%20cryptographic%20network%20protocol).
 
 <a id="reading-source-2"></a>
 
-2. SSH — перевод [во всех них применяются небезопасные способы проверки подлинности…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=SSH%20was%20designed%20for%20Unix-like%20operating%20systems).
+2. [SSH](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=SSH%20was%20designed%20for%20Unix-like%20operating%20systems).
 
 <a id="reading-source-3"></a>
 
-3. libssh2 — libssh2\_sftp\_read — перевод [При необходимости блокировки возвращается LIBSSH2\_ERROR\_EAGAIN…](https://libssh2.org/libssh2_sftp_read.html#:~:text=It%20returns%20LIBSSH2_ERROR_EAGAIN%20when%20it%20would%20otherwise%20block.).
+3. [libssh2 — libssh2\_sftp\_read](https://libssh2.org/libssh2_sftp_read.html#:~:text=It%20returns%20LIBSSH2_ERROR_EAGAIN%20when%20it%20would%20otherwise%20block.).
 
 <details>
 <summary>Связанные материалы (213)</summary>

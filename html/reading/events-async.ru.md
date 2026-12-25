@@ -228,11 +228,7 @@ Event — сообщение о событии: нажатии, срабатыв
 
 <a id="reading-quote-1"></a>
 
-Кто определяет, что программа сделает в следующую минуту?
-
-> ход выполнения программы определяется внешними событиями
-
-перевод [ход выполнения программы определяется внешними событиями…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=In%20computer%20programming%2C%20event-driven%20programming%20is%20a%20programming%20paradigm).
+[В программе с событийным управлением](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=In%20computer%20programming%2C%20event-driven%20programming%20is%20a%20programming%20paradigm) порядок работы зависит от того, какое событие поступит следующим. Им может оказаться и нажатие клавиши, и сообщение от оконной системы.
 
 При открытии закрытой части окна требуется перерисовка. Если всякий раз сдвигать перо, скорость рисования будет зависеть от того, как часто соседнее окно закрывает рисунок. В [программе Кнопки](../textbook/textbook.ru.md#paint-once) эти события разделены.
 
@@ -273,11 +269,7 @@ Readiness означает, что сейчас можно сделать оче
 
 <a id="reading-quote-2"></a>
 
-Что остаётся сделать разработчику, когда библиотека уже принимает и распределяет события?
-
-> разработчику приложения остаётся написать только обработчики событий
-
-перевод [разработчику приложения остаётся написать только обработчики событий…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=Because%20the%20event%20loop%20that%20retrieves%20and%20dispatches%20events).
+[Если библиотека уже принимает и](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=Because%20the%20event%20loop%20that%20retrieves%20and%20dispatches%20events) распределяет события, разработчику остаётся связать каждое интересующее событие с действием программы. Такую часть программы называют обработчиком.
 
 В окне поиска ввод буквы меняет условие отбора, а нажатие стрелки перемещает выделение по найденным строкам. Библиотека доставляет события. Какие строки оставить и какую выбрать, решают обработчики приложения.
 
@@ -318,16 +310,12 @@ Readiness означает, что сейчас можно сделать оче
 
 <a id="reading-quote-3"></a>
 
-> Dyad.c — asynchronous networking library: лёгкая, переносимая, простая.
-
-перевод [Dyad.c — asynchronous networking library: лёгкая, переносимая, простая…](https://github.com/rxi/dyad#dyadc).
+[Сервер может обслуживать несколько соединений](https://github.com/rxi/dyad#dyadc) в одном цикле. Библиотека Dyad сообщает программе о событиях на каждом соединении, и та обрабатывает данные по мере их поступления.
 
 
 <a id="reading-quote-4"></a>
 
-> позволяя выполняться другим задачам
-
-перевод [позволяя выполняться другим…](https://docs.python.org/3/library/asyncio-task.html#:~:text=allowing%20other%20tasks%20to%20run).
+[Задача может добровольно вернуть управление](https://docs.python.org/3/library/asyncio-task.html#:~:text=allowing%20other%20tasks%20to%20run) циклу событий. До её возобновления цикл может запустить другую готовую задачу.
 
 В Python вызов `await asyncio.sleep(0)` даёт другим задачам возможность продолжить работу. Даже с нулевой задержкой в этой строке может поменяться [состояние окна](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-content). После паузы стоит сверить номер запроса ещё раз.
 
@@ -1252,19 +1240,19 @@ End планирует закрытие после отправки queued data.
 
 <a id="reading-source-1"></a>
 
-1. Event-driven programming — перевод [ход выполнения программы определяется внешними событиями…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=In%20computer%20programming%2C%20event-driven%20programming%20is%20a%20programming%20paradigm).
+1. [Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=In%20computer%20programming%2C%20event-driven%20programming%20is%20a%20programming%20paradigm).
 
 <a id="reading-source-2"></a>
 
-2. Event-driven programming — перевод [разработчику приложения остаётся написать только обработчики событий…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=Because%20the%20event%20loop%20that%20retrieves%20and%20dispatches%20events).
+2. [Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=Because%20the%20event%20loop%20that%20retrieves%20and%20dispatches%20events).
 
 <a id="reading-source-3"></a>
 
-3. Dyad.c — README — перевод [Dyad.c — asynchronous networking library: лёгкая, переносимая, простая…](https://github.com/rxi/dyad#dyadc).
+3. [Dyad.c — README](https://github.com/rxi/dyad#dyadc).
 
 <a id="reading-source-4"></a>
 
-4. Python — asyncio.sleep — перевод [позволяя выполняться другим…](https://docs.python.org/3/library/asyncio-task.html#:~:text=allowing%20other%20tasks%20to%20run).
+4. [Python — asyncio.sleep](https://docs.python.org/3/library/asyncio-task.html#:~:text=allowing%20other%20tasks%20to%20run).
 
 <details>
 <summary>Связанные материалы (147)</summary>

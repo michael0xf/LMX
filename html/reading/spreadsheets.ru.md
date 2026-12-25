@@ -88,20 +88,14 @@
 
 <a id="reading-quote-1"></a>
 
-Как устроен лист Excel?
-
-> сетка ячеек, расположенных в пронумерованных строках
-
-перевод [сетка ячеек, расположенных в пронумерованных строках…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=Microsoft%20Excel%20has%20the%20basic%20features%20of%20all%20spreadsheets).
+[Место ячейки на листе задают](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=Microsoft%20Excel%20has%20the%20basic%20features%20of%20all%20spreadsheets) столбец и строка. По этому адресу можно найти ячейку, даже если значение в ней изменилось.
 
 У строки 17 после сортировки может оказаться другое содержимое. Чтобы снова найти тот же заказ, удобно хранить его номер в отдельном столбце и использовать как [ключ поиска](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-content).
 
 
 <a id="reading-quote-5"></a>
 
-> нумерация строк и столбцов от нуля
-
-перевод [нумерация строк…](https://xlsxwriter.readthedocs.io/working_with_cell_notation.html#:~:text=zero%20based%20index%20for%20both%20row%20and%20column).
+[Если отсчёт начинается с нуля](https://xlsxwriter.readthedocs.io/working_with_cell_notation.html#:~:text=zero%20based%20index%20for%20both%20row%20and%20column) по обеим осям, у верхней левой ячейки координаты (0, 0). Первая координата задаёт строку, вторая — столбец.
 
 Для XlsxWriter адрес C4 означает строку 3 и столбец 2. У листа и у программы разные начала счёта, поэтому единицу вычитают из обеих координат.
 
@@ -141,11 +135,7 @@ Formula — выражение, вычисляющее значение по д�
 
 <a id="reading-quote-2"></a>
 
-Какую возможность даёт программа Excel?
-
-> Она позволяет разбивать данные на группы, чтобы увидеть зависимости между ними
-
-перевод [Она позволяет разбивать данные на группы, чтобы увидеть…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=It%20allows%20sectioning%20of%20data%20to%20view%20its%20dependencies).
+[Сводная таблица объединяет записи по](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=It%20allows%20sectioning%20of%20data%20to%20view%20its%20dependencies) выбранным признакам и вычисляет итог для каждой группы. Меняя признаки, можно рассмотреть одни и те же данные с разных сторон.
 
 В журнале продаж каждая строка соответствует одной покупке. Сгруппируем записи по месяцам и сравним выручку за лето и зиму. Теперь разделим те же записи по магазинам и выясним, во всех ли магазинах заметна такая разница.
 
@@ -176,9 +166,7 @@ XLSX хранит книгу в виде [архива](../read.html?doc=html/re
 
 <a id="reading-quote-4"></a>
 
-> возвращается в виде списка строк
-
-перевод [возвращается в виде…](https://docs.python.org/3/library/csv.html#:~:text=is%20returned%20as%20a%20list%20of%20strings).
+[Чтение строки таблицы можно разделить](https://docs.python.org/3/library/csv.html#:~:text=is%20returned%20as%20a%20list%20of%20strings) на два шага. Сначала выделяют поля и получают список текстовых значений, затем для каждого столбца выбирают нужный тип данных.
 
 Так [читается строка таблицы](../read.html?doc=html/operators/document-table.ru.md&lang=ru#purpose-reading) в Python при обычных настройках `csv.reader`. Для строки `007,6` это удобно. Первый столбец — код товара, и ведущие нули нужны. Второй — количество, его можно преобразовать в число для подсчёта суммы.
 
@@ -197,9 +185,7 @@ Reader, программа чтения, может пропускать пус�
 
 <a id="reading-quote-3"></a>
 
-> Library не требует установленного Microsoft Excel.
-
-перевод [Library не требует установленного Microsoft Excel…](https://brechtsanders.github.io/xlsxio/#:~:text=This%20library%20does%20not%20require%20Microsoft%28R%29%20Excel%28TM%29%20to%20be%20installed.).
+[Сервер может каждую ночь собирать](https://brechtsanders.github.io/xlsxio/#:~:text=This%20library%20does%20not%20require%20Microsoft%28R%29%20Excel%28TM%29%20to%20be%20installed.) показания приборов в электронную таблицу. Библиотека XLSX I/O работает прямо с файлом, поэтому устанавливать на сервер табличный редактор не требуется.
 
 
 <a id="reading-example-spreadsheets-next-row"></a>
@@ -476,23 +462,23 @@ String освобождается после использования. Осв�
 
 <a id="reading-source-1"></a>
 
-1. Microsoft Excel — перевод [сетка ячеек, расположенных в пронумерованных строках…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=Microsoft%20Excel%20has%20the%20basic%20features%20of%20all%20spreadsheets).
+1. [Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=Microsoft%20Excel%20has%20the%20basic%20features%20of%20all%20spreadsheets).
 
 <a id="reading-source-2"></a>
 
-2. Microsoft Excel — перевод [Она позволяет разбивать данные на группы, чтобы увидеть…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=It%20allows%20sectioning%20of%20data%20to%20view%20its%20dependencies).
+2. [Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=It%20allows%20sectioning%20of%20data%20to%20view%20its%20dependencies).
 
 <a id="reading-source-3"></a>
 
-3. XLSX I/O — Documentation — перевод [Library не требует установленного Microsoft Excel…](https://brechtsanders.github.io/xlsxio/#:~:text=This%20library%20does%20not%20require%20Microsoft%28R%29%20Excel%28TM%29%20to%20be%20installed.).
+3. [XLSX I/O — Documentation](https://brechtsanders.github.io/xlsxio/#:~:text=This%20library%20does%20not%20require%20Microsoft%28R%29%20Excel%28TM%29%20to%20be%20installed.).
 
 <a id="reading-source-4"></a>
 
-4. Python — csv.reader — перевод [возвращается в виде…](https://docs.python.org/3/library/csv.html#:~:text=is%20returned%20as%20a%20list%20of%20strings).
+4. [Python — csv.reader](https://docs.python.org/3/library/csv.html#:~:text=is%20returned%20as%20a%20list%20of%20strings).
 
 <a id="reading-source-5"></a>
 
-5. XlsxWriter — Working with cell notation — перевод [нумерация строк…](https://xlsxwriter.readthedocs.io/working_with_cell_notation.html#:~:text=zero%20based%20index%20for%20both%20row%20and%20column).
+5. [XlsxWriter — Working with cell notation](https://xlsxwriter.readthedocs.io/working_with_cell_notation.html#:~:text=zero%20based%20index%20for%20both%20row%20and%20column).
 
 <details>
 <summary>Связанные материалы (7)</summary>

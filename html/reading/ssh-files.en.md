@@ -249,11 +249,7 @@ SSH host keys and TLS certificates use different trust mechanisms; peer verifica
 
 <a id="reading-quote-1"></a>
 
-What problem does SSH address?
-
-> operating network services securely over an unsecured network
-
-[operating network services securely over an unsecured network…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=The%20Secure%20Shell%20%28SSH%29%20protocol%20is%20a%20cryptographic%20network%20protocol).
+[SSH supports remote work over](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=The%20Secure%20Shell%20%28SSH%29%20protocol%20is%20a%20cryptographic%20network%20protocol) a network where others may observe the traffic. Its protected connection can carry commands as well as file transfers.
 
 Sending a report involves two distinct results. The client first establishes a connection to the intended server and then requests [file access](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-content). That server may accept the connection and deny permission to write into the selected directory.
 
@@ -272,11 +268,7 @@ Two logical channels share one SSH connection. In this example Channel A has clo
 
 <a id="reading-quote-2"></a>
 
-Replacing plaintext authentication motivates protected transport, while identity verification remains necessary.
-
-> which all use insecure, plaintext methods of authentication
-
-[which all use insecure, plaintext methods of authentication…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=SSH%20was%20designed%20for%20Unix-like%20operating%20systems).
+[Older remote login services could](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=SSH%20was%20designed%20for%20Unix-like%20operating%20systems) send commands and replies over the network in plain text. SSH encrypts the exchange between client and server.
 
 A remote terminal and a file transfer can both use SSH. One opens a command session. The other carries file data.
 
@@ -305,9 +297,7 @@ After a partial read, [buffer capacity](../read.html?doc=html/reading/memory.en.
 
 <a id="reading-quote-3"></a>
 
-> It returns LIBSSH2_ERROR_EAGAIN when it would otherwise block.
-
-[It returns LIBSSH2\_ERROR\_EAGAIN when it would otherwise block…](https://libssh2.org/libssh2_sftp_read.html#:~:text=It%20returns%20LIBSSH2_ERROR_EAGAIN%20when%20it%20would%20otherwise%20block.).
+[A nonblocking read of a](https://libssh2.org/libssh2_sftp_read.html#:~:text=It%20returns%20LIBSSH2_ERROR_EAGAIN%20when%20it%20would%20otherwise%20block.) remote file may find that the reply is still in transit. When asked to try again, the program waits for the connection to become ready and resumes reading at the same position.
 
 
 <a id="reading-example-ssh-files-read"></a>
@@ -2160,15 +2150,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. SSH — [operating network services securely over an unsecured network…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=The%20Secure%20Shell%20%28SSH%29%20protocol%20is%20a%20cryptographic%20network%20protocol).
+1. [SSH](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=The%20Secure%20Shell%20%28SSH%29%20protocol%20is%20a%20cryptographic%20network%20protocol).
 
 <a id="reading-source-2"></a>
 
-2. SSH — [which all use insecure, plaintext methods of authentication…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=SSH%20was%20designed%20for%20Unix-like%20operating%20systems).
+2. [SSH](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=SSH%20was%20designed%20for%20Unix-like%20operating%20systems).
 
 <a id="reading-source-3"></a>
 
-3. libssh2 — libssh2\_sftp\_read — [It returns LIBSSH2\_ERROR\_EAGAIN when it would otherwise block…](https://libssh2.org/libssh2_sftp_read.html#:~:text=It%20returns%20LIBSSH2_ERROR_EAGAIN%20when%20it%20would%20otherwise%20block.).
+3. [libssh2 — libssh2\_sftp\_read](https://libssh2.org/libssh2_sftp_read.html#:~:text=It%20returns%20LIBSSH2_ERROR_EAGAIN%20when%20it%20would%20otherwise%20block.).
 
 <details>
 <summary>Related materials (213)</summary>

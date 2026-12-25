@@ -463,18 +463,14 @@ Query — условие поиска — может обращаться к о�
 
 <a id="reading-quote-1"></a>
 
-> MongoDB поддерживает поиск по полям, по диапазону значений и по регулярным выражениям.
-
-перевод [MongoDB поддерживает поиск по полям, по диапазону значений…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20implements%20its%20own%20query%20language%20called%20Mongo%20Query%20Language).
+> [MongoDB поддерживает поиск по полям](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20implements%20its%20own%20query%20language%20called%20Mongo%20Query%20Language), по диапазону значений и по регулярным выражениям.
 
 По номеру 17 можно отобрать одну запись с уникальным номером. Интервал с 17 по 20 допускает четыре номера. Если же важно начало названия, пригодится [шаблон строки](patterns-parsing.ru.md#reading-content).
 
 
 <a id="reading-quote-4"></a>
 
-> Document — основная единица данных в MongoDB.
-
-перевод [Document —…](https://www.mongodb.com/docs/manual/core/document/).
+[В базе MongoDB сведения об](https://www.mongodb.com/docs/manual/core/document/) одном заказе удобно собрать в документ. В него можно включить и номер заказа, и адрес доставки, и список товаров с количеством каждого.
 
 
 ## Вложить сведения или оставить ссылку
@@ -515,9 +511,7 @@ Collection — набор documents. Replication поддерживает коп
 
 <a id="reading-quote-2"></a>
 
-> Для горизонтального масштабирования MongoDB использует шардинг.
-
-перевод [Для горизонтального масштабирования MongoDB использует шардинг…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20scales%20horizontally%20using%20sharding.).
+[Когда коллекция перерастает возможности одного](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20scales%20horizontally%20using%20sharding.) сервера, документы можно распределить между несколькими машинами. В MongoDB такое разделение коллекции называется шардингом.
 
 При шардинге (sharding) документы одной коллекции распределяются по нескольким частям. За хранение разных частей могут отвечать разные серверы.
 
@@ -534,9 +528,7 @@ Cursor — объект последовательного обхода result s
 
 <a id="reading-quote-3"></a>
 
-> Полученные bson objects действительны лишь до следующего вызова.
-
-перевод [Полученные bson objects действительны лишь до следующего вызова…](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
+[При переходе к следующей записи](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle) курсор может использовать прежний участок памяти для нового документа. Если первый документ понадобится позднее, сохраните его копию до продвижения курсора.
 
 
 <a id="reading-example-document-database-find"></a>
@@ -2450,19 +2442,19 @@ db.document\mongo_c_driver\mongoc_cursor_error(cursor @error)
 
 <a id="reading-source-1"></a>
 
-1. MongoDB — перевод [MongoDB поддерживает поиск по полям, по диапазону значений…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20implements%20its%20own%20query%20language%20called%20Mongo%20Query%20Language).
+1. [MongoDB](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20implements%20its%20own%20query%20language%20called%20Mongo%20Query%20Language).
 
 <a id="reading-source-2"></a>
 
-2. MongoDB — перевод [Для горизонтального масштабирования MongoDB использует шардинг…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20scales%20horizontally%20using%20sharding.).
+2. [MongoDB](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20scales%20horizontally%20using%20sharding.).
 
 <a id="reading-source-3"></a>
 
-3. MongoDB C driver — mongoc\_cursor\_next — перевод [Полученные bson objects действительны лишь до следующего вызова…](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
+3. [MongoDB C driver — mongoc\_cursor\_next](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
 
 <a id="reading-source-4"></a>
 
-4. MongoDB — Documents — перевод [Document —…](https://www.mongodb.com/docs/manual/core/document/).
+4. [MongoDB — Documents](https://www.mongodb.com/docs/manual/core/document/).
 
 <details>
 <summary>Связанные материалы (400)</summary>

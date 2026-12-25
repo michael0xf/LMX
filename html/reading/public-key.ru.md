@@ -119,11 +119,7 @@ Key agreement — согласование ключевого материала
 
 <a id="reading-quote-1"></a>
 
-В чём состоит задача обмена ключами?
-
-> безопасное получение симметричного ключа по открытому каналу
-
-перевод [безопасное получение симметричного ключа по открытому каналу…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Diffie%E2%80%93Hellman%20%28DH%29%20key%20exchange%20is%20a%20mathematical%20method).
+[Два участника могут выработать общий](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Diffie%E2%80%93Hellman%20%28DH%29%20key%20exchange%20is%20a%20mathematical%20method) секретный ключ, обмениваясь данными по открытому каналу. Передавать сам секретный ключ по этому каналу им не приходится.
 
 Открытый канал здесь означает, что обмен доступен наблюдателю. Чтобы установить, кто участвует в обмене, нужна также [проверка подлинности](hash-authentication.ru.md#reading-content).
 
@@ -146,11 +142,7 @@ Digital signature — подпись данных — создаётся с priv
 
 <a id="reading-quote-2"></a>
 
-После установления общего ключа начинается следующий этап.
-
-> Затем этот ключ можно использовать для шифрования последующих сообщений
-
-перевод [Затем этот ключ можно использовать для шифрования последующих…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Traditionally%2C%20secure%20encrypted%20communication%20between%20two%20parties).
+[Когда стороны выработали общий ключ](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Traditionally%2C%20secure%20encrypted%20communication%20between%20two%20parties), они могут использовать его для защиты дальнейшего обмена. Одной договорённости о ключе достаточно для целой последовательности сообщений в сеансе.
 
 В описании сеанса различайте установление общего ключа и передачу самих сообщений. Это две стадии обмена.
 
@@ -195,9 +187,7 @@ Detached signature хранится отдельно от message. Получа�
 
 <a id="reading-quote-3"></a>
 
-> Добавление signature не меняет представление самого message.
-
-перевод [Добавление signature не меняет представление самого message…](https://doc.libsodium.org/public-key_cryptography/public-key_signatures#:~:text=Appending%20a%20signature%20does%20not%20change%20the%20representation%20of%20the%20message%20itself.).
+[Электронная подпись может сопровождать документ](https://doc.libsodium.org/public-key_cryptography/public-key_signatures#:~:text=Appending%20a%20signature%20does%20not%20change%20the%20representation%20of%20the%20message%20itself.) отдельным файлом. Получатель проверяет её по тем же байтам документа, которые передал отправитель.
 
 
 <a id="reading-example-public-key-keypair"></a>
@@ -698,15 +688,15 @@ Public key, точные message bytes и signature независимо пос�
 
 <a id="reading-source-1"></a>
 
-1. Diffie–Hellman key exchange — перевод [безопасное получение симметричного ключа по открытому каналу…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Diffie%E2%80%93Hellman%20%28DH%29%20key%20exchange%20is%20a%20mathematical%20method).
+1. [Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Diffie%E2%80%93Hellman%20%28DH%29%20key%20exchange%20is%20a%20mathematical%20method).
 
 <a id="reading-source-2"></a>
 
-2. Diffie–Hellman key exchange — перевод [Затем этот ключ можно использовать для шифрования последующих…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Traditionally%2C%20secure%20encrypted%20communication%20between%20two%20parties).
+2. [Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Traditionally%2C%20secure%20encrypted%20communication%20between%20two%20parties).
 
 <a id="reading-source-3"></a>
 
-3. libsodium — Public-key signatures — перевод [Добавление signature не меняет представление самого message…](https://doc.libsodium.org/public-key_cryptography/public-key_signatures#:~:text=Appending%20a%20signature%20does%20not%20change%20the%20representation%20of%20the%20message%20itself.).
+3. [libsodium — Public-key signatures](https://doc.libsodium.org/public-key_cryptography/public-key_signatures#:~:text=Appending%20a%20signature%20does%20not%20change%20the%20representation%20of%20the%20message%20itself.).
 
 <details>
 <summary>Связанные материалы (52)</summary>

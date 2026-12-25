@@ -85,11 +85,7 @@ This shows the source’s role; the concrete API defines seeding and CSPRNG guar
 
 <a id="reading-quote-1"></a>
 
-Cryptographic use imposes a stronger contract than merely producing values that appear statistically varied.
-
-> with properties that make it suitable for use in cryptography
-
-[with properties that make it suitable for use…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=A%20cryptographically%20secure%20pseudorandom%20number%20generator%20%28CSPRNG%29).
+[When generating a secret key](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=A%20cryptographically%20secure%20pseudorandom%20number%20generator%20%28CSPRNG%29), earlier outputs must leave the generator’s next output unpredictable.
 
 A [simulation](random-sampling.en.md#reading-content) has a different goal. A researcher rerunning an experiment with the same initial conditions often wants the same sequence.
 
@@ -116,20 +112,14 @@ KDF context separation avoids treating keys for different purposes as the same k
 
 <a id="reading-quote-2"></a>
 
-Uniqueness, unpredictability and entropy are different requirements; the role of the value determines which apply.
-
-> creating a nonce in some protocols needs only uniqueness
-
-[creating a nonce in some protocols needs only…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=The%20%22quality%22%20of%20the%20randomness%20required%20for%20these%20applications%20varies.).
+[Some protocols require only that](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=The%20%22quality%22%20of%20the%20randomness%20required%20for%20these%20applications%20varies.) a nonce never repeat under a given key. In those protocols a counter can supply the nonce.
 
 This requirement applies to a particular field and protocol. Other fields, including secret keys, have their own requirements.
 
 
 <a id="reading-quote-4"></a>
 
-> Multiple secret subkeys can be derived from a single master key.
-
-[Multiple…](https://doc.libsodium.org/key_derivation#deriving-keys-from-a-single-high-entropy-key).
+[A single master key can](https://doc.libsodium.org/key_derivation#deriving-keys-from-a-single-high-entropy-key) yield several subkeys for different purposes. For example, a program can derive a separate key for each of two data stores.
 
 
 ## Equal length does not mean equal role
@@ -152,9 +142,7 @@ This is clearer than a custom transformation of a large random integer: the API 
 
 <a id="reading-quote-3"></a>
 
-> The randombytes_uniform() function returns an unpredictable value between 0 and upper_bound (excluded).
-
-[The randombytes\_uniform() function returns an unpredictable value between…](https://doc.libsodium.org/generating_random_data#:~:text=The%20randombytes_uniform%28%29%20function%20returns%20an%20unpredictable%20value%20between%200%20and%20upper_bound%20%28excluded%29.).
+[For a list of ten](https://doc.libsodium.org/generating_random_data#:~:text=The%20randombytes_uniform%28%29%20function%20returns%20an%20unpredictable%20value%20between%200%20and%20upper_bound%20%28excluded%29.) rows numbered from zero, a random choice requires an index from 0 through 9. The uniform random function takes 10 as its exclusive upper bound.
 
 
 <a id="reading-example-keys-randomness-random-buffer"></a>
@@ -382,19 +370,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Cryptographically secure pseudorandom number generator — [with properties that make it suitable for use…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=A%20cryptographically%20secure%20pseudorandom%20number%20generator%20%28CSPRNG%29).
+1. [Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=A%20cryptographically%20secure%20pseudorandom%20number%20generator%20%28CSPRNG%29).
 
 <a id="reading-source-2"></a>
 
-2. Cryptographically secure pseudorandom number generator — [creating a nonce in some protocols needs only…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=The%20%22quality%22%20of%20the%20randomness%20required%20for%20these%20applications%20varies.).
+2. [Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=The%20%22quality%22%20of%20the%20randomness%20required%20for%20these%20applications%20varies.).
 
 <a id="reading-source-3"></a>
 
-3. libsodium — Generating random data — [The randombytes\_uniform() function returns an unpredictable value between…](https://doc.libsodium.org/generating_random_data#:~:text=The%20randombytes_uniform%28%29%20function%20returns%20an%20unpredictable%20value%20between%200%20and%20upper_bound%20%28excluded%29.).
+3. [libsodium — Generating random data](https://doc.libsodium.org/generating_random_data#:~:text=The%20randombytes_uniform%28%29%20function%20returns%20an%20unpredictable%20value%20between%200%20and%20upper_bound%20%28excluded%29.).
 
 <a id="reading-source-4"></a>
 
-4. libsodium — Key derivation — [Multiple…](https://doc.libsodium.org/key_derivation#deriving-keys-from-a-single-high-entropy-key).
+4. [libsodium — Key derivation](https://doc.libsodium.org/key_derivation#deriving-keys-from-a-single-high-entropy-key).
 
 <details>
 <summary>Related materials (14)</summary>

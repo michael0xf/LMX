@@ -72,27 +72,19 @@ Ordinary означает зависимость от одной независ�
 
 <a id="reading-quote-1"></a>
 
-Чем отличается дифференциальное уравнение для одной или нескольких неизвестных функций?
-
-> содержит производные этих функций
-
-перевод [содержит производные этих функций…](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#mw-content-text).
+[В дифференциальном уравнении встречаются производные](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#mw-content-text) неизвестной функции. Например, если нужно найти положение движущегося тела в каждый момент времени, в уравнение может входить его скорость.
 
 При движении вдоль оси со скоростью 3 м/с уравнение для координаты имеет вид x′ = 3. За 4 секунды [перемещение](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) составит 12 м. Чтобы получить координату 17 м, нужно ещё знать, что движение началось с отметки 5 м.
 
 
 <a id="reading-quote-3"></a>
 
-> dy/dt = f(t,y)
-
-перевод [dy/dt = f(t,y)…](https://github.com/sdwfrost/liblsoda#liblsoda).
+[Пусть `y` — объём воды](https://github.com/sdwfrost/liblsoda#liblsoda) в баке, а `t` — время. Уравнение `dy/dt = f(t, y)` позволяет задать скорость наполнения бака с учётом времени и того, сколько воды в нём уже есть.
 
 
 <a id="reading-quote-4"></a>
 
-> Решает задачу с начальным условием для системы ODE.
-
-перевод [Решает…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html#scipy.integrate.solve_ivp).
+[Чтобы рассчитать объём воды к](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html#scipy.integrate.solve_ivp) концу часа, нужно знать и начальный объём. Если модель описывает несколько соединённых баков, начальный объём задают для каждого из них.
 
 
 ## Шаг подстраивается под изменение
@@ -109,11 +101,7 @@ Adaptive solver оценивает ошибку одного шага и мен�
 
 <a id="reading-quote-2"></a>
 
-Для чего служит дифференциальное уравнение в модели процесса?
-
-> описывает динамические явления, развитие и изменения
-
-перевод [описывает динамические явления, развитие и изменения…](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#Context).
+[В модели процесса скорость изменения](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#Context) величины часто зависит от её текущего значения. Дифференциальное уравнение задаёт эту зависимость.
 
 В комнате 20 °C. Если скорость остывания чая пропорциональна разности температур, то при 80 °C чай остывает вдвое быстрее, чем при 50 °C. Разность в первом случае равна 60 градусам, во втором — 30.
 
@@ -299,19 +287,19 @@ Finite total area 1 сосуществует с бесконечным врем�
 
 <a id="reading-source-1"></a>
 
-1. Ordinary differential equation — перевод [содержит производные этих функций…](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#mw-content-text).
+1. [Ordinary differential equation](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Ordinary differential equation — перевод [описывает динамические явления, развитие и изменения…](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#Context).
+2. [Ordinary differential equation](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#Context).
 
 <a id="reading-source-3"></a>
 
-3. liblsoda: initial-value equation — перевод [dy/dt = f(t,y)…](https://github.com/sdwfrost/liblsoda#liblsoda).
+3. [liblsoda: initial-value equation](https://github.com/sdwfrost/liblsoda#liblsoda).
 
 <a id="reading-source-4"></a>
 
-4. SciPy: initial-value integration — перевод [Решает…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html#scipy.integrate.solve_ivp).
+4. [SciPy: initial-value integration](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html#scipy.integrate.solve_ivp).
 
 <details>
 <summary>Связанные материалы (5)</summary>

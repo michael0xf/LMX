@@ -134,11 +134,7 @@
 
 <a id="reading-quote-1"></a>
 
-Как в статье сопоставлены Adler-32 и циклическая контрольная сумма той же длины?
-
-> выигрыш в скорости достигается за счёт надёжности
-
-перевод [выигрыш в скорости достигается за счёт надёжности…](https://en.wikipedia.org/wiki/Adler-32#:~:text=Adler-32%20is%20a%20checksum%20algorithm%20written%20by%20Mark%20Adler).
+[Контрольную сумму Адлера можно вычислить](https://en.wikipedia.org/wiki/Adler-32#:~:text=Adler-32%20is%20a%20checksum%20algorithm%20written%20by%20Mark%20Adler) очень быстро. При сравнении с циклической суммой той же длины учитывают и вероятность пропустить случайное повреждение данных.
 
 При выборе алгоритма важна длина записей. Если программа проверяет каждый короткий [пакет датчика](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content) по отдельности, полезно оценить обнаружение ошибок именно на таких пакетах. Проверка целого файла отвечает на другой вопрос.
 
@@ -161,11 +157,7 @@ CRC, cyclic redundancy check, — другое семейство контрол
 
 <a id="reading-quote-2"></a>
 
-Из каких операций состоит вычисление Adler-32?
-
-> вычисление двух 16-битных контрольных сумм A и B
-
-перевод [вычисление двух 16-битных контрольных сумм A и B…](https://en.wikipedia.org/wiki/Adler-32#:~:text=An%20Adler-32%20checksum%20is%20obtained%20by%20calculating%20two).
+[При вычислении суммы Адлера сначала](https://en.wikipedia.org/wiki/Adler-32#:~:text=An%20Adler-32%20checksum%20is%20obtained%20by%20calculating%20two) прибавляют очередной байт к первой сумме, затем обновлённую первую сумму прибавляют ко второй. Обе суммы периодически приводят по модулю 65521.
 
 Вместе A и B занимают 32 бита. В записи результата важно знать, какая половина отведена каждому числу.
 
@@ -246,9 +238,7 @@ archive.zlib\crc32(0 @data[0] 4)
 
 <a id="reading-quote-3"></a>
 
-> Объединить два значения CRC-32 в одно.
-
-перевод [Объединить два значения CRC-32 в одно…](https://zlib.net/manual.html#Checksum).
+[Две части большого файла можно](https://zlib.net/manual.html#Checksum) проверить параллельно. Если известны обе контрольные суммы CRC-32 и длина второй части, библиотека zlib вычислит сумму всего файла без повторного чтения.
 
 
 <a id="reading-example-checksums-combine"></a>
@@ -674,15 +664,15 @@ Combine получает длину второй части вместе с дв
 
 <a id="reading-source-1"></a>
 
-1. Adler-32 — перевод [выигрыш в скорости достигается за счёт надёжности…](https://en.wikipedia.org/wiki/Adler-32#:~:text=Adler-32%20is%20a%20checksum%20algorithm%20written%20by%20Mark%20Adler).
+1. [Adler-32](https://en.wikipedia.org/wiki/Adler-32#:~:text=Adler-32%20is%20a%20checksum%20algorithm%20written%20by%20Mark%20Adler).
 
 <a id="reading-source-2"></a>
 
-2. Adler-32 — перевод [вычисление двух 16-битных контрольных сумм A и B…](https://en.wikipedia.org/wiki/Adler-32#:~:text=An%20Adler-32%20checksum%20is%20obtained%20by%20calculating%20two).
+2. [Adler-32](https://en.wikipedia.org/wiki/Adler-32#:~:text=An%20Adler-32%20checksum%20is%20obtained%20by%20calculating%20two).
 
 <a id="reading-source-3"></a>
 
-3. zlib manual — Checksum Functions — перевод [Объединить два значения CRC-32 в одно…](https://zlib.net/manual.html#Checksum).
+3. [zlib manual — Checksum Functions](https://zlib.net/manual.html#Checksum).
 
 <details>
 <summary>Связанные материалы (59)</summary>

@@ -185,11 +185,7 @@ ZIP позволяет хранить каждую запись отдельно
 
 <a id="reading-quote-1"></a>
 
-Как устроен архив ZIP?
-
-> Каждый файл хранится отдельно
-
-перевод [Каждый файл хранится отдельно…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=.ZIP%20files%20are%20archives%20that%20store%20multiple%20files.).
+[В архиве ZIP у каждого](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=.ZIP%20files%20are%20archives%20that%20store%20multiple%20files.) файла своя запись с описанием способа хранения. Поэтому решение о сжатии можно принять отдельно для каждого файла.
 
 В одном ZIP можно оставить уже сжатую фотографию без изменений и отдельно [сжать](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-content) её текстовое описание. При извлечении программа узнаёт способ обработки из записи каждого файла.
 
@@ -238,18 +234,14 @@ Listing — перечень записей — позволяет сравни�
 
 <a id="reading-quote-2"></a>
 
-> Каталог помещается в конце ZIP-файла.
-
-перевод [Каталог помещается в конце ZIP-файла…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=A%20directory%20is%20placed%20at%20the%20end%20of%20a%20ZIP%20file.).
+[В конце ZIP-архива находится каталог](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=A%20directory%20is%20placed%20at%20the%20end%20of%20a%20ZIP%20file.). По нему программа может найти нужную запись, даже если перед ней упакованы тысячи других файлов.
 
 Чтобы показать имена файлов, программе достаточно прочитать каталог. Распаковывать каждый файл ради его имени не требуется.
 
 
 <a id="reading-quote-3"></a>
 
-> Library состоит из microtar.c и microtar.h.
-
-перевод [Library состоит из microtar.c и microtar.h…](https://github.com/rxi/microtar#basic-usage).
+[Чтобы добавить в программу работу](https://github.com/rxi/microtar#basic-usage) с архивами в формате tar, достаточно двух файлов библиотеки microtar. Заголовочный файл описывает доступные функции, второй содержит их реализацию.
 
 
 <a id="reading-example-archives-member"></a>
@@ -623,15 +615,15 @@ Finalize и close не подменяют проверку успеха пред
 
 <a id="reading-source-1"></a>
 
-1. ZIP (file format) — перевод [Каждый файл хранится отдельно…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=.ZIP%20files%20are%20archives%20that%20store%20multiple%20files.).
+1. [ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=.ZIP%20files%20are%20archives%20that%20store%20multiple%20files.).
 
 <a id="reading-source-2"></a>
 
-2. ZIP (file format) — перевод [Каталог помещается в конце ZIP-файла…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=A%20directory%20is%20placed%20at%20the%20end%20of%20a%20ZIP%20file.).
+2. [ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=A%20directory%20is%20placed%20at%20the%20end%20of%20a%20ZIP%20file.).
 
 <a id="reading-source-3"></a>
 
-3. microtar — Usage — перевод [Library состоит из microtar.c и microtar.h…](https://github.com/rxi/microtar#basic-usage).
+3. [microtar — Usage](https://github.com/rxi/microtar#basic-usage).
 
 <details>
 <summary>Связанные материалы (118)</summary>

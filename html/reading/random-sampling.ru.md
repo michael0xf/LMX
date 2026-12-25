@@ -548,11 +548,7 @@ Pseudorandom number generator, или PRNG, вычисляет последов�
 
 <a id="reading-quote-1"></a>
 
-От чего зависит последовательность псевдослучайных чисел при заданном алгоритме?
-
-> полностью определяется начальным значением или состоянием
-
-перевод [полностью определяется начальным значением или состоянием…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
+[У псевдослучайного генератора каждое следующее](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text) состояние определяется предыдущим. Если известны правило перехода и начальное состояние, можно восстановить всю последовательность.
 
 Пусть следующее число — [остаток от деления](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-content) суммы 3x + 1 на 8. Из начального x = 2 получим 7, 6, 3, 2. Как только вернулась двойка, следующие четыре числа уже известны.
 
@@ -575,20 +571,14 @@ Low-discrepancy sequence строится с другой целью: запол
 
 <a id="reading-quote-2"></a>
 
-Какие свойства генераторов псевдослучайных чисел особенно полезны при повторении опыта?
-
-> быстрота генерации чисел и воспроизводимость результатов
-
-перевод [быстрота генерации чисел и воспроизводимость результатов…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
+[Псевдослучайный генератор позволяет быстро получить](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text) длинный ряд чисел и при необходимости воспроизвести его в точности. Это особенно удобно при поиске ошибок в модели.
 
 Допустим, ошибка появилась на 137-м шаге моделирования. Сохраните начальное состояние генератора. При том же алгоритме и порядке обращений удастся снова получить все числа, на которых возникла ошибка.
 
 
 <a id="reading-quote-5"></a>
 
-> Вернуть случайно выбранный элемент
-
-перевод [Вернуть случайно…](https://docs.python.org/3/library/random.html#:~:text=Return%20a%20randomly%20selected%20element).
+[При случайном выборе из целочисленного](https://docs.python.org/3/library/random.html#:~:text=Return%20a%20randomly%20selected%20element) диапазона каждый допустимый элемент должен иметь одинаковый шанс. Шаг диапазона определяет, какие числа вообще могут выпасть.
 
 Выбирать предстоит из заданного диапазона. Сначала выпишите его крайние элементы. От нуля до пяти включительно получается шесть номеров.
 
@@ -629,9 +619,7 @@ PCG — семейство PRNG — в примере выдаёт целое о
 
 <a id="reading-quote-3"></a>
 
-> Генерирует равномерно распределённый 32-bit unsigned integer меньше bound
-
-перевод [Генерирует равномерно распределённый 32-bit unsigned integer меньше bound…](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
+[Если верхняя граница равна шести](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r) и в диапазон не входит, генератор равновероятно выбирает одно из чисел от 0 до 5. Прибавив единицу, получим номер грани игральной кости.
 
 
 <a id="reading-example-random-sampling-lmx-1"></a>
@@ -711,9 +699,7 @@ Perlin noise решает другую задачу: соседние значе
 
 <a id="reading-quote-4"></a>
 
-> Последовательности Sobol — low-discrepancy, quasi-random числа.
-
-перевод [Последовательности Sobol…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html#scipy.stats.qmc.Sobol).
+[Точки последовательности Соболя распределяются по](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html#scipy.stats.qmc.Sobol) области так, чтобы доля точек в её частях была близка к доле занимаемого ими объёма. Так можно равномернее обследовать область при ограниченном числе вычислений.
 
 
 <a id="reading-example-random-sampling-lmx-3"></a>
@@ -1342,23 +1328,23 @@ Standard\assert(seed = 4)
 
 <a id="reading-source-1"></a>
 
-1. Pseudorandom number generator — перевод [полностью определяется начальным значением или состоянием…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
+1. [Pseudorandom number generator](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Pseudorandom number generator — перевод [быстрота генерации чисел и воспроизводимость результатов…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
+2. [Pseudorandom number generator](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. PCG: bounded random values — перевод [Генерирует равномерно распределённый 32-bit unsigned integer меньше bound…](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
+3. [PCG: bounded random values](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
 
 <a id="reading-source-4"></a>
 
-4. SciPy: Sobol sequences — перевод [Последовательности Sobol…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html#scipy.stats.qmc.Sobol).
+4. [SciPy: Sobol sequences](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html#scipy.stats.qmc.Sobol).
 
 <a id="reading-source-5"></a>
 
-5. Python — randrange — перевод [Вернуть случайно…](https://docs.python.org/3/library/random.html#:~:text=Return%20a%20randomly%20selected%20element).
+5. [Python — randrange](https://docs.python.org/3/library/random.html#:~:text=Return%20a%20randomly%20selected%20element).
 
 <details>
 <summary>Связанные материалы (516)</summary>

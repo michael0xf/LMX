@@ -1373,20 +1373,14 @@
 
 <a id="reading-quote-1"></a>
 
-В чём состоит обратная операция, десериализация?
-
-> восстановление структуры данных из последовательности байтов
-
-перевод [восстановление структуры данных из последовательности байтов…](https://en.wikipedia.org/wiki/Serialization#:~:text=This%20process%20of%20serializing%20an%20object%20is%20also%20called).
+[При десериализации получатель восстанавливает структуру](https://en.wikipedia.org/wiki/Serialization#:~:text=This%20process%20of%20serializing%20an%20object%20is%20also%20called) данных из переданных байтов. Формат подсказывает ему, где заканчивается одно поле и как прочитать следующее.
 
 Если в начале сообщения задана длина строки в байтах, сначала отделите ровно столько байтов. Узнать число символов можно после [декодирования текста](unicode-text.ru.md#reading-content).
 
 
 <a id="reading-quote-5"></a>
 
-> Точно задайте порядок байтов, размер и выравнивание.
-
-перевод [Точно задайте…](https://docs.python.org/3/library/struct.html#:~:text=Specify%20the%20exact%20byte%20order%2C%20size%2C%20and%20alignment.).
+[Чтобы прочесть число из сообщения](https://docs.python.org/3/library/struct.html#:~:text=Specify%20the%20exact%20byte%20order%2C%20size%2C%20and%20alignment.), нужно знать его размер и порядок байтов. От правил выравнивания зависит, с какого места начинается следующее поле.
 
 Пусть длина занимает два байта, а текст начинается сразу за ними, без отступа для выравнивания (alignment). Если старший байт идёт первым, `00 03` означает длину 3. Если первым идёт младший, та же пара обещает 768 байт. Расхождение обнаружится уже при чтении имени.
 
@@ -1413,20 +1407,14 @@
 
 <a id="reading-quote-2"></a>
 
-Почему для передачи нужен согласованный формат?
-
-> копирование структуры данных в том виде, в каком она размещена в памяти, не может надёжно работать на всех архитектурах
-
-перевод [копирование структуры данных в том виде, в каком…](https://en.wikipedia.org/wiki/Serialization#:~:text=For%20some%20of%20these%20features%20to%20be%20useful).
+[Два процессора могут по-разному представлять](https://en.wikipedia.org/wiki/Serialization#:~:text=For%20some%20of%20these%20features%20to%20be%20useful) одно и то же число в памяти, а два компилятора могут оставить разные промежутки между полями. Для передачи записи выбирают общее представление, понятное обеим сторонам.
 
 Пусть запись содержит адрес строки с названием станции. На другой машине это число уже не указывает на ту же строку. Передать придётся сам текст или номер станции из общего справочника.
 
 
 <a id="reading-quote-6"></a>
 
-> расположены от старшего к младшему
-
-перевод [расположены от…](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/ByteOrder.html#:~:text=ordered%20from%20most%20significant%20to%20least%20significant).
+[Для записи двухбайтового беззнакового числа](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/ByteOrder.html#:~:text=ordered%20from%20most%20significant%20to%20least%20significant) можно сначала передать количество полных групп по 256. Во втором байте тогда окажется остаток.
 
 Так в справочнике описан порядок байтов big-endian. Как в десятичной записи, слева стоит разряд с бо́льшим весом.
 
@@ -1477,9 +1465,7 @@ Header — служебная начальная часть записи; payloa
 
 <a id="reading-quote-4"></a>
 
-> Никогда не используйте номер поля повторно.
-
-перевод [Никогда не…](https://protobuf.dev/best-practices/dos-donts/#dont-re-use-a-tag-number).
+[В сообщении с нумерованными полями](https://protobuf.dev/best-practices/dos-donts/#dont-re-use-a-tag-number) старые записи могут пережить несколько редакций схемы. Если номер удалённого поля «вес» отдать полю «цена», получатель рискует принять старый вес за новую цену.
 
 
 ## Сколько значений обещает заголовок
@@ -1488,9 +1474,7 @@ CMP — библиотека C для MessagePack. В её примере writer
 
 <a id="reading-quote-3"></a>
 
-> CMP реализует MessagePack serialization format на C.
-
-перевод [CMP реализует MessagePack serialization format на C…](https://github.com/camgunz/cmp#readme).
+[В формате MessagePack начало записи](https://github.com/camgunz/cmp#readme) сообщает, какое значение следует прочесть. С помощью библиотеки CMP программа может последовательно записать число, строку и массив, а получатель восстановит их типы при чтении.
 
 
 <a id="reading-example-binary-messages-array"></a>
@@ -3665,27 +3649,27 @@ document.binary\cmp\cmp_read_u32(@reader @value)
 
 <a id="reading-source-1"></a>
 
-1. Serialization — перевод [восстановление структуры данных из последовательности байтов…](https://en.wikipedia.org/wiki/Serialization#:~:text=This%20process%20of%20serializing%20an%20object%20is%20also%20called).
+1. [Serialization](https://en.wikipedia.org/wiki/Serialization#:~:text=This%20process%20of%20serializing%20an%20object%20is%20also%20called).
 
 <a id="reading-source-2"></a>
 
-2. Serialization — перевод [копирование структуры данных в том виде, в каком…](https://en.wikipedia.org/wiki/Serialization#:~:text=For%20some%20of%20these%20features%20to%20be%20useful).
+2. [Serialization](https://en.wikipedia.org/wiki/Serialization#:~:text=For%20some%20of%20these%20features%20to%20be%20useful).
 
 <a id="reading-source-3"></a>
 
-3. CMP — MessagePack implementation — перевод [CMP реализует MessagePack serialization format на C…](https://github.com/camgunz/cmp#readme).
+3. [CMP — MessagePack implementation](https://github.com/camgunz/cmp#readme).
 
 <a id="reading-source-4"></a>
 
-4. Protocol Buffers — Don’t Re-use a Tag Number — перевод [Никогда не…](https://protobuf.dev/best-practices/dos-donts/#dont-re-use-a-tag-number).
+4. [Protocol Buffers — Don’t Re-use a Tag Number](https://protobuf.dev/best-practices/dos-donts/#dont-re-use-a-tag-number).
 
 <a id="reading-source-5"></a>
 
-5. Python — struct, Applications — перевод [Точно задайте…](https://docs.python.org/3/library/struct.html#:~:text=Specify%20the%20exact%20byte%20order%2C%20size%2C%20and%20alignment.).
+5. [Python — struct, Applications](https://docs.python.org/3/library/struct.html#:~:text=Specify%20the%20exact%20byte%20order%2C%20size%2C%20and%20alignment.).
 
 <a id="reading-source-6"></a>
 
-6. Java SE — ByteOrder.BIG\_ENDIAN — перевод [расположены от…](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/ByteOrder.html#:~:text=ordered%20from%20most%20significant%20to%20least%20significant).
+6. [Java SE — ByteOrder.BIG\_ENDIAN](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/ByteOrder.html#:~:text=ordered%20from%20most%20significant%20to%20least%20significant).
 
 <details>
 <summary>Связанные материалы (1276)</summary>

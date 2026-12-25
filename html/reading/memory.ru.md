@@ -194,11 +194,7 @@
 
 <a id="reading-quote-1"></a>
 
-Что понимают под управлением памятью?
-
-> вид управления ресурсами, относящийся к памяти компьютера
-
-перевод [вид управления ресурсами, относящийся к памяти компьютера…](https://en.wikipedia.org/wiki/Memory_management#:~:text=Memory%20management%20%28also%20dynamic%20memory%20management).
+[Программа получает память на определённое](https://en.wikipedia.org/wiki/Memory_management#:~:text=Memory%20management%20%28also%20dynamic%20memory%20management) время. Управлять ею значит знать, какие участки ещё заняты и когда каждый из них можно отдать для следующей работы.
 
 При [перерисовке окна](../textbook/textbook.ru.md#paint-once) программа получает место для нового кадра. После завершения вызова оно снова в распоряжении окна. Адрес из предыдущего вызова использовать больше нельзя.
 
@@ -227,11 +223,7 @@ Allocator — механизм, который находит и выдаёт п
 
 <a id="reading-quote-2"></a>
 
-Почему иногда не удаётся выделить память, хотя свободных байтов достаточно?
-
-> некоторые участки кучи заняты
-
-перевод [некоторые участки кучи заняты…](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request).
+[Свободная память может быть разбита](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request) на несколько участков, между которыми ещё лежат нужные программе данные. Для одного большого массива приходится искать достаточно длинный непрерывный участок.
 
 Пусть между занятыми участками осталось два промежутка по 64 байта. Свободно 128 байтов, но массиву из 96 байтов нужен один непрерывный промежуток. Ни один из двух не подходит.
 
@@ -268,9 +260,7 @@ Allocator — механизм, который находит и выдаёт п
 
 <a id="reading-quote-5"></a>
 
-> Длина одного элемента массива в байтах
-
-перевод [Длина одного…](https://docs.python.org/3/library/array.html#:~:text=The%20length%20in%20bytes%20of%20one%20array%20item).
+[Два массива одинаковой длины могут](https://docs.python.org/3/library/array.html#:~:text=The%20length%20in%20bytes%20of%20one%20array%20item) занимать разное число байтов. Для расчёта объёма данных нужно знать, сколько байтов отведено одному элементу.
 
 Узнав размер элемента, можно перейти к следующему. Чтобы найти конец всех данных, надо ещё знать, сколько элементов заполнено.
 
@@ -304,9 +294,7 @@ TLSF (Two-Level Segregated Fit) — allocator, который группируе
 
 <a id="reading-quote-3"></a>
 
-> Thread safety не обеспечивается: её должен организовать пользователь.
-
-перевод [Thread safety не обеспечивается: её должен организовать пользователь…](https://github.com/mattconte/tlsf#caveats).
+[Когда два потока берут память](https://github.com/mattconte/tlsf#caveats) из одного пула, они меняют общий список свободных участков. При работе с распределителем TLSF согласовать эти изменения должна сама программа.
 
 
 <a id="reading-example-memory-allocate"></a>
@@ -373,9 +361,7 @@ Allocator может округлять размер. Полученное чи�
 
 <a id="reading-quote-4"></a>
 
-> Память не инициализируется.
-
-перевод [Память не…](https://man7.org/linux/man-pages/man3/malloc.3.html#DESCRIPTION).
+[В только что выделенном участке](https://man7.org/linux/man-pages/man3/malloc.3.html#DESCRIPTION) памяти могут остаться прежние данные. Если счётчик должен начинаться с нуля, запишите в него ноль до первого обращения за значением.
 
 
 <a id="reading-example-memory-release"></a>
@@ -810,23 +796,23 @@ os.memory\tlsf\tlsf_free(pool block)
 
 <a id="reading-source-1"></a>
 
-1. Memory management — перевод [вид управления ресурсами, относящийся к памяти компьютера…](https://en.wikipedia.org/wiki/Memory_management#:~:text=Memory%20management%20%28also%20dynamic%20memory%20management).
+1. [Memory management](https://en.wikipedia.org/wiki/Memory_management#:~:text=Memory%20management%20%28also%20dynamic%20memory%20management).
 
 <a id="reading-source-2"></a>
 
-2. Memory management — перевод [некоторые участки кучи заняты…](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request).
+2. [Memory management](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request).
 
 <a id="reading-source-3"></a>
 
-3. TLSF — Caveats — перевод [Thread safety не обеспечивается: её должен организовать пользователь…](https://github.com/mattconte/tlsf#caveats).
+3. [TLSF — Caveats](https://github.com/mattconte/tlsf#caveats).
 
 <a id="reading-source-4"></a>
 
-4. Linux man-pages — malloc — перевод [Память не…](https://man7.org/linux/man-pages/man3/malloc.3.html#DESCRIPTION).
+4. [Linux man-pages — malloc](https://man7.org/linux/man-pages/man3/malloc.3.html#DESCRIPTION).
 
 <a id="reading-source-5"></a>
 
-5. Python — array.itemsize — перевод [Длина одного…](https://docs.python.org/3/library/array.html#:~:text=The%20length%20in%20bytes%20of%20one%20array%20item).
+5. [Python — array.itemsize](https://docs.python.org/3/library/array.html#:~:text=The%20length%20in%20bytes%20of%20one%20array%20item).
 
 <details>
 <summary>Связанные материалы (95)</summary>

@@ -42,11 +42,7 @@ The measured result returns to the target comparison, closing the feedback loop.
 
 <a id="reading-quote-1"></a>
 
-PID places repeated measurement and adjustment within a feedback loop.
-
-> continuous control and automatic adjustment
-
-[continuous control and automatic adjustment…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
+[At each measurement the controller](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text) compares the sensor reading with the setpoint. It uses the difference to adjust its output.
 
 Changing the setpoint from 21 to 19 degrees when the room is at 18 reduces the error from three degrees to one. The sensor is still sending [the same measurement](fieldbus.en.md#reading-content).
 
@@ -91,11 +87,7 @@ The terms use present error, accumulated error and change rate in different ways
 
 <a id="reading-quote-2"></a>
 
-Integral and derivative actions use accumulated error and change rate to complement the present-error response.
-
-> the cumulative sum of past errors
-
-[the cumulative sum of past errors…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
+[The integral term takes account](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text) of both the size and duration of the error. For equally spaced readings, add the signed errors and multiply by the sampling interval.
 
 Suppose the errors at one-second intervals are +3, +2 and −1 degrees. They sum to +4. [Integration](../read.html?doc=html/reading/integration.en.md&lang=en#reading-content) by the rectangle rule with a one-second step gives 4 degree-seconds. The last error reduced the accumulated value.
 
@@ -114,9 +106,7 @@ The illustrative heater increases power up to 100%, then the curve stays flat wh
 
 <a id="reading-quote-4"></a>
 
-> Another common anti-windup strategy is based on conditional integration.
-
-[Another common…](https://www.mathworks.com/help/simulink/slref/anti-windup-control-using-a-pid-controller.html#:~:text=Another%20common%20anti-windup%20strategy).
+[With conditional integration](https://www.mathworks.com/help/simulink/slref/anti-windup-control-using-a-pid-controller.html#:~:text=Another%20common%20anti-windup%20strategy), a controller pauses accumulation when the heater is at its limit and the correction would demand even more power. A correction that reduces demand can take effect immediately.
 
 
 <a id="reading-example-feedback-control-lmx-1"></a>
@@ -190,9 +180,7 @@ In the second observation, measurement is 24, error is one and command two fits 
 
 <a id="reading-quote-3"></a>
 
-> A separate instance structure must be defined for each PID Controller.
-
-[A separate instance structure must be defined for…](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html#:~:text=A%20separate%20instance%20structure%20must%20be%20defined%20for%20each%20PID%20Controller.).
+[Two heaters can share a](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html#:~:text=A%20separate%20instance%20structure%20must%20be%20defined%20for%20each%20PID%20Controller.) control algorithm, but each controller needs its own state. Otherwise the accumulated error for the first heater will affect the power requested for the second.
 
 
 <a id="reading-example-feedback-control-lmx-3"></a>
@@ -227,19 +215,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. PID controller — [continuous control and automatic adjustment…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
+1. [PID controller](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. PID controller — [the cumulative sum of past errors…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
+2. [PID controller](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. CMSIS-DSP: PID state — [A separate instance structure must be defined for…](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html#:~:text=A%20separate%20instance%20structure%20must%20be%20defined%20for%20each%20PID%20Controller.).
+3. [CMSIS-DSP: PID state](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html#:~:text=A%20separate%20instance%20structure%20must%20be%20defined%20for%20each%20PID%20Controller.).
 
 <a id="reading-source-4"></a>
 
-4. MathWorks: anti-windup control — [Another common…](https://www.mathworks.com/help/simulink/slref/anti-windup-control-using-a-pid-controller.html#:~:text=Another%20common%20anti-windup%20strategy).
+4. [MathWorks: anti-windup control](https://www.mathworks.com/help/simulink/slref/anti-windup-control-using-a-pid-controller.html#:~:text=Another%20common%20anti-windup%20strategy).
 
 <details>
 <summary>Related materials (6)</summary>

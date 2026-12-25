@@ -1283,22 +1283,14 @@ Layer объединяет такие вычисления в слой. Tensor �
 
 <a id="reading-quote-1"></a>
 
-Что представляют собой элементы нейронной сети?
-
-> связанные между собой элементы или узлы, которые называют искусственными нейронами
-
-перевод [связанные между собой элементы или узлы, которые называют…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
+[Искусственная нейронная сеть состоит из](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text) связанных вычислительных узлов. Результат одного узла может служить входом сразу для нескольких других.
 
 Один слой выдаёт [вектор](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) (4, 6). Следующий узел получает оба числа с весами 1 и −1. При нулевом смещении на вход его функции активации поступит 4 − 6 = −2. Если поменять связи местами, получится 2.
 
 
 <a id="reading-quote-2"></a>
 
-В описании нейрона речь идёт о функции, которая преобразует взвешенную сумму входов с учётом смещения.
-
-> называемая функцией активации
-
-перевод [называемая функцией активации…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
+[Нейрон умножает каждый вход на](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text) его вес, складывает произведения и прибавляет смещение. Функция, которая преобразует полученную сумму в выходное значение, называется функцией активации.
 
 Один из вариантов — ReLU. Эта функция заменяет отрицательные числа нулём, а остальные оставляет без изменения. В предыдущем примере получились две суммы. Для −2 функция вернёт 0, для 2 вернёт 2.
 
@@ -1367,9 +1359,7 @@ Forward pass даёт 7; weights здесь заданы вручную.
 
 <a id="reading-quote-3"></a>
 
-> genann_train() выполняет один update с использованием standard backpropagation.
-
-перевод [genann\_train() выполняет один update с использованием standard backpropagation…](https://github.com/codeplea/genann#training-anns).
+[Один вызов `genann_train` обрабатывает один](https://github.com/codeplea/genann#training-anns) обучающий пример. Алгоритм обратного распространения ошибки вычисляет, как изменить веса сети с учётом расхождения между полученным и ожидаемым ответами.
 
 
 <a id="reading-example-neural-networks-lmx-2"></a>
@@ -1411,9 +1401,7 @@ ReLU, rectified linear unit, возвращает max(0, x): положител�
 
 <a id="reading-quote-4"></a>
 
-> Поэлементно применяет функцию rectified linear unit.
-
-перевод [Поэлементно применяет…](https://docs.pytorch.org/docs/2.16/generated/torch.nn.ReLU.html#torch.nn.ReLU).
+[Функция ReLU обрабатывает каждую координату](https://docs.pytorch.org/docs/2.16/generated/torch.nn.ReLU.html#torch.nn.ReLU) независимо. Например, из вектора (−2, 0, 3) получится (0, 0, 3).
 
 
 <a id="reading-example-neural-networks-lmx-3"></a>
@@ -3020,19 +3008,19 @@ Expected [0,0,3,0] проверяется по всем четырём элем�
 
 <a id="reading-source-1"></a>
 
-1. Neural network (machine learning) — перевод [связанные между собой элементы или узлы, которые называют…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
+1. [Neural network (machine learning)](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Neural network (machine learning) — перевод [называемая функцией активации…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
+2. [Neural network (machine learning)](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. Genann: training ANNs — перевод [genann\_train() выполняет один update с использованием standard backpropagation…](https://github.com/codeplea/genann#training-anns).
+3. [Genann: training ANNs](https://github.com/codeplea/genann#training-anns).
 
 <a id="reading-source-4"></a>
 
-4. PyTorch: ReLU — перевод [Поэлементно применяет…](https://docs.pytorch.org/docs/2.16/generated/torch.nn.ReLU.html#torch.nn.ReLU).
+4. [PyTorch: ReLU](https://docs.pytorch.org/docs/2.16/generated/torch.nn.ReLU.html#torch.nn.ReLU).
 
 <details>
 <summary>Связанные материалы (1251)</summary>

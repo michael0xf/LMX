@@ -435,20 +435,14 @@ The application defines message meaning on top of transport communication.
 
 <a id="reading-quote-1"></a>
 
-A socket is a program-visible endpoint with a lifetime and rules defined by a networking API.
-
-> an endpoint for sending and receiving data across the network
-
-[an endpoint for sending and receiving data across…](https://en.wikipedia.org/wiki/Network_socket#:~:text=A%20network%20socket%20is%20a%20software%20structure).
+[A socket gives a program](https://en.wikipedia.org/wiki/Network_socket#:~:text=A%20network%20socket%20is%20a%20software%20structure) access to network communication. The program uses it to send data and receive what its peer sends.
 
 Several [messages](binary-messages.en.md#reading-content) can arrive on one connection. A header containing the payload length tells the reader how many bytes to expect next.
 
 
 <a id="reading-quote-4"></a>
 
-> IPv6 addresses of all types are assigned to interfaces, not nodes.
-
-[IPv6…](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.1).
+[A laptop with wired and](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.1) wireless connections has two network interfaces. Each can have its own IPv6 addresses, so the choice of address depends on the interface in use.
 
 
 ## How the receiver finds message boundaries
@@ -473,27 +467,19 @@ One read can return part of a message or parts of several; framing recovers appl
 
 <a id="reading-quote-2"></a>
 
-Protocol, host address and port work together to identify the transport endpoint.
-
-> transport protocol, IP address, and port number
-
-[transport protocol, IP address, and port number…](https://en.wikipedia.org/wiki/Network_socket#:~:text=Because%20of%20the%20standardization%20of%20the%20TCP%2FIP%20protocols).
+[A network address alone does](https://en.wikipedia.org/wiki/Network_socket#:~:text=Because%20of%20the%20standardization%20of%20the%20TCP%2FIP%20protocols) not fully identify the destination. A transport endpoint also has a protocol and port number.
 
 One host can accept requests on several ports. The IP address can stay the same while the port numbers distinguish services.
 
 
 <a id="reading-quote-3"></a>
 
-> TCP provides a reliable, in-order, byte-stream service to applications.
-
-[TCP provides a reliable, in-order, byte-stream service to…](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2).
+[If a sender writes a](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) header followed by text to a TCP connection, the receiver reads the bytes in that order. TCP takes care of putting them back in sequence.
 
 
 <a id="reading-quote-5"></a>
 
-> TCP does not preserve record boundaries.
-
-[TCP does…](https://man7.org/linux/man-pages/man7/tcp.7.html#DESCRIPTION).
+[Two writes can arrive in](https://man7.org/linux/man-pages/man7/tcp.7.html#DESCRIPTION) a single read, and one large write can take several reads. To locate the end of a message in a TCP stream, the peers agree on a delimiter or send the length.
 
 
 ## Why the sender sometimes has to wait
@@ -2004,23 +1990,23 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Network socket — [an endpoint for sending and receiving data across…](https://en.wikipedia.org/wiki/Network_socket#:~:text=A%20network%20socket%20is%20a%20software%20structure).
+1. [Network socket](https://en.wikipedia.org/wiki/Network_socket#:~:text=A%20network%20socket%20is%20a%20software%20structure).
 
 <a id="reading-source-2"></a>
 
-2. Network socket — [transport protocol, IP address, and port number…](https://en.wikipedia.org/wiki/Network_socket#:~:text=Because%20of%20the%20standardization%20of%20the%20TCP%2FIP%20protocols).
+2. [Network socket](https://en.wikipedia.org/wiki/Network_socket#:~:text=Because%20of%20the%20standardization%20of%20the%20TCP%2FIP%20protocols).
 
 <a id="reading-source-3"></a>
 
-3. RFC 9293 — Key TCP Concepts — [TCP provides a reliable, in-order, byte-stream service to…](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2).
+3. [RFC 9293 — Key TCP Concepts](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2).
 
 <a id="reading-source-4"></a>
 
-4. RFC 4291 — Addressing Model — [IPv6…](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.1).
+4. [RFC 4291 — Addressing Model](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.1).
 
 <a id="reading-source-5"></a>
 
-5. Linux man-pages — tcp(7) — [TCP does…](https://man7.org/linux/man-pages/man7/tcp.7.html#DESCRIPTION).
+5. [Linux man-pages — tcp(7)](https://man7.org/linux/man-pages/man7/tcp.7.html#DESCRIPTION).
 
 <details>
 <summary>Related materials (368)</summary>

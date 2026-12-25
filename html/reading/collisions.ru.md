@@ -139,22 +139,14 @@ Broad phase — предварительный отбор пар — окруж�
 
 <a id="reading-quote-1"></a>
 
-На какие вопросы отвечает проверка столкновений?
-
-> пересекаются ли два или несколько объектов, когда и где это происходит
-
-перевод [пересекаются ли два или несколько объектов, когда и…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#mw-content-text).
+[У движущихся тел важно установить](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#mw-content-text) место и момент первого соприкосновения. Проверка только в начале и в конце шага может пропустить встречу между этими моментами.
 
 В начале [кадра](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-content) мяч был слева от тонкой перегородки, в конце оказался справа. Проверка двух положений может пропустить встречу. Чтобы найти момент касания, надо рассмотреть ещё и движение между ними.
 
 
 <a id="reading-quote-2"></a>
 
-Зачем сначала сравнивают внешние границы фигур?
-
-> дальнейшая проверка столкновения не требуется
-
-перевод [дальнейшая проверка столкновения не требуется…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#Broad_phase).
+[Сложную фигуру удобно сначала заключить](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#Broad_phase) в круг или прямоугольник. Если даже эти области не пересекаются и не касаются друг друга, подробную проверку контуров можно пропустить.
 
 Расстояние между центрами двух кругов равно 8, их радиусы равны 2 и 3. Между кругами остаётся зазор в 3 единицы. Какие бы детали ни находились внутри этих кругов, они в этот момент не соприкасаются.
 
@@ -181,9 +173,7 @@ Narrow phase уточняет результат для отобранных п�
 
 <a id="reading-quote-4"></a>
 
-> Polygons заполнены, без внутренних пустот.
-
-перевод [Polygons заполнены…](https://box2d.org/documentation/md_collision.html#:~:text=Polygons%20are%20solid%20and%20never%20hollow).
+[В Box2D многоугольник занимает всю](https://box2d.org/documentation/md_collision.html#:~:text=Polygons%20are%20solid%20and%20never%20hollow) область внутри контура. Чтобы сквозь раму мог пролететь мяч, её удобно собрать из четырёх узких прямоугольников, оставив середину свободной.
 
 
 <a id="reading-example-measure-collisions"></a>
@@ -253,9 +243,7 @@ Standard\assert(geo.collision\cute_c2\c2CircletoCircle(a b) = 0)
 
 <a id="reading-quote-3"></a>
 
-> Вычислить пересечение двух rectangles.
-
-перевод [Вычислить пересечение двух rectangles…](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection#:~:text=Calculate%20the%20intersection%20of%20two%20rectangles.).
+[Чтобы найти общую часть двух](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection#:~:text=Calculate%20the%20intersection%20of%20two%20rectangles.) прямоугольников со сторонами вдоль осей, по каждой оси берут пересечение двух отрезков. Если хотя бы по одной оси есть зазор, общей части нет.
 
 Первый прямоугольник занимает по горизонтали от 0 до 6, второй — от 4 до 9. Если оба идут от 0 до 3 по вертикали, ширина [пересечения](../read.html?doc=html/operators/geo-collision.ru.md&lang=ru#purpose-intersection) равна 2, а площадь — 6. По той же схеме можно узнать, какая часть [картинки](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content) попадёт в окно.
 
@@ -608,19 +596,19 @@ Standard\assert(count = 2)
 
 <a id="reading-source-1"></a>
 
-1. Collision detection — перевод [пересекаются ли два или несколько объектов, когда и…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#mw-content-text).
+1. [Collision detection](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Collision detection — перевод [дальнейшая проверка столкновения не требуется…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#Broad_phase).
+2. [Collision detection](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#Broad_phase).
 
 <a id="reading-source-3"></a>
 
-3. SDL\_GetRectIntersection — перевод [Вычислить пересечение двух rectangles…](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection#:~:text=Calculate%20the%20intersection%20of%20two%20rectangles.).
+3. [SDL\_GetRectIntersection](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection#:~:text=Calculate%20the%20intersection%20of%20two%20rectangles.).
 
 <a id="reading-source-4"></a>
 
-4. Box2D — Collision / Polygons — перевод [Polygons заполнены…](https://box2d.org/documentation/md_collision.html#:~:text=Polygons%20are%20solid%20and%20never%20hollow).
+4. [Box2D — Collision / Polygons](https://box2d.org/documentation/md_collision.html#:~:text=Polygons%20are%20solid%20and%20never%20hollow).
 
 <details>
 <summary>Связанные материалы (103)</summary>

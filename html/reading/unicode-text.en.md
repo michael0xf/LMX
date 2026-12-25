@@ -671,20 +671,14 @@ Encoding stores the text; fonts and rendering rules turn it into visible marks.
 
 <a id="reading-quote-1"></a>
 
-What else does the standard describe?
-
-> The Unicode Standard is more than just a repertoire
-
-[The Unicode Standard is more than just a…](https://en.wikipedia.org/wiki/Unicode#:~:text=The%20Unicode%20character%20repertoire%20is%20synchronized).
+[Unicode assigns numbers to characters](https://en.wikipedia.org/wiki/Unicode#:~:text=The%20Unicode%20character%20repertoire%20is%20synchronized) and describes properties that programs use to process text.
 
 Letters have case properties, for example. These let an application find the lowercase Cyrillic я for the uppercase Я before it has chosen a [font](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-content) for either letter.
 
 
 <a id="reading-quote-5"></a>
 
-> a sequence of one to four 8-bit bytes
-
-[a sequence…](https://www.unicode.org/faq/utf_bom.html#:~:text=a%20sequence%20of%20one%20to%20four%208%2Dbit%20bytes).
+[In UTF-8 the high bit](https://www.unicode.org/faq/utf_bom.html#:~:text=a%20sequence%20of%20one%20to%20four%208%2Dbit%20bytes) of a single-byte sequence is zero. For longer sequences, the leading bits of the first byte give the total length of two, three or four bytes.
 
 This is the range for one code point in UTF-8. When a letter with an accent uses two code points, count the bytes for each separately.
 
@@ -735,11 +729,7 @@ A letter and a combining accent can form one perceived character while remaining
 
 <a id="reading-quote-2"></a>
 
-An encoding supplies the byte representation; the abstract character identity is a different layer.
-
-> Unicode text is processed and stored as binary data
-
-[Unicode text is processed and stored as binary…](https://en.wikipedia.org/wiki/Unicode#:~:text=Unicode%20text%20is%20processed%20and%20stored%20as%20binary%20data).
+[A Unicode code point can](https://en.wikipedia.org/wiki/Unicode#:~:text=Unicode%20text%20is%20processed%20and%20stored%20as%20binary%20data) have several different byte representations. The encoding determines which one to use.
 
 The Latin letter A has the same code point, `U+0041`, in both cases. UTF-8 stores it as one byte, `41`, and little-endian UTF-16 uses two, `41 00`. The numbers are in hexadecimal.
 
@@ -776,9 +766,7 @@ The left spelling uses a letter and accent as two code points; the right uses on
 
 <a id="reading-quote-4"></a>
 
-> equivalent strings have a unique binary representation.
-
-[equivalent strings…](https://www.unicode.org/reports/tr15/#:~:text=equivalent%20strings%20have%20a%20unique%20binary%20representation).
+[The Cyrillic letter “ё” can](https://www.unicode.org/reports/tr15/#:~:text=equivalent%20strings%20have%20a%20unique%20binary%20representation) be written as a single character or as “е” followed by a combining diaeresis. Applying the same normalization form and encoding makes the two spellings identical byte for byte.
 
 
 ## Validate first, then find boundaries
@@ -799,9 +787,7 @@ For [embeddings, numerical text representations](../read.html?doc=html/reading/e
 
 <a id="reading-quote-3"></a>
 
-> The process of boundary determination is also called segmentation.
-
-[The process of boundary determination is also called…](https://www.unicode.org/reports/tr29/#Introduction).
+[Text segmentation finds boundaries between](https://www.unicode.org/reports/tr29/#Introduction) words or grapheme clusters. Once we know where a letter starts and ends, we still need a rule for comparing different spellings of it.
 
 Put both spellings of `é` in a [dictionary](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-content). Byte comparison gives two keys. If the keys should match, [normalize them](../read.html?doc=html/operators/text-unicode.en.md&lang=en#purpose-normalization) both when storing and when looking up a name. We can still display the name as it was typed.
 
@@ -1842,23 +1828,23 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Unicode — [The Unicode Standard is more than just a…](https://en.wikipedia.org/wiki/Unicode#:~:text=The%20Unicode%20character%20repertoire%20is%20synchronized).
+1. [Unicode](https://en.wikipedia.org/wiki/Unicode#:~:text=The%20Unicode%20character%20repertoire%20is%20synchronized).
 
 <a id="reading-source-2"></a>
 
-2. Unicode — [Unicode text is processed and stored as binary…](https://en.wikipedia.org/wiki/Unicode#:~:text=Unicode%20text%20is%20processed%20and%20stored%20as%20binary%20data).
+2. [Unicode](https://en.wikipedia.org/wiki/Unicode#:~:text=Unicode%20text%20is%20processed%20and%20stored%20as%20binary%20data).
 
 <a id="reading-source-3"></a>
 
-3. Unicode Standard Annex #29 — Introduction — [The process of boundary determination is also called…](https://www.unicode.org/reports/tr29/#Introduction).
+3. [Unicode Standard Annex #29 — Introduction](https://www.unicode.org/reports/tr29/#Introduction).
 
 <a id="reading-source-4"></a>
 
-4. Unicode Standard Annex #15 — Normalization Forms — [equivalent strings…](https://www.unicode.org/reports/tr15/#:~:text=equivalent%20strings%20have%20a%20unique%20binary%20representation).
+4. [Unicode Standard Annex #15 — Normalization Forms](https://www.unicode.org/reports/tr15/#:~:text=equivalent%20strings%20have%20a%20unique%20binary%20representation).
 
 <a id="reading-source-5"></a>
 
-5. Unicode FAQ — UTF-8, UTF-16, UTF-32 & BOM — [a sequence…](https://www.unicode.org/faq/utf_bom.html#:~:text=a%20sequence%20of%20one%20to%20four%208%2Dbit%20bytes).
+5. [Unicode FAQ — UTF-8, UTF-16, UTF-32 & BOM](https://www.unicode.org/faq/utf_bom.html#:~:text=a%20sequence%20of%20one%20to%20four%208%2Dbit%20bytes).
 
 <details>
 <summary>Related materials (586)</summary>

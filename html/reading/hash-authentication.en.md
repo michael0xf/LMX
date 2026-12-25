@@ -115,11 +115,7 @@ An unkeyed hash has no secret key and does not establish who created the message
 
 <a id="reading-quote-1"></a>
 
-A fixed-size digest summarises variable-size input under additional security requirements.
-
-> a map of an arbitrary binary string to a binary string
-
-[a map of an arbitrary binary string to…](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20cryptographic%20hash%20function%20%28CHF%29%20is%20a%20hash%20algorithm).
+[A hash function computes a](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20cryptographic%20hash%20function%20%28CHF%29%20is%20a%20hash%20algorithm) short value from a sequence of bytes. With a fixed-output function, a single line and an entire book produce results of the same length.
 
 A [message](binary-messages.en.md#reading-content) length is often given in bytes, while the length of the result is usually stated in bits. For example, 256 bits occupy 32 bytes.
 
@@ -146,9 +142,7 @@ Creating and verifying the tag require a shared secret key; this differs from a 
 
 <a id="reading-quote-2"></a>
 
-> This operation does not encrypt the message.
-
-[This operation does not encrypt the message…](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
+[A message authentication code lets](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.) a recipient with the shared secret key verify a message. Its contents remain visible to anyone who can read the transmitted data.
 
 
 ## Which API matches the task
@@ -955,11 +949,11 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Cryptographic hash function — [a map of an arbitrary binary string to…](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20cryptographic%20hash%20function%20%28CHF%29%20is%20a%20hash%20algorithm).
+1. [Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20cryptographic%20hash%20function%20%28CHF%29%20is%20a%20hash%20algorithm).
 
 <a id="reading-source-2"></a>
 
-2. libsodium — Secret-key authentication — [This operation does not encrypt the message…](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
+2. [libsodium — Secret-key authentication](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
 
 <details>
 <summary>Related materials (48)</summary>

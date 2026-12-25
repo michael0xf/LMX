@@ -1,0 +1,642 @@
+include: "<cJSON.h>"
+include: "<stddef.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# Parser and document tools. Each example gets a separate kernel arena. Only
+# copied diagnostics and source coordinates survive the end of a reading.
+mcp_checks:
+    import: @layout
+    Page:
+        offset :int 0
+        limit :int 0
+        total :int 0
+        failed :int 0
+        uncertain :int 0
+        phase :int 0
+        rows :@ 0
+    ---
+    failure:
+        name :@char
+        message :@char
+        return: @c.cJSON
+        reply:
+            answer :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(answer "operation" name)
+            c.cJSON_AddStringToObject(answer "execution" "unavailable")
+            c.cJSON_AddStringToObject(answer "result" "notRun")
+            c.cJSON_AddStringToObject(answer "message" message)
+            return: answer
+    field:
+        args :@c.cJSON
+        key :@char
+        return: @char
+        text:
+            return: c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(args key))
+    number:
+        args :@c.cJSON
+        key :@char
+        initial :int
+        return: int
+        read:
+            node :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(args key)
+            if: node = 0
+                return: initial
+            if: c.cJSON_IsNumber(node) = 0 || c.cJSON_GetNumberValue(node) != (cast: (double) node\valueint)
+                return: -1
+            return: node\valueint
+    file:
+        root :@char
+        name :@char
+        size :@size_t
+        return: @char
+        read:
+            if: name = 0
+                return: 0
+            path :@char mcp_files.path\resolve(root name)
+            if: path = 0
+                return: 0
+            result :@char mcp_files.path_size\read(path size)
+            c.free(path)
+            return: result
+    diagnostic:
+        items :@c.cJSON
+        line :size_t
+        column :size_t
+        message :@char
+        return: int
+        record:
+            issue :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddNumberToObject(issue "line" (cast: (double) line))
+            c.cJSON_AddNumberToObject(issue "column" (cast: (double) column))
+            if: message != 0
+                c.cJSON_AddStringToObject(issue "message" message)
+            return: c.cJSON_AddItemToArray(items issue)
+    # For static and translate call the same pass the Tool invokes, using
+    # only this file as a standalone program. No C or LMX code is executed.
+    diagnostics:
+        list :@KernelLmx
+        rows :@c.cJSON
+        return: int
+        copy:
+            if: list = 0
+                return: 0
+            cells :@@ (cast: (@@) list\storage)
+            i :size_t 0U
+            while: i < length(list) && i < 32U
+                item :@KernelLmx (cast: (@KernelLmx) cells[i])
+                issue :@SysDiagnosticFields (cast: (@SysDiagnosticFields) item\storage)
+                label :@KernelLmx issue\rule
+                if: label != 0
+                    message :@char c.strndup((cast: (@char) label\storage) length(label))
+                    mcp_checks.diagnostic\record(rows 0U 0U message)
+                    c.free(message)
+                else:
+                    mcp_checks.diagnostic\record(rows 0U 0U "kernel translation diagnostic")
+                i += 1U
+            return: 1
+    # Re-read the immutable prefix into an isolated arena. Never shorten or
+    # extend the provider's live graph. Missing build metadata is explicit.
+    prefix:
+        arena :@KernelArena
+        return: @KernelLmx
+        read:
+            path :[4096]char
+            if: Platform.buffer_size\binary(@path[0] 4096U) = 0
+                return: 0
+            named :@char Stub.program_bytes_count\name(@path[0] c.strlen(@path[0]))
+            if: named = 0
+                return: 0
+            count :size_t 0U
+            text :@char Platform.path_out_count\read(named @count)
+            Memory.address\free(named)
+            if: text = 0
+                return: 0
+            graph :@KernelLmx L1Graph.arena_bytes_count\read(arena text count)
+            Memory.address\free(text)
+            return: graph
+    lower:
+        arena :@KernelArena
+        text :@char
+        count :size_t
+        row :@c.cJSON
+        errors :@c.cJSON
+        unsupported :@c.cJSON
+        return: int
+        check:
+            items :size_t Splice.arena_to_size_t\own_items(arena)
+            if: items = 0U
+                return: 0
+            graph :@KernelLmx mcp_checks.prefix\read(arena)
+            if: graph = 0 || length(graph) < items
+                return: 0
+            graph\length := items
+            arena\system_end := items
+            arena\platforms := Static.platforms\every
+            refusal :@P0Document 0
+            settled :size_t 0U
+            if: Builder.arena_root_bytes_count_refusal\continued(arena graph text count @refusal @settled) != 0
+                if: refusal = 0
+                    return: 0
+                mcp_checks.diagnostic\record(errors refusal\line refusal\column refusal\message)
+                Document.document\close(refusal)
+                return: 1
+            entries :@KernelLmx RuntimeRecords.arena_parent_count\create_array(arena 0 1U)
+            if: entries = 0
+                return: 0
+            cells :@@ (cast: (@@) entries\storage)
+            cells[0] := graph
+            made :@KernelLmx Translator.arena_entries_size_t_to_ref_lmx\compile(arena entries 0U)
+            if: made = 0
+                return: 0
+            answer :@SysCompileFields (cast: (@SysCompileFields) made\storage)
+            mcp_checks.diagnostics\copy(answer\errors errors)
+            mcp_checks.diagnostics\copy(answer\unwritten unsupported)
+            if: answer\c != 0
+                c.cJSON_AddNumberToObject(row "cBytes" (cast: (double) length(answer\c)))
+            return: 1
+    reading:
+        page :@Page
+        source :@char
+        text :@char
+        size :size_t
+        start :int
+        negative :int
+        return: int
+        check:
+            at :int page\total
+            page\total += 1
+            if: at < page\offset || at - page\offset >= page\limit
+                return: 1
+            arena :@KernelArena Arena.chunk_size\create(4096U)
+            if: arena = 0
+                return: 0
+            document :@P0Document 0
+            if: Types.arena_to_int\start(arena) = 0 && Names.arena\own_spellings(arena) = 0
+                document := Reader.arena_source_count\read(arena text size)
+            if: document = 0
+                Arena.arena\release(arena)
+                return: 0
+            row :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddItemToArray(page\rows row)
+            c.cJSON_AddStringToObject(row "source" source)
+            c.cJSON_AddNumberToObject(row "documentLine" start)
+            c.cJSON_AddBoolToObject(row "intentionalInvalidExample" negative)
+            errors :@c.cJSON c.cJSON_AddArrayToObject(row "errors")
+            unsupported :@c.cJSON c.cJSON_AddArrayToObject(row "unsupported")
+            if: document\code != 0
+                issues :@c.cJSON errors
+                if: document\code = 99
+                    issues := unsupported
+                mcp_checks.diagnostic\record(issues document\line document\column document\message)
+                c.cJSON_AddNumberToObject(row "errorLine" (cast: (double) document\line) + (cast: (double) start) - 1.0)
+            else:
+                if: page\phase != 0
+                    isolated :@KernelArena Arena.chunk_size\create(4096U)
+                    if: isolated = 0 || Types.arena_to_int\start(isolated) != 0 || mcp_checks.lower\check(isolated text size row errors unsupported) = 0
+                        mcp_checks.diagnostic\record(unsupported 0U 0U "Unable to construct the compilation result. Keep product/lmx.c and product/lmx.lmx beside the executable.")
+                    if: isolated != 0
+                        Arena.arena\release(isolated)
+            if: c.cJSON_GetArraySize(errors) != 0 && negative = 0
+                page\failed := 1
+            if: c.cJSON_GetArraySize(unsupported) != 0
+                page\uncertain := 1
+            Document.document\close(document)
+            Arena.arena\release(arena)
+            return: 1
+    prose:
+        text :@char
+        offset :size_t
+        return: int
+        negative:
+            # Keep the diagnostic even in a discussion of invalid examples.
+            from :size_t offset
+            lines :int 0
+            while: from > 0U
+                if: text[from - 1U] = 10
+                    lines += 1
+                    if: lines > 3
+                        break
+                from -= 1U
+            saved :char text[offset]
+            text[offset] := 0
+            part :@char mcp_rules.value\fold(text + from)
+            text[offset] := saved
+            if: part = 0
+                return: 0
+            bad :int 0
+            if: c.strstr(part "invalid") != 0 || c.strstr(part "incorrect") != 0 || c.strstr(part "syntax error") != 0
+                bad := 1
+            if: c.strstr(part "ошибоч") != 0 || c.strstr(part "ошибка") != 0 || c.strstr(part "неверн") != 0 || c.strstr(part "недопустим") != 0
+                bad := 1
+            c.free(part)
+            return: bad
+    examples:
+        page :@Page
+        file :@char
+        text :@char
+        size :size_t
+        return: int
+        collect:
+            ext :@char c.strrchr(file '.')
+            if: ext = 0 || c.strcasecmp(ext ".md") != 0
+                return: mcp_checks.reading\check(page file text size 1 0)
+            # Keep foreign fences open too. A nested example inside a
+            # Markdown tutorial is not itself a top-level code block.
+            size_t: at := 0U, width := 0U, start := 0U
+            int: line := 1, first := 0, source_block := 0, negative := 0
+            mark :char 0
+            while: at < size
+                end :size_t at + c.strcspn(text + at "\r\n")
+                next :size_t end
+                if: next < size && text[next] = 13
+                    next += 1U
+                if: next < size && text[next] = 10
+                    next += 1U
+                pos :size_t at
+                while: pos < end && (text[pos] = ' ' || text[pos] = 9)
+                    pos += 1U
+                if: pos - at <= 3U && pos < end && (text[pos] = 96 || text[pos] = '~')
+                    ch :char text[pos]
+                    count :size_t 0U
+                    while: pos + count < end && text[pos + count] = ch
+                        count += 1U
+                    pos += count
+                    while: pos < end && (text[pos] = ' ' || text[pos] = 9)
+                        pos += 1U
+                    if: width = 0U
+                        if: count >= 3U
+                            mark := ch
+                            width := count
+                            first := line + 1
+                            start := next
+                            source_block := 0
+                            if: end - pos >= 3U && (end - pos = 3U || text[pos + 3U] = ' ' || text[pos + 3U] = 9)
+                                tag :@char text + pos
+                                if: c.strncasecmp(tag "lmx" 3U) = 0 || c.strncasecmp(tag "lm2" 3U) = 0 || c.strncasecmp(tag "lm3" 3U) = 0
+                                    source_block := 1
+                                    negative := mcp_checks.prose\negative(text at)
+                    else:
+                        if: ch = mark && count >= width && pos = end
+                            if: source_block
+                                source :[4120]char
+                                c.snprintf(@source[0] 4120U "%s#L%d" file first)
+                                if: mcp_checks.reading\check(page @source[0], text + start, at - start, first, negative) = 0
+                                    return: 0
+                            width := 0U
+                at := next
+                line += 1
+            if: width != 0U && source_block
+                return: -1
+            return: 1
+    request:
+        root :@char
+        name :@char
+        args :@c.cJSON
+        page :@Page
+        return: @char
+        inspect:
+            if: c.strcmp(name "check_file") = 0
+                phase :@char mcp_checks.field\text(args "phase")
+                if: phase != 0 && c.strcmp(phase "syntax") != 0
+                    if: c.strcmp(phase "translate") != 0 && c.strcmp(phase "static") != 0
+                        return: "Invalid phase"
+                    page\phase := 1
+                entry :@char mcp_checks.field\text(args "entry")
+                closure :@char mcp_checks.field\text(args "closure")
+                if: (entry != 0 && entry[0] != 0) || (closure != 0 && closure[0] != 0)
+                    return: "This reader accepts standalone files with a single root"
+                file :@char mcp_checks.field\text(args "file")
+                size :size_t 0U
+                text :@char mcp_checks.file\read(root file @size)
+                if: text = 0
+                    return: "Expected a repository file up to 16 MiB"
+                if: c.memchr(text 0 size) != 0 || mcp_files.utf8\valid(text size) = 0
+                    c.free(text)
+                    return: "Expected UTF-8 source without NUL bytes"
+                ok :int mcp_checks.reading\check(page file text size 1 0)
+                c.free(text)
+                if: ok = 0
+                    return: "Cannot start the kernel reader"
+                return: 0
+            files :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(args "files")
+            count :int c.cJSON_GetArraySize(files)
+            if: c.cJSON_IsArray(files) = 0 || count < 1 || count > 256
+                return: "Supply 1 to 256 repository paths"
+            i :int 0
+            while: i < count
+                path :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(files i))
+                bytes :size_t 0U
+                data :@char mcp_checks.file\read(root path @bytes)
+                if: data = 0
+                    return: "Expected a repository document up to 16 MiB"
+                status :int 0
+                if: c.memchr(data 0 bytes) = 0 && mcp_files.utf8\valid(data bytes)
+                    status := mcp_checks.examples\collect(page path data bytes)
+                c.free(data)
+                if: status < 0
+                    return: "Unclosed LMX fence"
+                if: status = 0
+                    return: "Cannot read the selected text"
+                i += 1
+            return: 0
+    # A report records independent byte and catalogue checks. It does not
+    # invoke generators, run tests embedded in prose, or edit any source.
+    audit:
+        items :@c.cJSON
+        file :@char
+        check :@char
+        line :int
+        column :int
+        error :@char
+        return: @c.cJSON
+        add:
+            entry :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(entry "file" file)
+            c.cJSON_AddStringToObject(entry "check" check)
+            if: line > 0
+                c.cJSON_AddNumberToObject(entry "line" line)
+            if: column > 0
+                c.cJSON_AddNumberToObject(entry "column" column)
+            if: error = 0
+                c.cJSON_AddStringToObject(entry "status" "pass")
+            else:
+                c.cJSON_AddStringToObject(entry "status" "fail")
+                c.cJSON_AddStringToObject(entry "message" error)
+            c.cJSON_AddItemToArray(items entry)
+            return: entry
+    bytes:
+        items :@c.cJSON
+        file :@char
+        text :@char
+        size :size_t
+        return: int
+        check:
+            int: line := 1, column := 1, issues := 0
+            if: mcp_files.utf8\valid(text size) = 0
+                mcp_checks.audit\add(items file "bytes" 0 0 "Invalid UTF-8")
+                issues += 1
+            if: (size >= 3U && c.memcmp(text "\357\273\277" 3U) = 0) || (size >= 2U && (c.memcmp(text "\377\376" 2U) = 0 || c.memcmp(text "\376\377" 2U) = 0))
+                mcp_checks.audit\add(items file "bytes" 1 1 "Byte order mark in an authored document")
+                issues += 1
+            at :size_t 0U
+            while: at < size && issues < 32
+                ch :byte (cast: (byte) text[at])
+                if: ch = 10
+                    line += 1
+                    column := 0
+                else:
+                    if: ch < 32 && ch != 9
+                        error :@char "Control byte in an authored document"
+                        if: ch = 13
+                            error := "Authored documents use LF"
+                        issue :@c.cJSON mcp_checks.audit\add(items file "bytes" line column error)
+                        c.cJSON_AddNumberToObject(issue "byte" (cast: (int) ch))
+                        issues += 1
+                at += 1U
+                column += 1
+            if: issues = 0
+                mcp_checks.audit\add(items file "bytes" 0 0 0)
+            return: issues
+    budgets:
+        items :@c.cJSON
+        rule :@c.cJSON
+        file :@char
+        limit :int
+        return: int
+        check:
+            line :int mcp_checks.number\read(mcp_rules.field\get(rule "source") "lineStart" 1)
+            length :int mcp_rules.count\chars(mcp_checks.field\text(rule "text"))
+            budget :int mcp_checks.number\read(rule "budget" limit)
+            reason :@char 0
+            if: budget < 500 || budget > 80000 || length > budget
+                reason := "Section exceeds its declared budget or budget is invalid"
+            row :@c.cJSON mcp_checks.audit\add(items file "catalogue" line 0 reason)
+            c.cJSON_AddStringToObject(row "ruleId" rule\string)
+            c.cJSON_AddNumberToObject(row "budget" budget)
+            c.cJSON_AddNumberToObject(row "characters" length)
+            if: reason != 0
+                return: 1
+            return: 0
+    selection:
+        files :@c.cJSON
+        file :@char
+        return: int
+        has:
+            item :@c.cJSON c.cJSON_GetArrayItem(files 0)
+            while: item != 0
+                text :@char c.cJSON_GetStringValue(item)
+                if: text != 0 && c.strcmp(text file) = 0
+                    return: 1
+                item := item\next
+            return: 0
+    scan:
+        root :@char
+        args :@c.cJSON
+        report :@c.cJSON
+        return: @char
+        inspect:
+            supplied :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(args "files")
+            n :int c.cJSON_GetArraySize(supplied)
+            budget :int mcp_checks.number\read(args "budget" 2600)
+            if: budget < 500 || budget > 80000 || n > 256
+                return: "Supply up to 256 documents and a budget of 500..80000"
+            entries :@c.cJSON c.cJSON_AddArrayToObject(report "items")
+            files :@c.cJSON c.cJSON_AddArrayToObject(report "files")
+            i :int 0
+            while: i < n
+                selected :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(supplied i))
+                if: selected = 0 || c.strncmp(selected "build/" 6U) = 0
+                    return: "Expected repository documents outside build/"
+                if: mcp_checks.selection\has(files selected) = 0
+                    c.cJSON_AddItemToArray(files c.cJSON_CreateString(selected))
+                i += 1
+            revision :[65]char
+            rules :@c.cJSON mcp_rules.index\load(root @revision[0])
+            failures :int 0
+            if: rules = 0
+                mcp_checks.audit\add(entries "tools/lmx_dev/catalogue.json" "catalogue" 1 1 "Cannot resolve the repository rules")
+                failures += 1
+            else:
+                c.cJSON_AddStringToObject(report "specRevision" @revision[0])
+                item :@c.cJSON rules\child
+                while: item != 0
+                    src :@c.cJSON mcp_rules.field\get(item "source")
+                    path :@char mcp_checks.field\text(src "file")
+                    if: n = 0 && mcp_checks.selection\has(files path) = 0
+                        c.cJSON_AddItemToArray(files c.cJSON_CreateString(path))
+                    if: c.strchr(item\string '#') = 0 && mcp_checks.selection\has(files path)
+                        failures += mcp_checks.budgets\check(entries item path budget)
+                    item := item\next
+                c.cJSON_Delete(rules)
+            next :@c.cJSON c.cJSON_GetArrayItem(files 0)
+            while: next != 0
+                name :@char c.cJSON_GetStringValue(next)
+                size :size_t 0U
+                bytes :@char mcp_checks.file\read(root name @size)
+                if: bytes = 0
+                    return: "Expected a repository document up to 16 MiB"
+                failures += mcp_checks.bytes\check(entries name bytes size)
+                c.free(bytes)
+                next := next\next
+            result :@char "passed"
+            if: failures != 0
+                result := "rejected"
+            c.cJSON_AddStringToObject(report "operation" "check_docs_edit")
+            c.cJSON_AddStringToObject(report "execution" "completed")
+            c.cJSON_AddStringToObject(report "result" result)
+            c.cJSON_AddStringToObject(report "scope" "Selected files or indexed documents: UTF-8, BOM, control bytes (first 32 per file), catalogue anchors and rule budgets. No regeneration or external validators.")
+            c.cJSON_AddBoolToObject(report "executesProgram" 0)
+            c.cJSON_AddNumberToObject(report "byteFileCount" c.cJSON_GetArraySize(files))
+            c.cJSON_AddNumberToObject(report "budget" budget)
+            return: 0
+    storage:
+        path :@char
+        report :@c.cJSON
+        return: int
+        save:
+            raw :@char c.cJSON_PrintUnformatted(report)
+            if: raw = 0
+                return: 0
+            hash :[65]char
+            result :int CatalogueStore.digest\sha256(raw c.strlen(raw) @hash[0])
+            c.cJSON_free(raw)
+            if: result != 0
+                return: 0
+            c.cJSON_AddStringToObject(report "reportId" @hash[0])
+            raw := c.cJSON_PrintUnformatted(report)
+            if: raw = 0
+                return: 0
+            size :size_t c.strlen(raw)
+            file :[4096]char
+            ok :int 0
+            if: c.strlen(path) + 5U <= 4096U && size <= 8388608U
+                c.snprintf(@file[0] 4096U "%s.new" path)
+                stream :@ c.fopen(@file[0] "wb")
+                if: stream != 0
+                    wrote :size_t c.fwrite(raw 1U size stream)
+                    if: c.fclose(stream) = 0 && wrote = size && c.rename(@file[0] path) = 0
+                        ok := 1
+                    else:
+                        c.remove(@file[0])
+            c.cJSON_free(raw)
+            return: ok
+    history:
+        path :@char
+        id :@char
+        return: @c.cJSON
+        read:
+            size :size_t 0U
+            raw :@char Platform.path_out_count\read(path @size)
+            if: raw = 0
+                return: 0
+            saved :@c.cJSON c.cJSON_ParseWithLength(raw size)
+            Memory.address\free(raw)
+            key :@char mcp_checks.field\text(saved "reportId")
+            if: key = 0 || c.strcmp(key id) != 0
+                c.cJSON_Delete(saved)
+                return: 0
+            return: saved
+    report:
+        root :@char
+        name :@char
+        args :@c.cJSON
+        offset :int
+        limit :int
+        return: @c.cJSON
+        read:
+            path :@char c.getenv("LMX_MCP_REPORT")
+            if: path = 0 || limit > 200
+                return: mcp_checks.failure\reply(name "Expected the provider's private report path and a limit of 1..200")
+            saved :@c.cJSON 0
+            id :@char mcp_checks.field\text(args "report_id")
+            if: id != 0 && id[0] != 0
+                saved := mcp_checks.history\read(path id)
+                if: saved = 0
+                    return: mcp_checks.failure\reply(name "Unknown or superseded documentation report")
+            else:
+                saved := c.cJSON_CreateObject()
+                reason :@char mcp_checks.scan\inspect(root args saved)
+                if: reason != 0 || mcp_checks.storage\save(path saved) = 0
+                    c.cJSON_Delete(saved)
+                    if: reason = 0
+                        reason := "Cannot save documentation report"
+                    return: mcp_checks.failure\reply(name reason)
+            rows :@c.cJSON c.cJSON_DetachItemFromObjectCaseSensitive(saved "items")
+            total :int c.cJSON_GetArraySize(rows)
+            page :@c.cJSON c.cJSON_AddArrayToObject(saved "items")
+            i :int 0
+            while: i < total
+                entry :@c.cJSON c.cJSON_DetachItemFromArray(rows 0)
+                if: i >= offset && i - offset < limit
+                    c.cJSON_AddItemToArray(page entry)
+                else:
+                    c.cJSON_Delete(entry)
+                i += 1
+            c.cJSON_Delete(rows)
+            c.cJSON_AddNumberToObject(saved "offset" offset)
+            c.cJSON_AddNumberToObject(saved "totalItems" total)
+            c.cJSON_AddBoolToObject(saved "truncated" (total - offset > limit))
+            if: total - offset > limit
+                c.cJSON_AddNumberToObject(saved "nextOffset" offset + limit)
+                continuation :@c.cJSON c.cJSON_AddObjectToObject(saved "continuation")
+                c.cJSON_AddStringToObject(continuation "report_id" mcp_checks.field\text(saved "reportId"))
+                c.cJSON_AddNumberToObject(continuation "offset" offset + limit)
+                c.cJSON_AddNumberToObject(continuation "limit" limit)
+            else:
+                c.cJSON_AddNullToObject(saved "nextOffset")
+                c.cJSON_AddNullToObject(saved "continuation")
+            return: saved
+    call:
+        root :@char
+        name :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        run:
+            offset :int mcp_checks.number\read(args "offset" 0)
+            limit :int mcp_checks.number\read(args "limit" 100)
+            if: offset < 0 || limit < 1 || limit > 1000
+                return: mcp_checks.failure\reply(name "Expected offset >= 0 and limit 1..1000")
+            if: c.strcmp(name "check_docs_edit") = 0
+                return: mcp_checks.report\read(root name args offset limit)
+            page :@Page @(mcp_checks.Page)
+            if: page = 0
+                return: 0
+            answer :@c.cJSON c.cJSON_CreateObject()
+            page\offset := offset
+            page\phase := 0
+            page\total := 0
+            page\failed := 0
+            page\uncertain := 0
+            page\limit := limit
+            page\rows := c.cJSON_AddArrayToObject(answer "results")
+            reason :@char mcp_checks.request\inspect(root name args page)
+            page\rows := 0
+            if: reason != 0
+                c.cJSON_Delete(answer)
+                return: mcp_checks.failure\reply(name reason)
+            verdict :@char "accepted"
+            if: page\uncertain
+                verdict := "indeterminate"
+            if: page\failed
+                verdict := "rejected"
+            c.cJSON_AddStringToObject(answer "operation" name)
+            c.cJSON_AddStringToObject(answer "execution" "completed")
+            c.cJSON_AddStringToObject(answer "result" verdict)
+            c.cJSON_AddStringToObject(answer "parser" "kernel-3 reader")
+            c.cJSON_AddBoolToObject(answer "executesProgram" 0)
+            if: c.strcmp(name "check_doc_examples") = 0
+                c.cJSON_AddStringToObject(answer "invalidExamplePolicy" "Nearby prose marks likely intentional negatives. Review the diagnostics for each example.")
+            if: page\phase
+                c.cJSON_AddStringToObject(answer "scope" "Standalone kernel translation to C, without native compilation")
+                c.cJSON_AddStringToObject(answer "phase" mcp_checks.field\text(args "phase"))
+            else:
+                c.cJSON_AddStringToObject(answer "scope" "Source syntax only, no name/type/runtime admission")
+            c.cJSON_AddNumberToObject(answer "total" page\total)
+            c.cJSON_AddNumberToObject(answer "offset" offset)
+            if: page\total - offset > limit
+                c.cJSON_AddNumberToObject(answer "nextOffset" offset + limit)
+            else:
+                c.cJSON_AddNullToObject(answer "nextOffset")
+            return: answer

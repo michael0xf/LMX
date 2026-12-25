@@ -40,11 +40,7 @@ Grouping changes while the original bits are preserved; padding concerns an inco
 
 <a id="reading-quote-1"></a>
 
-When is this encoding useful?
-
-> a communication channel that only supports text
-
-[a communication channel that only supports text…](https://en.wikipedia.org/wiki/Base64#:~:text=Base64%20is%20a%20binary-to-text%20encoding).
+[A text-only channel can carry](https://en.wikipedia.org/wiki/Base64#:~:text=Base64%20is%20a%20binary-to-text%20encoding) binary data encoded with a limited alphabet of printable characters. The receiver decodes the text to recover the original bytes.
 
 A small [image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) may have zero bytes near the start. A [JSON](../read.html?doc=html/reading/json.en.md&lang=en#reading-content) text field can carry a Base64 representation. The reader decodes the string before handing the recovered bytes to the image loader.
 
@@ -71,11 +67,7 @@ Encoding makes the representation transportable; it does not make the contents s
 
 <a id="reading-quote-2"></a>
 
-Text compatibility adds storage overhead rather than compressing the payload or hiding it.
-
-> Base64 encoding increases the size by 33%
-
-[Base64 encoding increases the size by 33%…](https://en.wikipedia.org/wiki/Base64#:~:text=When%20comparing%20the%20original%20data%20to%20the%20resulting%20encoded%20data).
+[Encoding a large binary file](https://en.wikipedia.org/wiki/Base64#:~:text=When%20comparing%20the%20original%20data%20to%20the%20resulting%20encoded%20data) in Base64 typically increases its size by about a third.
 
 This approximation is useful for long messages. Three bytes yield four characters. One input byte also produces four characters with padding, two of them `=`.
 
@@ -130,9 +122,7 @@ A [C string](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-cont
 
 <a id="reading-quote-3"></a>
 
-> The returned length includes a trailing \0 byte.
-
-[The returned length includes a trailing \\0 byte…](https://doc.libsodium.org/helpers#base64-encodingdecoding).
+[When sizing a buffer for](https://doc.libsodium.org/helpers#base64-encodingdecoding) a Base64 string, the library includes the terminating zero byte. A five-byte buffer therefore leaves room for four encoded characters.
 
 
 <a id="reading-example-base64-encoded-size"></a>
@@ -286,15 +276,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Base64 — [a communication channel that only supports text…](https://en.wikipedia.org/wiki/Base64#:~:text=Base64%20is%20a%20binary-to-text%20encoding).
+1. [Base64](https://en.wikipedia.org/wiki/Base64#:~:text=Base64%20is%20a%20binary-to-text%20encoding).
 
 <a id="reading-source-2"></a>
 
-2. Base64 — [Base64 encoding increases the size by 33%…](https://en.wikipedia.org/wiki/Base64#:~:text=When%20comparing%20the%20original%20data%20to%20the%20resulting%20encoded%20data).
+2. [Base64](https://en.wikipedia.org/wiki/Base64#:~:text=When%20comparing%20the%20original%20data%20to%20the%20resulting%20encoded%20data).
 
 <a id="reading-source-3"></a>
 
-3. libsodium — Base64 encoding/decoding — [The returned length includes a trailing \\0 byte…](https://doc.libsodium.org/helpers#base64-encodingdecoding).
+3. [libsodium — Base64 encoding/decoding](https://doc.libsodium.org/helpers#base64-encodingdecoding).
 
 <details>
 <summary>Related materials (12)</summary>

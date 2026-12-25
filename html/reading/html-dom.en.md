@@ -634,11 +634,7 @@ Meaningful parts remain identifiable when presentation changes.
 
 <a id="reading-quote-1"></a>
 
-What role does HTML play?
-
-> It defines the content and structure of web content.
-
-[It defines the content and structure of web…](https://en.wikipedia.org/wiki/HTML#:~:text=Hypertext%20Markup%20Language%20%28HTML%29%20is%20the%20standard%20markup%20language).
+[HTML markup identifies headings](https://en.wikipedia.org/wiki/HTML#:~:text=Hypertext%20Markup%20Language%20%28HTML%29%20is%20the%20standard%20markup%20language), paragraphs and their relationships to the rest of the page. The browser uses that information to build the document tree.
 
 A narrower window can wrap a heading onto two lines. The document tree still has one heading. Compare [line numbering in Commander](../commander.en.md#document).
 
@@ -663,11 +659,7 @@ Changing structure or available width can alter layout without changing the docu
 
 <a id="reading-quote-2"></a>
 
-Browser defaults supply a presentation, while CSS changes those choices without replacing the document’s content.
-
-> these characteristics can be altered or enhanced
-
-[these characteristics can be altered or enhanced…](https://en.wikipedia.org/wiki/HTML#:~:text=HTML%20is%20a%20markup%20language%20that%20web%20browsers%20use).
+[The browser supplies default styles](https://en.wikipedia.org/wiki/HTML#:~:text=HTML%20is%20a%20markup%20language%20that%20web%20browsers%20use) for page elements. An author can override individual properties while leaving the other defaults in place.
 
 A print style can remove the colour of a link while retaining its underline. On paper the reader can still identify the linked words. The destination in the document tree remains the same.
 
@@ -696,9 +688,7 @@ An HTML parser builds the tree according to language rules, including permitted 
 
 <a id="reading-quote-3"></a>
 
-> In tree order is preorder, depth-first traversal of a tree.
-
-[In tree order is preorder, depth-first traversal of…](https://dom.spec.whatwg.org/#trees).
+[In document tree order](https://dom.spec.whatwg.org/#trees), a node comes before its children. The traversal finishes the entire subtree of each child before moving to the next child.
 
 Suppose `article` contains `h1` followed by `p`, with `em` inside `h1`. Record just the elements in a [tree traversal](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content). We get `article, h1, em, p`. We finish the heading and everything inside it before moving on to the paragraph.
 
@@ -2938,15 +2928,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. HTML — [It defines the content and structure of web…](https://en.wikipedia.org/wiki/HTML#:~:text=Hypertext%20Markup%20Language%20%28HTML%29%20is%20the%20standard%20markup%20language).
+1. [HTML](https://en.wikipedia.org/wiki/HTML#:~:text=Hypertext%20Markup%20Language%20%28HTML%29%20is%20the%20standard%20markup%20language).
 
 <a id="reading-source-2"></a>
 
-2. HTML — [these characteristics can be altered or enhanced…](https://en.wikipedia.org/wiki/HTML#:~:text=HTML%20is%20a%20markup%20language%20that%20web%20browsers%20use).
+2. [HTML](https://en.wikipedia.org/wiki/HTML#:~:text=HTML%20is%20a%20markup%20language%20that%20web%20browsers%20use).
 
 <a id="reading-source-3"></a>
 
-3. DOM Standard — Trees — [In tree order is preorder, depth-first traversal of…](https://dom.spec.whatwg.org/#trees).
+3. [DOM Standard — Trees](https://dom.spec.whatwg.org/#trees).
 
 <details>
 <summary>Related materials (561)</summary>

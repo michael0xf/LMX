@@ -81,7 +81,9 @@
 <a id="development-parity"></a>
 ## Переход с действующего lmx-dev
 
-[Сервер FastMCP](../../tools/lmx_dev/server.py) и [Astra](../../tools/astra_mcp/tool_registry.py) публикуют собственные наборы инструментов. В обоих есть `get_spec_rule`, `service_status`, `check_file`, `check_docs_edit`, `check_doc_examples`, `catalogue_build` и `query_catalogue`. В Astra дополнительно есть `bootstrap`. Приложение получает схемы при подключении. Добавление инструмента у поставщика не требует менять обработчик L3. [Проверка с Astra](native/check.sh) использует рабочую копию проекта.
+[Сервер FastMCP](../../tools/lmx_dev/server.py) и [Astra](../../tools/astra_mcp/native/tools.json) публикуют собственные наборы инструментов. В обоих есть `get_spec_rule`, `service_status`, `check_file`, `check_docs_edit`, `check_doc_examples`, `catalogue_build` и `query_catalogue`. В Astra дополнительно есть `bootstrap`. Приложение получает схемы при подключении. Добавление инструмента у поставщика не требует менять обработчик L3. [Проверка с Astra](native/check.sh) использует рабочую копию проекта.
+
+[Поставщик на LMX](../../tools/astra_mcp/native/README.md) обслуживает собственный каталог исходников в сеансе и обращается к ядру напрямую. Статическая проверка отдельного файла, проверка документации и вызов сборки имеют ограничения, перечисленные в руководстве поставщика. Следующая таблица задаёт условия полной замены сервера `lmx-dev`.
 
 Прежняя LMX-реализация сохранена в `previous-lmx-implementation/`. При будущем переносе на L3 сверяются
 успешные ответы и отказы на одинаковых источниках и одной связке. Общий permit прежних producers и

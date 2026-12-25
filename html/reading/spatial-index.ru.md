@@ -258,22 +258,14 @@ Recursive partition означает повторять разбиение уж�
 
 <a id="reading-quote-1"></a>
 
-Как выглядит глобальная сетка, если рассматривать её ячейки вместе?
-
-> мозаика, покрывающая всю поверхность Земли
-
-перевод [мозаика, покрывающая всю поверхность Земли…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
+[Глобальная сетка разбивает всю поверхность](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text) Земли на ячейки. Чтобы отнести точку на общей границе к одной из них, нужно заранее договориться о правиле выбора.
 
 На плоском участке [карты](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-content) проведём границу двух ячеек по отметке 100 м. Точки на отметках 99 и 101 м разделяют всего два метра. Поиск в радиусе трёх метров от первой точки должен захватить и соседнюю ячейку.
 
 
 <a id="reading-quote-2"></a>
 
-Что даёт повторное деление ячеек сетки на более мелкие?
-
-> всё более высокое разрешение
-
-перевод [всё более высокое разрешение…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
+[Чем мельче ячейка](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text), тем точнее её номер указывает положение объекта. Повторное деление ячеек даёт несколько уровней подробности одной карты.
 
 Разделим квадрат со стороной 80 м на четыре равных квадрата, затем каждый из них ещё на четыре. Получится 16 ячеек со стороной 20 м. Так же можно последовательно уточнять [участок карты](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-content).
 
@@ -353,16 +345,12 @@ H3 — global grid с преимущественно шестиугольным�
 
 <a id="reading-quote-3"></a>
 
-> Функции возвращают более крупные parent cells или более мелкие child cells.
-
-перевод [Функции возвращают более крупные parent cells или более…](https://h3geo.org/docs/api/hierarchy/#celltoparent).
+[Если известен номер ячейки H3](https://h3geo.org/docs/api/hierarchy/#celltoparent), можно найти её родительскую ячейку на более крупной сетке. Для обратного перехода понадобится список всех дочерних ячеек выбранного уровня.
 
 
 <a id="reading-quote-4"></a>
 
-> Родительский hexagon приблизительно содержит семь дочерних cells
-
-перевод [Родительский hexagon…](https://h3geo.org/docs/highlights/indexing/#:~:text=A%20parent%20hexagon%20approximately%20contains%20seven%20children).
+[У шестиугольной ячейки H3 семь](https://h3geo.org/docs/highlights/indexing/#:~:text=A%20parent%20hexagon%20approximately%20contains%20seven%20children) дочерних ячеек на следующем уровне. По краям их общий контур расходится с границей родительского шестиугольника.
 
 
 <a id="reading-example-spatial-index-lmx-2"></a>
@@ -669,19 +657,19 @@ Standard\assert(geo.collision\ccdVec3Y(@nearest) = 0 && geo.collision\ccdVec3Z(@
 
 <a id="reading-source-1"></a>
 
-1. Discrete global grid — перевод [мозаика, покрывающая всю поверхность Земли…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
+1. [Discrete global grid](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Discrete global grid — перевод [всё более высокое разрешение…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
+2. [Discrete global grid](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. H3: hierarchical grid functions — перевод [Функции возвращают более крупные parent cells или более…](https://h3geo.org/docs/api/hierarchy/#celltoparent).
+3. [H3: hierarchical grid functions](https://h3geo.org/docs/api/hierarchy/#celltoparent).
 
 <a id="reading-source-4"></a>
 
-4. H3: geometric and logical containment — перевод [Родительский hexagon…](https://h3geo.org/docs/highlights/indexing/#:~:text=A%20parent%20hexagon%20approximately%20contains%20seven%20children).
+4. [H3: geometric and logical containment](https://h3geo.org/docs/highlights/indexing/#:~:text=A%20parent%20hexagon%20approximately%20contains%20seven%20children).
 
 <details>
 <summary>Связанные материалы (195)</summary>

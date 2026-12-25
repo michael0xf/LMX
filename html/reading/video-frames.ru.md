@@ -429,9 +429,7 @@
 
 <a id="reading-quote-3"></a>
 
-> метка времени видео в микросекундах
-
-перевод [метка времени…](https://developer.mozilla.org/en-US/docs/Web/API/VideoFrame/timestamp#:~:text=the%20timestamp%20of%20the%20video%20in%20microseconds).
+[Метка времени задаёт положение кадра](https://developer.mozilla.org/en-US/docs/Web/API/VideoFrame/timestamp#:~:text=the%20timestamp%20of%20the%20video%20in%20microseconds) на шкале показа. В интерфейсе WebCodecs её записывают целым числом микросекунд.
 
 У свойства `VideoFrame.timestamp` единица измерения в тысячу раз мельче миллисекунды. Метки 40 000 и 100 000 дают промежуток 60 000 микросекунд, то есть 60 ms.
 
@@ -504,9 +502,7 @@ Residual — разница относительно предсказания. �
 
 <a id="reading-quote-1"></a>
 
-> Frames со ссылками следует хранить в coding order…
-
-перевод [Frames со ссылками следует хранить в coding order…](https://www.matroska.org/technical/notes.html#cluster-blocks).
+[Кадр со ссылками можно восстановить](https://www.matroska.org/technical/notes.html#cluster-blocks), когда уже готовы все его опорные кадры. Поэтому данные в файле располагают в порядке декодирования, который может отличаться от порядка показа.
 
 Итак, вторым нужен P3. Декодер получит I0, P3, B1, B2, а зритель увидит I0, B1, B2, P3.
 
@@ -592,9 +588,7 @@ prefix :int video.nestegg\nestegg_sniff_webm(@header[0] 4)
 
 <a id="reading-quote-2"></a>
 
-> Закодированный chunk, который для decoding не зависит от других frames.
-
-перевод [Закодированный chunk, который для decoding не зависит от…](https://www.w3.org/TR/webcodecs/#key-chunk).
+[При переходе к середине записи](https://www.w3.org/TR/webcodecs/#key-chunk) ищут ключевой кадр. С него можно начать декодирование, пропустив все предшествующие кадры.
 
 Для нашего I0 не понадобятся другие картинки. Параметры кодека всё равно нужны.
 
@@ -1165,15 +1159,15 @@ prefix :int video.nestegg\nestegg_sniff_webm(@header[0] 4)
 
 <a id="reading-source-1"></a>
 
-1. Matroska — Cluster Blocks — перевод [Frames со ссылками следует хранить в coding order…](https://www.matroska.org/technical/notes.html#cluster-blocks).
+1. [Matroska — Cluster Blocks](https://www.matroska.org/technical/notes.html#cluster-blocks).
 
 <a id="reading-source-2"></a>
 
-2. WebCodecs — Key Chunk — перевод [Закодированный chunk, который для decoding не зависит от…](https://www.w3.org/TR/webcodecs/#key-chunk).
+2. [WebCodecs — Key Chunk](https://www.w3.org/TR/webcodecs/#key-chunk).
 
 <a id="reading-source-3"></a>
 
-3. VideoFrame: timestamp property — перевод [метка времени…](https://developer.mozilla.org/en-US/docs/Web/API/VideoFrame/timestamp#:~:text=the%20timestamp%20of%20the%20video%20in%20microseconds).
+3. [VideoFrame: timestamp property](https://developer.mozilla.org/en-US/docs/Web/API/VideoFrame/timestamp#:~:text=the%20timestamp%20of%20the%20video%20in%20microseconds).
 
 <details>
 <summary>Связанные материалы (362)</summary>

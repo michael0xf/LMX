@@ -194,11 +194,7 @@ A live object occupies its region. Once all permitted uses are finished, the all
 
 <a id="reading-quote-1"></a>
 
-The source connects allocation with its equally important counterpart: returning storage for later reuse.
-
-> a form of resource management applied to computer memory
-
-[a form of resource management applied to computer…](https://en.wikipedia.org/wiki/Memory_management#:~:text=Memory%20management%20%28also%20dynamic%20memory%20management).
+[A program uses memory for](https://en.wikipedia.org/wiki/Memory_management#:~:text=Memory%20management%20%28also%20dynamic%20memory%20management) a limited time. Managing that memory means keeping track of which blocks are still in use and when each can be reused.
 
 During a [repaint](gui.en.md#reading-content) the window may lend the program a drawing surface for one frame. Once the call ends, the program must give up that address.
 
@@ -227,11 +223,7 @@ Total free bytes and the largest contiguous free region are different quantities
 
 <a id="reading-quote-2"></a>
 
-Heap allocation chooses an available region from a pool whose occupied and free portions change over time.
-
-> some parts of the heap are in use
-
-[some parts of the heap are in use…](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request).
+[Live data can divide free](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request) memory into several pieces. Allocating one large array requires a single continuous stretch of sufficient size.
 
 Suppose two gaps of 64 bytes each remain between occupied blocks. That leaves 128 bytes free, but a 96-byte array needs a single contiguous region. Neither gap is large enough.
 
@@ -268,9 +260,7 @@ In this relocation, three values are copied into a larger region. A saved pointe
 
 <a id="reading-quote-5"></a>
 
-> The length in bytes of one array item
-
-[The length…](https://docs.python.org/3/library/array.html#:~:text=The%20length%20in%20bytes%20of%20one%20array%20item).
+[Two arrays of the same](https://docs.python.org/3/library/array.html#:~:text=The%20length%20in%20bytes%20of%20one%20array%20item) length can occupy different amounts of memory. To calculate the size of the data, find out how many bytes each element occupies.
 
 The item size tells us how far to advance to the next item. To locate the end of the data we also need the number of items in use.
 
@@ -304,9 +294,7 @@ TLSF (Two-Level Segregated Fit) is an allocator that groups free blocks by size 
 
 <a id="reading-quote-3"></a>
 
-> Not designed to be thread safe; the user must provide this
-
-[Not designed to be thread safe; the user…](https://github.com/mattconte/tlsf#caveats).
+[Two threads allocating from one](https://github.com/mattconte/tlsf#caveats) pool both change the list of free blocks. When using TLSF, the application must coordinate their access.
 
 
 <a id="reading-example-memory-allocate"></a>
@@ -373,9 +361,7 @@ When [reading a file through SFTP](../read.html?doc=html/reading/ssh-files.en.md
 
 <a id="reading-quote-4"></a>
 
-> The memory is not initialized.
-
-[The memory…](https://man7.org/linux/man-pages/man3/malloc.3.html#DESCRIPTION).
+[Newly allocated memory can contain](https://man7.org/linux/man-pages/man3/malloc.3.html#DESCRIPTION) data left over from earlier use. If a counter must start at zero, set it to zero before reading it.
 
 
 <a id="reading-example-memory-release"></a>
@@ -810,23 +796,23 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Memory management — [a form of resource management applied to computer…](https://en.wikipedia.org/wiki/Memory_management#:~:text=Memory%20management%20%28also%20dynamic%20memory%20management).
+1. [Memory management](https://en.wikipedia.org/wiki/Memory_management#:~:text=Memory%20management%20%28also%20dynamic%20memory%20management).
 
 <a id="reading-source-2"></a>
 
-2. Memory management — [some parts of the heap are in use…](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request).
+2. [Memory management](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request).
 
 <a id="reading-source-3"></a>
 
-3. TLSF — Caveats — [Not designed to be thread safe; the user…](https://github.com/mattconte/tlsf#caveats).
+3. [TLSF — Caveats](https://github.com/mattconte/tlsf#caveats).
 
 <a id="reading-source-4"></a>
 
-4. Linux man-pages — malloc — [The memory…](https://man7.org/linux/man-pages/man3/malloc.3.html#DESCRIPTION).
+4. [Linux man-pages — malloc](https://man7.org/linux/man-pages/man3/malloc.3.html#DESCRIPTION).
 
 <a id="reading-source-5"></a>
 
-5. Python — array.itemsize — [The length…](https://docs.python.org/3/library/array.html#:~:text=The%20length%20in%20bytes%20of%20one%20array%20item).
+5. [Python — array.itemsize](https://docs.python.org/3/library/array.html#:~:text=The%20length%20in%20bytes%20of%20one%20array%20item).
 
 <details>
 <summary>Related materials (95)</summary>

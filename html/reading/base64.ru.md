@@ -40,11 +40,7 @@ Encoder выполняет эту запись, decoder восстанавлив
 
 <a id="reading-quote-1"></a>
 
-Какое ограничение канала связи учитывает Base64?
-
-> канал связи, поддерживающий только текст
-
-перевод [канал связи, поддерживающий только текст…](https://en.wikipedia.org/wiki/Base64#:~:text=Base64%20is%20a%20binary-to-text%20encoding).
+[Чтобы передать двоичные данные через](https://en.wikipedia.org/wiki/Base64#:~:text=Base64%20is%20a%20binary-to-text%20encoding) канал, рассчитанный только на текст, их можно записать знаками из ограниченного алфавита. Получатель восстановит исходные байты по этой записи.
 
 У небольшой [картинки](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) в самом начале могут встретиться нулевые байты. В текстовом поле [JSON](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content) можно передать её запись в Base64. Получатель декодирует строку и передаст восстановленные байты программе чтения изображения.
 
@@ -71,11 +67,7 @@ Encoding обеспечивает переносимость представл�
 
 <a id="reading-quote-2"></a>
 
-Как меняется объём при переходе от двоичных данных к тексту?
-
-> Кодирование Base64 увеличивает размер на 33 процента
-
-перевод [Кодирование Base64 увеличивает размер на 33 процента…](https://en.wikipedia.org/wiki/Base64#:~:text=When%20comparing%20the%20original%20data%20to%20the%20resulting%20encoded%20data).
+[При записи большого двоичного файла](https://en.wikipedia.org/wiki/Base64#:~:text=When%20comparing%20the%20original%20data%20to%20the%20resulting%20encoded%20data) в формате Base64 объём обычно вырастает примерно на треть.
 
 Это приближение удобно для длинных сообщений. Три байта дают четыре знака. Для одного байта с заполнением также нужны четыре знака, два из них — `=`.
 
@@ -130,9 +122,7 @@ Capacity — вместимость buffer — и фактическая text le
 
 <a id="reading-quote-3"></a>
 
-> Возвращённая длина включает завершающий byte \0.
-
-перевод [Возвращённая длина включает завершающий byte \\0…](https://doc.libsodium.org/helpers#base64-encodingdecoding).
+[При подсчёте места для строки](https://doc.libsodium.org/helpers#base64-encodingdecoding) Base64 библиотека учитывает и нулевой байт в конце. Если буфер рассчитан на пять байтов, для самих знаков записи остаются четыре.
 
 
 <a id="reading-example-base64-encoded-size"></a>
@@ -286,15 +276,15 @@ crypto.libsodium\base642bin(@output[0] 3 @textBytes[0] 4 "" @decoded @endOut 1)
 
 <a id="reading-source-1"></a>
 
-1. Base64 — перевод [канал связи, поддерживающий только текст…](https://en.wikipedia.org/wiki/Base64#:~:text=Base64%20is%20a%20binary-to-text%20encoding).
+1. [Base64](https://en.wikipedia.org/wiki/Base64#:~:text=Base64%20is%20a%20binary-to-text%20encoding).
 
 <a id="reading-source-2"></a>
 
-2. Base64 — перевод [Кодирование Base64 увеличивает размер на 33 процента…](https://en.wikipedia.org/wiki/Base64#:~:text=When%20comparing%20the%20original%20data%20to%20the%20resulting%20encoded%20data).
+2. [Base64](https://en.wikipedia.org/wiki/Base64#:~:text=When%20comparing%20the%20original%20data%20to%20the%20resulting%20encoded%20data).
 
 <a id="reading-source-3"></a>
 
-3. libsodium — Base64 encoding/decoding — перевод [Возвращённая длина включает завершающий byte \\0…](https://doc.libsodium.org/helpers#base64-encodingdecoding).
+3. [libsodium — Base64 encoding/decoding](https://doc.libsodium.org/helpers#base64-encodingdecoding).
 
 <details>
 <summary>Связанные материалы (12)</summary>

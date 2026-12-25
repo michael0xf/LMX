@@ -69,11 +69,7 @@ Astrometry даёт геометрическую основу более шир�
 
 <a id="reading-quote-1"></a>
 
-Что изучает астрономия?
-
-> изучает небесные объекты и явления
-
-перевод [изучает небесные объекты и явления…](https://en.wikipedia.org/w/index.php?title=Astronomy&oldid=1391000421#mw-content-text).
+[Астрономы изучают небесные тела по](https://en.wikipedia.org/w/index.php?title=Astronomy&oldid=1391000421#mw-content-text) наблюдаемым явлениям. Например, по тому, как меняется свет звезды со временем, можно судить о движении её спутника.
 
 При прохождении планеты перед звездой измеряют, как меняется яркость звезды. Если [ряд измерений](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content) показывает падение со 100 до 99 условных единиц, глубина этого падения равна 1 %.
 
@@ -92,9 +88,7 @@ Time scale задаёт способ отсчёта времени. UTC, Coordin
 
 <a id="reading-quote-2"></a>
 
-> TT = TAI + 32.184
-
-перевод [TT = TAI + 32.184…](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
+[Земное время TT опережает международное](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184) атомное время TAI на 32,184 секунды. Когда часы TAI показывают 12:00:00, показание TT для того же момента равно 12:00:32,184.
 
 
 ## Дата превращается в непрерывное число
@@ -115,9 +109,7 @@ Time scale задаёт способ отсчёта времени. UTC, Coordin
 
 <a id="reading-quote-3"></a>
 
-> Julian dates широко используются как переменные времени астрономических программ.
-
-перевод [Julian…](https://aa.usno.navy.mil/data/JulianDate#:~:text=Julian%20dates%20are%20widely%20used).
+[Чтобы узнать](https://aa.usno.navy.mil/data/JulianDate#:~:text=Julian%20dates%20are%20widely%20used), сколько времени прошло между наблюдениями, удобно вычесть одну юлианскую дату из другой в одной и той же равномерной шкале времени. Разность 0,25 суток соответствует шести часам, даже если сменилась календарная дата.
 
 
 <a id="reading-example-astronomy-lmx-1"></a>
@@ -769,15 +761,15 @@ Argument 0 — время относительно epoch; это не текущ
 
 <a id="reading-source-1"></a>
 
-1. Astronomy — перевод [изучает небесные объекты и явления…](https://en.wikipedia.org/w/index.php?title=Astronomy&oldid=1391000421#mw-content-text).
+1. [Astronomy](https://en.wikipedia.org/w/index.php?title=Astronomy&oldid=1391000421#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. USNO: Terrestrial Time (seconds) — перевод [TT = TAI + 32.184…](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
+2. [USNO: Terrestrial Time (seconds)](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
 
 <a id="reading-source-3"></a>
 
-3. USNO: Julian date converter notes — перевод [Julian…](https://aa.usno.navy.mil/data/JulianDate#:~:text=Julian%20dates%20are%20widely%20used).
+3. [USNO: Julian date converter notes](https://aa.usno.navy.mil/data/JulianDate#:~:text=Julian%20dates%20are%20widely%20used).
 
 <details>
 <summary>Связанные материалы (33)</summary>

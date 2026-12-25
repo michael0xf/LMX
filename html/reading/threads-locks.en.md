@@ -261,11 +261,7 @@ Two reads of the old value followed by two identical writes lose one update.
 
 <a id="reading-quote-1"></a>
 
-What is the smallest unit a scheduler can select?
-
-> the smallest sequence of programmed instructions
-
-[the smallest sequence of programmed instructions…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=In%20computer%20science%2C%20a%20thread%20of%20execution).
+[The scheduler can suspend one](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=In%20computer%20science%2C%20a%20thread%20of%20execution) thread and give another the processor. A switch may occur between reading a number from memory and storing the result of a calculation.
 
 Two threads can read the same five from a shared counter and both write six. Compare the [event order](events-async.en.md#reading-content) when a single handler processes two requests in sequence.
 
@@ -298,20 +294,14 @@ If every worker takes lock 1 before lock 2, this particular circular wait cannot
 
 <a id="reading-quote-2"></a>
 
-Shared process state makes coordination necessary even when the individual execution sequences are separate.
-
-> the threads of a process share its executable code
-
-[the threads of a process share its executable…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=The%20multiple%20threads%20of%20a%20given%20process).
+[Threads in a process can](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=The%20multiple%20threads%20of%20a%20given%20process) share a single copy of the machine code. Each thread keeps its own execution position and call state.
 
 Two threads can run the same search function at once. One may have reached the end of its string while the other has barely started. Each thread keeps its own position in the program.
 
 
 <a id="reading-quote-5"></a>
 
-> All methods are executed atomically.
-
-[All methods…](https://docs.python.org/3/library/threading.html#:~:text=All%20methods%20are%20executed%20atomically.).
+[Acquiring a lock is an](https://docs.python.org/3/library/threading.html#:~:text=All%20methods%20are%20executed%20atomically.) atomic operation. If two threads try to acquire a free lock at the same instant, only one can succeed.
 
 This statement concerns the lock’s own methods. To prevent both threads from starting with the same five, each must hold the lock from the read through the write.
 
@@ -368,9 +358,7 @@ A notification wakes the waiting participant but does not replace the condition 
 
 <a id="reading-quote-4"></a>
 
-> the predicate should be re-evaluated upon such return.
-
-[the predicate…](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#DESCRIPTION).
+[By the time a waiting](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#DESCRIPTION) thread wakes and reacquires the mutex, another thread may have taken the last job. The first thread must check the queue again before taking an item.
 
 
 ## Atomic describes a particular action
@@ -379,9 +367,7 @@ Atomicity makes a selected operation indivisible to observing threads. An atomic
 
 <a id="reading-quote-3"></a>
 
-> The pthread_mutex_unlock() function shall release the mutex object referenced by mutex.
-
-[The pthread\_mutex\_unlock() function shall release the mutex object…](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION).
+[Once a thread has finished](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION) changing a shared queue, it releases the mutex. A waiting thread can now acquire it and work on the queue.
 
 
 <a id="reading-example-threads-locks-mutex"></a>
@@ -1162,23 +1148,23 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Thread (computing) — [the smallest sequence of programmed instructions…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=In%20computer%20science%2C%20a%20thread%20of%20execution).
+1. [Thread (computing)](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=In%20computer%20science%2C%20a%20thread%20of%20execution).
 
 <a id="reading-source-2"></a>
 
-2. Thread (computing) — [the threads of a process share its executable…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=The%20multiple%20threads%20of%20a%20given%20process).
+2. [Thread (computing)](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=The%20multiple%20threads%20of%20a%20given%20process).
 
 <a id="reading-source-3"></a>
 
-3. POSIX — pthread\_mutex\_lock / unlock — [The pthread\_mutex\_unlock() function shall release the mutex object…](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION).
+3. [POSIX — pthread\_mutex\_lock / unlock](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION).
 
 <a id="reading-source-4"></a>
 
-4. POSIX — pthread\_cond\_wait — [the predicate…](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#DESCRIPTION).
+4. [POSIX — pthread\_cond\_wait](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#DESCRIPTION).
 
 <a id="reading-source-5"></a>
 
-5. Python — Lock objects — [All methods…](https://docs.python.org/3/library/threading.html#:~:text=All%20methods%20are%20executed%20atomically.).
+5. [Python — Lock objects](https://docs.python.org/3/library/threading.html#:~:text=All%20methods%20are%20executed%20atomically.).
 
 <details>
 <summary>Related materials (204)</summary>

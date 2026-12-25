@@ -116,20 +116,14 @@ Sphere — поверхность шара — даёт простое приб�
 
 <a id="reading-quote-1"></a>
 
-Какой путь ищут при измерении расстояния по поверхности?
-
-> кратчайший путь между двумя точками на кривой поверхности
-
-перевод [кратчайший путь между двумя точками на кривой поверхности…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
+[Расстояние между двумя точками на](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text) поверхности измеряют по кратчайшему пути, который целиком лежит на этой поверхности. На шаре такой путь идёт по дуге.
 
 От полюса до экватора на шаре радиуса 10 см по поверхности нужно пройти четверть окружности, то есть 5π см. Длина [прямого отрезка](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) между теми же точками равна 10√2 см. Этот отрезок проходит внутри шара.
 
 
 <a id="reading-quote-4"></a>
 
-> Geodesics также являются наиболее прямыми кривыми на поверхности.
-
-перевод [Geodesics также…](https://proj.org/en/stable/geodesic.html#introduction).
+[Геодезическая линия идёт по поверхности](https://proj.org/en/stable/geodesic.html#introduction) без поворотов в сторону. На шаре вдоль такой линии можно обойти весь свет, хотя путь длиной больше половины окружности уже не будет кратчайшим.
 
 
 ## Два взаимных вопроса о пути
@@ -154,20 +148,14 @@ Inverse geodesic problem получает две точки и находит р
 
 <a id="reading-quote-2"></a>
 
-Как выглядят геодезические линии, если принять Землю за шар?
-
-> геодезические линии — большие окружности
-
-перевод [геодезические линии — большие окружности…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
+[На шаре геодезические линии идут](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text) по большим окружностям. Такую окружность получают, рассекая шар плоскостью через его центр.
 
 Плоскость экватора проходит через центр шара. Плоскость параллели 60° северной широты проходит выше. Поэтому из этих двух окружностей только экватор служит геодезической линией.
 
 
 <a id="reading-quote-3"></a>
 
-> Решить inverse geodesic problem.
-
-перевод [Решить inverse geodesic problem…](https://geographiclib.sourceforge.io/html/C/geodesic_8h.html#:~:text=Solve%20the%20inverse%20geodesic%20problem.).
+[Если известны координаты двух портов](https://geographiclib.sourceforge.io/html/C/geodesic_8h.html#:~:text=Solve%20the%20inverse%20geodesic%20problem.), по ним можно найти расстояние по поверхности эллипсоида и начальный азимут пути. Это обратная геодезическая задача.
 
 
 ## Координаты требуют привязки
@@ -386,19 +374,19 @@ tocoord переводит degrees/minutes в decimal degrees.
 
 <a id="reading-source-1"></a>
 
-1. Geodesics on an ellipsoid — перевод [кратчайший путь между двумя точками на кривой поверхности…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
+1. [Geodesics on an ellipsoid](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Geodesics on an ellipsoid — перевод [геодезические линии — большие окружности…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
+2. [Geodesics on an ellipsoid](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. GeographicLib C: geod\_inverse — перевод [Решить inverse geodesic problem…](https://geographiclib.sourceforge.io/html/C/geodesic_8h.html#:~:text=Solve%20the%20inverse%20geodesic%20problem.).
+3. [GeographicLib C: geod\_inverse](https://geographiclib.sourceforge.io/html/C/geodesic_8h.html#:~:text=Solve%20the%20inverse%20geodesic%20problem.).
 
 <a id="reading-source-4"></a>
 
-4. PROJ: geodesic calculations — перевод [Geodesics также…](https://proj.org/en/stable/geodesic.html#introduction).
+4. [PROJ: geodesic calculations](https://proj.org/en/stable/geodesic.html#introduction).
 
 <details>
 <summary>Связанные материалы (88)</summary>

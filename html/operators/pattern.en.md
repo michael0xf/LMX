@@ -93,11 +93,9 @@ A `Pattern` describes which elements to accept and what to keep from the match. 
 <a id="operator-match"></a>
 ### Finding a fragment and checking the whole string
 
-The string `7x` contains a digit. Can we use it as a [retry count](result.en.md#operator-error)? The digits must occupy the entire string.
+`pattern.find` can locate a digit in the string `7x`. A [repeat count](result.en.md#operator-error) must consist entirely of digits. Use `pattern.matches` to check the whole string against the pattern.
 
-“If the whole string matches the regular expression pattern, return a corresponding `Match`.” [Python reference, re.fullmatch](https://docs.python.org/3/library/re.html#re.fullmatch)
-
-An unsigned decimal number requires one or more digits. `oneOf` gives the set of allowed characters. The second argument to `repeated` sets the minimum number of repetitions. In the `byteText` profile each ASCII digit occupies one byte.
+`oneOf` defines the set of allowed characters. The second argument to `repeated` sets the minimum number of occurrences. Here we require at least one digit. In `byteText` mode each ASCII digit occupies one byte.
 
 ```lmx
 source :@ pattern.byteText("7x")

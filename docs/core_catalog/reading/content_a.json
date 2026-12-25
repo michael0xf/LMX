@@ -851,7 +851,11 @@
             "ru": "При [перерисовке окна](../textbook/textbook.ru.md#paint-once) программа получает место для нового кадра. После завершения вызова оно снова в распоряжении окна. Адрес из предыдущего вызова использовать больше нельзя.",
             "en": "During a [repaint](gui.en.md#reading-content) the window may lend the program a drawing surface for one frame. Once the call ends, the program must give up that address."
           },
-          "ru_context": "Что понимают под управлением памятью?"
+          "ru_context": "Что понимают под управлением памятью?",
+          "explanation": {
+            "ru": "Программа получает память на определённое время. Управлять ею значит знать, какие участки ещё заняты и когда каждый из них можно отдать для следующей работы.",
+            "en": "A program uses memory for a limited time. Managing that memory means keeping track of which blocks are still in use and when each can be reused."
+          }
         },
         {
           "en": "some parts of the heap are in use",
@@ -867,7 +871,11 @@
             "ru": "Пусть между занятыми участками осталось два промежутка по 64 байта. Свободно 128 байтов, но массиву из 96 байтов нужен один непрерывный промежуток. Ни один из двух не подходит.",
             "en": "Suppose two gaps of 64 bytes each remain between occupied blocks. That leaves 128 bytes free, but a 96-byte array needs a single contiguous region. Neither gap is large enough."
           },
-          "ru_context": "Почему иногда не удаётся выделить память, хотя свободных байтов достаточно?"
+          "ru_context": "Почему иногда не удаётся выделить память, хотя свободных байтов достаточно?",
+          "explanation": {
+            "ru": "Свободная память может быть разбита на несколько участков, между которыми ещё лежат нужные программе данные. Для одного большого массива приходится искать достаточно длинный непрерывный участок.",
+            "en": "Live data can divide free memory into several pieces. Allocating one large array requires a single continuous stretch of sufficient size."
+          }
         },
         {
           "en": "Not designed to be thread safe; the user must provide this",
@@ -879,7 +887,11 @@
           "author": "Matthew Conte and TLSF contributors",
           "rights_url": "https://github.com/mattconte/tlsf/blob/master/README.md",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "Когда два потока берут память из одного пула, они меняют общий список свободных участков. При работе с распределителем TLSF согласовать эти изменения должна сама программа.",
+            "en": "Two threads allocating from one pool both change the list of free blocks. When using TLSF, the application must coordinate their access."
+          }
         },
         {
           "en": "The memory is not initialized.",
@@ -892,7 +904,11 @@
           "rights_url": "https://www.kernel.org/doc/man-pages/licenses.html",
           "checked_at": "2026-12-20",
           "after_section": 4,
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "В только что выделенном участке памяти могут остаться прежние данные. Если счётчик должен начинаться с нуля, запишите в него ноль до первого обращения за значением.",
+            "en": "Newly allocated memory can contain data left over from earlier use. If a counter must start at zero, set it to zero before reading it."
+          }
         },
         {
           "en": "The length in bytes of one array item",
@@ -909,6 +925,10 @@
           "note": {
             "ru": "Узнав размер элемента, можно перейти к следующему. Чтобы найти конец всех данных, надо ещё знать, сколько элементов заполнено.",
             "en": "The item size tells us how far to advance to the next item. To locate the end of the data we also need the number of items in use."
+          },
+          "explanation": {
+            "ru": "Два массива одинаковой длины могут занимать разное число байтов. Для расчёта объёма данных нужно знать, сколько байтов отведено одному элементу.",
+            "en": "Two arrays of the same length can occupy different amounts of memory. To calculate the size of the data, find out how many bytes each element occupies."
           }
         }
       ],
@@ -1971,7 +1991,11 @@
             "ru": "При чтении [файла](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-content) встречаются все три средства. У открытого потока есть тип FILE, функция fgetc читает очередной знак, а макрос EOF обозначает особый результат при конце ввода или ошибке.",
             "en": "Reading a [file](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-content) brings all three into play. FILE names the stream type, the function fgetc reads the next character and the macro EOF signals end of input or an error."
           },
-          "ru_context": "Что входит в стандартную библиотеку C?"
+          "ru_context": "Что входит в стандартную библиотеку C?",
+          "explanation": {
+            "ru": "Стандартная библиотека языка Си даёт программе готовые функции, типы данных и макросы. Их объявления и определения собраны в заголовочных файлах по назначению.",
+            "en": "The C standard library supplies functions, data types and macros. Its headers group their declarations and definitions by purpose."
+          }
         },
         {
           "en": "Each header file contains one or more function declarations",
@@ -1987,7 +2011,11 @@
             "ru": "Например, у функции сравнения двух участков памяти memcmp три параметра. В объявлении видно, куда передать оба адреса и куда передать число сравниваемых байтов.",
             "en": "The memory comparison function memcmp takes three arguments. Its declaration shows where to pass the two addresses and where to pass the number of bytes to compare."
           },
-          "ru_context": "Какие сведения о функциях ищут в заголовочных файлах?"
+          "ru_context": "Какие сведения о функциях ищут в заголовочных файлах?",
+          "explanation": {
+            "ru": "В объявлении функции указаны тип результата и типы параметров. Подключив нужный заголовочный файл, компилятор может проверить вызов ещё до сборки программы.",
+            "en": "A function declaration gives the result type and the types of its parameters. With the appropriate header included, the compiler can check a call before the program is linked."
+          }
         },
         {
           "en": "The strlen function returns the length of the string s in bytes.",
@@ -1999,7 +2027,11 @@
           "author": "GNU C Library contributors",
           "rights_url": "https://www.gnu.org/licenses/fdl-1.3.html",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "В строке «кот» три буквы, каждая занимает два байта в кодировке Юникода UTF-8. Функция `strlen` вернёт шесть, поскольку завершающий нулевой байт в длину строки не входит.",
+            "en": "The three Cyrillic letters in “кот” occupy two bytes each in UTF-8. The result of `strlen` is six because it excludes the terminating zero byte."
+          }
         },
         {
           "en": "excluding the terminating null byte",
@@ -2016,6 +2048,10 @@
           "note": {
             "ru": "Именно так функция `strlen` считает длину. Из числа 5 легко получить и место для копии, и позицию, с которой начнётся продолжение слова.",
             "en": "This is how `strlen` measures length. The result, 5, tells us both how much space a copy needs once we add the terminator and where to append another letter."
+          },
+          "explanation": {
+            "ru": "В строке языка C первый нулевой байт отмечает конец текста. Длину строки получают, подсчитав все байты перед этой отметкой.",
+            "en": "In a C string, the first zero byte marks the end of the text. Count the bytes before that marker to find the string length."
           }
         }
       ],
@@ -2694,7 +2730,11 @@
             "ru": "При первом вычислении [формулы](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content) в таблице программа может затратить время на её компиляцию. Если меняются только числа в ячейках, готовый код можно вызвать повторно. Поэтому первый расчёт и серию пересчётов полезно измерять отдельно.",
             "en": "A spreadsheet may spend time compiling a [formula](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content) the first time it evaluates it. If only the cell values change, the compiled code can run again. Time the first calculation separately from a series of recalculations."
           },
-          "ru_context": "В какой момент работает JIT-компилятор?"
+          "ru_context": "В какой момент работает JIT-компилятор?",
+          "explanation": {
+            "ru": "Компиляцию отдельного вычисления можно отложить до момента, когда оно понадобится уже работающей программе. Получившиеся машинные команды пригодятся и при следующих обращениях.",
+            "en": "Compilation of a particular calculation can wait until the running program needs it. The resulting machine instructions can be reused on later calls."
+          }
         },
         {
           "en": "speedup gained from compilation or recompilation",
@@ -2710,7 +2750,11 @@
             "ru": "Пусть компиляция занимает 12 миллисекунд и экономит по 3 миллисекунды на вызове. Четыре вызова покроют затраты. На пятом программа выиграет первые 3 миллисекунды.",
             "en": "Suppose compiling takes 12 milliseconds and saves 3 milliseconds per call. Four calls recover the initial cost. The fifth brings the first net saving of 3 milliseconds."
           },
-          "ru_context": "Что сопоставляют с затратами на подготовку кода?"
+          "ru_context": "Что сопоставляют с затратами на подготовку кода?",
+          "explanation": {
+            "ru": "На подготовку машинного кода тоже уходит время. Выигрыш зависит от того, сколько раз программа воспользуется этим кодом и сколько сэкономит при каждом вызове.",
+            "en": "Generating machine code takes time. The payoff depends on how often the program uses that code and how much time each call saves."
+          }
         },
         {
           "en": "SLJIT is a low-level, platform-independent JIT compiler",
@@ -2722,7 +2766,11 @@
           "author": "Zoltán Herczeg and contributors",
           "rights_url": "https://github.com/zherczeg/sljit#purpose",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "Программа может во время работы составить последовательность простых операций и поручить библиотеке SLJIT перевод в машинные команды. Одно и то же описание вычисления тогда годится для разных процессоров.",
+            "en": "A running program can assemble a sequence of simple operations and ask SLJIT to translate it into machine instructions. The same description of a computation can then serve several processor families."
+          }
         }
       ],
       "examples": [
@@ -3734,7 +3782,11 @@
             "ru": "У соседних элементов могут быть одинаковые значения. Чтобы сдвинуть часть массива вправо, указывают [границы двух срезов](../LMX_semantics_guide.ru.md#overlapping-slices-example). Они определяют, откуда читать и куда писать.",
             "en": "Two adjacent elements can hold equal values. When shifting part of an array to the right, [two slice bounds](../LMX_semantics_guide.en.md#overlapping-slices-example) identify where to read and where to write."
           },
-          "ru_context": "Из чего состоит массив?"
+          "ru_context": "Из чего состоит массив?",
+          "explanation": {
+            "ru": "В массиве каждый элемент занимает определённое место. Чтобы обратиться к элементу, достаточно знать его номер, даже если содержимое заранее неизвестно.",
+            "en": "Each item in an array has a position. Its index is enough to retrieve it even if the program does not yet know its value."
+          }
         },
         {
           "en": "can be computed from its index tuple by a mathematical formula",
@@ -3750,7 +3802,11 @@
             "ru": "На доске восемь клеток в каждом ряду. При нумерации с нуля клетка в ряду 2 и столбце 5 имеет номер `2 × 8 + 5 = 21`. Переставим индексы и получим уже другую клетку, `5 × 8 + 2 = 42`.",
             "en": "A board has eight squares in each row. With zero-based numbering, row 2 and column 5 give square `2 × 8 + 5 = 21`. Exchanging the indices gives a different square, `5 × 8 + 2 = 42`."
           },
-          "ru_context": "Как определить положение элемента в памяти?"
+          "ru_context": "Как определить положение элемента в памяти?",
+          "explanation": {
+            "ru": "Если строки прямоугольного массива уложены в памяти подряд, до нужной ячейки можно добраться одним вычислением. Сначала учитывают размер всех предшествующих строк, затем смещение внутри выбранной строки.",
+            "en": "When the rows of a rectangular array are stored consecutively, a single calculation locates any cell. It combines the size of all preceding rows with the offset within the selected row."
+          }
         },
         {
           "en": "libdivsufsort is a software library that implements a lightweight suffix array construction algorithm.",
@@ -3762,7 +3818,11 @@
           "author": "Yuta Mori and libdivsufsort contributors",
           "rights_url": "https://github.com/y-256/libdivsufsort/blob/master/LICENSE",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "Представим, что выписали слово «банан» с каждой буквы до конца и расположили получившиеся строки по алфавиту. В суффиксном массиве достаточно хранить номера начальных букв в этом порядке.",
+            "en": "Imagine writing out every suffix of “banana” and sorting the results alphabetically. A suffix array needs only the starting positions in that order."
+          }
         },
         {
           "en": "from either side of the deque",
@@ -3779,6 +3839,10 @@
           "note": {
             "ru": "В Python у `deque`, двусторонней очереди, можно выбирать конец для каждой операции. Пусть в очереди стоят А и Б. Добавим В справа и заберём А слева. Если теперь вернуть А в начало, получится прежняя очередь с В в конце. Для обычной очереди достаточно двух операций из четырёх.",
             "en": "Python’s double-ended queue, `deque`, lets us choose an end for each operation. Start with A and B, append C on the right and take A from the left. Put A back at the front and we have the original queue with C at the end. A regular queue only needs two of the four operations."
+          },
+          "explanation": {
+            "ru": "В двусторонней очереди можно добавить элемент в начало или в конец. Извлекать элементы тоже можно с любой из двух сторон.",
+            "en": "A double-ended queue lets you add an item at the front or at the back. You can also remove an item from either end."
           }
         }
       ],
@@ -4607,7 +4671,11 @@
             "ru": "Если с именем `count` связано число 0, ключ найден. Когда такого ключа нет, программа вправе выбрать запасное значение. [Обе ситуации на LMX](../operators/sys.ru.md#operator-read) дают разные результаты.",
             "en": "When `count` maps to zero, the lookup succeeds. When the key is missing, the program can supply a default. [The two cases in LMX](../operators/sys.en.md#operator-read) give different results."
           },
-          "ru_context": "Что хранится в словаре?"
+          "ru_context": "Что хранится в словаре?",
+          "explanation": {
+            "ru": "Словарь связывает значение с ключом, по которому его потом можно найти. Таким ключом может служить, например, имя настройки.",
+            "en": "A dictionary associates a value with a key that can retrieve it later. The name of a setting can serve as such a key."
+          }
         },
         {
           "en": "A multimap generalizes an associative array",
@@ -4623,7 +4691,11 @@
             "ru": "В предметном указателе к слову «массив» могут относиться сразу страницы 8, 14 и 32. В многозначном отображении (multimap) добавление страницы 32 сохраняет и две первые ссылки.",
             "en": "In a book index, the entry for “array” might refer to pages 8, 14 and 32. In a multimap, adding page 32 preserves the first two references."
           },
-          "ru_context": "Как связать с одним ключом несколько значений?"
+          "ru_context": "Как связать с одним ключом несколько значений?",
+          "explanation": {
+            "ru": "Одному ключу иногда соответствует сразу несколько значений. Тогда по ключу удобно получать всю группу и уже в ней выбирать нужное.",
+            "en": "A key can correspond to several values at once. A lookup can return the entire group for the caller to choose from."
+          }
         },
         {
           "en": "All variants are stable.",
@@ -4635,7 +4707,11 @@
           "author": "Yann Collet and xxHash contributors",
           "rights_url": "https://xxhash.com/#choosing-a-variant",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "Если хеш записан в файл, его придётся воспроизвести и через несколько лет. У каждого варианта xxHash результат для тех же байтов и того же начального значения сохраняется от версии к версии.",
+            "en": "A hash stored in a file may have to be reproduced years later. Each xxHash variant gives the same result across releases for the same bytes and seed."
+          }
         },
         {
           "en": "Dictionaries preserve insertion order.",
@@ -4652,6 +4728,10 @@
           "note": {
             "ru": "Это обещание даёт конкретный тип `dict` в Python. Изменим высоту южных ворот, и они останутся первыми. Удалим запись и добавим заново — южные ворота окажутся последними. Чтобы получить [упорядоченный результат запроса](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content), порядок задают отдельно.",
             "en": "Python makes this promise for its `dict` type. Change the height of South gate and it stays first. Delete its entry and insert it again, and South comes last. An [ordered query result](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content) calls for a separate ordering rule."
+          },
+          "explanation": {
+            "ru": "Порядок обхода словаря зависит от правил его реализации. Например, словарь Python выдаёт ключи в том порядке, в котором их впервые добавили.",
+            "en": "The order in which a dictionary yields its keys depends on its implementation. A Python dictionary, for instance, preserves the order in which the keys were first inserted."
           }
         }
       ],
@@ -5454,7 +5534,11 @@
             "ru": "Работая с общим счётчиком, два потока могут прочитать одну и ту же пятёрку и оба записать шестёрку. Сравните с [порядком событий](events-async.ru.md#reading-content) при поочерёдной обработке двух запросов.",
             "en": "Two threads can read the same five from a shared counter and both write six. Compare the [event order](events-async.en.md#reading-content) when a single handler processes two requests in sequence."
           },
-          "ru_context": "Что именно планировщик может выбрать для исполнения?"
+          "ru_context": "Что именно планировщик может выбрать для исполнения?",
+          "explanation": {
+            "ru": "Планировщик может приостановить один поток и передать процессор другому. Такое переключение возможно даже между чтением числа из памяти и записью результата вычисления.",
+            "en": "The scheduler can suspend one thread and give another the processor. A switch may occur between reading a number from memory and storing the result of a calculation."
+          }
         },
         {
           "en": "the threads of a process share its executable code",
@@ -5470,7 +5554,11 @@
             "ru": "Два потока могут одновременно выполнять одну и ту же функцию поиска. Первый уже дошёл до конца своей строки, а второй только начал. Место в программе, на котором остановился каждый из них, хранится отдельно.",
             "en": "Two threads can run the same search function at once. One may have reached the end of its string while the other has barely started. Each thread keeps its own position in the program."
           },
-          "ru_context": "Что общего у потоков, выполняющих одну программу?"
+          "ru_context": "Что общего у потоков, выполняющих одну программу?",
+          "explanation": {
+            "ru": "Потоки одного процесса могут пользоваться одним экземпляром машинного кода. При этом каждый поток помнит своё место в вычислении и хранит собственные данные вызова.",
+            "en": "Threads in a process can share a single copy of the machine code. Each thread keeps its own execution position and call state."
+          }
         },
         {
           "en": "The pthread_mutex_unlock() function shall release the mutex object referenced by mutex.",
@@ -5482,7 +5570,11 @@
           "author": "The Open Group and IEEE; POSIX manual hosted by man7.org",
           "rights_url": "https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#COPYRIGHT",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "Закончив менять общую очередь, поток освобождает мьютекс. Теперь один из ожидающих потоков может захватить его и продолжить работу с очередью.",
+            "en": "Once a thread has finished changing a shared queue, it releases the mutex. A waiting thread can now acquire it and work on the queue."
+          }
         },
         {
           "en": "the predicate should be re-evaluated upon such return.",
@@ -5495,7 +5587,11 @@
           "rights_url": "https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#COPYRIGHT",
           "checked_at": "2026-12-20",
           "after_section": 2,
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "К моменту, когда разбуженный поток вновь захватит мьютекс, другой поток уже может забрать последнее задание. Перед чтением нужно ещё раз убедиться, что очередь не пуста.",
+            "en": "By the time a waiting thread wakes and reacquires the mutex, another thread may have taken the last job. The first thread must check the queue again before taking an item."
+          }
         },
         {
           "en": "All methods are executed atomically.",
@@ -5512,6 +5608,10 @@
           "note": {
             "ru": "Здесь речь о методах самой блокировки. Чтобы два потока не взяли одну и ту же пятёрку за исходное значение, каждый удерживает блокировку от чтения до записи включительно.",
             "en": "This statement concerns the lock’s own methods. To prevent both threads from starting with the same five, each must hold the lock from the read through the write."
+          },
+          "explanation": {
+            "ru": "Захват блокировки — одна неделимая операция. Если два потока одновременно попытаются захватить свободную блокировку, успеха добьётся только один из них.",
+            "en": "Acquiring a lock is an atomic operation. If two threads try to acquire a free lock at the same instant, only one can succeed."
           }
         }
       ],
@@ -6263,7 +6363,11 @@
             "ru": "При открытии закрытой части окна требуется перерисовка. Если всякий раз сдвигать перо, скорость рисования будет зависеть от того, как часто соседнее окно закрывает рисунок. В [программе Кнопки](../textbook/textbook.ru.md#paint-once) эти события разделены.",
             "en": "Uncovering part of a window requests a repaint. Advancing the pen on every repaint would make its speed depend on how often a nearby window obscures it. Separate the drawing step from the [display of a frame](video-frames.en.md#reading-content)."
           },
-          "ru_context": "Кто определяет, что программа сделает в следующую минуту?"
+          "ru_context": "Кто определяет, что программа сделает в следующую минуту?",
+          "explanation": {
+            "ru": "В программе с событийным управлением порядок работы зависит от того, какое событие поступит следующим. Им может оказаться и нажатие клавиши, и сообщение от оконной системы.",
+            "en": "In an event-driven program, the next event determines what happens next. It might be a keystroke or a notification from the window system."
+          }
         },
         {
           "en": "the application developer only needs to write the event handlers",
@@ -6279,7 +6383,11 @@
             "ru": "В окне поиска ввод буквы меняет условие отбора, а нажатие стрелки перемещает выделение по найденным строкам. Библиотека доставляет события. Какие строки оставить и какую выбрать, решают обработчики приложения.",
             "en": "In a search window, typing a letter changes the filter, while pressing an arrow key moves the selection through the results. The library delivers the events. Application handlers decide which rows remain and which one to select."
           },
-          "ru_context": "Что остаётся сделать разработчику, когда библиотека уже принимает и распределяет события?"
+          "ru_context": "Что остаётся сделать разработчику, когда библиотека уже принимает и распределяет события?",
+          "explanation": {
+            "ru": "Если библиотека уже принимает и распределяет события, разработчику остаётся связать каждое интересующее событие с действием программы. Такую часть программы называют обработчиком.",
+            "en": "When a library already receives and distributes events, the developer associates each event of interest with the code that responds to it. This code is called an event handler."
+          }
         },
         {
           "en": "Dyad.c is an asynchronous networking library which aims to be lightweight, portable and easy to use.",
@@ -6291,7 +6399,11 @@
           "author": "rxi and Dyad contributors",
           "rights_url": "https://github.com/rxi/dyad/blob/master/LICENSE",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "Сервер может обслуживать несколько соединений в одном цикле. Библиотека Dyad сообщает программе о событиях на каждом соединении, и та обрабатывает данные по мере их поступления.",
+            "en": "A server can handle several connections in one event loop. Dyad reports events on each connection so the program can process data as it arrives."
+          }
         },
         {
           "en": "allowing other tasks to run",
@@ -6308,6 +6420,10 @@
           "note": {
             "ru": "В Python вызов `await asyncio.sleep(0)` даёт другим задачам возможность продолжить работу. Даже с нулевой задержкой в этой строке может поменяться [состояние окна](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-content). После паузы стоит сверить номер запроса ещё раз.",
             "en": "In Python, `await asyncio.sleep(0)` gives other tasks a chance to run. Even with a zero delay, the [window state](../read.html?doc=html/reading/gui.en.md&lang=en#reading-content) can change at this line. Check the request number again on resuming."
+          },
+          "explanation": {
+            "ru": "Задача может добровольно вернуть управление циклу событий. До её возобновления цикл может запустить другую готовую задачу.",
+            "en": "A task can yield control to the event loop. The loop may run another ready task before it resumes the first one."
           }
         }
       ],
@@ -7113,7 +7229,11 @@
             "ru": "Например, у букв есть свойство регистра. Оно позволяет найти строчную «я» по прописной «Я», даже если [шрифт](../read.html?doc=html/reading/fonts.ru.md&lang=ru#reading-content) для обеих букв ещё не выбран.",
             "en": "Letters have case properties, for example. These let an application find the lowercase Cyrillic я for the uppercase Я before it has chosen a [font](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-content) for either letter."
           },
-          "ru_context": "Что ещё описывает стандарт?"
+          "ru_context": "Что ещё описывает стандарт?",
+          "explanation": {
+            "ru": "Юникод присваивает знакам номера и описывает свойства, по которым программы обрабатывают текст.",
+            "en": "Unicode assigns numbers to characters and describes properties that programs use to process text."
+          }
         },
         {
           "en": "Unicode text is processed and stored as binary data",
@@ -7128,6 +7248,10 @@
           "note": {
             "ru": "У латинской буквы A один и тот же номер `U+0041`. В UTF-8 её запись занимает байт `41`, а в UTF-16 с младшим байтом впереди — два байта `41 00`. Числа здесь записаны в шестнадцатеричной системе.",
             "en": "The Latin letter A has the same code point, `U+0041`, in both cases. UTF-8 stores it as one byte, `41`, and little-endian UTF-16 uses two, `41 00`. The numbers are in hexadecimal."
+          },
+          "explanation": {
+            "ru": "Номер символа в Юникоде можно записать разными последовательностями байтов. Конкретную последовательность определяет кодировка.",
+            "en": "A Unicode code point can have several different byte representations. The encoding determines which one to use."
           }
         },
         {
@@ -7144,6 +7268,10 @@
           "note": {
             "ru": "Положим обе записи `é` в [словарь](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-content). Сравнение по байтам различит два ключа. Если ключи должны совпадать, приведём их [к одной форме](../read.html?doc=html/operators/text-unicode.ru.md&lang=ru#purpose-normalization) и при записи, и при поиске. Само имя можно по-прежнему показывать так, как его ввели.",
             "en": "Put both spellings of `é` in a [dictionary](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-content). Byte comparison gives two keys. If the keys should match, [normalize them](../read.html?doc=html/operators/text-unicode.en.md&lang=en#purpose-normalization) both when storing and when looking up a name. We can still display the name as it was typed."
+          },
+          "explanation": {
+            "ru": "Поиск границ слов или графемных кластеров называют сегментацией текста. Установив границы буквы, мы ещё должны выбрать правило сравнения разных её записей.",
+            "en": "Text segmentation finds boundaries between words or grapheme clusters. Once we know where a letter starts and ends, we still need a rule for comparing different spellings of it."
           }
         },
         {
@@ -7157,7 +7285,11 @@
           "license": "source-terms",
           "source_kind": "documentation",
           "checked_at": "2026-12-20",
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "Букву «ё» можно записать одним знаком или сочетанием «е» с двумя точками сверху. Если привести обе записи к одной форме нормализации и выбрать одну кодировку, их можно сравнить побайтно.",
+            "en": "The Cyrillic letter “ё” can be written as a single character or as “е” followed by a combining diaeresis. Applying the same normalization form and encoding makes the two spellings identical byte for byte."
+          }
         },
         {
           "en": "a sequence of one to four 8-bit bytes",
@@ -7174,6 +7306,10 @@
           "note": {
             "ru": "Таков диапазон для одной кодовой точки в UTF-8. Две кодовые точки в записи буквы с ударением нужно считать по отдельности.",
             "en": "This is the range for one code point in UTF-8. When a letter with an accent uses two code points, count the bytes for each separately."
+          },
+          "explanation": {
+            "ru": "В UTF-8 старший бит однобайтовой записи равен нулю. Для более длинной записи начальные биты первого байта указывают её полную длину — два, три или четыре байта.",
+            "en": "In UTF-8 the high bit of a single-byte sequence is zero. For longer sequences, the leading bits of the first byte give the total length of two, three or four bytes."
           }
         }
       ],
@@ -7919,7 +8055,11 @@
             "ru": "В `7x` есть цифра. Из этого не следует, что всю запись можно прочесть как число. [Поиск и полная проверка](../operators/pattern.ru.md#operator-match) отвечают на разные вопросы.",
             "en": "There is a digit in `7x`. That alone does not make the input a number. [Search and full matching](../operators/pattern.en.md#operator-match) answer different questions."
           },
-          "ru_context": "Что сравнивают при поиске по шаблону?"
+          "ru_context": "Что сравнивают при поиске по шаблону?",
+          "explanation": {
+            "ru": "Регулярное выражение описывает допустимое сочетание знаков. Перед поиском стоит решить, должен ли образец совпасть со всей строкой или достаточно найти подходящий фрагмент.",
+            "en": "A regular expression describes a pattern of characters. Before matching, decide whether the pattern must cover the entire string or whether a matching substring will do."
+          }
         },
         {
           "en": "The character class is the most basic regex concept after a literal match.",
@@ -7946,7 +8086,11 @@
           "author": "PCRE2 contributors",
           "rights_url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "Выйдя из атомарной группы, механизм поиска уже не перебирает другие варианты внутри неё. Чтобы сохранить найденный фрагмент для последующего обращения, внутри ставят отдельную группу захвата.",
+            "en": "Once a match leaves an atomic group, the matcher cannot go back and try other alternatives inside it. An inner capturing group can save matched text for later use."
+          }
         },
         {
           "en": "If the whole string matches this regular expression",
@@ -7963,6 +8107,10 @@
           "note": {
             "ru": "В Python сравним два вызова для `p = re.compile(\"[0-9]+\")`. Вызов `p.search(\"moon42\")` найдёт цифры. Вызов `p.fullmatch(\"moon42\")` вернёт `None`, признак отсутствия совпадения. Образец остался тем же, поменялся вопрос.",
             "en": "Compare two Python calls for `p = re.compile(\"[0-9]+\")`. The call `p.search(\"moon42\")` finds the digits. The call `p.fullmatch(\"moon42\")` returns `None`, signalling no match. We kept the pattern and changed the question."
+          },
+          "explanation": {
+            "ru": "Если образец задаёт формат поля, проверка должна охватить всё значение от первого символа до последнего. При поиске достаточно совпадения на любом участке строки.",
+            "en": "When a pattern specifies a field format, the match must cover the entire value. A match somewhere inside the string is enough for a search."
           }
         }
       ],
@@ -8578,7 +8726,11 @@
             "ru": "Записи `{\"count\":0}` и `{}` обе допустимы. Чтобы выбрать значение по умолчанию, нужно проверить [наличие поля](../operators/sys.ru.md#operator-read). Проверка самого числа на равенство нулю здесь не поможет.",
             "en": "Both `{\"count\":0}` and `{}` are valid. Choosing a default calls for a [field presence check](../operators/sys.en.md#operator-read). A comparison with zero cannot distinguish these inputs."
           },
-          "ru_context": "Для чего служит запись в формате JSON?"
+          "ru_context": "Для чего служит запись в формате JSON?",
+          "explanation": {
+            "ru": "В формате JSON числа, строки и составные значения записывают текстом. Такую запись можно сохранить в файле, прочитать в редакторе или передать другой программе.",
+            "en": "JSON represents numbers, strings and compound values as text. The same representation can be saved in a file, inspected in an editor or sent to another program."
+          }
         },
         {
           "en": "It provides a contract for the JSON data",
@@ -8594,7 +8746,11 @@
             "ru": "У записи о поездке может быть обязательное поле «пассажиры». Если схема требует положительное целое число, значение 2 удовлетворяет требованию, а 2,5 и нуль не подходят. Все три числа сами по себе разрешены форматом JSON.",
             "en": "A trip record might require a passenger count. If the schema calls for a positive integer, 2 passes while 2.5 and zero fail. All three numbers are valid JSON values in their own right."
           },
-          "ru_context": "Для чего нужна схема JSON Schema?"
+          "ru_context": "Для чего нужна схема JSON Schema?",
+          "explanation": {
+            "ru": "Схема задаёт условия, которым должна отвечать запись JSON в конкретном приложении. В ней можно перечислить обязательные поля и допустимые типы их значений.",
+            "en": "A schema specifies what an application expects from a JSON record. It can list required fields and the permitted types of their values."
+          }
         },
         {
           "en": "Note that you have to delete them at some point, otherwise you will get a memory leak.",
@@ -8606,7 +8762,11 @@
           "author": "Dave Gamble and cJSON contributors",
           "rights_url": "https://github.com/DaveGamble/cJSON#working-with-the-data-structure",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "После разбора документа библиотека cJSON оставляет в памяти дерево значений. Когда работа с ним закончена, владелец освобождает корень вместе с принадлежащими ему узлами.",
+            "en": "After parsing a document, cJSON leaves a tree of values in memory. When the owner has finished with the tree, deleting its root also releases the nodes it owns."
+          }
         },
         {
           "en": "The names within an object SHOULD be unique.",
@@ -8619,7 +8779,11 @@
           "license": "source-terms",
           "source_kind": "documentation",
           "checked_at": "2026-12-20",
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "Если в одном объекте дважды указать цену, одни программы возьмут последнее значение, другие сообщат об ошибке. Уникальные имена полей избавляют получателя от такого выбора.",
+            "en": "If an object gives a price twice, some readers keep the last value and others report an error. Giving each field a distinct name removes that ambiguity."
+          }
         },
         {
           "en": "JSON is not a framed protocol",
@@ -8636,6 +8800,10 @@
           "note": {
             "ru": "Стоит записать подряд два числа `1` и `2` без разделителя, и читатель получит одно число `12`. Для общего документа подойдёт `[1,2]`. В потоке можно договориться о длине каждой записи, как в [двоичных сообщениях](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content).",
             "en": "Write `1` and `2` in succession without a separator and the reader gets one number, `12`. For one document, use `[1,2]`. In a stream, we can agree to send the length of each record, as in [binary messages](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content)."
+          },
+          "explanation": {
+            "ru": "При передаче нескольких документов JSON по одному каналу отправитель и получатель должны договориться, как распознать конец каждого документа.",
+            "en": "When several JSON documents share a stream, the sender and receiver need a convention for finding the end of each document."
           }
         }
       ],
@@ -9393,7 +9561,11 @@
             "ru": "Если в начале сообщения задана длина строки в байтах, сначала отделите ровно столько байтов. Узнать число символов можно после [декодирования текста](unicode-text.ru.md#reading-content).",
             "en": "A byte length at the start of a message tells the reader how much space to set aside for a string. Counting characters is a separate step that requires [decoding the text](unicode-text.en.md#reading-content)."
           },
-          "ru_context": "В чём состоит обратная операция, десериализация?"
+          "ru_context": "В чём состоит обратная операция, десериализация?",
+          "explanation": {
+            "ru": "При десериализации получатель восстанавливает структуру данных из переданных байтов. Формат подсказывает ему, где заканчивается одно поле и как прочитать следующее.",
+            "en": "During deserialization the receiver reconstructs a data structure from the transmitted bytes. The format tells it where one field ends and how to read the next."
+          }
         },
         {
           "en": "copying the memory layout of the data structure cannot work reliably for all architectures",
@@ -9409,7 +9581,11 @@
             "ru": "Пусть запись содержит адрес строки с названием станции. На другой машине это число уже не указывает на ту же строку. Передать придётся сам текст или номер станции из общего справочника.",
             "en": "Suppose a record contains the address of a station name. On another machine that number no longer points to the name. Send the text itself or a station number from a shared directory."
           },
-          "ru_context": "Почему для передачи нужен согласованный формат?"
+          "ru_context": "Почему для передачи нужен согласованный формат?",
+          "explanation": {
+            "ru": "Два процессора могут по-разному представлять одно и то же число в памяти, а два компилятора могут оставить разные промежутки между полями. Для передачи записи выбирают общее представление, понятное обеим сторонам.",
+            "en": "Two processors can store the same number differently, and two compilers can leave different gaps between fields. A shared representation lets both ends interpret a transmitted record consistently."
+          }
         },
         {
           "en": "CMP is a C implementation of the MessagePack serialization format.",
@@ -9421,7 +9597,11 @@
           "author": "Charles Gunyon and CMP contributors",
           "rights_url": "https://github.com/camgunz/cmp#readme",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "В формате MessagePack начало записи сообщает, какое значение следует прочесть. С помощью библиотеки CMP программа может последовательно записать число, строку и массив, а получатель восстановит их типы при чтении.",
+            "en": "A MessagePack value starts with an indication of its type. CMP can write an integer, a string and an array in sequence, and the reader can recover the types as it goes."
+          }
         },
         {
           "en": "Never re-use a tag number.",
@@ -9434,7 +9614,11 @@
           "source_kind": "documentation",
           "checked_at": "2026-12-20",
           "after_section": 2,
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "В сообщении с нумерованными полями старые записи могут пережить несколько редакций схемы. Если номер удалённого поля «вес» отдать полю «цена», получатель рискует принять старый вес за новую цену.",
+            "en": "Stored messages can outlive several revisions of a numbered schema. Reusing the number of a former weight field for price could make a reader mistake an old weight for a price."
+          }
         },
         {
           "en": "Specify the exact byte order, size, and alignment.",
@@ -9451,6 +9635,10 @@
           "note": {
             "ru": "Пусть длина занимает два байта, а текст начинается сразу за ними, без отступа для выравнивания (alignment). Если старший байт идёт первым, `00 03` означает длину 3. Если первым идёт младший, та же пара обещает 768 байт. Расхождение обнаружится уже при чтении имени.",
             "en": "Let the length occupy two bytes, with the text immediately after it and no padding for alignment. With the high byte first, `00 03` means a length of 3. With the low byte first, the same pair promises 768 bytes. The readers will disagree before they finish the name."
+          },
+          "explanation": {
+            "ru": "Чтобы прочесть число из сообщения, нужно знать его размер и порядок байтов. От правил выравнивания зависит, с какого места начинается следующее поле.",
+            "en": "To read a number from a message, the receiver needs its size and byte order. Alignment rules determine where the next field begins."
           }
         },
         {
@@ -9468,6 +9656,10 @@
           "note": {
             "ru": "Так в справочнике описан порядок байтов big-endian. Как в десятичной записи, слева стоит разряд с бо́льшим весом.",
             "en": "This describes big-endian byte order. As in ordinary decimal notation, the position with the greater weight comes first."
+          },
+          "explanation": {
+            "ru": "Для записи двухбайтового беззнакового числа можно сначала передать количество полных групп по 256. Во втором байте тогда окажется остаток.",
+            "en": "One way to send a two-byte unsigned integer is to send the number of complete groups of 256 first. The second byte then holds the remainder."
           }
         }
       ],
@@ -10109,7 +10301,11 @@
             "ru": "Назовём параметр ширины `width`. В разделах «Окно» и «Печать» он встречается дважды. Для поиска настройки [ключом](maps-hashes.ru.md#reading-content) служит пара из имени раздела и имени параметра.",
             "en": "Suppose both the Window and Print sections have a setting named `width`. A lookup can use the section name and setting name together as its [key](maps-hashes.en.md#reading-content)."
           },
-          "ru_context": "Как устроена запись настроек в файле INI?"
+          "ru_context": "Как устроена запись настроек в файле INI?",
+          "explanation": {
+            "ru": "В файле настроек INI заголовок раздела задаёт область действия следующих за ним параметров. Каждый из них записывают в виде имени и значения.",
+            "en": "In an INI file a section heading establishes the scope of the settings that follow. Each setting has a name and a value."
+          }
         },
         {
           "en": "INI is human-readable and simple to parse",
@@ -10124,6 +10320,10 @@
           "note": {
             "ru": "Время ожидания можно задать числом 30. Если в имени параметра указать единицу измерения, например `timeout_seconds`, читатель сразу отличит полминуты от тридцати миллисекунд.",
             "en": "A timeout setting might contain the number 30. Including the unit in the name, as in `timeout_seconds`, lets a reader distinguish half a minute from thirty milliseconds at a glance."
+          },
+          "explanation": {
+            "ru": "Строка настройки в файле INI связывает имя параметра с его значением. По имени человек судит о назначении параметра, а программа находит нужную запись.",
+            "en": "An INI setting pairs a name with a value. A descriptive name tells the reader what the setting controls and gives the program a way to find it."
           }
         },
         {
@@ -10136,7 +10336,11 @@
           "author": "TOML authors and contributors",
           "rights_url": "https://toml.io/en/v1.0.0#keyvalue-pair",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "В файле настроек TOML после знака равенства должно стоять значение. Если подпись пока пуста, её можно задать парой кавычек без текста между ними.",
+            "en": "A TOML setting requires a value after the equals sign. A caption that has been left blank can be represented by two quotation marks with nothing between them."
+          }
         },
         {
           "en": "always storing them internally as strings",
@@ -10153,6 +10357,10 @@
           "note": {
             "ru": "Так поступает `ConfigParser` при чтении INI в Python. Для `mute = false` обычное преобразование непустой строки `bool(\"false\")` даст `True`. Метод `getboolean` знает, что в файле означает слово `false`. При [чтении настроек](../read.html?doc=html/operators/document-config.ru.md&lang=ru#purpose-lookup) полезно проверить и значение, и способ его получения.",
             "en": "This is how Python’s `ConfigParser` reads INI values. For `mute = false`, converting a nonempty string with `bool(\"false\")` yields `True`. The `getboolean` method understands the word `false` in the file. When [reading a setting](../read.html?doc=html/operators/document-config.en.md&lang=en#purpose-lookup), check both the value and how it was obtained."
+          },
+          "explanation": {
+            "ru": "При чтении файла настроек можно сначала сохранить каждое значение как текст. Преобразование в число или логическое значение откладывают до обращения к конкретному параметру.",
+            "en": "A configuration reader can keep every value as text at first. It can wait until a setting is requested to convert the text to a number or a Boolean value."
           }
         }
       ],
@@ -10854,7 +11062,11 @@
             "ru": "В накладной у каждой позиции своя цена. Получатель восстанавливает вложенность элементов и узнаёт, какая цена относится к какому товару. В [электронной таблице](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content) ту же связь обычно передают расположением в одной строке.",
             "en": "Each item on an invoice has its own price. Restoring the nested elements tells the recipient which price belongs to which item. A [spreadsheet](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content) typically conveys the same relationship by placing both in one row."
           },
-          "ru_context": "Зачем описывать структуру документа?"
+          "ru_context": "Зачем описывать структуру документа?",
+          "explanation": {
+            "ru": "Документ XML сохраняет связи между частями записи благодаря вложенности элементов. Другая программа при чтении может восстановить и сами значения, и их место в общей структуре.",
+            "en": "An XML document preserves relationships between parts of a record through nested elements. A reader can reconstruct both the values and their place in the structure."
+          }
         },
         {
           "en": "XML labels, categorizes, and structurally organizes information.",
@@ -10885,6 +11097,10 @@
           "note": {
             "ru": "Элемент `<title>Луна</title>` может остаться тем же самым после перехода с UTF-8 на UTF-16. Физическая запись изменится. Эту разницу можно проверить, сравнив [кодировки](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content), а затем прочитав оба документа и сравнив тексты заголовков.",
             "en": "The element `<title>Moon</title>` can remain the same after a change from UTF-8 to UTF-16. Its physical representation changes. Compare the [encodings](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content), then read both documents and compare their title text."
+          },
+          "explanation": {
+            "ru": "У документа XML есть логическая структура из вложенных элементов и физическая запись в одном или нескольких источниках. Одно и то же дерево элементов можно записать разными способами.",
+            "en": "An XML document has a logical structure of nested elements and a physical representation in one or more sources. Several byte representations can describe the same element tree."
           }
         }
       ],
@@ -11500,7 +11716,11 @@
             "ru": "При уменьшении ширины окна заголовок может занять две строки. В дереве страницы это всё ещё один заголовок. Сравните с [нумерацией строк в Commander](../commander.ru.md#document).",
             "en": "A narrower window can wrap a heading onto two lines. The document tree still has one heading. Compare [line numbering in Commander](../commander.en.md#document)."
           },
-          "ru_context": "Какую роль играет язык HTML?"
+          "ru_context": "Какую роль играет язык HTML?",
+          "explanation": {
+            "ru": "Разметка HTML сообщает браузеру, где на странице заголовок, где абзац и как они связаны с остальным текстом. По этим сведениям браузер строит дерево документа.",
+            "en": "HTML markup identifies headings, paragraphs and their relationships to the rest of the page. The browser uses that information to build the document tree."
+          }
         },
         {
           "en": "these characteristics can be altered or enhanced",
@@ -11516,7 +11736,11 @@
             "ru": "При подготовке страницы к печати у ссылки можно убрать цвет и сохранить подчёркивание. На бумаге читатель по-прежнему увидит, какие слова служили ссылкой. В дереве документа её адрес останется прежним.",
             "en": "A print style can remove the colour of a link while retaining its underline. On paper the reader can still identify the linked words. The destination in the document tree remains the same."
           },
-          "ru_context": "Что можно сделать со свойствами оформления, заданными браузером по умолчанию?"
+          "ru_context": "Что можно сделать со свойствами оформления, заданными браузером по умолчанию?",
+          "explanation": {
+            "ru": "У элементов страницы есть исходное оформление, которое задаёт браузер. Автор может изменить отдельные свойства, сохранив остальные правила оформления.",
+            "en": "The browser supplies default styles for page elements. An author can override individual properties while leaving the other defaults in place."
+          }
         },
         {
           "en": "In tree order is preorder, depth-first traversal of a tree.",
@@ -11532,6 +11756,10 @@
           "note": {
             "ru": "Пусть внутри `article` идут `h1` и `p`, а внутри `h1` — `em`. При [обходе дерева](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content) выпишем только элементы. Получится `article, h1, em, p`. Мы закончили заголовок со всем его содержимым, прежде чем перейти к абзацу.",
             "en": "Suppose `article` contains `h1` followed by `p`, with `em` inside `h1`. Record just the elements in a [tree traversal](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content). We get `article, h1, em, p`. We finish the heading and everything inside it before moving on to the paragraph."
+          },
+          "explanation": {
+            "ru": "При обходе дерева документа сначала посещают сам узел, затем по очереди его дочерние узлы. Каждую ветвь проходят до конца, прежде чем перейти к соседней.",
+            "en": "In document tree order, a node comes before its children. The traversal finishes the entire subtree of each child before moving to the next child."
           }
         }
       ],
@@ -12223,7 +12451,11 @@
             "ru": "В исходной записи строку заголовка легко узнать по знакам `#` в её начале. После преобразования в [HTML](html-dom.ru.md#reading-content) этот же заголовок становится элементом документа.",
             "en": "Look for the markers at the start of a heading in a Markdown file. When the file is converted into [HTML](html-dom.en.md#reading-content), the heading becomes a document element."
           },
-          "ru_context": "Какое требование предъявлялось к записи в Markdown?"
+          "ru_context": "Какое требование предъявлялось к записи в Markdown?",
+          "explanation": {
+            "ru": "Текст с разметкой Markdown рассчитан и на чтение в обычном редакторе. Даже без преобразования в веб-страницу видны границы разделов и пунктов списка.",
+            "en": "Markdown is designed to be readable in a plain text editor. Sections and list items are recognizable even before conversion to a web page."
+          }
         },
         {
           "en": "many Markdown implementations appeared",
@@ -12239,7 +12471,11 @@
             "ru": "Для проверки переноса документа откройте небольшую таблицу в обеих программах. Если одна из них показывает строки с вертикальными чертами, выясните, поддерживает ли она таблицы и включено ли это расширение.",
             "en": "To test moving a document, open a small table in both programs. If one displays lines of text with vertical bars, check whether it supports tables and whether that extension is enabled."
           },
-          "ru_context": "Что произошло по мере распространения Markdown?"
+          "ru_context": "Что произошло по мере распространения Markdown?",
+          "explanation": {
+            "ru": "Разные программы обработки Markdown поддерживают разные дополнения к основной разметке. Поэтому один и тот же файл может выглядеть в них по-разному.",
+            "en": "Markdown processors support different extensions to the basic syntax. The same source file can therefore look different from one program to another."
+          }
         },
         {
           "en": "Any sequence of characters is a valid CommonMark document.",
@@ -12255,6 +12491,10 @@
           "note": {
             "ru": "Сравните `# Луна` и `#Луна`. В первом случае после решётки есть пробел и CommonMark распознаёт заголовок. Во втором получится обычный абзац. Если оглавление пропустило строку, посмотрите, какой [узел разметки](../read.html?doc=html/operators/document-markup.ru.md&lang=ru#purpose-nodes) получился при разборе.",
             "en": "Compare `# Moon` with `#Moon`. A space follows the hash in the first case and CommonMark recognizes a heading. The second gives an ordinary paragraph. If a line is missing from a table of contents, inspect the [markup node](../read.html?doc=html/operators/document-markup.en.md&lang=en#purpose-nodes) produced by the parser."
+          },
+          "explanation": {
+            "ru": "Любую последовательность символов можно разобрать по правилам CommonMark. Если строка не подходит под правило разметки, знаки разметки могут остаться частью обычного текста.",
+            "en": "CommonMark can parse any sequence of characters. When a line falls outside a markup rule, the punctuation can remain part of the plain text."
           }
         }
       ],
@@ -13198,7 +13438,11 @@
             "ru": "Если сноска стоит внизу третьей страницы, на узком экране она останется на третьей странице. У [веб-страницы](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-content) при изменении ширины окна могут заново распределиться строки и измениться высота абзацев.",
             "en": "A footnote at the bottom of page three remains on page three even on a narrow screen. A [web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-content) can reflow its lines and change paragraph heights when the window width changes."
           },
-          "ru_context": "Что хранится в файле PDF?"
+          "ru_context": "Что хранится в файле PDF?",
+          "explanation": {
+            "ru": "В файле PDF положение текста и рисунков задано для каждой страницы. При увеличении изображения меняется масштаб всей страницы, а расположение её частей сохраняется.",
+            "en": "A PDF specifies where text and illustrations belong on each page. Zooming scales the page while preserving the arrangement of its contents."
+          }
         },
         {
           "en": "enable reliable text extraction and accessibility",
@@ -13214,7 +13458,11 @@
             "ru": "Верхний колонтитул может повторять название книги на каждой странице. Пометка о том, что это элемент оформления, позволяет программе чтения вслух пропустить его и продолжить предложение, начатое на предыдущей странице.",
             "en": "A running header may repeat the book title on every page. Marking it as a page decoration lets a screen reader skip it and continue the sentence that began on the preceding page."
           },
-          "ru_context": "Для чего в PDF сохраняют сведения о логической структуре страницы?"
+          "ru_context": "Для чего в PDF сохраняют сведения о логической структуре страницы?",
+          "explanation": {
+            "ru": "По положению строк на странице трудно понять, в каком порядке читать две колонки или где заканчивается примечание. Сведения о логической структуре помогают программам извлечения текста и голосового чтения.",
+            "en": "The positions of lines on a page may not reveal how to read two columns or where a note ends. Logical structure helps text extraction tools and screen readers recover the intended order."
+          }
         },
         {
           "en": "Useful for embedding into other programs that require rudimentary PDF output.",
@@ -13226,7 +13474,11 @@
           "author": "André Renaud and PDFGen contributors",
           "rights_url": "https://github.com/AndreRenaud/PDFGen#license",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "Для печати квитанции программа может сама разместить текст и линии на странице и сохранить её в формате PDF. Библиотека PDFGen позволяет встроить эту операцию прямо в приложение.",
+            "en": "An application can lay out text and lines on a receipt and save the page as a PDF. PDFGen lets the application do this as part of its own workflow."
+          }
         },
         {
           "en": "one point equals 1/72 inches.",
@@ -13243,6 +13495,10 @@
           "note": {
             "ru": "Так задана обычная единица длины на странице PDF. Положение текста можно задать в пунктах ещё до выбора принтера.",
             "en": "This is the usual unit of length on a PDF page. It lets us position the text in points before choosing a printer."
+          },
+          "explanation": {
+            "ru": "В одном дюйме 72 типографских пункта. Отрезок длиной 36 пунктов занимает полдюйма при печати в натуральную величину.",
+            "en": "There are 72 points in an inch. A line 36 points long measures half an inch when printed at actual size."
           }
         }
       ],
@@ -14190,7 +14446,11 @@
             "ru": "У строки 17 после сортировки может оказаться другое содержимое. Чтобы снова найти тот же заказ, удобно хранить его номер в отдельном столбце и использовать как [ключ поиска](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-content).",
             "en": "After sorting, row 17 may contain a different order. Keep the order number in a separate column and use it as a [lookup key](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-content) to find that order again."
           },
-          "ru_context": "Как устроен лист Excel?"
+          "ru_context": "Как устроен лист Excel?",
+          "explanation": {
+            "ru": "Место ячейки на листе задают столбец и строка. По этому адресу можно найти ячейку, даже если значение в ней изменилось.",
+            "en": "A cell’s column and row identify its position on the sheet. Its address still locates the cell after the value changes."
+          }
         },
         {
           "en": "It allows sectioning of data to view its dependencies",
@@ -14206,7 +14466,11 @@
             "ru": "В журнале продаж каждая строка соответствует одной покупке. Сгруппируем записи по месяцам и сравним выручку за лето и зиму. Теперь разделим те же записи по магазинам и выясним, во всех ли магазинах заметна такая разница.",
             "en": "Each row in a sales log represents one purchase. Group the records by month to compare summer and winter revenue. Now group the same records by store to see whether the difference appears in every store."
           },
-          "ru_context": "Какую возможность даёт программа Excel?"
+          "ru_context": "Какую возможность даёт программа Excel?",
+          "explanation": {
+            "ru": "Сводная таблица объединяет записи по выбранным признакам и вычисляет итог для каждой группы. Меняя признаки, можно рассмотреть одни и те же данные с разных сторон.",
+            "en": "A pivot table groups records by selected fields and computes a summary for each group. Changing the grouping lets you examine the same data from several angles."
+          }
         },
         {
           "en": "This library does not require Microsoft(R) Excel(TM) to be installed.",
@@ -14218,7 +14482,11 @@
           "author": "Brecht Sanders and XLSXIO contributors",
           "rights_url": "https://brechtsanders.github.io/xlsxio/",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "Сервер может каждую ночь собирать показания приборов в электронную таблицу. Библиотека XLSX I/O работает прямо с файлом, поэтому устанавливать на сервер табличный редактор не требуется.",
+            "en": "A server can collect instrument readings in a spreadsheet every night. XLSX I/O works directly with the file, so the server needs no spreadsheet application."
+          }
         },
         {
           "en": "is returned as a list of strings",
@@ -14235,6 +14503,10 @@
           "note": {
             "ru": "Так [читается строка таблицы](../read.html?doc=html/operators/document-table.ru.md&lang=ru#purpose-reading) в Python при обычных настройках `csv.reader`. Для строки `007,6` это удобно. Первый столбец — код товара, и ведущие нули нужны. Второй — количество, его можно преобразовать в число для подсчёта суммы.",
             "en": "That is how Python’s `csv.reader` [reads a table row](../read.html?doc=html/operators/document-table.en.md&lang=en#purpose-reading) with its default settings. Consider `007,6`. The first column holds a product code and we want its leading zeros. The second is a quantity that we can convert to a number for summation."
+          },
+          "explanation": {
+            "ru": "Чтение строки таблицы можно разделить на два шага. Сначала выделяют поля и получают список текстовых значений, затем для каждого столбца выбирают нужный тип данных.",
+            "en": "A row can be read in two steps. First split the row into a list of text fields, then choose how to interpret each column."
           }
         },
         {
@@ -14252,6 +14524,10 @@
           "note": {
             "ru": "Для XlsxWriter адрес C4 означает строку 3 и столбец 2. У листа и у программы разные начала счёта, поэтому единицу вычитают из обеих координат.",
             "en": "In XlsxWriter, C4 means row 3 and column 2. The sheet and the program start counting at different numbers, so subtract one from both coordinates."
+          },
+          "explanation": {
+            "ru": "Если отсчёт начинается с нуля по обеим осям, у верхней левой ячейки координаты (0, 0). Первая координата задаёт строку, вторая — столбец.",
+            "en": "With zero-based indexing on both axes, the top left cell is at (0, 0). The first coordinate specifies the row and the second specifies the column."
           }
         }
       ],
@@ -15233,6 +15509,10 @@
           "note": {
             "ru": "Проверка для [текстового файла](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content) строже, чем сравнение открытых страниц. Если при распаковке исчез перевод строки в конце файла, байты уже отличаются, хотя последний абзац может выглядеть по-прежнему.",
             "en": "Testing a [text file](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) takes more than comparing the displayed pages. Losing a final newline changes the bytes even if the last paragraph still looks exactly the same."
+          },
+          "explanation": {
+            "ru": "Сжатие без потерь позволяет восстановить каждый байт исходных данных. Для программы и для текста, в котором важна точная запись, это обязательное условие.",
+            "en": "Lossless compression restores every byte of the original data. An executable program or a document that must be reproduced exactly requires this property."
           }
         },
         {
@@ -15244,7 +15524,11 @@
           "title": "Data compression",
           "license": "CC-BY-SA-4.0",
           "checked_at": "2026-12-15",
-          "after_section": 1
+          "after_section": 1,
+          "explanation": {
+            "ru": "При сжатии фотографии с потерями можно пожертвовать мелкими различиями в оттенках, которые глаз почти не замечает. После распаковки исходные оттенки уже не восстановить в точности.",
+            "en": "Lossy photo compression can discard subtle differences in shade that the eye barely notices. Decoding cannot recover the exact original shades."
+          }
         },
         {
           "en": "This function is primarily useful for memory allocation purposes (destination buffer size).",
@@ -15256,7 +15540,11 @@
           "author": "Yann Collet and LZ4 contributors",
           "rights_url": "https://github.com/lz4/lz4/blob/dev/lib/LICENSE",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "Иногда упакованный блок занимает больше места, чем исходный. По размеру исходного блока библиотека LZ4 позволяет заранее вычислить, сколько места хватит для результата даже в худшем случае.",
+            "en": "A compressed block can be larger than its input. Given the input size, LZ4 can calculate how much space will hold the result even in the worst case."
+          }
         },
         {
           "en": "an upper limit on the expansion",
@@ -15273,6 +15561,10 @@
           "note": {
             "ru": "В zlib граница нужна, чтобы заранее выделить [буфер](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content) для любого входа заданной длины. Реальный размер записи станет известен только после сжатия.",
             "en": "The bound in zlib lets us reserve a [buffer](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content) for any input of a given size. The actual size only becomes known after compression."
+          },
+          "explanation": {
+            "ru": "После сжатия короткая запись иногда занимает больше места, чем до него. Верхняя граница показывает, насколько может вырасти запись в худшем случае.",
+            "en": "A short record can grow when compressed. An upper bound tells us how much extra space the record could require in the worst case."
           }
         }
       ],
@@ -15937,7 +16229,11 @@
             "ru": "В одном ZIP можно оставить уже сжатую фотографию без изменений и отдельно [сжать](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-content) её текстовое описание. При извлечении программа узнаёт способ обработки из записи каждого файла.",
             "en": "A ZIP archive can store an already compressed photograph unchanged and [compress](../read.html?doc=html/reading/compression.en.md&lang=en#reading-content) its text description separately. The entry for each file tells the reader which method to use."
           },
-          "ru_context": "Как устроен архив ZIP?"
+          "ru_context": "Как устроен архив ZIP?",
+          "explanation": {
+            "ru": "В архиве ZIP у каждого файла своя запись с описанием способа хранения. Поэтому решение о сжатии можно принять отдельно для каждого файла.",
+            "en": "Each file in a ZIP archive has an entry describing how it is stored. That allows a different compression choice for each file."
+          }
         },
         {
           "en": "A directory is placed at the end of a ZIP file.",
@@ -15952,6 +16248,10 @@
           "note": {
             "ru": "Чтобы показать имена файлов, программе достаточно прочитать каталог. Распаковывать каждый файл ради его имени не требуется.",
             "en": "An archive viewer can list names from the directory without decompressing every file."
+          },
+          "explanation": {
+            "ru": "В конце ZIP-архива находится каталог. По нему программа может найти нужную запись, даже если перед ней упакованы тысячи других файлов.",
+            "en": "A ZIP archive ends with a directory. A reader can use it to locate an entry even when thousands of other files precede it."
           }
         },
         {
@@ -15964,7 +16264,11 @@
           "author": "rxi and microtar contributors",
           "rights_url": "https://github.com/rxi/microtar/blob/master/LICENSE",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "Чтобы добавить в программу работу с архивами в формате tar, достаточно двух файлов библиотеки microtar. Заголовочный файл описывает доступные функции, второй содержит их реализацию.",
+            "en": "Two microtar files add support for tar archives to a program. The header declares the available functions and the source file implements them."
+          }
         }
       ],
       "examples": [
@@ -16579,7 +16883,11 @@
             "ru": "При выборе алгоритма важна длина записей. Если программа проверяет каждый короткий [пакет датчика](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content) по отдельности, полезно оценить обнаружение ошибок именно на таких пакетах. Проверка целого файла отвечает на другой вопрос.",
             "en": "Record length matters. If a program checks each short [sensor packet](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content) separately, test how well it detects errors on packets of that length. Checking a complete file answers a different question."
           },
-          "ru_context": "Как в статье сопоставлены Adler-32 и циклическая контрольная сумма той же длины?"
+          "ru_context": "Как в статье сопоставлены Adler-32 и циклическая контрольная сумма той же длины?",
+          "explanation": {
+            "ru": "Контрольную сумму Адлера можно вычислить очень быстро. При сравнении с циклической суммой той же длины учитывают и вероятность пропустить случайное повреждение данных.",
+            "en": "An Adler checksum is fast to compute. A comparison with a cyclic checksum of the same size must also consider the chance of missing accidental corruption."
+          }
         },
         {
           "en": "calculating two 16-bit checksums A and B",
@@ -16595,7 +16903,11 @@
             "ru": "Вместе A и B занимают 32 бита. В записи результата важно знать, какая половина отведена каждому числу.",
             "en": "A and B together occupy 32 bits. The representation specifies which half holds each value."
           },
-          "ru_context": "Из каких операций состоит вычисление Adler-32?"
+          "ru_context": "Из каких операций состоит вычисление Adler-32?",
+          "explanation": {
+            "ru": "При вычислении суммы Адлера сначала прибавляют очередной байт к первой сумме, затем обновлённую первую сумму прибавляют ко второй. Обе суммы периодически приводят по модулю 65521.",
+            "en": "For each byte, Adler-32 adds its value to the first sum and then adds the updated first sum to the second. Both sums are periodically reduced modulo 65521."
+          }
         },
         {
           "en": "Combine two CRC-32 check values into one.",
@@ -16607,7 +16919,11 @@
           "author": "Jean-loup Gailly, Mark Adler and zlib contributors",
           "rights_url": "https://zlib.net/manual.html#Checksum",
           "checked_at": "2026-12-15",
-          "after_section": 4
+          "after_section": 4,
+          "explanation": {
+            "ru": "Две части большого файла можно проверить параллельно. Если известны обе контрольные суммы CRC-32 и длина второй части, библиотека zlib вычислит сумму всего файла без повторного чтения.",
+            "en": "Two parts of a large file can be checked in parallel. Given both CRC-32 values and the length of the second part, zlib can calculate the checksum of the entire file without reading it again."
+          }
         }
       ],
       "examples": [
@@ -17448,7 +17764,11 @@
             "ru": "У файлов `src/a.txt` и `tmp/a.txt` одно и то же имя. В [группе выделенных файлов](../commander.ru.md#selection) для различения этих записей нужен путь.",
             "en": "The files `src/a.txt` and `tmp/a.txt` share a filename. A [selection of files](../commander.en.md#selection) needs their paths to tell the entries apart."
           },
-          "ru_context": "Что объединяет все части файла?"
+          "ru_context": "Что объединяет все части файла?",
+          "explanation": {
+            "ru": "Файловая система позволяет обращаться по имени к целому набору данных. Чтобы найти его среди других файлов, программе нужно знать и каталог, в котором это имя записано.",
+            "en": "A file system gives a collection of data a name. To find the file among others, a program also needs the directory in which the name appears."
+          }
         },
         {
           "en": "On some platforms the format is indicated by its filename extension",
@@ -17463,6 +17783,10 @@
           "note": {
             "ru": "После переименования `page.txt` в `page.pdf` список покажет новое имя. Содержимое останется прежним.",
             "en": "Rename `page.txt` to `page.pdf` and the directory listing changes. The file contents stay the same."
+          },
+          "explanation": {
+            "ru": "По расширению имени система может выбрать программу для открытия файла. Это подсказка о предполагаемом формате, которую можно сверить с содержимым.",
+            "en": "A system can use the filename extension to choose an application to open the file. The extension suggests a format that can be checked against the contents."
           }
         },
         {
@@ -17475,7 +17799,11 @@
           "author": "likle and cwalk contributors",
           "rights_url": "https://github.com/likle/cwalk/blob/master/LICENSE.md",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "Серверу иногда приходится разбирать имена файлов, записанные на другой машине. Библиотека cwalk позволяет выбрать правила разбора пути независимо от системы, на которой запущена программа.",
+            "en": "A server may need to parse file names recorded on a different machine. With cwalk, the program can choose the path conventions independently of its host operating system."
+          }
         },
         {
           "en": "If the argument is an absolute path, the previous path is ignored.",
@@ -17492,6 +17820,10 @@
           "note": {
             "ru": "Проверим [соединение путей](../read.html?doc=html/operators/os-path.ru.md&lang=ru#purpose-compose) для имён в стиле Unix. В Python `PurePosixPath(\"/sky\") / \"moon.txt\"` даёт `/sky/moon.txt`, а `PurePosixPath(\"/sky\") / \"/moon.txt\"` даёт `/moon.txt`. Единственный знак перед именем изменил точку отсчёта. Оба пути можно получить, даже если такого файла нигде нет.",
             "en": "Try [joining paths](../read.html?doc=html/operators/os-path.en.md&lang=en#purpose-compose) in Unix notation. In Python `PurePosixPath(\"/sky\") / \"moon.txt\"` gives `/sky/moon.txt`, while `PurePosixPath(\"/sky\") / \"/moon.txt\"` gives `/moon.txt`. A single character before the name changed the starting point. We can get both paths without the file existing anywhere."
+          },
+          "explanation": {
+            "ru": "Относительный путь продолжается от выбранного каталога. Если при соединении частей пути встретился абсолютный путь, отсчёт начинается от его корня.",
+            "en": "A relative path starts at the selected directory. When a path component is absolute, joining starts over from its root."
           }
         },
         {
@@ -17509,6 +17841,10 @@
           "note": {
             "ru": "Так границу расширения проводит функция `splitext`. В имени `.profile` единственная точка стоит в самом начале. Всё имя считается основой, расширение пусто.",
             "en": "This is the convention used by `splitext`. The only dot in `.profile` occurs at the very start. The whole name counts as the stem and the extension is empty."
+          },
+          "explanation": {
+            "ru": "Если отнести точку к расширению, имя `map.png` распадается на `map` и `.png`. Для восстановления имени достаточно соединить эти две части.",
+            "en": "When the separator belongs to the extension, `map.png` splits into `map` and `.png`. Concatenating the two parts restores the original name."
           }
         }
       ],
@@ -18218,7 +18554,11 @@
             "ru": "В одной таблице хранятся заказы, в другой — строки каждого заказа. Общий номер связывает записи. Чтобы получить итог по заказу, достаточно отобрать нужные строки и сложить суммы. Сравните [расчёт по ячейкам](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content).",
             "en": "One table holds orders and another holds line items. The order number ties them together. To find an order total, select its line items and add up their amounts. Compare a [calculation across cells](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content)."
           },
-          "ru_context": "Для чего служит SQL?"
+          "ru_context": "Для чего служит SQL?",
+          "explanation": {
+            "ru": "На языке SQL описывают устройство таблиц, выбирают из них данные и вносят изменения. В один запрос можно включить сведения сразу из нескольких связанных таблиц.",
+            "en": "SQL describes table structures, retrieves data and makes changes. A single query can combine information from several related tables."
+          }
         },
         {
           "en": "accessing many records with one single command",
@@ -18234,7 +18574,11 @@
             "ru": "Чтобы выбрать заказы за май, указывают границы дат. Если завтра в таблице появится ещё один майский заказ, тот же запрос найдёт и его.",
             "en": "To retrieve orders placed in May, specify the date range. If another May order is entered tomorrow, the same query will find it too."
           },
-          "ru_context": "В чём преимущество работы с множеством записей?"
+          "ru_context": "В чём преимущество работы с множеством записей?",
+          "explanation": {
+            "ru": "В запросе SQL можно задать условие отбора сразу для целого множества строк. Какие именно строки ему удовлетворяют, определит сама база при выполнении запроса.",
+            "en": "An SQL query can specify a selection condition for an entire set of rows. The database determines which rows meet it when the query runs."
+          }
         },
         {
           "en": "No reads or writes occur except within a transaction.",
@@ -18246,7 +18590,11 @@
           "author": "SQLite authors",
           "rights_url": "https://www.sqlite.org/lang_transaction.html",
           "checked_at": "2026-12-15",
-          "after_section": 1
+          "after_section": 1,
+          "explanation": {
+            "ru": "В SQLite даже одиночный запрос на чтение выполняется в транзакции. Если программа не открыла её заранее, база откроет её сама при обращении к данным.",
+            "en": "Even a single read in SQLite takes place in a transaction. If the program has not opened one, SQLite starts one when the statement accesses the data."
+          }
         },
         {
           "en": "The leftmost SQL parameter has an index of 1.",
@@ -18259,7 +18607,11 @@
           "rights_url": "https://www.sqlite.org/copyright.html",
           "checked_at": "2026-12-20",
           "after_section": 3,
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "В подготовленном запросе SQLite с двумя обычными знаками вопроса первое значение подставляют по номеру 1, второе по номеру 2. Номера относятся к местам для параметров в тексте запроса.",
+            "en": "In a prepared SQLite statement with two plain question marks, the first value binds to slot 1 and the second to slot 2. The numbers identify parameter positions in the statement."
+          }
         },
         {
           "en": "the order in which the rows are returned is undefined.",
@@ -18276,6 +18628,10 @@
           "note": {
             "ru": "Чтобы найти самый большой спутник, запишем `SELECT name FROM moons ORDER BY radius DESC, name ASC LIMIT 1`. Сначала идёт наибольший радиус. Если радиусы равны, выбираем первое имя в порядке сравнения текста. В [сортировке массива](../read.html?doc=html/operators/seq.ru.md&lang=ru#purpose-sorting) такое же правило понадобится при равенстве двух ключей.",
             "en": "To find the largest moon, write `SELECT name FROM moons ORDER BY radius DESC, name ASC LIMIT 1`. The largest radius comes first. For equal radii we take the first name under the text comparison rule. [Sorting an array](../read.html?doc=html/operators/seq.en.md&lang=en#purpose-sorting) needs a similar rule when two keys tie."
+          },
+          "explanation": {
+            "ru": "Без явной сортировки запрос может вернуть одни и те же строки в разном порядке. Если нужна ровно одна строка, важно заранее решить и то, как выбирать между строками с равными ключами.",
+            "en": "Without an explicit sort order, a query can return the same rows in different orders. When selecting a single row, decide how to break ties as well."
           }
         },
         {
@@ -18293,6 +18649,10 @@
           "note": {
             "ru": "SQLite обозначает отсутствие значения словом NULL. Когда считают значения столбца, пропуски исключают. При подсчёте самих строк сохраняются все три.",
             "en": "SQLite represents a missing value with NULL. Counting values in a column skips missing entries. Counting the rows themselves includes all three."
+          },
+          "explanation": {
+            "ru": "В выражении `COUNT(x)` каждая строка добавляет к счётчику единицу, если в ней есть значение `x`. Даже нуль и пустая строка считаются значениями.",
+            "en": "In `COUNT(x)`, each row adds one to the count if it supplies a value for `x`. Both zero and the empty string count as values."
           }
         }
       ],
@@ -19025,7 +19385,11 @@
             "ru": "Два города могут называться одинаково. Если станциям выданы разные номера, по номеру станции можно получить последнее показание. Для [выборки всех станций](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content) города понадобится ещё и связь между городом и номерами.",
             "en": "Two towns can share a name. With a distinct number for each station, its number retrieves its latest reading. [Listing all the stations](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content) in a town also needs an association between the town and its station numbers."
           },
-          "ru_context": "Чем одну запись отличают от другой?"
+          "ru_context": "Чем одну запись отличают от другой?",
+          "explanation": {
+            "ru": "Для каждой записи выбирают ключ, по которому её можно однозначно найти среди остальных. Особенно удобно, когда ключ сохраняется при изменении самих данных.",
+            "en": "A key identifies a single record among all the others. It is particularly useful when the key remains stable as the record changes."
+          }
         },
         {
           "en": "key-value systems treat the value as opaque to the database itself",
@@ -19041,7 +19405,11 @@
             "ru": "Пусть значение — почтовый адрес. База найдёт его по номеру клиента. Для поиска всех клиентов из одного города нужен ещё один способ доступа, например [индекс по городу](sql.ru.md#reading-content).",
             "en": "Suppose the value holds a postal address. A customer number retrieves it. Finding every customer in one city requires another access path, such as a [city index](sql.en.md#reading-content)."
           },
-          "ru_context": "Кто должен знать внутреннее устройство записи?"
+          "ru_context": "Кто должен знать внутреннее устройство записи?",
+          "explanation": {
+            "ru": "В простейшем хранилище пар «ключ — значение» база выдаёт программе значение целиком. Как разобрать его на части, знает программа, которая договорилась о формате записи.",
+            "en": "A basic key–value store returns the entire value. The application that knows the record format is responsible for interpreting its parts."
+          }
         },
         {
           "en": "Pipelining is supported by most Redis clients.",
@@ -19053,7 +19421,11 @@
           "author": "Redis documentation contributors",
           "rights_url": "https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining",
           "checked_at": "2026-12-15",
-          "after_section": 4
+          "after_section": 4,
+          "explanation": {
+            "ru": "Чтобы прочитать сотню независимых записей, клиент Redis может отправить сразу несколько команд и затем разобрать ответы по порядку. Так программе не приходится после каждой команды ждать ответа по сети.",
+            "en": "To read a hundred independent records, a Redis client can send several commands together and then process the replies in order. This saves a network round trip for each individual command."
+          }
         }
       ],
       "examples": [
@@ -19704,6 +20076,10 @@
           "note": {
             "ru": "При шардинге (sharding) документы одной коллекции распределяются по нескольким частям. За хранение разных частей могут отвечать разные серверы.",
             "en": "Sharding partitions the documents of one collection. Different servers can be responsible for different partitions."
+          },
+          "explanation": {
+            "ru": "Когда коллекция перерастает возможности одного сервера, документы можно распределить между несколькими машинами. В MongoDB такое разделение коллекции называется шардингом.",
+            "en": "When a collection outgrows one server, its documents can be distributed across several machines. MongoDB calls this partitioning technique sharding."
           }
         },
         {
@@ -19716,7 +20092,11 @@
           "author": "MongoDB C Driver contributors",
           "rights_url": "https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "При переходе к следующей записи курсор может использовать прежний участок памяти для нового документа. Если первый документ понадобится позднее, сохраните его копию до продвижения курсора.",
+            "en": "A cursor can reuse the current buffer for the next document. If the first document will be needed later, copy it before advancing the cursor."
+          }
         },
         {
           "en": "A document is the basic unit of data in MongoDB.",
@@ -19729,7 +20109,11 @@
           "rights_url": "https://www.mongodb.com/legal/legal-notices",
           "checked_at": "2026-12-20",
           "after_section": 0,
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "В базе MongoDB сведения об одном заказе удобно собрать в документ. В него можно включить и номер заказа, и адрес доставки, и список товаров с количеством каждого.",
+            "en": "A MongoDB document can hold the details of a single order. It can include an order number, a delivery address and a list of items with their quantities."
+          }
         }
       ],
       "examples": [
@@ -20573,6 +20957,10 @@
           "note": {
             "ru": "У снимка с орбиты можно хранить рядом матрицу [яркостей](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) и таблицу времени съёмки каждой строки. Если строки пронумерованы одинаково, к любому измерению удастся подобрать его время.",
             "en": "A satellite image can keep a matrix of [brightness values](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) beside a table of acquisition times for each row. Matching row numbers identify the time of any measurement."
+          },
+          "explanation": {
+            "ru": "В файле HDF можно объединить несколько наборов данных разной формы и разного типа. Это удобно, когда одни данные поясняют, как читать другие.",
+            "en": "An HDF file can hold several datasets of different shapes and types. This is useful when one dataset helps interpret another."
           }
         },
         {
@@ -20588,6 +20976,10 @@
           "note": {
             "ru": "Например, у массива температур может быть атрибут `units`. Без него число 18 нельзя однозначно истолковать как 18 градусов Цельсия.",
             "en": "A temperature array might have a `units` attribute. Without it the number 18 alone cannot tell us whether the measurement is in degrees Celsius."
+          },
+          "explanation": {
+            "ru": "К набору данных можно добавить именованные атрибуты. Так общее для всех измерений свойство достаточно записать один раз.",
+            "en": "A dataset can carry named attributes. A property shared by all the measurements then needs to be recorded only once."
           }
         },
         {
@@ -20600,7 +20992,11 @@
           "author": "Unidata netCDF contributors",
           "rights_url": "https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "В файле научных данных netCDF одна переменная может содержать все измерения температуры за год. Чтобы выбрать одно из них, задают положение по каждой оси, например время, широту и долготу.",
+            "en": "One netCDF variable can hold a full year of temperature readings. A single reading is selected by specifying a position along each axis, such as time, latitude and longitude."
+          }
         },
         {
           "en": "bytes to step in each dimension",
@@ -20617,6 +21013,10 @@
           "note": {
             "ru": "Для каждой оси можно задать отдельный шаг, stride. Два шага вместе с начальными координатами позволяют найти любой элемент прямоугольного слоя.",
             "en": "A stride measures one step along a particular axis. Two strides and an origin locate any element in a rectangular layer."
+          },
+          "explanation": {
+            "ru": "Увеличим один индекс массива на единицу, оставив остальные индексы прежними. Разность адресов нового и исходного элементов в байтах даёт шаг вдоль этой оси.",
+            "en": "Increase one array index by one and leave the others unchanged. Subtracting the old address from the new one gives the stride along that axis in bytes."
           }
         }
       ],
@@ -21381,7 +21781,11 @@
             "ru": "По одному соединению могут прийти несколько [сообщений](binary-messages.ru.md#reading-content). Если в заголовке записана длина содержимого, программа заранее знает, сколько байтов ей предстоит прочесть.",
             "en": "Several [messages](binary-messages.en.md#reading-content) can arrive on one connection. A header containing the payload length tells the reader how many bytes to expect next."
           },
-          "ru_context": "Что представляет собой сетевой сокет?"
+          "ru_context": "Что представляет собой сетевой сокет?",
+          "explanation": {
+            "ru": "Сокет служит точкой доступа программы к сетевому обмену. Через него программа отправляет данные и принимает то, что передала другая сторона.",
+            "en": "A socket gives a program access to network communication. The program uses it to send data and receive what its peer sends."
+          }
         },
         {
           "en": "transport protocol, IP address, and port number",
@@ -21397,7 +21801,11 @@
             "ru": "Один узел может принимать запросы на нескольких портах. IP-адрес во всех этих случаях тот же, а номера портов позволяют различать службы.",
             "en": "One host can accept requests on several ports. The IP address can stay the same while the port numbers distinguish services."
           },
-          "ru_context": "Что указывают для одного конца сетевого соединения?"
+          "ru_context": "Что указывают для одного конца сетевого соединения?",
+          "explanation": {
+            "ru": "Чтобы указать, куда направить данные, одного сетевого адреса недостаточно. Для конечной точки указывают также транспортный протокол и номер порта.",
+            "en": "A network address alone does not fully identify the destination. A transport endpoint also has a protocol and port number."
+          }
         },
         {
           "en": "TCP provides a reliable, in-order, byte-stream service to applications.",
@@ -21409,7 +21817,11 @@
           "author": "Wesley Eddy, editor; IETF",
           "rights_url": "https://trustee.ietf.org/license-info/",
           "checked_at": "2026-12-15",
-          "after_section": 1
+          "after_section": 1,
+          "explanation": {
+            "ru": "Если отправитель записал в соединение TCP сначала заголовок, а затем текст, получатель прочитает байты в том же порядке. За восстановление порядка при передаче отвечает протокол.",
+            "en": "If a sender writes a header followed by text to a TCP connection, the receiver reads the bytes in that order. TCP takes care of putting them back in sequence."
+          }
         },
         {
           "en": "IPv6 addresses of all types are assigned to interfaces, not nodes.",
@@ -21422,7 +21834,11 @@
           "rights_url": "https://www.rfc-editor.org/copyright/",
           "checked_at": "2026-12-20",
           "after_section": 0,
-          "label_words": 1
+          "label_words": 1,
+          "explanation": {
+            "ru": "У ноутбука с проводным и беспроводным подключением два сетевых интерфейса. У каждого могут быть свои адреса IPv6, поэтому при выборе адреса имеет значение, через какой интерфейс идёт обмен.",
+            "en": "A laptop with wired and wireless connections has two network interfaces. Each can have its own IPv6 addresses, so the choice of address depends on the interface in use."
+          }
         },
         {
           "en": "TCP does not preserve record boundaries.",
@@ -21435,7 +21851,11 @@
           "rights_url": "https://man7.org/linux/man-pages/man7/tcp.7.html#COLOPHON",
           "checked_at": "2026-12-20",
           "after_section": 1,
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "Две записи отправителя могут прийти за одно чтение, а одна большая запись потребовать нескольких чтений. Чтобы выделить сообщение в потоке TCP, стороны заранее договариваются о признаке конца или передают длину.",
+            "en": "Two writes can arrive in a single read, and one large write can take several reads. To locate the end of a message in a TCP stream, the peers agree on a delimiter or send the length."
+          }
         }
       ],
       "examples": [
@@ -22065,7 +22485,11 @@
             "ru": "В адресах `https://example.org/a` и `https://example.org/b` имя узла одно. Пути `/a` и `/b` различит сервер, получив [запрос HTTP](http.ru.md#reading-content).",
             "en": "The addresses `https://example.org/a` and `https://example.org/b` share a host name. The server distinguishes `/a` from `/b` when it receives the [HTTP request](http.en.md#reading-content)."
           },
-          "ru_context": "Как организована служба DNS?"
+          "ru_context": "Как организована служба DNS?",
+          "explanation": {
+            "ru": "Служба доменных имён DNS помогает по имени узла получить необходимые для связи сведения, например его сетевой адрес. За ответы по разным ветвям дерева имён отвечают разные серверы.",
+            "en": "The Domain Name System provides information needed to reach a host, such as its network address. Different servers answer for different branches of the name tree."
+          }
         },
         {
           "en": "designed to avoid a single large central database",
@@ -22081,7 +22505,11 @@
             "ru": "Владелец домена может передать обслуживание поддомена другой организации. Для этого в родительской зоне указывают серверы имён поддомена.",
             "en": "A domain owner can delegate a subdomain to another organisation. The parent zone identifies the subdomain’s name servers."
           },
-          "ru_context": "Почему служба DNS распределена между многими узлами?"
+          "ru_context": "Почему служба DNS распределена между многими узлами?",
+          "explanation": {
+            "ru": "Сведения обо всех доменах трудно поддерживать в одном месте. В системе DNS каждую часть дерева можно поручить тем, кто знает об изменениях в ней раньше других.",
+            "en": "Keeping every domain up to date in one place would be difficult. DNS allows each part of the tree to be managed by the people who learn about local changes first."
+          }
         },
         {
           "en": "The domain name space is a tree structure.",
@@ -22093,7 +22521,11 @@
           "author": "Paul Mockapetris; IETF",
           "rights_url": "https://www.rfc-editor.org/copyright/",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "В доменном имени путь от корня к нужной ветви читают справа налево. Например, в `shop.example.org` за областью `org` следует `example`, а затем `shop`.",
+            "en": "A domain name traces a path from the root down the tree when read from right to left. In `shop.example.org`, `org` leads to `example` and then to `shop`."
+          }
         }
       ],
       "examples": [
@@ -22781,7 +23213,11 @@
             "ru": "В [приложении на LMX](../../docs/com.mtk.map/http/app/check/site.lm2) откройте метод `handle`. Для `GET /hello` он вернёт `hello`, а для `GET /hello?name=Ira` — `Ira`. Меняется параметр запроса, путь остаётся прежним.",
             "en": "See `handle` in the [LMX application](../../docs/com.mtk.map/http/app/check/site.lm2). It returns `hello` for `GET /hello` and `Ira` for `GET /hello?name=Ira`. Only the query parameter changes. The path stays the same."
           },
-          "ru_context": "Как связаны два направления обмена в HTTP?"
+          "ru_context": "Как связаны два направления обмена в HTTP?",
+          "explanation": {
+            "ru": "Обмен по протоколу HTTP начинает клиент, посылая запрос. В ответ сервер сообщает результат обработки и при необходимости передаёт содержимое документа.",
+            "en": "An HTTP exchange begins when a client sends a request. The server responds with the outcome and, where appropriate, the contents of a document."
+          }
         },
         {
           "en": "A web browser is an example of a user agent",
@@ -22797,7 +23233,11 @@
             "ru": "Программа, которая по расписанию получает прогноз погоды, тоже может выступать клиентом HTTP. Экран и клавиатура для запроса не требуются.",
             "en": "A scheduled program fetching a weather forecast can act as an HTTP client too. A request needs neither a screen nor a keyboard."
           },
-          "ru_context": "Какая программа обращается к серверу от имени пользователя?"
+          "ru_context": "Какая программа обращается к серверу от имени пользователя?",
+          "explanation": {
+            "ru": "Когда читатель открывает ссылку, браузер составляет запрос от его имени. Программу, которая обращается к серверу в интересах пользователя, называют пользовательским агентом.",
+            "en": "When a reader follows a link, the browser prepares a request on the reader’s behalf. A program that interacts with a server on behalf of a user is called a user agent."
+          }
         },
         {
           "en": "This function returns a CURLcode indicating success or error.",
@@ -22809,7 +23249,11 @@
           "author": "Daniel Stenberg and curl contributors",
           "rights_url": "https://curl.se/docs/copyright.html",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "При загрузке страницы библиотека libcurl сообщает, удалось ли выполнить передачу. Сервер мог исправно передать страницу с сообщением об ошибке, поэтому программа отдельно проверяет код ответа HTTP.",
+            "en": "When downloading a page, libcurl reports whether the transfer succeeded. The server may have successfully sent an error page, so the application checks the HTTP status separately."
+          }
         },
         {
           "en": "HTTP is a stateless request/response protocol for exchanging \"messages\" across a connection.",
@@ -22822,7 +23266,11 @@
           "rights_url": "https://trustee.ietf.org/license-info/",
           "checked_at": "2026-12-20",
           "after_section": 0,
-          "label_words": 1
+          "label_words": 1,
+          "explanation": {
+            "ru": "Смысл каждого запроса HTTP должен быть понятен без истории предыдущих запросов в этом соединении. Например, клиент указывает адрес нужного документа при каждом обращении к нему.",
+            "en": "Each HTTP request must make sense without a history of earlier requests on the connection. For instance, the client supplies the target address each time it requests a document."
+          }
         }
       ],
       "examples": [
@@ -23488,7 +23936,11 @@
             "ru": "При отправке отчёта различайте два результата. Сначала клиент устанавливает соединение с нужным сервером. Затем он обращается к [файлу](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-content). Сервер может принять соединение и отказать в записи в выбранную папку.",
             "en": "Sending a report involves two distinct results. The client first establishes a connection to the intended server and then requests [file access](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-content). That server may accept the connection and deny permission to write into the selected directory."
           },
-          "ru_context": "Какую задачу решает SSH?"
+          "ru_context": "Какую задачу решает SSH?",
+          "explanation": {
+            "ru": "Протокол SSH позволяет работать с удалённым узлом по сети, в которой посторонние могут наблюдать за передачей данных. Защищённое соединение используют и для выполнения команд, и для передачи файлов.",
+            "en": "SSH supports remote work over a network where others may observe the traffic. Its protected connection can carry commands as well as file transfers."
+          }
         },
         {
           "en": "which all use insecure, plaintext methods of authentication",
@@ -23504,7 +23956,11 @@
             "ru": "Различайте удалённый терминал и передачу файла. Оба вида работы можно вести через SSH, но у получателя в одном случае открывается сеанс командной строки, в другом передаются данные файла.",
             "en": "A remote terminal and a file transfer can both use SSH. One opens a command session. The other carries file data."
           },
-          "ru_context": "В описании SSH перечислены старые службы удалённого входа, в том числе Telnet и rlogin."
+          "ru_context": "В описании SSH перечислены старые службы удалённого входа, в том числе Telnet и rlogin.",
+          "explanation": {
+            "ru": "В старых службах удалённого входа команды и ответы могли передаваться по сети в открытом виде. В защищённом соединении SSH обмен между клиентом и сервером зашифрован.",
+            "en": "Older remote login services could send commands and replies over the network in plain text. SSH encrypts the exchange between client and server."
+          }
         },
         {
           "en": "It returns LIBSSH2_ERROR_EAGAIN when it would otherwise block.",
@@ -23516,7 +23972,11 @@
           "author": "libssh2 contributors",
           "rights_url": "https://libssh2.org/license.html",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "При неблокирующем чтении удалённого файла ответ может ещё находиться в пути. Получив указание повторить операцию, программа дожидается готовности соединения и продолжает чтение с прежнего места.",
+            "en": "A nonblocking read of a remote file may find that the reply is still in transit. When asked to try again, the program waits for the connection to become ready and resumes reading at the same position."
+          }
         }
       ],
       "examples": [
@@ -24151,7 +24611,11 @@
             "ru": "Пусть датчик передаёт показания раз в минуту. Сокращение каждого [сообщения](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content) на десять байтов экономит за сутки 14 400 байтов при 1440 отправках. Расход на установку соединения считают отдельно.",
             "en": "A sensor reports once a minute. Cutting ten bytes from each [message](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content) saves 14,400 bytes over 1,440 reports per day. Connection setup is a separate cost."
           },
-          "ru_context": "Для каких устройств особенно важен малый объём обмена?"
+          "ru_context": "Для каких устройств особенно важен малый объём обмена?",
+          "explanation": {
+            "ru": "У автономного датчика может быть мало памяти, а канал связи пропускает лишь несколько коротких сообщений в минуту. Протокол MQTT позволяет сократить объём служебных данных при регулярной передаче показаний.",
+            "en": "A remote sensor may have little memory and a link that carries only a few short messages per minute. MQTT helps keep the overhead of regular readings small."
+          }
         },
         {
           "en": "Each client can both produce and receive data",
@@ -24166,6 +24630,10 @@
           "note": {
             "ru": "Контроллер оранжереи публикует температуру и получает значение, которое ему следует поддерживать. Для этого достаточно одного клиента, работающего с двумя темами сообщений.",
             "en": "A greenhouse controller publishes the temperature and receives a desired setpoint. A single client can use separate topics for the two messages."
+          },
+          "explanation": {
+            "ru": "В MQTT один и тот же клиент может публиковать сообщения и подписываться на сообщения других участников.",
+            "en": "A single MQTT client can publish messages and subscribe to messages from other participants."
           }
         },
         {
@@ -24178,7 +24646,11 @@
           "author": "FreeRTOS coreMQTT contributors",
           "rights_url": "https://github.com/FreeRTOS/coreMQTT/blob/main/LICENSE",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "Контроллер с небольшим запасом памяти может сам публиковать показания датчика и принимать команды по протоколу MQTT. Для таких устройств предназначена компактная клиентская библиотека coreMQTT.",
+            "en": "A controller with little memory can publish sensor readings and receive commands over MQTT. The compact coreMQTT client library is designed for such devices."
+          }
         }
       ],
       "examples": [
@@ -24882,7 +25354,11 @@
             "ru": "По одному сообщению можно узнать, что контроллер послал команду закрыть кран. О положении крана судят по другому сообщению, от датчика. Именно это различие проверяет [Кнопка в оранжерее](../textbook/textbook.ru.md#valve-test).",
             "en": "One message tells us the controller issued a command to close a valve. A separate message from a sensor reports the position of the valve. The distinction matters in a [feedback loop](feedback-control.en.md#reading-content)."
           },
-          "ru_context": "Шина CAN связывает несколько устройств. Для чего нужны такие шины?"
+          "ru_context": "Шина CAN связывает несколько устройств. Для чего нужны такие шины?",
+          "explanation": {
+            "ru": "Общая шина позволяет нескольким устройствам обмениваться сообщениями по одной линии связи. В системе управления к такой шине можно подключить датчики, контроллеры и исполнительные устройства.",
+            "en": "A shared bus lets several devices exchange messages over a common link. A control system can connect sensors, controllers and actuators to that bus."
+          }
         },
         {
           "en": "Frames are received by all devices, including by the transmitting device.",
@@ -24909,7 +25385,11 @@
           "author": "Davide De Biasi and nanoMODBUS contributors",
           "rights_url": "https://github.com/debevv/nanoMODBUS/blob/master/LICENSE",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "Чтобы получить показание счётчика по протоколу Modbus, контроллер запрашивает значение нужного регистра. Библиотека nanoMODBUS берёт на себя составление запроса и разбор ответа.",
+            "en": "To get a meter reading over Modbus, a controller requests the value of a particular register. The nanoMODBUS library builds the request and parses the reply."
+          }
         }
       ],
       "examples": [
@@ -25577,7 +26057,11 @@
             "ru": "При чтении документа различают два вопроса. Кто может прочитать содержимое? Можно ли [подтвердить подлинность](hash-authentication.ru.md#reading-content) документа?",
             "en": "Two questions arise when reading a document. Who can read its contents, and how can the recipient [verify its authenticity](hash-authentication.en.md#reading-content)?"
           },
-          "ru_context": "В статье разбирается, какие гарантии даёт само шифрование."
+          "ru_context": "В статье разбирается, какие гарантии даёт само шифрование.",
+          "explanation": {
+            "ru": "Шифрование позволяет скрыть содержание сообщения от посторонних. Чтобы обнаруживать изменения при передаче, используют также проверку целостности и подлинности.",
+            "en": "Encryption can conceal a message from outsiders. Integrity and authentication checks also allow the recipient to detect tampering."
+          }
         },
         {
           "en": "the same secret key encrypts and decrypts a message",
@@ -25593,7 +26077,11 @@
             "ru": "Слово «симметричный» относится здесь к ключу. Отправитель и получатель выполняют разные действия с одним ключом.",
             "en": "The symmetry here concerns the key. The sender and recipient perform different operations with the same key."
           },
-          "ru_context": "Что означает симметрия в данном случае?"
+          "ru_context": "Что означает симметрия в данном случае?",
+          "explanation": {
+            "ru": "При симметричном шифровании обеим сторонам нужен один и тот же секретный ключ. По нему получатель восстанавливает исходный текст.",
+            "en": "With symmetric encryption, both parties need the same secret key. The recipient uses that key to recover the original text."
+          }
         },
         {
           "en": "Never use the same nonce twice with the same key.",
@@ -25605,7 +26093,11 @@
           "author": "Loup Vaillant and Monocypher contributors",
           "rights_url": "https://monocypher.org/licence",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "Для каждого сообщения, зашифрованного одним ключом, нужен свой одноразовый номер. Если номером служит счётчик, после перезапуска программы он должен продолжить счёт без повторов.",
+            "en": "Each message encrypted under the same key needs a distinct nonce. If a counter supplies the nonce, it must resume after a restart without repeating earlier values."
+          }
         }
       ],
       "examples": [
@@ -26308,7 +26800,11 @@
             "ru": "Открытый канал здесь означает, что обмен доступен наблюдателю. Чтобы установить, кто участвует в обмене, нужна также [проверка подлинности](hash-authentication.ru.md#reading-content).",
             "en": "A public channel lets others observe the exchange. Establishing who took part also requires [authentication](hash-authentication.en.md#reading-content)."
           },
-          "ru_context": "В чём состоит задача обмена ключами?"
+          "ru_context": "В чём состоит задача обмена ключами?",
+          "explanation": {
+            "ru": "Два участника могут выработать общий секретный ключ, обмениваясь данными по открытому каналу. Передавать сам секретный ключ по этому каналу им не приходится.",
+            "en": "Two parties can establish a shared secret key by exchanging data over an open channel. The secret key itself need never travel over that channel."
+          }
         },
         {
           "en": "This key can then be used to encrypt subsequent communications",
@@ -26324,7 +26820,11 @@
             "ru": "В описании сеанса различайте установление общего ключа и передачу самих сообщений. Это две стадии обмена.",
             "en": "Establishing a shared key and carrying the application messages are two stages of the exchange."
           },
-          "ru_context": "После установления общего ключа начинается следующий этап."
+          "ru_context": "После установления общего ключа начинается следующий этап.",
+          "explanation": {
+            "ru": "Когда стороны выработали общий ключ, они могут использовать его для защиты дальнейшего обмена. Одной договорённости о ключе достаточно для целой последовательности сообщений в сеансе.",
+            "en": "Once the peers have established a shared key, they can use it to protect subsequent traffic. One key agreement can serve a sequence of messages in a session."
+          }
         },
         {
           "en": "Appending a signature does not change the representation of the message itself.",
@@ -26336,7 +26836,11 @@
           "author": "libsodium contributors",
           "rights_url": "https://doc.libsodium.org/public-key_cryptography/public-key_signatures",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "Электронная подпись может сопровождать документ отдельным файлом. Получатель проверяет её по тем же байтам документа, которые передал отправитель.",
+            "en": "A digital signature can accompany a document in a separate file. The recipient verifies it against the exact document bytes supplied by the sender."
+          }
         }
       ],
       "examples": [
@@ -27100,7 +27604,11 @@
             "ru": "Длину [сообщения](binary-messages.ru.md#reading-content) часто указывают в байтах, длину результата — в битах. Так, 256 бит занимают 32 байта.",
             "en": "A [message](binary-messages.en.md#reading-content) length is often given in bytes, while the length of the result is usually stated in bits. For example, 256 bits occupy 32 bytes."
           },
-          "ru_context": "Как описать вход и выход хеш-функции?"
+          "ru_context": "Как описать вход и выход хеш-функции?",
+          "explanation": {
+            "ru": "Хеш-функция принимает последовательность байтов и вычисляет по ней короткое значение. У функций с фиксированной длиной результата она одинакова и для одной строки, и для целой книги.",
+            "en": "A hash function computes a short value from a sequence of bytes. With a fixed-output function, a single line and an entire book produce results of the same length."
+          }
         },
         {
           "en": "This operation does not encrypt the message.",
@@ -27112,7 +27620,11 @@
           "author": "libsodium contributors",
           "rights_url": "https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication",
           "checked_at": "2026-12-15",
-          "after_section": 1
+          "after_section": 1,
+          "explanation": {
+            "ru": "Код подлинности позволяет получателю с общим секретным ключом проверить сообщение. Содержание при этом остаётся доступным всякому, кто видит переданные данные.",
+            "en": "A message authentication code lets a recipient with the shared secret key verify a message. Its contents remain visible to anyone who can read the transmitted data."
+          }
         }
       ],
       "examples": [
@@ -27873,7 +28385,11 @@
             "ru": "У [моделирования](random-sampling.ru.md#reading-content) своя задача. Повторяя опыт с теми же начальными данными, исследователь часто хочет получить ту же последовательность.",
             "en": "A [simulation](random-sampling.en.md#reading-content) has a different goal. A researcher rerunning an experiment with the same initial conditions often wants the same sequence."
           },
-          "ru_context": "Чем отличается генератор случайных чисел, предназначенный для криптографии?"
+          "ru_context": "Чем отличается генератор случайных чисел, предназначенный для криптографии?",
+          "explanation": {
+            "ru": "При создании секретного ключа важно, чтобы по уже известным результатам генератора нельзя было предсказать следующий.",
+            "en": "When generating a secret key, earlier outputs must leave the generator’s next output unpredictable."
+          }
         },
         {
           "en": "creating a nonce in some protocols needs only uniqueness",
@@ -27889,7 +28405,11 @@
             "ru": "Требование относится к конкретному протоколу и полю. Для других полей, в частности для секретного ключа, действуют свои требования.",
             "en": "This requirement applies to a particular field and protocol. Other fields, including secret keys, have their own requirements."
           },
-          "ru_context": "Разные протоколы предъявляют к одноразовым значениям разные требования."
+          "ru_context": "Разные протоколы предъявляют к одноразовым значениям разные требования.",
+          "explanation": {
+            "ru": "Иногда протокол требует только того, чтобы одноразовое значение не повторялось при работе с данным ключом. Тогда для этой цели может подойти и обычный счётчик.",
+            "en": "Some protocols require only that a nonce never repeat under a given key. In those protocols a counter can supply the nonce."
+          }
         },
         {
           "en": "The randombytes_uniform() function returns an unpredictable value between 0 and upper_bound (excluded).",
@@ -27901,7 +28421,11 @@
           "author": "libsodium contributors",
           "rights_url": "https://doc.libsodium.org/generating_random_data",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "Если в списке десять строк и нумерация начинается с нуля, для случайного выбора нужен один из номеров от 0 до 9. Функции равномерного выбора передают верхнюю границу 10, которая в результат не входит.",
+            "en": "For a list of ten rows numbered from zero, a random choice requires an index from 0 through 9. The uniform random function takes 10 as its exclusive upper bound."
+          }
         },
         {
           "en": "Multiple secret subkeys can be derived from a single master key.",
@@ -27914,7 +28438,11 @@
           "rights_url": "https://doc.libsodium.org/key_derivation",
           "checked_at": "2026-12-20",
           "after_section": 1,
-          "label_words": 1
+          "label_words": 1,
+          "explanation": {
+            "ru": "Из одного главного ключа можно получить несколько производных ключей для разных задач. Например, программе можно выделить отдельные ключи для каждого из двух хранилищ.",
+            "en": "A single master key can yield several subkeys for different purposes. For example, a program can derive a separate key for each of two data stores."
+          }
         }
       ],
       "examples": [
@@ -28832,7 +29360,11 @@
             "ru": "У небольшой [картинки](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) в самом начале могут встретиться нулевые байты. В текстовом поле [JSON](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content) можно передать её запись в Base64. Получатель декодирует строку и передаст восстановленные байты программе чтения изображения.",
             "en": "A small [image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) may have zero bytes near the start. A [JSON](../read.html?doc=html/reading/json.en.md&lang=en#reading-content) text field can carry a Base64 representation. The reader decodes the string before handing the recovered bytes to the image loader."
           },
-          "ru_context": "Какое ограничение канала связи учитывает Base64?"
+          "ru_context": "Какое ограничение канала связи учитывает Base64?",
+          "explanation": {
+            "ru": "Чтобы передать двоичные данные через канал, рассчитанный только на текст, их можно записать знаками из ограниченного алфавита. Получатель восстановит исходные байты по этой записи.",
+            "en": "A text-only channel can carry binary data encoded with a limited alphabet of printable characters. The receiver decodes the text to recover the original bytes."
+          }
         },
         {
           "en": "Base64 encoding increases the size by 33%",
@@ -28848,7 +29380,11 @@
             "ru": "Это приближение удобно для длинных сообщений. Три байта дают четыре знака. Для одного байта с заполнением также нужны четыре знака, два из них — `=`.",
             "en": "This approximation is useful for long messages. Three bytes yield four characters. One input byte also produces four characters with padding, two of them `=`."
           },
-          "ru_context": "Как меняется объём при переходе от двоичных данных к тексту?"
+          "ru_context": "Как меняется объём при переходе от двоичных данных к тексту?",
+          "explanation": {
+            "ru": "При записи большого двоичного файла в формате Base64 объём обычно вырастает примерно на треть.",
+            "en": "Encoding a large binary file in Base64 typically increases its size by about a third."
+          }
         },
         {
           "en": "The returned length includes a trailing \\0 byte.",
@@ -28860,7 +29396,11 @@
           "author": "libsodium contributors",
           "rights_url": "https://doc.libsodium.org/helpers#base64-encodingdecoding",
           "checked_at": "2026-12-15",
-          "after_section": 3
+          "after_section": 3,
+          "explanation": {
+            "ru": "При подсчёте места для строки Base64 библиотека учитывает и нулевой байт в конце. Если буфер рассчитан на пять байтов, для самих знаков записи остаются четыре.",
+            "en": "When sizing a buffer for a Base64 string, the library includes the terminating zero byte. A five-byte buffer therefore leaves room for four encoded characters."
+          }
         }
       ],
       "examples": [

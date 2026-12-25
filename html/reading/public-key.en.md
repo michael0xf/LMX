@@ -119,11 +119,7 @@ The resulting shared secret is not transmitted directly; peer authentication nee
 
 <a id="reading-quote-1"></a>
 
-The exchange derives shared key material while the participants communicate through a publicly observable channel.
-
-> securely generating a symmetric cryptographic key over a public channel
-
-[securely generating a symmetric cryptographic key over a…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Diffie%E2%80%93Hellman%20%28DH%29%20key%20exchange%20is%20a%20mathematical%20method).
+[Two parties can establish a](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Diffie%E2%80%93Hellman%20%28DH%29%20key%20exchange%20is%20a%20mathematical%20method) shared secret key by exchanging data over an open channel. The secret key itself need never travel over that channel.
 
 A public channel lets others observe the exchange. Establishing who took part also requires [authentication](hash-authentication.en.md#reading-content).
 
@@ -146,11 +142,7 @@ Signature verification connects a message to a key; it neither hides the content
 
 <a id="reading-quote-2"></a>
 
-Agreement supplies a key for later symmetric protection; authenticating the peer requires additional protocol design.
-
-> This key can then be used to encrypt subsequent communications
-
-[This key can then be used to encrypt…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Traditionally%2C%20secure%20encrypted%20communication%20between%20two%20parties).
+[Once the peers have established](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Traditionally%2C%20secure%20encrypted%20communication%20between%20two%20parties) a shared key, they can use it to protect subsequent traffic. One key agreement can serve a sequence of messages in a session.
 
 Establishing a shared key and carrying the application messages are two stages of the exchange.
 
@@ -195,9 +187,7 @@ For [Unicode text](../read.html?doc=html/reading/unicode-text.en.md&lang=en#read
 
 <a id="reading-quote-3"></a>
 
-> Appending a signature does not change the representation of the message itself.
-
-[Appending a signature does not change the representation…](https://doc.libsodium.org/public-key_cryptography/public-key_signatures#:~:text=Appending%20a%20signature%20does%20not%20change%20the%20representation%20of%20the%20message%20itself.).
+[A digital signature can accompany](https://doc.libsodium.org/public-key_cryptography/public-key_signatures#:~:text=Appending%20a%20signature%20does%20not%20change%20the%20representation%20of%20the%20message%20itself.) a document in a separate file. The recipient verifies it against the exact document bytes supplied by the sender.
 
 
 <a id="reading-example-public-key-keypair"></a>
@@ -698,15 +688,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Diffie–Hellman key exchange — [securely generating a symmetric cryptographic key over a…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Diffie%E2%80%93Hellman%20%28DH%29%20key%20exchange%20is%20a%20mathematical%20method).
+1. [Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Diffie%E2%80%93Hellman%20%28DH%29%20key%20exchange%20is%20a%20mathematical%20method).
 
 <a id="reading-source-2"></a>
 
-2. Diffie–Hellman key exchange — [This key can then be used to encrypt…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Traditionally%2C%20secure%20encrypted%20communication%20between%20two%20parties).
+2. [Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Traditionally%2C%20secure%20encrypted%20communication%20between%20two%20parties).
 
 <a id="reading-source-3"></a>
 
-3. libsodium — Public-key signatures — [Appending a signature does not change the representation…](https://doc.libsodium.org/public-key_cryptography/public-key_signatures#:~:text=Appending%20a%20signature%20does%20not%20change%20the%20representation%20of%20the%20message%20itself.).
+3. [libsodium — Public-key signatures](https://doc.libsodium.org/public-key_cryptography/public-key_signatures#:~:text=Appending%20a%20signature%20does%20not%20change%20the%20representation%20of%20the%20message%20itself.).
 
 <details>
 <summary>Related materials (52)</summary>

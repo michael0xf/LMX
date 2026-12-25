@@ -744,20 +744,14 @@
 
 <a id="reading-quote-1"></a>
 
-Как описывают устройство растра?
-
-> двумерный массив квадратов, каждый из которых называют ячейкой или пикселем
-
-перевод [двумерный массив квадратов, каждый из которых называют ячейкой…](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model).
+[Растровое изображение состоит из рядов](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model) пикселей. Чтобы указать нужный пиксель, достаточно назвать номер строки и номер столбца.
 
 В [окне размером 384 × 192](../textbook/textbook.ru.md#frame-size) находится 73 728 точек. При трёх байтах на точку только для их цветов потребуется 221 184 байта.
 
 
 <a id="reading-quote-4"></a>
 
-> Данные хранятся в одномерном массиве в порядке RGBA.
-
-перевод [Данные…](https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data#:~:text=Data%20is%20stored%20as%20a%20one%2Ddimensional%20array%20in%20the%20RGBA%20order.).
+> [Данные хранятся в одномерном массиве](https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data#:~:text=Data%20is%20stored%20as%20a%20one%2Ddimensional%20array%20in%20the%20RGBA%20order.) в порядке RGBA.
 
 Посмотрим на `ImageData.data` у холста шириной три точки. Первая строка займёт 12 элементов [массива](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content). Во второй строке красная составляющая первой точки окажется под номером 12, второй — 16, а её непрозрачность — 19. Здесь мы считаем элементы с нуля. Чтобы перейти к байтам, понадобится [размер элемента](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#arrays).
 
@@ -788,11 +782,7 @@
 
 <a id="reading-quote-2"></a>
 
-Как записать карту, на которой каждой клетке соответствует одна величина?
-
-> Затем для каждого пикселя сохраняется одно числовое значение.
-
-перевод [Затем для каждого пикселя сохраняется одно числовое значение…](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model).
+[Для карты одной величины](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model), например глубины водоёма, в каждой ячейке достаточно хранить одно число. Цвет этой ячейки можно подобрать позже, при выводе карты.
 
 Для карты глубин число 12 может означать 12 метров. При смене палитры клетка станет светлее или темнее, а глубина останется прежней.
 
@@ -853,9 +843,7 @@ Round trip сравнивает все двенадцать bytes, включа�
 
 <a id="reading-quote-3"></a>
 
-> Alpha 0 означает полную прозрачность.
-
-перевод [Alpha 0 означает полную прозрачность…](https://www.w3.org/TR/png-3/#:~:text=An%20alpha%20value%20of%200%20means%20fully%20transparent.).
+[При нулевой непрозрачности пикселя сквозь](https://www.w3.org/TR/png-3/#:~:text=An%20alpha%20value%20of%200%20means%20fully%20transparent.) него виден только фон. Поэтому красная и синяя точки с нулевым значением альфа-канала на экране неразличимы.
 
 
 <a id="reading-example-pixels-lmx-2"></a>
@@ -2741,19 +2729,19 @@ return: width * channels + padding
 
 <a id="reading-source-1"></a>
 
-1. Raster graphics — перевод [двумерный массив квадратов, каждый из которых называют ячейкой…](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model).
+1. [Raster graphics](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model).
 
 <a id="reading-source-2"></a>
 
-2. Raster graphics — перевод [Затем для каждого пикселя сохраняется одно числовое значение…](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model).
+2. [Raster graphics](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model).
 
 <a id="reading-source-3"></a>
 
-3. PNG Specification: alpha — перевод [Alpha 0 означает полную прозрачность…](https://www.w3.org/TR/png-3/#:~:text=An%20alpha%20value%20of%200%20means%20fully%20transparent.).
+3. [PNG Specification: alpha](https://www.w3.org/TR/png-3/#:~:text=An%20alpha%20value%20of%200%20means%20fully%20transparent.).
 
 <a id="reading-source-4"></a>
 
-4. ImageData.data — MDN Web Docs — перевод [Данные…](https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data#:~:text=Data%20is%20stored%20as%20a%20one%2Ddimensional%20array%20in%20the%20RGBA%20order.).
+4. [ImageData.data — MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data#:~:text=Data%20is%20stored%20as%20a%20one%2Ddimensional%20array%20in%20the%20RGBA%20order.).
 
 <details>
 <summary>Связанные материалы (673)</summary>

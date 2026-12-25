@@ -1770,11 +1770,7 @@ Vertex, во множественном числе vertices, — точка, у�
 
 <a id="reading-quote-1"></a>
 
-Как описывают графический конвейер?
-
-> последовательность операций преобразования
-
-перевод [последовательность операций преобразования…](https://en.wikipedia.org/w/index.php?title=Graphics_pipeline&oldid=1376643590#mw-content-text).
+[Графический конвейер делит построение изображения](https://en.wikipedia.org/w/index.php?title=Graphics_pipeline&oldid=1376643590#mw-content-text) на этапы. Сначала вычисляют положение вершин, затем определяют, какие участки экрана займёт фигура и каким цветом их закрасить.
 
 На чертеже две вершины могут иметь одну и ту же проекцию. Какая из них ближе к наблюдателю, подскажет глубина. Поэтому при переходе от [пространственных координат](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) к экранным часть сведений о расстоянии сохраняют.
 
@@ -1801,11 +1797,7 @@ Depth test сравнивает новую глубину с сохранённ�
 
 <a id="reading-quote-2"></a>
 
-Как устройство успевает обработать следующую фигуру до завершения работы над предыдущей?
-
-> отдельные этапы конвейера часто выполняются параллельно
-
-перевод [отдельные этапы конвейера часто выполняются параллельно…](https://en.wikipedia.org/w/index.php?title=Graphics_pipeline&oldid=1376643590#mw-content-text).
+[Разные ступени графического конвейера могут](https://en.wikipedia.org/w/index.php?title=Graphics_pipeline&oldid=1376643590#mw-content-text) одновременно работать над разными фигурами. Как только первая ступень передала свои результаты дальше, она может заняться следующей фигурой.
 
 Пока для первого треугольника вычисляют цвета пикселей, у второго уже можно преобразовать координаты вершин. Для каждого треугольника порядок операций остаётся прежним.
 
@@ -1862,9 +1854,7 @@ image.scene\fast_obj_destroy(mesh)
 
 <a id="reading-quote-3"></a>
 
-> На следующем этапе, Vertex Shader, vertices могут преобразовываться
-
-перевод [На следующем этапе, Vertex Shader, vertices могут преобразовываться…](https://docs.vulkan.org/spec/latest/chapters/pipelines.html#:~:text=In%20the%20next%20stage%20%28Vertex%20Shader%29%20vertices%20can%20be%20transformed).
+[Пусть модель колеса хранится с](https://docs.vulkan.org/spec/latest/chapters/pipelines.html#:~:text=In%20the%20next%20stage%20%28Vertex%20Shader%29%20vertices%20can%20be%20transformed) центром в начале координат. Вершинный шейдер может повернуть каждую вершину вокруг оси колеса и затем перенести её на нужное место в сцене.
 
 
 <a id="reading-example-graphics-pipeline-lmx-2"></a>
@@ -1900,16 +1890,12 @@ World matrix содержит translation в элементах 12, 13 и 14.
 
 <a id="reading-quote-4"></a>
 
-> Если проверка не пройдена, fragment отбрасывается.
-
-перевод [Если проверка…](https://wikis.khronos.org/opengl/Depth_Test#:~:text=If%20the%20test%20fails%2C%20the%20fragment%20is%20discarded).
+[Пусть на месте будущей точки](https://wikis.khronos.org/opengl/Depth_Test#:~:text=If%20the%20test%20fails%2C%20the%20fragment%20is%20discarded) стены уже видна более близкая ветка. Если проверка глубины пропускает только ближайшие фрагменты, цвет стены в этой точке на экран не попадёт.
 
 
 <a id="reading-quote-5"></a>
 
-> Источник помещается поверх назначения.
-
-перевод [Источник помещается поверх…](https://www.w3.org/TR/compositing-1/#:~:text=Source%20is%20placed%20over%20the%20destination.).
+[Если положить одно изображение поверх](https://www.w3.org/TR/compositing-1/#:~:text=Source%20is%20placed%20over%20the%20destination.) другого, непрозрачные участки верхнего слоя закроют нижний. Сквозь полупрозрачные участки будет видна часть его цвета.
 
 В правиле `source-over` источник — новая картинка, назначение — уже нарисованный фон. Наложим на непрозрачный фон две [картинки](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content) с непрозрачностью ½. Верхняя даст половину результата, нижняя — четверть. Ещё четверть придётся на фон. Переставим картинки и заметим, чей цвет стал сильнее.
 
@@ -9582,23 +9568,23 @@ Translation (10, −2, 5) даёт world (11, 0, 8); inverse восстанав�
 
 <a id="reading-source-1"></a>
 
-1. Graphics pipeline — перевод [последовательность операций преобразования…](https://en.wikipedia.org/w/index.php?title=Graphics_pipeline&oldid=1376643590#mw-content-text).
+1. [Graphics pipeline](https://en.wikipedia.org/w/index.php?title=Graphics_pipeline&oldid=1376643590#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Graphics pipeline — перевод [отдельные этапы конвейера часто выполняются параллельно…](https://en.wikipedia.org/w/index.php?title=Graphics_pipeline&oldid=1376643590#mw-content-text).
+2. [Graphics pipeline](https://en.wikipedia.org/w/index.php?title=Graphics_pipeline&oldid=1376643590#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. Vulkan Specification: pipelines — перевод [На следующем этапе, Vertex Shader, vertices могут преобразовываться…](https://docs.vulkan.org/spec/latest/chapters/pipelines.html#:~:text=In%20the%20next%20stage%20%28Vertex%20Shader%29%20vertices%20can%20be%20transformed).
+3. [Vulkan Specification: pipelines](https://docs.vulkan.org/spec/latest/chapters/pipelines.html#:~:text=In%20the%20next%20stage%20%28Vertex%20Shader%29%20vertices%20can%20be%20transformed).
 
 <a id="reading-source-4"></a>
 
-4. OpenGL Wiki — Depth Test — перевод [Если проверка…](https://wikis.khronos.org/opengl/Depth_Test#:~:text=If%20the%20test%20fails%2C%20the%20fragment%20is%20discarded).
+4. [OpenGL Wiki — Depth Test](https://wikis.khronos.org/opengl/Depth_Test#:~:text=If%20the%20test%20fails%2C%20the%20fragment%20is%20discarded).
 
 <a id="reading-source-5"></a>
 
-5. Compositing and Blending Level 1 — source-over — перевод [Источник помещается поверх…](https://www.w3.org/TR/compositing-1/#:~:text=Source%20is%20placed%20over%20the%20destination.).
+5. [Compositing and Blending Level 1 — source-over](https://www.w3.org/TR/compositing-1/#:~:text=Source%20is%20placed%20over%20the%20destination.).
 
 <details>
 <summary>Связанные материалы (1738)</summary>

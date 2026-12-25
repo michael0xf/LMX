@@ -262,20 +262,14 @@ Status описывает исход обработки, а body несёт со
 
 <a id="reading-quote-1"></a>
 
-Как связаны два направления обмена в HTTP?
-
-> протокол обмена запросами и ответами в модели «клиент — сервер»
-
-перевод [протокол обмена запросами и ответами в модели «клиент…](https://en.wikipedia.org/wiki/HTTP#:~:text=HTTP%20is%20a%20request%E2%80%93response%20protocol%20in%20the%20client%E2%80%93server%20model.).
+[Обмен по протоколу HTTP начинает](https://en.wikipedia.org/wiki/HTTP#:~:text=HTTP%20is%20a%20request%E2%80%93response%20protocol%20in%20the%20client%E2%80%93server%20model.) клиент, посылая запрос. В ответ сервер сообщает результат обработки и при необходимости передаёт содержимое документа.
 
 В [приложении на LMX](../../docs/com.mtk.map/http/app/check/site.lm2) откройте метод `handle`. Для `GET /hello` он вернёт `hello`, а для `GET /hello?name=Ira` — `Ira`. Меняется параметр запроса, путь остаётся прежним.
 
 
 <a id="reading-quote-4"></a>
 
-> HTTP — stateless request/response protocol обмена messages через соединение.
-
-перевод [HTTP…](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.4).
+[Смысл каждого запроса HTTP должен](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.4) быть понятен без истории предыдущих запросов в этом соединении. Например, клиент указывает адрес нужного документа при каждом обращении к нему.
 
 
 ## Когда можно воспользоваться прежним ответом
@@ -292,11 +286,7 @@ Conditional request добавляет условие, например «при
 
 <a id="reading-quote-2"></a>
 
-Какая программа обращается к серверу от имени пользователя?
-
-> Веб-браузер — пример пользовательского агента
-
-перевод [Веб-браузер — пример пользовательского агента…](https://en.wikipedia.org/wiki/HTTP#:~:text=In%20a%20common%20scenario%2C%20a%20web%20browser%20acts%20as%20the%20client).
+[Когда читатель открывает ссылку](https://en.wikipedia.org/wiki/HTTP#:~:text=In%20a%20common%20scenario%2C%20a%20web%20browser%20acts%20as%20the%20client), браузер составляет запрос от его имени. Программу, которая обращается к серверу в интересах пользователя, называют пользовательским агентом.
 
 Программа, которая по расписанию получает прогноз погоды, тоже может выступать клиентом HTTP. Экран и клавиатура для запроса не требуются.
 
@@ -325,9 +315,7 @@ Conditional request добавляет условие, например «при
 
 <a id="reading-quote-3"></a>
 
-> Функция возвращает CURLcode, обозначающий успех или ошибку.
-
-перевод [Функция возвращает CURLcode, обозначающий успех или ошибку…](https://curl.se/libcurl/c/curl_easy_perform.html#description).
+[При загрузке страницы библиотека libcurl](https://curl.se/libcurl/c/curl_easy_perform.html#description) сообщает, удалось ли выполнить передачу. Сервер мог исправно передать страницу с сообщением об ошибке, поэтому программа отдельно проверяет код ответа HTTP.
 
 
 <a id="reading-example-http-handle"></a>
@@ -1082,19 +1070,19 @@ Write callback задаёт, где хранятся data и кто отвеча
 
 <a id="reading-source-1"></a>
 
-1. HTTP — перевод [протокол обмена запросами и ответами в модели «клиент…](https://en.wikipedia.org/wiki/HTTP#:~:text=HTTP%20is%20a%20request%E2%80%93response%20protocol%20in%20the%20client%E2%80%93server%20model.).
+1. [HTTP](https://en.wikipedia.org/wiki/HTTP#:~:text=HTTP%20is%20a%20request%E2%80%93response%20protocol%20in%20the%20client%E2%80%93server%20model.).
 
 <a id="reading-source-2"></a>
 
-2. HTTP — перевод [Веб-браузер — пример пользовательского агента…](https://en.wikipedia.org/wiki/HTTP#:~:text=In%20a%20common%20scenario%2C%20a%20web%20browser%20acts%20as%20the%20client).
+2. [HTTP](https://en.wikipedia.org/wiki/HTTP#:~:text=In%20a%20common%20scenario%2C%20a%20web%20browser%20acts%20as%20the%20client).
 
 <a id="reading-source-3"></a>
 
-3. libcurl — curl\_easy\_perform — перевод [Функция возвращает CURLcode, обозначающий успех или ошибку…](https://curl.se/libcurl/c/curl_easy_perform.html#description).
+3. [libcurl — curl\_easy\_perform](https://curl.se/libcurl/c/curl_easy_perform.html#description).
 
 <a id="reading-source-4"></a>
 
-4. RFC 9110 — Messages — перевод [HTTP…](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.4).
+4. [RFC 9110 — Messages](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.4).
 
 <details>
 <summary>Связанные материалы (175)</summary>

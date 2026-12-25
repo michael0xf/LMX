@@ -37,9 +37,7 @@ The control polygon guides the shape; the spline need not pass through every con
 
 <a id="reading-quote-3"></a>
 
-> B-Splines of any degree and dimensionality
-
-[B-Splines of any degree and dimensionality…](https://github.com/msteinbeck/tinyspline#features).
+[The degree of a spline](https://github.com/msteinbeck/tinyspline#features) and the number of coordinates per point are independent choices. A cubic spline can describe a curve in a plane or a path through space.
 
 
 ## How the pieces join
@@ -60,20 +58,14 @@ Overlapping local weights show which control points contribute to a portion of t
 
 <a id="reading-quote-1"></a>
 
-What do we check at the knot where two parts of a spline meet?
-
-> the continuity of the function and its derivatives
-
-[the continuity of the function and its derivatives…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
+[Two pieces of a spline](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text) meet at a knot. To check smoothness there, compare the function values on both sides and then the derivatives up to the required order.
 
 Join y = x on the left of zero to y = 2x on the right. Both pass through the origin. The [slope](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content) is 1 on the left and 2 on the right. The graph has a corner at the join even though there is no gap.
 
 
 <a id="reading-quote-4"></a>
 
-> Piecewise cubic interpolator to fit values (C2 smooth).
-
-[Piecewise cubic…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html#scipy.interpolate.CubicSpline).
+[A cubic spline interpolates the](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html#scipy.interpolate.CubicSpline) given points with pieces of cubic polynomials. The coefficients of adjacent pieces are chosen together so the curve stays smooth as it crosses a knot.
 
 For a cubic curve with `C2` continuity, the value and the first two derivatives match from both sides of a join. Put time on the horizontal axis and a [character’s](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) position on the vertical axis. Both velocity and acceleration then agree at the join. Check by [evaluating the derivatives](../read.html?doc=html/operators/math-spline.en.md&lang=en#purpose-derivatives) on either side.
 
@@ -100,11 +92,7 @@ Both rows show the same curve. Upper markers use equal parameter steps and have 
 
 <a id="reading-quote-2"></a>
 
-The same control-point machinery supports both shape design and analysis of measured data.
-
-> curves and surfaces through a set of control points
-
-[curves and surfaces through a set of control…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
+[Control points offer a convenient](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text) way to design a curve or surface. In a spline, each control point contributes with a weight that varies along the curve.
 
 Let (0, 0), (1, 2) and (2, 0) define one quadratic Bézier segment. At parameter ½ their weights are ¼, ½ and ¼. The point on the curve is (1, 1). The middle control point lies one unit higher.
 
@@ -398,19 +386,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. B-spline — [the continuity of the function and its derivatives…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
+1. [B-spline](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. B-spline — [curves and surfaces through a set of control…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
+2. [B-spline](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. TinySpline: features — [B-Splines of any degree and dimensionality…](https://github.com/msteinbeck/tinyspline#features).
+3. [TinySpline: features](https://github.com/msteinbeck/tinyspline#features).
 
 <a id="reading-source-4"></a>
 
-4. SciPy: CubicSpline — [Piecewise cubic…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html#scipy.interpolate.CubicSpline).
+4. [SciPy: CubicSpline](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html#scipy.interpolate.CubicSpline).
 
 <details>
 <summary>Related materials (5)</summary>

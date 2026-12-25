@@ -37,9 +37,7 @@ Control points — управляющие точки — изменяют фор
 
 <a id="reading-quote-3"></a>
 
-> B-Splines любых degree и dimensionality
-
-перевод [B-Splines любых degree и dimensionality…](https://github.com/msteinbeck/tinyspline#features).
+[Степень сплайна и число координат](https://github.com/msteinbeck/tinyspline#features) точки выбирают независимо. Кубический сплайн может задавать как линию на плоскости, так и траекторию в пространстве.
 
 
 ## Как кусочки соединяются
@@ -60,20 +58,14 @@ Control points заданы координатами, поэтому [transforma
 
 <a id="reading-quote-1"></a>
 
-Что проверяют в узле, где соединяются две части сплайна?
-
-> непрерывность функции и её производных
-
-перевод [непрерывность функции и её производных…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
+[В узле сплайна сходятся две](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text) части кривой. Чтобы проверить гладкость стыка, сравнивают значения функции слева и справа, а затем её производные нужных порядков.
 
 Соединим прямые y = x слева от нуля и y = 2x справа. Обе проходят через начало координат. Слева [наклон](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-content) равен 1, справа 2. Разрыва нет, но в точке стыка виден угол.
 
 
 <a id="reading-quote-4"></a>
 
-> Кусочная cubic interpolation заданных значений с гладкостью C2.
-
-перевод [Кусочная cubic…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html#scipy.interpolate.CubicSpline).
+[Кубический сплайн соединяет заданные точки](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html#scipy.interpolate.CubicSpline) участками полиномов третьей степени. Коэффициенты соседних участков подбирают согласованно, чтобы кривая сохраняла гладкость при переходе через узел.
 
 У кубической кривой с гладкостью `C2` в месте стыка совпадают значение и первые две производные с обеих сторон. Представьте, что по горизонтали отложено время, по вертикали — положение [персонажа](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content). Тогда на стыке сохраняются и скорость, и ускорение. Их можно проверить, [вычислив производные](../read.html?doc=html/operators/math-spline.ru.md&lang=ru#purpose-derivatives) по обе стороны стыка.
 
@@ -100,11 +92,7 @@ Arc length можно получить через [integration — накопл�
 
 <a id="reading-quote-2"></a>
 
-Что задают B-сплайны в задачах проектирования?
-
-> кривые и поверхности с помощью набора контрольных точек
-
-перевод [кривые и поверхности с помощью набора контрольных точек…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
+[В проектировании форму кривой или](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text) поверхности удобно задавать управляющими точками. При построении сплайна каждая такая точка вносит свой вклад с определённым весом.
 
 Зададим один квадратичный сегмент Безье точками (0, 0), (1, 2) и (2, 0). При параметре ½ их веса равны ¼, ½ и ¼. На кривой получится точка (1, 1). Средняя контрольная точка лежит на единицу выше.
 
@@ -398,19 +386,19 @@ Lerp переносит долю 0.15625 на отрезок от 10 до 30 и 
 
 <a id="reading-source-1"></a>
 
-1. B-spline — перевод [непрерывность функции и её производных…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
+1. [B-spline](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. B-spline — перевод [кривые и поверхности с помощью набора контрольных точек…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
+2. [B-spline](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. TinySpline: features — перевод [B-Splines любых degree и dimensionality…](https://github.com/msteinbeck/tinyspline#features).
+3. [TinySpline: features](https://github.com/msteinbeck/tinyspline#features).
 
 <a id="reading-source-4"></a>
 
-4. SciPy: CubicSpline — перевод [Кусочная cubic…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html#scipy.interpolate.CubicSpline).
+4. [SciPy: CubicSpline](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.CubicSpline.html#scipy.interpolate.CubicSpline).
 
 <details>
 <summary>Связанные материалы (5)</summary>

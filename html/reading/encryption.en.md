@@ -116,11 +116,7 @@ This shows authenticated encryption; the selected algorithm defines exact key, n
 
 <a id="reading-quote-1"></a>
 
-Confidentiality and tamper detection are separate requirements; applying a cipher alone need not provide both.
-
-> without additional procedures such as authentication or integrity checks
-
-[without additional procedures such as authentication or integrity…](https://en.wikipedia.org/wiki/Cryptography#:~:text=Historically%2C%20ciphers%20were%20often%20used%20directly%20for%20encryption%20or%20decryption).
+[Encryption can conceal a message](https://en.wikipedia.org/wiki/Cryptography#:~:text=Historically%2C%20ciphers%20were%20often%20used%20directly%20for%20encryption%20or%20decryption) from outsiders. Integrity and authentication checks also allow the recipient to detect tampering.
 
 Two questions arise when reading a document. Who can read its contents, and how can the recipient [verify its authenticity](hash-authentication.en.md#reading-content)?
 
@@ -143,11 +139,7 @@ Associated data can remain public while participating in authentication; that is
 
 <a id="reading-quote-2"></a>
 
-The key relationship distinguishes symmetric and asymmetric encryption; it should not be confused with signature operations.
-
-> the same secret key encrypts and decrypts a message
-
-[the same secret key encrypts and decrypts a…](https://en.wikipedia.org/wiki/Cryptography#:~:text=There%20are%20two%20main%20types%20of%20cryptosystems%3A%20symmetric%20and%20asymmetric.).
+[With symmetric encryption](https://en.wikipedia.org/wiki/Cryptography#:~:text=There%20are%20two%20main%20types%20of%20cryptosystems%3A%20symmetric%20and%20asymmetric.), both parties need the same secret key. The recipient uses that key to recover the original text.
 
 The symmetry here concerns the key. The sender and recipient perform different operations with the same key.
 
@@ -188,9 +180,7 @@ A buffer, the memory area holding data, is passed separately from its length. Th
 
 <a id="reading-quote-3"></a>
 
-> Never use the same nonce twice with the same key.
-
-[Never use the same nonce twice with the…](https://monocypher.org/manual/aead#DESCRIPTION).
+[Each message encrypted under the](https://monocypher.org/manual/aead#DESCRIPTION) same key needs a distinct nonce. If a counter supplies the nonce, it must resume after a restart without repeating earlier values.
 
 
 <a id="reading-example-encryption-seal"></a>
@@ -1629,15 +1619,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Cryptography — [without additional procedures such as authentication or integrity…](https://en.wikipedia.org/wiki/Cryptography#:~:text=Historically%2C%20ciphers%20were%20often%20used%20directly%20for%20encryption%20or%20decryption).
+1. [Cryptography](https://en.wikipedia.org/wiki/Cryptography#:~:text=Historically%2C%20ciphers%20were%20often%20used%20directly%20for%20encryption%20or%20decryption).
 
 <a id="reading-source-2"></a>
 
-2. Cryptography — [the same secret key encrypts and decrypts a…](https://en.wikipedia.org/wiki/Cryptography#:~:text=There%20are%20two%20main%20types%20of%20cryptosystems%3A%20symmetric%20and%20asymmetric.).
+2. [Cryptography](https://en.wikipedia.org/wiki/Cryptography#:~:text=There%20are%20two%20main%20types%20of%20cryptosystems%3A%20symmetric%20and%20asymmetric.).
 
 <a id="reading-source-3"></a>
 
-3. Monocypher — Authenticated encryption — [Never use the same nonce twice with the…](https://monocypher.org/manual/aead#DESCRIPTION).
+3. [Monocypher — Authenticated encryption](https://monocypher.org/manual/aead#DESCRIPTION).
 
 <details>
 <summary>Related materials (49)</summary>

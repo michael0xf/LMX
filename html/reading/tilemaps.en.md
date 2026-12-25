@@ -34,11 +34,7 @@ Repeated colours represent reuse of the same tile type at different positions.
 
 <a id="reading-quote-1"></a>
 
-What makes up a tile map?
-
-> tiles laid out in a grid
-
-[tiles laid out in a grid…](https://en.wikipedia.org/w/index.php?title=Tile-based_video_game&oldid=1304626311#mw-content-text).
+[A tile map uses a](https://en.wikipedia.org/w/index.php?title=Tile-based_video_game&oldid=1304626311#mw-content-text) grid. Each occupied cell gives the number of the image to draw there.
 
 A map with a hundred rows and a hundred columns has ten thousand positions. If twenty pictures suffice, keep the twenty images in an [atlas](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) and store one index for each position.
 
@@ -88,11 +84,7 @@ Layers group visible elements and game objects by purpose.
 
 <a id="reading-quote-2"></a>
 
-Tile reuse is a construction technique that separates a palette of components from their arrangement.
-
-> a set of reusable components
-
-[a set of reusable components…](https://en.wikipedia.org/w/index.php?title=Tile-based_video_game&oldid=1304626311#Overview).
+[The more often the same](https://en.wikipedia.org/w/index.php?title=Tile-based_video_game&oldid=1304626311#Overview) image occurs on a map, the more space a shared tile set can save.
 
 A fence of 30 identical sections needs one drawing. All 30 cells store the same tile number. Replacing the drawing once changes the entire fence.
 
@@ -115,9 +107,7 @@ Thin lines mark cells, thick boundaries mark chunks, and the inner frame marks t
 
 <a id="reading-quote-4"></a>
 
-> The map you create will have an infinite canvas.
-
-[The map…](https://docs.mapeditor.org/en/stable/manual/using-infinite-maps/#:~:text=The%20map%20you%20create%20will%20have%20an%20infinite%20canvas).
+[An infinite map in Tiled](https://docs.mapeditor.org/en/stable/manual/using-infinite-maps/#:~:text=The%20map%20you%20create%20will%20have%20an%20infinite%20canvas) can grow past its original edges. If a road reaches the left edge, you can continue it into columns with negative indices.
 
 
 <a id="reading-example-tilemaps-lmx-1"></a>
@@ -153,9 +143,7 @@ The selected tile images can themselves be packed into a texture atlas, a shared
 
 <a id="reading-quote-3"></a>
 
-> A GID of 0 in a layer means that cell is empty.
-
-[A GID of 0 in a layer means…](https://doc.mapeditor.org/en/stable/reference/global-tile-ids/#mapping-a-gid-to-a-local-tile-id).
+[In a Tiled map layer](https://doc.mapeditor.org/en/stable/reference/global-tile-ids/#mapping-a-gid-to-a-local-tile-id) a positive global tile ID selects a tile, while zero leaves a cell empty. The first tile therefore has ID 1.
 
 Try setting the second cell of the layer to `0`. One occurrence of the image disappears. The image stays on the [shared sheet](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) and all the other cells carrying its number still look the same.
 
@@ -251,19 +239,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Tile-based video game — [tiles laid out in a grid…](https://en.wikipedia.org/w/index.php?title=Tile-based_video_game&oldid=1304626311#mw-content-text).
+1. [Tile-based video game](https://en.wikipedia.org/w/index.php?title=Tile-based_video_game&oldid=1304626311#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Tile-based video game — [a set of reusable components…](https://en.wikipedia.org/w/index.php?title=Tile-based_video_game&oldid=1304626311#Overview).
+2. [Tile-based video game](https://en.wikipedia.org/w/index.php?title=Tile-based_video_game&oldid=1304626311#Overview).
 
 <a id="reading-source-3"></a>
 
-3. Tiled: global tile IDs — [A GID of 0 in a layer means…](https://doc.mapeditor.org/en/stable/reference/global-tile-ids/#mapping-a-gid-to-a-local-tile-id).
+3. [Tiled: global tile IDs](https://doc.mapeditor.org/en/stable/reference/global-tile-ids/#mapping-a-gid-to-a-local-tile-id).
 
 <a id="reading-source-4"></a>
 
-4. Tiled — Using Infinite Maps — [The map…](https://docs.mapeditor.org/en/stable/manual/using-infinite-maps/#:~:text=The%20map%20you%20create%20will%20have%20an%20infinite%20canvas).
+4. [Tiled — Using Infinite Maps](https://docs.mapeditor.org/en/stable/manual/using-infinite-maps/#:~:text=The%20map%20you%20create%20will%20have%20an%20infinite%20canvas).
 
 <details>
 <summary>Related materials (6)</summary>

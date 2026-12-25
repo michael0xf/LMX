@@ -77,11 +77,7 @@ A node has a position in the tree; its name and attributes help interpret the co
 
 <a id="reading-quote-1"></a>
 
-Why describe the structure of a document?
-
-> for storing, transmitting, and reconstructing data
-
-[for storing, transmitting, and reconstructing data…](https://en.wikipedia.org/wiki/XML#:~:text=Extensible%20Markup%20Language%20%28XML%29%20is%20a%20markup%20language).
+[An XML document preserves relationships](https://en.wikipedia.org/wiki/XML#:~:text=Extensible%20Markup%20Language%20%28XML%29%20is%20a%20markup%20language) between parts of a record through nested elements. A reader can reconstruct both the values and their place in the structure.
 
 Each item on an invoice has its own price. Restoring the nested elements tells the recipient which price belongs to which item. A [spreadsheet](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content) typically conveys the same relationship by placing both in one row.
 
@@ -112,9 +108,7 @@ On the left, a parser retains the book → chapter relation as a tree. On the ri
 
 The document structure and a schema add distinct layers: labelled content and rules for interpreting it.
 
-> XML labels, categorizes, and structurally organizes information.
-
-[XML labels, categorizes, and structurally organizes information…](https://en.wikipedia.org/wiki/XML#:~:text=As%20a%20markup%20language%2C%20XML%20labels).
+> [XML labels](https://en.wikipedia.org/wiki/XML#:~:text=As%20a%20markup%20language%2C%20XML%20labels), categorizes, and structurally organizes information.
 
 A timetable can contain two identical times, 12:30. One marks the arrival of the first train and the other the departure of the second. The element name tells us what happened and its position in the tree identifies the train.
 
@@ -139,9 +133,7 @@ A borrowed attribute follows [memory and ownership](../read.html?doc=html/readin
 
 <a id="reading-quote-3"></a>
 
-> Each XML document has both a logical and a physical structure.
-
-[Each XML document has both a logical and…](https://www.w3.org/TR/xml/#sec-well-formed).
+[An XML document has a](https://www.w3.org/TR/xml/#sec-well-formed) logical structure of nested elements and a physical representation in one or more sources. Several byte representations can describe the same element tree.
 
 The element `<title>Moon</title>` can remain the same after a change from UTF-8 to UTF-16. Its physical representation changes. Compare the [encodings](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content), then read both documents and compare their title text.
 
@@ -3119,15 +3111,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. XML — [for storing, transmitting, and reconstructing data…](https://en.wikipedia.org/wiki/XML#:~:text=Extensible%20Markup%20Language%20%28XML%29%20is%20a%20markup%20language).
+1. [XML](https://en.wikipedia.org/wiki/XML#:~:text=Extensible%20Markup%20Language%20%28XML%29%20is%20a%20markup%20language).
 
 <a id="reading-source-2"></a>
 
-2. XML — [XML labels, categorizes, and structurally organizes information…](https://en.wikipedia.org/wiki/XML#:~:text=As%20a%20markup%20language%2C%20XML%20labels).
+2. [XML](https://en.wikipedia.org/wiki/XML#:~:text=As%20a%20markup%20language%2C%20XML%20labels).
 
 <a id="reading-source-3"></a>
 
-3. XML 1.0 — Well-Formed XML Documents — [Each XML document has both a logical and…](https://www.w3.org/TR/xml/#sec-well-formed).
+3. [XML 1.0 — Well-Formed XML Documents](https://www.w3.org/TR/xml/#sec-well-formed).
 
 <details>
 <summary>Related materials (20)</summary>

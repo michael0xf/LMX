@@ -279,11 +279,7 @@ Smoothing reduces rapid variations and can also alter useful sharp transitions.
 
 <a id="reading-quote-1"></a>
 
-Why use a filter?
-
-> reduce or enhance certain aspects of that signal
-
-[reduce or enhance certain aspects of that signal…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#mw-content-text).
+[A filter can amplify some](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#mw-content-text) components of a signal and attenuate others. The choice depends on which variations matter.
 
 A sudden temperature change may be interference or the start of actual heating. Smoothing can suppress a lone spike, but it can also delay the signal sent to a [controller](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-content).
 
@@ -329,11 +325,7 @@ An IIR filter combines current input with the previous step's stored output. The
 
 <a id="reading-quote-2"></a>
 
-Design starts with a desired response and seeks coefficients or equations that produce it.
-
-> how it will respond to any input
-
-[how it will respond to any input…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#Characterization).
+[Given a filter’s rule and](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#Characterization) initial state, we can predict its output for a sequence of measurements.
 
 A filter subtracts the previous reading from each new one. After the first reading in 8, 8, 11, 11 it outputs 0, 3, 0. The constant level disappears and the size of the step remains.
 
@@ -402,9 +394,7 @@ The example pads [1, 2, 3] and [1, −1] with zeros to length four so the comple
 
 <a id="reading-quote-3"></a>
 
-> FIR filters (also known as non-recursive filters)
-
-[FIR filters (also known as non-recursive filters)…](https://liquidsdr.org/doc/firfilt/#:~:text=FIR%20filters%20%28also%20known%20as%20non-recursive%20filters%29).
+[A finite impulse response filter](https://liquidsdr.org/doc/firfilt/#:~:text=FIR%20filters%20%28also%20known%20as%20non-recursive%20filters%29) can compute its output from a fixed number of recent input samples. A three-point moving average, for example, depends only on those three values.
 
 
 <a id="reading-example-filters-lmx-2"></a>
@@ -448,9 +438,7 @@ Data boundaries also need a rule. A buffer is memory containing a portion of sam
 
 <a id="reading-quote-4"></a>
 
-> Downsample the signal after applying an anti-aliasing filter.
-
-[Downsample the…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.decimate.html#:~:text=Downsample%20the%20signal%20after%20applying%20an%20anti-aliasing%20filter).
+[Before halving the sample rate](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.decimate.html#:~:text=Downsample%20the%20signal%20after%20applying%20an%20anti-aliasing%20filter), attenuate components above half the new rate. Otherwise they can appear as spurious lower frequencies after downsampling.
 
 
 <a id="reading-example-filters-lmx-3"></a>
@@ -2360,19 +2348,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Digital filter — [reduce or enhance certain aspects of that signal…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#mw-content-text).
+1. [Digital filter](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Digital filter — [how it will respond to any input…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#Characterization).
+2. [Digital filter](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#Characterization).
 
 <a id="reading-source-3"></a>
 
-3. liquid-dsp: FIR filters — [FIR filters (also known as non-recursive filters)…](https://liquidsdr.org/doc/firfilt/#:~:text=FIR%20filters%20%28also%20known%20as%20non-recursive%20filters%29).
+3. [liquid-dsp: FIR filters](https://liquidsdr.org/doc/firfilt/#:~:text=FIR%20filters%20%28also%20known%20as%20non-recursive%20filters%29).
 
 <a id="reading-source-4"></a>
 
-4. SciPy — scipy.signal.decimate — [Downsample the…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.decimate.html#:~:text=Downsample%20the%20signal%20after%20applying%20an%20anti-aliasing%20filter).
+4. [SciPy — scipy.signal.decimate](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.decimate.html#:~:text=Downsample%20the%20signal%20after%20applying%20an%20anti-aliasing%20filter).
 
 <details>
 <summary>Related materials (216)</summary>

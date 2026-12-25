@@ -34,11 +34,7 @@
 
 <a id="reading-quote-1"></a>
 
-Из чего складывается карта?
-
-> плитки, расположенные по сетке
-
-перевод [плитки, расположенные по сетке…](https://en.wikipedia.org/w/index.php?title=Tile-based_video_game&oldid=1304626311#mw-content-text).
+[Плиточную карту строят на сетке](https://en.wikipedia.org/w/index.php?title=Tile-based_video_game&oldid=1304626311#mw-content-text). В каждой занятой клетке указан номер картинки, которую нужно поместить на это место.
 
 У карты из ста строк и ста столбцов десять тысяч мест. Если для них достаточно двадцати картинок, можно хранить двадцать изображений в [атласе](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content) и по одному номеру на каждое место.
 
@@ -88,11 +84,7 @@ Layer — отдельный слой карты — объединяет эле
 
 <a id="reading-quote-2"></a>
 
-Что хранит библиотека плиток для построения карты?
-
-> набор компонентов, которые можно использовать многократно
-
-перевод [набор компонентов, которые можно использовать многократно…](https://en.wikipedia.org/w/index.php?title=Tile-based_video_game&oldid=1304626311#Overview).
+[Чем чаще на карте встречается](https://en.wikipedia.org/w/index.php?title=Tile-based_video_game&oldid=1304626311#Overview) один и тот же рисунок, тем выгоднее хранить его в общем наборе плиток.
 
 Для полосы из 30 одинаковых секций ограды достаточно одного рисунка. Во всех 30 клетках карты хранится номер этой плитки. Замените рисунок один раз, и изменится вся ограда.
 
@@ -115,9 +107,7 @@ Layer — отдельный слой карты — объединяет эле
 
 <a id="reading-quote-4"></a>
 
-> Созданная карта будет иметь неограниченный canvas.
-
-перевод [Созданная карта…](https://docs.mapeditor.org/en/stable/manual/using-infinite-maps/#:~:text=The%20map%20you%20create%20will%20have%20an%20infinite%20canvas).
+[В редакторе Tiled можно продолжить](https://docs.mapeditor.org/en/stable/manual/using-infinite-maps/#:~:text=The%20map%20you%20create%20will%20have%20an%20infinite%20canvas) карту за её прежней границей. Например, если дорога вышла за левый край, следующие участки дороги можно разместить в столбцах с отрицательными номерами.
 
 
 <a id="reading-example-tilemaps-lmx-1"></a>
@@ -153,9 +143,7 @@ document.map\cute_tiled\cute_tiled_free_map(map)
 
 <a id="reading-quote-3"></a>
 
-> GID 0 в layer обозначает пустую клетку.
-
-перевод [GID 0 в layer обозначает пустую клетку…](https://doc.mapeditor.org/en/stable/reference/global-tile-ids/#mapping-a-gid-to-a-local-tile-id).
+[В слое карты Tiled положительный](https://doc.mapeditor.org/en/stable/reference/global-tile-ids/#mapping-a-gid-to-a-local-tile-id) номер указывает на плитку, а нуль оставляет клетку пустой. Поэтому первая плитка получает номер 1.
 
 Попробуйте заменить вторую ячейку слоя на `0`. Исчезнет одно вхождение картинки. Сама картинка останется на [общем листе](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content), и все остальные ячейки с её номером сохранят прежний вид.
 
@@ -251,19 +239,19 @@ Rectangle intersection полезен для viewport clipping карты.
 
 <a id="reading-source-1"></a>
 
-1. Tile-based video game — перевод [плитки, расположенные по сетке…](https://en.wikipedia.org/w/index.php?title=Tile-based_video_game&oldid=1304626311#mw-content-text).
+1. [Tile-based video game](https://en.wikipedia.org/w/index.php?title=Tile-based_video_game&oldid=1304626311#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Tile-based video game — перевод [набор компонентов, которые можно использовать многократно…](https://en.wikipedia.org/w/index.php?title=Tile-based_video_game&oldid=1304626311#Overview).
+2. [Tile-based video game](https://en.wikipedia.org/w/index.php?title=Tile-based_video_game&oldid=1304626311#Overview).
 
 <a id="reading-source-3"></a>
 
-3. Tiled: global tile IDs — перевод [GID 0 в layer обозначает пустую клетку…](https://doc.mapeditor.org/en/stable/reference/global-tile-ids/#mapping-a-gid-to-a-local-tile-id).
+3. [Tiled: global tile IDs](https://doc.mapeditor.org/en/stable/reference/global-tile-ids/#mapping-a-gid-to-a-local-tile-id).
 
 <a id="reading-source-4"></a>
 
-4. Tiled — Using Infinite Maps — перевод [Созданная карта…](https://docs.mapeditor.org/en/stable/manual/using-infinite-maps/#:~:text=The%20map%20you%20create%20will%20have%20an%20infinite%20canvas).
+4. [Tiled — Using Infinite Maps](https://docs.mapeditor.org/en/stable/manual/using-infinite-maps/#:~:text=The%20map%20you%20create%20will%20have%20an%20infinite%20canvas).
 
 <details>
 <summary>Связанные материалы (6)</summary>

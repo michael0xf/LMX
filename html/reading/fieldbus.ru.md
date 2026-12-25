@@ -170,11 +170,7 @@ CAN, Controller Area Network, — протокол, в котором неско
 
 <a id="reading-quote-1"></a>
 
-Шина CAN связывает несколько устройств. Для чего нужны такие шины?
-
-> позволяют микроконтроллерам и устройствам обмениваться данными друг с другом
-
-перевод [позволяют микроконтроллерам и устройствам обмениваться данными друг с…](https://en.wikipedia.org/wiki/CAN_bus#:~:text=A%20controller%20area%20network%20%28CAN%20bus%29%20is%20a%20vehicle%20bus%20standard).
+[Общая шина позволяет нескольким устройствам](https://en.wikipedia.org/wiki/CAN_bus#:~:text=A%20controller%20area%20network%20%28CAN%20bus%29%20is%20a%20vehicle%20bus%20standard) обмениваться сообщениями по одной линии связи. В системе управления к такой шине можно подключить датчики, контроллеры и исполнительные устройства.
 
 По одному сообщению можно узнать, что контроллер послал команду закрыть кран. О положении крана судят по другому сообщению, от датчика. Именно это различие проверяет [Кнопка в оранжерее](../textbook/textbook.ru.md#valve-test).
 
@@ -197,9 +193,7 @@ Modbus предлагает другую модель: читать и изме�
 
 <a id="reading-quote-2"></a>
 
-> Кадры получают все устройства, включая само передающее устройство.
-
-перевод [Кадры получают все устройства, включая само передающее устройство…](https://en.wikipedia.org/wiki/CAN_bus#:~:text=For%20each%20device%2C%20the%20data%20in%20a%20frame%20is%20transmitted%20serially).
+> [Кадры получают все устройства](https://en.wikipedia.org/wiki/CAN_bus#:~:text=For%20each%20device%2C%20the%20data%20in%20a%20frame%20is%20transmitted%20serially), включая само передающее устройство.
 
 Получить кадр и выполнить команду — разные события. Приёмник решает по идентификатору, какие данные ему нужны.
 
@@ -232,9 +226,7 @@ Heartbeat — периодическое сообщение о работающ�
 
 <a id="reading-quote-3"></a>
 
-> nanoMODBUS — небольшая C library, реализующая Modbus protocol.
-
-перевод [nanoMODBUS — небольшая C library, реализующая Modbus protocol…](https://github.com/debevv/nanoMODBUS#readme).
+[Чтобы получить показание счётчика по](https://github.com/debevv/nanoMODBUS#readme) протоколу Modbus, контроллер запрашивает значение нужного регистра. Библиотека nanoMODBUS берёт на себя составление запроса и разбор ответа.
 
 
 <a id="reading-example-fieldbus-registers"></a>
@@ -479,15 +471,15 @@ Status сохраняется отдельно от численного value.
 
 <a id="reading-source-1"></a>
 
-1. CAN bus — перевод [позволяют микроконтроллерам и устройствам обмениваться данными друг с…](https://en.wikipedia.org/wiki/CAN_bus#:~:text=A%20controller%20area%20network%20%28CAN%20bus%29%20is%20a%20vehicle%20bus%20standard).
+1. [CAN bus](https://en.wikipedia.org/wiki/CAN_bus#:~:text=A%20controller%20area%20network%20%28CAN%20bus%29%20is%20a%20vehicle%20bus%20standard).
 
 <a id="reading-source-2"></a>
 
-2. CAN bus — перевод [Кадры получают все устройства, включая само передающее устройство…](https://en.wikipedia.org/wiki/CAN_bus#:~:text=For%20each%20device%2C%20the%20data%20in%20a%20frame%20is%20transmitted%20serially).
+2. [CAN bus](https://en.wikipedia.org/wiki/CAN_bus#:~:text=For%20each%20device%2C%20the%20data%20in%20a%20frame%20is%20transmitted%20serially).
 
 <a id="reading-source-3"></a>
 
-3. nanoMODBUS — README — перевод [nanoMODBUS — небольшая C library, реализующая Modbus protocol…](https://github.com/debevv/nanoMODBUS#readme).
+3. [nanoMODBUS — README](https://github.com/debevv/nanoMODBUS#readme).
 
 <details>
 <summary>Связанные материалы (111)</summary>

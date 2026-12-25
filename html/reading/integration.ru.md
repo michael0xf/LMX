@@ -41,31 +41,21 @@ Definite integral — накопленное значение между зад�
 
 <a id="reading-quote-1"></a>
 
-Какую задачу решает численное интегрирование?
-
-> вычисление численного значения определённого интеграла
-
-перевод [вычисление численного значения определённого интеграла…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
+[Численное интегрирование даёт приближённое значение](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text) определённого интеграла по значениям функции в отдельных точках. Так по показаниям спидометра можно оценить пройденный путь.
 
 Пусть скорость за две секунды равномерно растёт от 0 до 6 метров в секунду. Под графиком скорости получился треугольник с основанием 2 и высотой 6. Его площадь `2 × 6 / 2 = 6` даёт путь в метрах. С такого ответа удобно начинать проверку [численного интегрирования](../read.html?doc=html/operators/math-integrate.ru.md&lang=ru#purpose-quadrature) скорости вдоль [траектории](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-content).
 
 
 <a id="reading-quote-2"></a>
 
-Какую геометрическую задачу называли квадратурой?
-
-> построение квадрата той же площади, что и заданная плоская фигура
-
-перевод [построение квадрата той же площади, что и заданная…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
+[Изначально задача квадратуры состояла в](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text) том, чтобы построить квадрат той же площади, что и заданная фигура. В численных расчётах квадратурой называют способ приближённого вычисления интеграла.
 
 Площадь прямоугольника со сторонами 2 и 8 равна 16. У квадрата той же площади сторона равна 4. Периметры различны — 20 у прямоугольника и 16 у квадрата.
 
 
 <a id="reading-quote-5"></a>
 
-> по составной формуле трапеций
-
-перевод [по составной…](https://numpy.org/doc/stable/reference/generated/numpy.trapezoid.html#:~:text=using%20the%20composite%20trapezoidal%20rule).
+[Если известны лишь отдельные значения](https://numpy.org/doc/stable/reference/generated/numpy.trapezoid.html#:~:text=using%20the%20composite%20trapezoidal%20rule) функции, интеграл можно приближённо вычислить методом трапеций. На каждом промежутке этот метод берёт среднее арифметическое значений на концах.
 
 В составной формуле соседние точки соединяют отрезками, получают по трапеции на каждом промежутке и складывают их площади. Начнём с одного промежутка.
 
@@ -127,9 +117,7 @@ Tensor grid — полный набор сочетаний nodes по всем �
 
 <a id="reading-quote-4"></a>
 
-> Вычисляет definite integral методом Gaussian quadrature фиксированного порядка.
-
-перевод [Вычисляет definite…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html#scipy.integrate.fixed_quad).
+[В формуле Гаусса заранее выбирают](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html#scipy.integrate.fixed_quad) число узлов. Значение функции в каждом узле умножают на его вес, затем складывают полученные произведения.
 
 
 <a id="reading-example-integration-lmx-1"></a>
@@ -208,9 +196,7 @@ Callback — функция, которую библиотека вызывае�
 
 <a id="reading-quote-3"></a>
 
-> Вычисляет definite integral.
-
-перевод [Вычисляет definite integral…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html#:~:text=Compute%20a%20definite%20integral.).
+[У определённого интеграла один из](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html#:~:text=Compute%20a%20definite%20integral.) пределов может быть бесконечным. Например, если отодвигать правую границу всё дальше, площадь под убывающей кривой может стремиться к конечному числу.
 
 
 <a id="reading-example-integration-lmx-3"></a>
@@ -998,23 +984,23 @@ Integral на [0,+∞) равен 1; отдельно проверяются sta
 
 <a id="reading-source-1"></a>
 
-1. Numerical integration — перевод [вычисление численного значения определённого интеграла…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
+1. [Numerical integration](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Numerical integration — перевод [построение квадрата той же площади, что и заданная…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
+2. [Numerical integration](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. SciPy: quad / QUADPACK — перевод [Вычисляет definite integral…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html#:~:text=Compute%20a%20definite%20integral.).
+3. [SciPy: quad / QUADPACK](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html#:~:text=Compute%20a%20definite%20integral.).
 
 <a id="reading-source-4"></a>
 
-4. SciPy: fixed-order quadrature — перевод [Вычисляет definite…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html#scipy.integrate.fixed_quad).
+4. [SciPy: fixed-order quadrature](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.fixed_quad.html#scipy.integrate.fixed_quad).
 
 <a id="reading-source-5"></a>
 
-5. NumPy — trapezoid — перевод [по составной…](https://numpy.org/doc/stable/reference/generated/numpy.trapezoid.html#:~:text=using%20the%20composite%20trapezoidal%20rule).
+5. [NumPy — trapezoid](https://numpy.org/doc/stable/reference/generated/numpy.trapezoid.html#:~:text=using%20the%20composite%20trapezoidal%20rule).
 
 <details>
 <summary>Связанные материалы (9)</summary>

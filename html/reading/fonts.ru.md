@@ -263,20 +263,14 @@ Unicode даёт символам code points, числовые обозначе
 
 <a id="reading-quote-1"></a>
 
-Для чего подбирают шрифт и расстояние между буквами?
-
-> сделать буквы различимыми, а текст удобным для чтения
-
-перевод [сделать буквы различимыми, а текст удобным для чтения…](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text).
+[Размер и начертание букв подбирают](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text) с учётом того, где предстоит читать текст. В строке программы особенно важно различать похожие знаки, например ноль и букву «О».
 
 В [терминале](terminal.ru.md#reading-content) буква `i` и буква `W` занимают по одной колонке. При выборе шрифта для Commander измеряют, на сколько сместится перо после каждой из них.
 
 
 <a id="reading-quote-4"></a>
 
-> HarfBuzz — система text shaping.
-
-перевод [HarfBuzz —…](https://harfbuzz.github.io/what-is-harfbuzz.html#:~:text=HarfBuzz%20is%20a%20text-shaping%20engine).
+[При подготовке текста к выводу](https://harfbuzz.github.io/what-is-harfbuzz.html#:~:text=HarfBuzz%20is%20a%20text-shaping%20engine) HarfBuzz подбирает в шрифте глифы для последовательности символов и рассчитывает положение каждого глифа.
 
 Две буквы `f` и `i` могут получить один общий рисунок, лигатуру. Если поискать `fi` в исходном [тексте](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content), найдутся обе буквы. Если сосчитать [подготовленные к выводу формы](../read.html?doc=html/operators/text-font.ru.md&lang=ru#purpose-glyphs), в этом месте их может оказаться всего одна.
 
@@ -297,11 +291,7 @@ Baseline и продвижение описывают размещение; он
 
 <a id="reading-quote-2"></a>
 
-Обязательно ли проектировать шрифт, чтобы заниматься оформлением текста?
-
-> большинство типографов не проектируют шрифты
-
-перевод [большинство типографов не проектируют шрифты…](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text).
+[Готовая гарнитура оставляет наборщику выбор](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text) размера букв, расстояний между ними и длины строки. Каждый из этих параметров влияет на читаемость текста.
 
 В строке из десяти букв девять промежутков. Если увеличить каждый промежуток на одну точку, строка удлинится на девять точек. Контуры букв останутся прежними.
 
@@ -384,9 +374,7 @@ Scale — коэффициент перехода между единицами 
 
 <a id="reading-quote-3"></a>
 
-> Pen position всегда располагается на baseline.
-
-перевод [Pen position всегда располагается на baseline…](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html#:~:text=The%20pen%20position%20is%20always%20placed%20on%20the%20baseline.).
+[При горизонтальном наборе точка](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html#:~:text=The%20pen%20position%20is%20always%20placed%20on%20the%20baseline.), от которой откладывают положение очередной буквы, движется по базовой линии. У строчной «р» часть штриха опускается ниже этой линии.
 
 
 <a id="reading-example-fonts-lmx-2"></a>
@@ -683,19 +671,19 @@ Advance и left side bearing — разные метрики glyph.
 
 <a id="reading-source-1"></a>
 
-1. Typography — перевод [сделать буквы различимыми, а текст удобным для чтения…](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text).
+1. [Typography](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Typography — перевод [большинство типографов не проектируют шрифты…](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text).
+2. [Typography](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. FreeType: glyph metrics — перевод [Pen position всегда располагается на baseline…](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html#:~:text=The%20pen%20position%20is%20always%20placed%20on%20the%20baseline.).
+3. [FreeType: glyph metrics](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html#:~:text=The%20pen%20position%20is%20always%20placed%20on%20the%20baseline.).
 
 <a id="reading-source-4"></a>
 
-4. HarfBuzz — What is HarfBuzz? — перевод [HarfBuzz —…](https://harfbuzz.github.io/what-is-harfbuzz.html#:~:text=HarfBuzz%20is%20a%20text-shaping%20engine).
+4. [HarfBuzz — What is HarfBuzz?](https://harfbuzz.github.io/what-is-harfbuzz.html#:~:text=HarfBuzz%20is%20a%20text-shaping%20engine).
 
 <details>
 <summary>Связанные материалы (196)</summary>

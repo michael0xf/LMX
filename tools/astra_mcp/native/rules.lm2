@@ -1,0 +1,606 @@
+include: "<cJSON.h>"
+include: "<utf8proc.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# get_spec_rule. One request uses one in-memory image of every indexed
+# file. The same bytes determine the revision, source ranges and answers.
+mcp_rules:
+    import: @layout
+    field:
+        object :@c.cJSON
+        key :@char
+        return: @c.cJSON
+        get:
+            return: c.cJSON_GetObjectItemCaseSensitive(object key)
+    text:
+        object :@c.cJSON
+        key :@char
+        return: @char
+        get:
+            return: c.cJSON_GetStringValue(mcp_rules.field\get(object key))
+    value:
+        text :@char
+        return: @char
+        trim:
+            cut :@char text + c.strspn(text " \t\r\n")
+            n :size_t c.strlen(cut)
+            while: n > 0U && c.strchr(" \t\r\n" cut[n - 1U]) != 0
+                n := n - 1U
+            cut[n] := 0
+            return: cut
+        fold:
+            bytes :@byte 0
+            if: text = 0 || c.utf8proc_map((cast: (@byte) text), 0, @bytes, c.UTF8PROC_NULLTERM | c.UTF8PROC_CASEFOLD) < 0
+                return: 0
+            return: (cast: (@char) bytes)
+        # Only explicit anchors consume the Markdown line preceding a
+        # heading. Otherwise slug generation is per file, not per query.
+        slug:
+            bytes :@byte (cast: (@byte) c.malloc(4U * c.strlen(text) + 17U))
+            if: bytes = 0
+                return: 0
+            p :@char text
+            n :size_t 0U
+            while: p[0] != 0
+                if: p[0] = '<'
+                    q :@char c.strchr(p '>')
+                    if: q != 0
+                        p := q + 1U
+                        continue
+                point :int 0
+                step :int (cast: (int) c.utf8proc_iterate((cast: (@byte) p), -1, @point))
+                if: step < 1
+                    c.free(bytes)
+                    return: 0
+                p := p + step
+                category :int c.utf8proc_category(point)
+                if: point = 32
+                    point := 45
+                if: (category >= 1 && category <= 5) || (category >= 9 && category <= 11) || point = 45 || point = 95
+                    n := n + (cast: (size_t) c.utf8proc_encode_char(c.utf8proc_tolower(point), bytes + n))
+            bytes[n] := 0
+            return: (cast: (@char) bytes)
+        anchor:
+            at :@char text
+            if: c.strncmp(at "<a id=\"" 7U) = 0
+                at := at + 7U
+            else:
+                if: c.strncmp(at "<a name=\"" 9U) != 0
+                    return: 0
+                at := at + 9U
+            end :@char c.strchr(at '"')
+            if: end = 0 || end = at || end[1] != '>'
+                return: 0
+            rest :@char end + 2U
+            if: c.strcmp(rest + c.strspn(rest " \t") "</a>") != 0
+                return: 0
+            end[0] := 0
+            return: at
+    count:
+        text :@char
+        return: int
+        chars:
+            p :@char text
+            n :int 0
+            while: p[0] != 0
+                if: ((cast: (byte) p[0]) & 192) != 128
+                    n := n + 1
+                p := p + 1U
+            return: n
+    join:
+        file :@char
+        anchor :@char
+        return: @char
+        key:
+            n :size_t c.strlen(file) + c.strlen(anchor) + 2U
+            out :@char (cast: (@char) c.malloc(n))
+            if: out != 0
+                c.snprintf(out n "%s#%s" file anchor)
+            return: out
+    partial:
+        row :@c.cJSON
+        start :@char
+        stop :@char
+        last :int
+        return: int
+        finish:
+            if: row = 0
+                return: 1
+            body :@char c.strndup(start (cast: (size_t) (stop - start)))
+            if: body = 0
+                return: 0
+            c.cJSON_AddStringToObject(row "text" body)
+            c.free(body)
+            src :@c.cJSON mcp_rules.field\get(row "source")
+            c.cJSON_AddNumberToObject(src "lineEnd" last)
+            return: 1
+    section:
+        entries :@c.cJSON
+        file :@char
+        name :@char
+        line :int
+        return: @c.cJSON
+        start:
+            key :@char mcp_rules.join\key(file name)
+            if: key = 0
+                return: 0
+            if: mcp_rules.field\get(entries key) != 0
+                c.free(key)
+                return: 0
+            row :@c.cJSON c.cJSON_AddObjectToObject(entries key)
+            c.cJSON_AddStringToObject(row "ruleId" key)
+            c.free(key)
+            src :@c.cJSON c.cJSON_AddObjectToObject(row "source")
+            c.cJSON_AddStringToObject(src "file" file)
+            c.cJSON_AddStringToObject(src "anchor" name)
+            c.cJSON_AddNumberToObject(src "lineStart" line)
+            c.cJSON_AddArrayToObject(row "related")
+            return: row
+    names:
+        entries :@c.cJSON
+        file :@char
+        title :@char
+        line :int
+        slugs :@c.cJSON
+        return: @c.cJSON
+        heading:
+            base :@char mcp_rules.value\slug(title)
+            if: base = 0
+                return: 0
+            count :@c.cJSON mcp_rules.field\get(slugs base)
+            if: count = 0
+                c.cJSON_AddNumberToObject(slugs base 1)
+            else:
+                n :size_t c.strlen(base)
+                c.snprintf(base + n 16U "-%d" count\valueint)
+                c.cJSON_SetNumberHelper(count count\valueint + 1)
+            row :@c.cJSON mcp_rules.section\start(entries file base line)
+            c.free(base)
+            return: row
+    markdown:
+        entries :@c.cJSON
+        file :@char
+        role :@char
+        raw :@char
+        copy :@char
+        slugs :@c.cJSON
+        return: int
+        sections:
+            authority :[7]@char
+            authority[0] := role
+            level :int 1
+            while: level < 7
+                authority[level] := 0
+                level := level + 1
+            row :@c.cJSON 0
+            first :@char raw
+            cursor :@char copy
+            fence :char 0
+            width :size_t 0U
+            line :int 0
+            pending :int 0
+            while: cursor[0] != 0
+                here :@char raw + (cursor - copy)
+                start :@char cursor
+                line := line + 1
+                cursor := cursor + c.strcspn(cursor "\r\n")
+                if: cursor[0] = 13
+                    cursor[0] := 0
+                    cursor := cursor + 1U
+                if: cursor[0] = 10
+                    cursor[0] := 0
+                    cursor := cursor + 1U
+                part :@char mcp_rules.value\trim(start)
+                if: part[0] = 0
+                    continue
+                if: part - start <= 3 && (part[0] = 96 || part[0] = 126)
+                    n :size_t 1U
+                    while: part[n] = part[0]
+                        n := n + 1U
+                    if: n >= 3U
+                        if: fence = 0
+                            fence := part[0]
+                            width := n
+                        else:
+                            if: fence = part[0] && n >= width
+                                fence := 0
+                        continue
+                if: fence != 0
+                    continue
+                name :@char mcp_rules.value\anchor(part)
+                count :size_t c.strspn(start "#")
+                heading :int count > 0U && count <= 6U && (start[count] = ' ' || start[count] = 9)
+                if: name = 0 && heading = 0
+                    pending := 0
+                    continue
+                if: name != 0 || pending = 0
+                    if: mcp_rules.partial\finish(row first here (line - 1)) = 0
+                        return: 0
+                    first := here
+                if: name != 0
+                    row := mcp_rules.section\start(entries file name line)
+                    if: row = 0
+                        return: 0
+                    c.cJSON_AddStringToObject(row "title" name)
+                    c.cJSON_AddStringToObject(row "authority" role)
+                    pending := 1
+                    continue
+                level := (cast: (int) count)
+                title :@char mcp_rules.value\trim(start + count)
+                n :size_t c.strlen(title)
+                while: n > 1U && title[n - 1U] = '#'
+                    n := n - 1U
+                title[n] := 0
+                mcp_rules.value\trim(title)
+                i :int level
+                while: i < 7
+                    authority[i] := 0
+                    i := i + 1
+                i := level - 1
+                while: authority[i] = 0
+                    i := i - 1
+                role := authority[i]
+                folded :@char mcp_rules.value\fold(title)
+                if: folded = 0
+                    return: 0
+                if: c.strstr(folded "historical") != 0 || c.strstr(folded "история") != 0 || c.strstr(folded "историч") != 0
+                    role := "historical"
+                else:
+                    if: c.strstr(folded "open question") != 0 || c.strstr(folded "открытые вопросы") != 0
+                        role := "open_question"
+                c.free(folded)
+                authority[level] := role
+                if: pending
+                    c.cJSON_DeleteItemFromObjectCaseSensitive(row "title")
+                    c.cJSON_DeleteItemFromObjectCaseSensitive(row "authority")
+                    pending := 0
+                else:
+                    row := mcp_rules.names\heading(entries file title line slugs)
+                    if: row = 0
+                        return: 0
+                c.cJSON_AddStringToObject(row "title" title)
+                c.cJSON_AddStringToObject(row "authority" role)
+            return: mcp_rules.partial\finish(row first (raw + (cursor - copy)) line)
+    source:
+        root :@char
+        name :@char
+        return: @char
+        bytes:
+            path :@char mcp_files.path\resolve(root name)
+            if: path = 0
+                return: 0
+            n :size_t 0U
+            data :@char mcp_files.path_size\read(path @n)
+            c.free(path)
+            if: data = 0
+                return: 0
+            if: c.memchr(data 0 n) != 0 || mcp_files.utf8\valid(data n) = 0
+                c.free(data)
+                return: 0
+            return: data
+    documents:
+        root :@char
+        raw :@char
+        books :@c.cJSON
+        entries :@c.cJSON
+        revision :@char
+        return: int
+        scan:
+            used :size_t c.strlen(raw)
+            blob :@char c.strdup(raw)
+            if: blob = 0
+                return: 0
+            item :@c.cJSON books\child
+            while: item != 0
+                name :@char item\string
+                role :@char c.cJSON_GetStringValue(item)
+                data :@char mcp_rules.source\bytes(root name)
+                if: data = 0 || role = 0
+                    c.free(data)
+                    c.free(blob)
+                    return: 0
+                pathBytes :size_t c.strlen(name) + 1U
+                textBytes :size_t c.strlen(data)
+                needed :size_t used + pathBytes + textBytes
+                if: needed > 134217728U
+                    c.free(blob)
+                    c.free(data)
+                    return: 0
+                grown :@char (cast: (@char) c.realloc(blob needed))
+                if: grown = 0
+                    c.free(data)
+                    c.free(blob)
+                    return: 0
+                blob := grown
+                c.memcpy(blob + used name pathBytes)
+                c.memcpy(blob + used + pathBytes data textBytes)
+                used := needed
+                # The byte order mark contributes to the revision only.
+                body :@char data
+                if: textBytes >= 3U && c.memcmp(data "\357\273\277" 3U) = 0
+                    body := data + 3U
+                copy :@char c.strdup(body)
+                slugs :@c.cJSON c.cJSON_CreateObject()
+                ok :int copy != 0 && slugs != 0 && mcp_rules.markdown\sections(entries name role body copy slugs)
+                c.cJSON_Delete(slugs)
+                c.free(copy)
+                c.free(data)
+                if: ok = 0
+                    c.free(blob)
+                    return: 0
+                item := item\next
+            result :int CatalogueStore.digest\sha256(blob used revision)
+            c.free(blob)
+            return: result = 0
+    alias:
+        rules :@c.cJSON
+        entries :@c.cJSON
+        return: int
+        connect:
+            item :@c.cJSON rules\child
+            while: item != 0
+                key :@char mcp_rules.text\get(item "id")
+                source :@char mcp_rules.text\get(item "source")
+                target :@c.cJSON mcp_rules.field\get(entries source)
+                if: key = 0 || target = 0 || mcp_rules.field\get(entries key) != 0
+                    return: 0
+                # Two public rules may refer to the same Markdown section.
+                # Copies keep each rule's aliases and related links independent.
+                c.cJSON_DeleteItemFromObjectCaseSensitive(target "ruleId")
+                c.cJSON_AddStringToObject(target "ruleId" key)
+                c.cJSON_DeleteItemFromObjectCaseSensitive(target "related")
+                c.cJSON_DeleteItemFromObjectCaseSensitive(target "aliases")
+                c.cJSON_DeleteItemFromObjectCaseSensitive(target "budget")
+                related :@c.cJSON mcp_rules.field\get(item "related")
+                if: related != 0
+                    c.cJSON_AddItemToObject(target "related" c.cJSON_Duplicate(related 1))
+                else:
+                    c.cJSON_AddArrayToObject(target "related")
+                aliases :@c.cJSON mcp_rules.field\get(item "aliases")
+                if: aliases != 0
+                    c.cJSON_AddItemToObject(target "aliases" c.cJSON_Duplicate(aliases 1))
+                budget :@c.cJSON mcp_rules.field\get(item "budget")
+                if: budget != 0
+                    c.cJSON_AddItemToObject(target "budget" c.cJSON_Duplicate(budget 1))
+                if: c.cJSON_AddItemToObject(entries key c.cJSON_Duplicate(target 1)) = 0
+                    return: 0
+                item := item\next
+            item := rules\child
+            while: item != 0
+                related :@c.cJSON mcp_rules.field\get(item "related")
+                link :@c.cJSON c.cJSON_GetArrayItem(related 0)
+                while: link != 0
+                    if: mcp_rules.field\get(entries c.cJSON_GetStringValue(link)) = 0
+                        return: 0
+                    link := link\next
+                item := item\next
+            return: 1
+    index:
+        root :@char
+        revision :@char
+        return: @c.cJSON
+        load:
+            raw :@char mcp_rules.source\bytes(root "tools/lmx_dev/catalogue.json")
+            if: raw = 0
+                raw := mcp_rules.source\bytes(root "tools/astra_mcp/catalogue.json")
+            if: raw = 0
+                return: 0
+            config :@c.cJSON c.cJSON_ParseWithOpts(raw 0 1)
+            books :@c.cJSON mcp_rules.field\get(config "documents")
+            rules :@c.cJSON mcp_rules.field\get(config "rules")
+            entries :@c.cJSON c.cJSON_CreateObject()
+            if: entries = 0 || c.cJSON_IsObject(books) = 0 || c.cJSON_IsArray(rules) = 0 || mcp_rules.documents\scan(root raw books entries revision) = 0 || mcp_rules.alias\connect(rules entries) = 0
+                c.cJSON_Delete(entries)
+                entries := 0
+            c.cJSON_Delete(config)
+            c.free(raw)
+            return: entries
+    match:
+        row :@c.cJSON
+        query :@char
+        return: int
+        alias:
+            name :@char mcp_rules.text\get(row "ruleId")
+            if: c.strchr(name '#') != 0
+                return: 0
+            aliases :@c.cJSON mcp_rules.field\get(row "aliases")
+            alias :@c.cJSON c.cJSON_GetArrayItem(aliases 0)
+            while: name != 0
+                folded :@char mcp_rules.value\fold(name)
+                same :int folded != 0 && c.strcmp(folded query) = 0
+                c.free(folded)
+                if: same
+                    return: 1
+                if: alias = 0
+                    break
+                name := c.cJSON_GetStringValue(alias)
+                alias := alias\next
+            return: 0
+        score:
+            title :@char mcp_rules.value\fold(mcp_rules.text\get(row "title"))
+            value :int 0
+            if: title != 0
+                if: c.strcmp(query title) = 0
+                    value := 100
+                else:
+                    if: c.strstr(title query) != 0
+                        value := 50
+                c.free(title)
+            if: value != 0
+                return: value
+            body :@char mcp_rules.value\fold(mcp_rules.text\get(row "text"))
+            if: body = 0
+                return: 0
+            if: c.strstr(body query) != 0
+                value := 10
+            else:
+                if: c.strcspn(query " \t\r\n") < c.strlen(query)
+                    words :@char c.strdup(query)
+                    if: words != 0
+                        next :@char 0
+                        token :@char c.strtok_r(words " \t\r\n" @next)
+                        value := 3
+                        while: token != 0
+                            if: c.strstr(body token) = 0
+                                value := 0
+                                break
+                            token := c.strtok_r(0 " \t\r\n" @next)
+                        c.free(words)
+            c.free(body)
+            return: value
+    allowed:
+        row :@c.cJSON
+        history :int
+        return: int
+        show:
+            if: row = 0
+                return: 0
+            role :@char mcp_rules.text\get(row "authority")
+            return: history || (c.strcmp(role "historical") != 0 && c.strcmp(role "open_question") != 0)
+    result:
+        row :@c.cJSON
+        out :@c.cJSON
+        return: int
+        summary:
+            title :@char mcp_rules.text\get(row "title")
+            body :@char mcp_rules.text\get(row "text")
+            hex :[65]char
+            if: body = 0 || CatalogueStore.digest\sha256(body c.strlen(body) @hex[0]) != 0
+                return: 0
+            c.cJSON_AddStringToObject(out "ruleId" mcp_rules.text\get(row "ruleId"))
+            c.cJSON_AddStringToObject(out "title" title)
+            c.cJSON_AddStringToObject(out "authority" mcp_rules.text\get(row "authority"))
+            c.cJSON_AddItemToObject(out "source" c.cJSON_Duplicate(mcp_rules.field\get(row "source") 1))
+            c.cJSON_AddStringToObject(out "sectionHash" @hex[0])
+            return: 1
+    page:
+        row :@c.cJSON
+        out :@c.cJSON
+        limit :int
+        return: int
+        single:
+            if: mcp_rules.result\summary(row out) = 0
+                return: 0
+            c.cJSON_AddBoolToObject(out "truncated" 0)
+            body :@char mcp_rules.text\get(row "text")
+            count :int mcp_rules.count\chars(body)
+            if: count > limit
+                c.cJSON_AddStringToObject(out "status" "sectionTooLarge")
+                c.cJSON_AddNumberToObject(out "characters" count)
+                c.cJSON_AddStringToObject(out "message" "Repeat with this ruleId and a larger max_chars to read the complete section.")
+            else:
+                c.cJSON_AddStringToObject(out "status" "found")
+                c.cJSON_AddStringToObject(out "text" body)
+                c.cJSON_AddItemToObject(out "related" c.cJSON_Duplicate(mcp_rules.field\get(row "related") 1))
+            return: 1
+    search:
+        entries :@c.cJSON
+        out :@c.cJSON
+        topic :@char
+        requested :@char
+        query :@char
+        limit :int
+        history :int
+        return: int
+        find:
+            mark :@char c.strchr(requested '#')
+            explicit :int mark != 0 && mark - requested >= 3 && c.strncasecmp(mark - 3 ".md" 3U) = 0
+            row :@c.cJSON mcp_rules.field\get(entries requested)
+            if: mcp_rules.allowed\show(row history)
+                return: mcp_rules.page\single(row out limit)
+            best :int 0
+            count :int 0
+            hits :[6]@
+            hits[0] := 0
+            # Aliases outrank text. For text ties keep just the six smallest
+            # identifiers while counting every highest-ranked candidate.
+            if: explicit = 0
+                pass :int 0
+                while: pass < 2 && count = 0
+                    row := entries\child
+                    while: row != 0
+                        item :@c.cJSON row
+                        row := row\next
+                        key :@char mcp_rules.text\get(item "ruleId")
+                        if: c.strcmp(item\string key) != 0 || mcp_rules.allowed\show(item history) = 0
+                            continue
+                        score :int 0
+                        if: pass = 0
+                            score := mcp_rules.match\alias(item query)
+                        else:
+                            score := mcp_rules.match\score(item query)
+                        if: score = 0 || score < best
+                            continue
+                        if: score > best
+                            best := score
+                            count := 0
+                        where :int count
+                        if: where > 6
+                            where := 6
+                        if: pass != 0
+                            while: where > 0 && c.strcmp(key mcp_rules.text\get(hits[where - 1] "ruleId")) < 0
+                                if: where < 6
+                                    hits[where] := hits[where - 1]
+                                where := where - 1
+                        if: where < 6
+                            hits[where] := item
+                        count := count + 1
+                    pass := pass + 1
+            if: count = 0
+                c.cJSON_AddStringToObject(out "status" "notFound")
+                c.cJSON_AddStringToObject(out "topic" topic)
+                return: 1
+            if: count = 1
+                return: mcp_rules.page\single(hits[0] out limit)
+            c.cJSON_AddStringToObject(out "status" "ambiguous")
+            c.cJSON_AddNumberToObject(out "candidateCount" count)
+            candidates :@c.cJSON c.cJSON_AddArrayToObject(out "candidates")
+            i :int 0
+            while: i < count && i < 6
+                summary :@c.cJSON c.cJSON_CreateObject()
+                if: c.cJSON_AddItemToArray(candidates summary) = 0 || mcp_rules.result\summary(hits[i] summary) = 0
+                    return: 0
+                i := i + 1
+            return: 1
+    call:
+        root :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        run:
+            topic :@char mcp_rules.text\get(args "topic")
+            budget :@c.cJSON mcp_rules.field\get(args "max_chars")
+            history :@c.cJSON mcp_rules.field\get(args "include_history")
+            limit :int 2600
+            if: budget != 0
+                limit := budget\valueint
+            out :@c.cJSON c.cJSON_CreateObject()
+            if: out = 0
+                return: 0
+            if: topic = 0 || c.strspn(topic " \t\r\n") = c.strlen(topic) || mcp_rules.count\chars(topic) > 300 || limit < 500 || limit > 80000 || (budget != 0 && c.cJSON_GetNumberValue(budget) != (cast: (double) limit)) || (history != 0 && c.cJSON_IsBool(history) = 0)
+                c.cJSON_AddStringToObject(out "status" "invalidRequest")
+                c.cJSON_AddStringToObject(out "message" "topic: 1..300 characters; max_chars: 500..80000")
+                return: out
+            revision :[65]char
+            entries :@c.cJSON mcp_rules.index\load(root @revision[0])
+            if: entries = 0
+                c.cJSON_AddStringToObject(out "status" "indexError")
+                c.cJSON_AddStringToObject(out "message" "Cannot load the local catalogue, source anchors or related links")
+                return: out
+            c.cJSON_AddStringToObject(out "specRevision" @revision[0])
+            c.cJSON_AddStringToObject(out "revisionScope" "catalogue and indexed working-tree Markdown")
+            copy :@char c.strdup(topic)
+            ok :int 0
+            if: copy != 0
+                requested :@char mcp_rules.value\trim(copy)
+                query :@char mcp_rules.value\fold(requested)
+                if: query != 0
+                    ok := mcp_rules.search\find(entries out topic requested query limit c.cJSON_IsTrue(history))
+                c.free(query)
+                c.free(copy)
+            c.cJSON_Delete(entries)
+            if: ok = 0
+                c.cJSON_Delete(out)
+                return: 0
+            return: out

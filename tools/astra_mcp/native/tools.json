@@ -1,0 +1,291 @@
+{
+  "tools": [
+    {
+      "name": "get_spec_rule",
+      "description": "Return a current Markdown section with its line range, SHA-256 and revision. Use max_chars to request more text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "max_chars": {
+            "type": "integer",
+            "default": 2600
+          },
+          "include_history": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "check_file",
+      "description": "Check an LMX source with the kernel-3 Reader. The status tool lists available phases.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "syntax",
+              "static",
+              "translate"
+            ],
+            "default": "syntax"
+          },
+          "closure": {
+            "type": "string",
+            "default": ""
+          },
+          "entry": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "bootstrap",
+      "description": "Request an explicitly configured build from the owner. The request cannot choose an executable or grant permission.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "profile": {
+            "type": "string",
+            "enum": [
+              "smoke",
+              "selfHost"
+            ],
+            "default": "smoke"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "check_docs_edit",
+      "description": "Check document bytes, anchors and section budgets. Page the latest report in this session. For syntax use check_doc_examples.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "budget": {
+            "type": "integer",
+            "default": 2600
+          },
+          "offset": {
+            "type": "integer",
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "default": 100
+          },
+          "report_id": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "catalogue_build",
+      "description": "Index LMX source files in the private SQLite catalogue of this session using the kernel reader.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "syntax",
+              "static",
+              "translate"
+            ],
+            "default": "syntax"
+          },
+          "entry": {
+            "type": "string",
+            "default": ""
+          },
+          "offset": {
+            "type": "integer",
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "default": 100
+          },
+          "tree_root": {
+            "type": "string",
+            "default": "lmx-dev/kernel-3"
+          }
+        },
+        "required": [
+          "scope"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "query_catalogue",
+      "description": "Query the current session catalogue by name or with one bounded, read-only SELECT.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "default": ""
+          },
+          "parameters": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "default": null
+          },
+          "sql": {
+            "type": "string",
+            "default": ""
+          },
+          "offset": {
+            "type": "integer",
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "default": 100
+          },
+          "timeout_ms": {
+            "type": "integer",
+            "default": 1000
+          },
+          "tree_root": {
+            "type": "string",
+            "default": "lmx-dev/kernel-3"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "check_doc_examples",
+      "description": "Check LMX examples in Markdown or LMX source files with the native kernel reader.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "offset": {
+            "type": "integer",
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "default": 100
+          }
+        },
+        "required": [
+          "files"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "service_status",
+      "description": "Show native server capabilities, startup state, negotiated protocol and development tool availability.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

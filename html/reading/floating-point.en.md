@@ -422,11 +422,7 @@ Fields describe sign, scale and significant digits; exact widths depend on the f
 
 <a id="reading-quote-1"></a>
 
-How does a floating-point representation scale the significand using the base of the number system?
-
-> multiplied by an integer power of that base
-
-[multiplied by an integer power of that base…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
+[A floating-point number is a](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text) significand multiplied by an integer power of the base. The base is ten in decimal and two in binary.
 
 In decimal notation, 3.75 × 10² = 375 and 3.75 × 10⁻² = 0.0375. The significand stays the same. Only the [exponent](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-content) changes.
 
@@ -453,20 +449,14 @@ The diagram emphasizes increasing gaps between adjacent floating-point values as
 
 <a id="reading-quote-2"></a>
 
-Finite representation introduces rounding into ordinary arithmetic operations.
-
-> rounding any result that is not a floating-point number itself
-
-[rounding any result that is not a floating-point…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
+[Even when both operands are](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text) exact, their sum may require more digits than the format allows. The result must then be rounded.
 
 Allow five significant decimal digits. Both 12.345 and 1.0001 fit exactly. Their sum, 13.3451, needs six digits. Rounding to the nearest representable value gives 13.345.
 
 
 <a id="reading-quote-3"></a>
 
-> round to nearest, with ties to even
-
-[round to nearest, with ties to even…](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
+[Rounding to nearest selects the](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1) representable number with the smallest error. If both neighbours are equally close, the one with an even last retained digit wins.
 
 Starting at one, mark the neighbours `1`, `1 + 2⁻⁵²` and `1 + 2 × 2⁻⁵²`. The first midpoint rounds down, the next one up. In both cases the chosen number has an even last digit. When rounding swallows an increment, [functions for small changes](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-content) can help.
 
@@ -567,18 +557,14 @@ Even when there are enough significant digits, a result can exceed the available
 
 <a id="reading-quote-4"></a>
 
-> The largest representable number.
-
-[The largest representable number…](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html#:~:text=The%20largest%20representable%20number.).
+[The largest finite value depends](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html#:~:text=The%20largest%20representable%20number.) on the format. It is about 3.4 × 10³⁸ in IEEE binary32 and 1.8 × 10³⁰⁸ in binary64.
 
 
 <a id="reading-quote-5"></a>
 
-> Decimal numbers can be represented exactly.
+[A terminating decimal can be](https://docs.python.org/3/library/decimal.html#:~:text=Decimal%20numbers%20can%20be%20represented%20exactly.) specified exactly by its digits and the position of the decimal point. Converting from another format starts with the value already stored in that format.
 
-[Decimal numbers can…](https://docs.python.org/3/library/decimal.html#:~:text=Decimal%20numbers%20can%20be%20represented%20exactly.).
-
-In Python, after `from decimal import Decimal` compare `Decimal("0.1")` with `Decimal(0.1)`. The first specifies one tenth exactly. The second exactly converts a binary number that was already rounded, so equality gives `False`. How we [read the number](../read.html?doc=html/reading/json.en.md&lang=en#reading-content) matters before arithmetic even starts.
+The string `0.1` can represent one tenth exactly. If the number is first rounded in binary, conversion to decimal preserves the rounding error as well.
 
 
 <a id="reading-example-floating-point-lmx-3"></a>
@@ -2724,23 +2710,23 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Floating-point arithmetic — [multiplied by an integer power of that base…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
+1. [Floating-point arithmetic](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Floating-point arithmetic — [rounding any result that is not a floating-point…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
+2. [Floating-point arithmetic](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. SoftFloat: rounding modes — [round to nearest, with ties to even…](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
+3. [SoftFloat: rounding modes](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
 
 <a id="reading-source-4"></a>
 
-4. NumPy: floating-point limits — [The largest representable number…](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html#:~:text=The%20largest%20representable%20number.).
+4. [NumPy: floating-point limits](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html#:~:text=The%20largest%20representable%20number.).
 
 <a id="reading-source-5"></a>
 
-5. Python — decimal — [Decimal numbers can…](https://docs.python.org/3/library/decimal.html#:~:text=Decimal%20numbers%20can%20be%20represented%20exactly.).
+5. [Python — decimal](https://docs.python.org/3/library/decimal.html#:~:text=Decimal%20numbers%20can%20be%20represented%20exactly.).
 
 <details>
 <summary>Related materials (343)</summary>

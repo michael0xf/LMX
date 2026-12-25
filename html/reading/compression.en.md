@@ -900,11 +900,7 @@ This schematic shows the idea of replacing repetition; real formats use their ow
 
 <a id="reading-quote-1"></a>
 
-Lossless methods shorten a representation by exploiting redundancy while preserving the original information.
-
-> No information is lost in lossless compression.
-
-[No information is lost in lossless compression…](https://en.wikipedia.org/wiki/Data_compression#:~:text=In%20information%20theory%2C%20data%20compression%2C%20source%20coding).
+[Lossless compression restores every byte](https://en.wikipedia.org/wiki/Data_compression#:~:text=In%20information%20theory%2C%20data%20compression%2C%20source%20coding) of the original data. An executable program or a document that must be reproduced exactly requires this property.
 
 Testing a [text file](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) takes more than comparing the displayed pages. Losing a final newline changes the bytes even if the last paragraph still looks exactly the same.
 
@@ -931,11 +927,7 @@ The full round trip restores the original content even though the intermediate r
 
 <a id="reading-quote-2"></a>
 
-Lossy methods make an application-dependent decision about which distinctions may be discarded.
-
-> Lossy compression reduces bits by removing unnecessary or less important information.
-
-[Lossy compression reduces bits by removing unnecessary or…](https://en.wikipedia.org/wiki/Data_compression#:~:text=Lossy%20compression%20reduces%20bits%20by%20removing%20unnecessary).
+[Lossy photo compression can discard](https://en.wikipedia.org/wiki/Data_compression#:~:text=Lossy%20compression%20reduces%20bits%20by%20removing%20unnecessary) subtle differences in shade that the eye barely notices. Decoding cannot recover the exact original shades.
 
 
 ## Why a small input need not produce a small result
@@ -960,9 +952,7 @@ A small compressed input can produce a large output. The vertical mark limits th
 
 <a id="reading-quote-4"></a>
 
-> an upper limit on the expansion
-
-[an upper…](https://www.zlib.net/zlib_tech.html#:~:text=an%20upper%20limit%20on%20the%20expansion).
+[A short record can grow](https://www.zlib.net/zlib_tech.html#:~:text=an%20upper%20limit%20on%20the%20expansion) when compressed. An upper bound tells us how much extra space the record could require in the worst case.
 
 The bound in zlib lets us reserve a [buffer](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content) for any input of a given size. The actual size only becomes known after compression.
 
@@ -998,9 +988,7 @@ LZSS, LZMA, LZ4 and Zstandard develop and combine compression techniques differe
 
 <a id="reading-quote-3"></a>
 
-> This function is primarily useful for memory allocation purposes (destination buffer size).
-
-[This function is primarily useful for memory allocation…](https://github.com/lz4/lz4/blob/dev/lib/lz4.h#:~:text=This%20function%20is%20primarily%20useful%20for%20memory%20allocation%20purposes%20%28destination%20buffer%20size%29.).
+[A compressed block can be](https://github.com/lz4/lz4/blob/dev/lib/lz4.h#:~:text=This%20function%20is%20primarily%20useful%20for%20memory%20allocation%20purposes%20%28destination%20buffer%20size%29.) larger than its input. Given the input size, LZ4 can calculate how much space will hold the result even in the worst case.
 
 
 <a id="reading-example-compression-bound"></a>
@@ -2839,19 +2827,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Data compression — [No information is lost in lossless compression…](https://en.wikipedia.org/wiki/Data_compression#:~:text=In%20information%20theory%2C%20data%20compression%2C%20source%20coding).
+1. [Data compression](https://en.wikipedia.org/wiki/Data_compression#:~:text=In%20information%20theory%2C%20data%20compression%2C%20source%20coding).
 
 <a id="reading-source-2"></a>
 
-2. Data compression — [Lossy compression reduces bits by removing unnecessary or…](https://en.wikipedia.org/wiki/Data_compression#:~:text=Lossy%20compression%20reduces%20bits%20by%20removing%20unnecessary).
+2. [Data compression](https://en.wikipedia.org/wiki/Data_compression#:~:text=Lossy%20compression%20reduces%20bits%20by%20removing%20unnecessary).
 
 <a id="reading-source-3"></a>
 
-3. LZ4 API — LZ4\_compressBound — [This function is primarily useful for memory allocation…](https://github.com/lz4/lz4/blob/dev/lib/lz4.h#:~:text=This%20function%20is%20primarily%20useful%20for%20memory%20allocation%20purposes%20%28destination%20buffer%20size%29.).
+3. [LZ4 API — LZ4\_compressBound](https://github.com/lz4/lz4/blob/dev/lib/lz4.h#:~:text=This%20function%20is%20primarily%20useful%20for%20memory%20allocation%20purposes%20%28destination%20buffer%20size%29.).
 
 <a id="reading-source-4"></a>
 
-4. zlib — Maximum Expansion Factor — [an upper…](https://www.zlib.net/zlib_tech.html#:~:text=an%20upper%20limit%20on%20the%20expansion).
+4. [zlib — Maximum Expansion Factor](https://www.zlib.net/zlib_tech.html#:~:text=an%20upper%20limit%20on%20the%20expansion).
 
 <details>
 <summary>Related materials (829)</summary>

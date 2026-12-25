@@ -811,11 +811,7 @@ The hash narrows the search; the key comparison establishes the match.
 
 <a id="reading-quote-1"></a>
 
-A mapping is the association itself, separate from the concrete structure used to find it.
-
-> the association between a key and a value
-
-[the association between a key and a value…](https://en.wikipedia.org/wiki/Associative_array#:~:text=In%20an%20associative%20array%2C%20the%20association%20between).
+[A dictionary associates a value](https://en.wikipedia.org/wiki/Associative_array#:~:text=In%20an%20associative%20array%2C%20the%20association%20between) with a key that can retrieve it later. The name of a setting can serve as such a key.
 
 When `count` maps to zero, the lookup succeeds. When the key is missing, the program can supply a default. [The two cases in LMX](../operators/sys.en.md#operator-read) give different results.
 
@@ -840,11 +836,7 @@ A collision requires distinguishing entries at the selected location; it must no
 
 <a id="reading-quote-2"></a>
 
-Related collection contracts vary whether one key has several values and whether lookup works in reverse.
-
-> A multimap generalizes an associative array
-
-[A multimap generalizes an associative array…](https://en.wikipedia.org/wiki/Associative_array#:~:text=A%20multimap%20generalizes%20an%20associative%20array).
+[A key can correspond to](https://en.wikipedia.org/wiki/Associative_array#:~:text=A%20multimap%20generalizes%20an%20associative%20array) several values at once. A lookup can return the entire group for the caller to choose from.
 
 In a book index, the entry for “array” might refer to pages 8, 14 and 32. In a multimap, adding page 32 preserves the first two references.
 
@@ -863,9 +855,7 @@ In this ordered tree, left keys are smaller than their parent and right keys are
 
 <a id="reading-quote-4"></a>
 
-> Dictionaries preserve insertion order.
-
-[Dictionaries preserve insertion…](https://docs.python.org/3/builtins/stdtypes.html#:~:text=Dictionaries%20preserve%20insertion%20order.).
+[The order in which a](https://docs.python.org/3/builtins/stdtypes.html#:~:text=Dictionaries%20preserve%20insertion%20order.) dictionary yields its keys depends on its implementation. A Python dictionary, for instance, preserves the order in which the keys were first inserted.
 
 Python makes this promise for its `dict` type. Change the height of South gate and it stays first. Delete its entry and insert it again, and South comes last. An [ordered query result](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content) calls for a separate ordering rule.
 
@@ -876,9 +866,7 @@ The examples use xxHash, a family of fast non-cryptographic hashes for data dist
 
 <a id="reading-quote-3"></a>
 
-> All variants are stable.
-
-[All variants are stable…](https://xxhash.com/#choosing-a-variant).
+[A hash stored in a](https://xxhash.com/#choosing-a-variant) file may have to be reproduced years later. Each xxHash variant gives the same result across releases for the same bytes and seed.
 
 
 <a id="reading-example-maps-hashes-one-shot"></a>
@@ -1873,19 +1861,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Associative array — [the association between a key and a value…](https://en.wikipedia.org/wiki/Associative_array#:~:text=In%20an%20associative%20array%2C%20the%20association%20between).
+1. [Associative array](https://en.wikipedia.org/wiki/Associative_array#:~:text=In%20an%20associative%20array%2C%20the%20association%20between).
 
 <a id="reading-source-2"></a>
 
-2. Associative array — [A multimap generalizes an associative array…](https://en.wikipedia.org/wiki/Associative_array#:~:text=A%20multimap%20generalizes%20an%20associative%20array).
+2. [Associative array](https://en.wikipedia.org/wiki/Associative_array#:~:text=A%20multimap%20generalizes%20an%20associative%20array).
 
 <a id="reading-source-3"></a>
 
-3. xxHash — Choosing a variant — [All variants are stable…](https://xxhash.com/#choosing-a-variant).
+3. [xxHash — Choosing a variant](https://xxhash.com/#choosing-a-variant).
 
 <a id="reading-source-4"></a>
 
-4. Python — Mapping Types, dict — [Dictionaries preserve insertion…](https://docs.python.org/3/builtins/stdtypes.html#:~:text=Dictionaries%20preserve%20insertion%20order.).
+4. [Python — Mapping Types, dict](https://docs.python.org/3/builtins/stdtypes.html#:~:text=Dictionaries%20preserve%20insertion%20order.).
 
 <details>
 <summary>Related materials (734)</summary>

@@ -24,7 +24,7 @@ Compare [two ways to group powers](math.en.md#operator-power). In `2 ** 3 ** 2` 
 <a id="operator-swap"></a>
 ### Swapping two numbers
 
-Start with `a` equal to 3 and `b` equal to 7. If you write `a := b` followed by `b := a`, both numbers end up as sevens. To keep the three, put both pairs in the same assignment.
+Suppose `a` is 3 and `b` is 7. After the [two assignments](../LMX_semantics.en.md#assignment-inside-expression) `a := b` and `b := a`, both variables hold 7. To swap the values without a temporary variable, assign both at once.
 
 ```lmx
 Swap:
@@ -36,13 +36,11 @@ Swap:
         return: 10 * a + b
 ```
 
-`Swap.run()` returns 73. The tens digit shows the new `a`, the units digit the new `b`. In a [group assignment](../LMX_semantics.en.md#group-assign), LMX saves and checks both right-hand values before the first write.
+In a [group assignment](../LMX_semantics.en.md#group-assign), LMX evaluates and checks the entire right-hand side before the first write. Here `(b a)` produces the pair `(7 3)`. The original value of `a` is still available for `b` after the write to `a`.
 
 ![Sequential writes leave two sevens. A simultaneous swap leaves 7 and 3.](../figures/basic-swap.en.svg)
 
-“while evaluating an assignment, the right-hand side is evaluated before the left-hand side” [Python language reference, Evaluation order](https://docs.python.org/3/reference/expressions.html#evaluation-order)
-
-The right group `(b a)` yields the pair `(7 3)`. Even after 7 has been written to `a`, the original 3 remains available for the second write. A swap using [individual assignments](../LMX_semantics.en.md#assignment-inside-expression) would need temporary storage.
+`Swap.run()` returns 73. The tens digit is the new value of `a` and the units digit is the new value of `b`.
 
 The same technique orders two adjacent [array elements](seq.en.md#operator-index).
 
@@ -60,7 +58,7 @@ After the swap the array contains `[4 8 5]`. The method returns 48. Sorting the 
 
 ### Changing a number through a pointer
 
-In `@x`, the sign before the name gives the address. In `p@`, the same sign after the name selects the place at that address.
+A leading `@` takes the address of a variable. A trailing `@` dereferences a pointer. If `p` holds the address `@x`, then `p@` refers to `x` itself.
 
 ```lmx
 Write:
@@ -72,13 +70,11 @@ Write:
         return: x
 ```
 
-After the write, `Write.run()` returns 7.
+The assignment `p@ := 7` changes the value of `x`. The address in `p` stays the same. `Write.run()` returns 7.
 
 ![Writing 7 to the address of x changes x itself.](../figures/basic-store.en.svg)
 
-“The unary `*` operator performs indirection.” [C++ draft, Unary operators](https://eel.is/c++draft/expr.unary.op)
-
-LMX places the indirection sign after the pointer. In `p@ := 7` the address held in `p` stays the same and the contents of `x` change. The same distinction matters when [passing an array by address](../LMX_semantics.en.md#array-copy-reference-example).
+The same technique lets a method change individual elements of an [array passed by address](../LMX_semantics.en.md#array-copy-reference-example).
 
 - [Field paths](graph.en.md#base-field-paths)
 - [Indexing, slices and broadcasting](seq.en.md#base-array-access)
@@ -160,7 +156,7 @@ An unlabelled transfer selects the nearest eligible region. A label can select a
 <a id="operator-price"></a>
 ### Choosing a price
 
-Members pay 2 and guests pay 10. With `member = 1`, `Price.run()` returns 2. The expression after the colon is never evaluated. This matters when that branch contains [a call that could fail](../LMX_semantics.en.md#lazy-conditional-example).
+Members pay 2 and guests pay 10. In `Price.run()`, the condition `member = 1` determines which price to return.
 
 ```lmx
 Price:
@@ -172,14 +168,12 @@ Price:
 
 ![With member = 1 the result is 2. With member = 0 it is 10.](../figures/basic-price.en.svg)
 
-“Only one of the second and third expressions is evaluated.” [C++ draft, Conditional operator](https://eel.is/c++draft/expr.cond)
-
-The first expression is the condition `member = 1`. Change 1 to 0 in the declaration of `member` and the method selects the third expression, returning 10. The same rule selects a [fallback for a counter](sys.en.md#operator-read).
+LMX evaluates only the selected branch. With `member = 1`, the method returns 2 and skips the expression after the colon, even if that expression is [a call that could fail](../LMX_semantics.en.md#lazy-conditional-example). With `member = 0`, the method returns 10. The same operator can select a [fallback value for a counter](sys.en.md#operator-read).
 
 <a id="operator-guard"></a>
 ### Checking before division
 
-The test asks whether 12 divided by `d` exceeds two. A zero divisor should give a false result, 0. Put the check on the left of `&&`.
+`Guard.accepts` tests whether 12 divided by `d` is greater than 2. If `d` is zero, the method must return 0 without dividing.
 
 ```lmx
 Guard:
@@ -189,16 +183,16 @@ Guard:
         return: d != 0 && 12 / d > 2
 ```
 
-“the second operand is not evaluated if the first operand is false” [C++ draft, Logical AND operator](https://eel.is/c++draft/expr.log.and)
+The `&&` operator tests `d != 0` first. If the test fails, the whole expression is false and `Guard.accepts(0)` returns 0 immediately. This [evaluation rule](../LMX_semantics.en.md#grouping-and-evaluation) is called short-circuiting.
 
 ![A zero divisor skips division. For 3 and 6 the quotients are 4 and 2.](../figures/basic-guard.en.svg)
 
-In `Guard.accepts(0)` evaluation ends at `d != 0`. In `Guard.accepts(3)` the quotient is 4 and the method returns 1. In `Guard.accepts(6)` the quotient is 2, so the strict comparison yields 0. This [evaluation rule](../LMX_semantics.en.md#assignment-inside-expression) is called short-circuiting.
+For a nonzero `d`, LMX evaluates the right side of `&&`. `Guard.accepts(3)` returns 1 because 4 is greater than 2. In `Guard.accepts(6)` the quotient is exactly 2, so the comparison yields 0.
 
 <a id="operator-loop"></a>
 ### Adding up the elements
 
-Start with a [sequence](seq.en.md#base-array-access). For each element, `each` runs the same body. The values of `total` after successive iterations are 3, 8 and 15.
+On each iteration, `each` assigns the next element of the [sequence](seq.en.md#base-array-access) to `item`. The loop body adds that value to `total`.
 
 ```lmx
 Total:
@@ -215,9 +209,7 @@ The control method `each` reads `total := total + item` as an action in the loop
 
 ![Starting from 0, adding 3, 5 and 7 gives 3, 8 and 15.](../figures/basic-sum.en.svg)
 
-“This repeats for each item provided by the iterator.” [Python language reference, The for statement](https://docs.python.org/3/reference/compound_stmts.html#the-for-statement)
-
-With an empty array the loop runs zero times. The method returns the initial value of `total`, which is 0. To add only part of the array, [specify the bounds](seq.en.md#operator-index).
+The running totals are 3, 8 and 15. If the array is empty, the loop body never runs and `Total.run()` returns the initial value of `total`, which is 0. To sum part of the array, [specify the bounds](seq.en.md#operator-index).
 
 ## 6. Requirements and qualifiers
 

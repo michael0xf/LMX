@@ -603,20 +603,14 @@ Container и codec сообщают, как получить PCM samples и пр
 
 <a id="reading-quote-1"></a>
 
-Для чего предназначен WAV?
-
-> стандарт хранения потока звуковых данных на персональных компьютерах
-
-перевод [стандарт хранения потока звуковых данных на персональных компьютерах…](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
+[В файле WAV вместе со](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text) звуковыми данными хранятся сведения, необходимые для их чтения. По заголовку программа узнаёт, как разделить поток байтов на звуковые кадры.
 
 У двух файлов с одинаковым расширением могут различаться число каналов и частота отсчётов. Поэтому перед объединением записей проверьте [параметры звука](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content) в заголовках обоих файлов.
 
 
 <a id="reading-quote-5"></a>
 
-> Возвращает ширину отсчёта в байтах.
-
-перевод [Возвращает ширину…](https://docs.python.org/3/library/wave.html#:~:text=Returns%20sample%20width%20in%20bytes.).
+[Для несжатой записи с постоянной](https://docs.python.org/3/library/wave.html#:~:text=Returns%20sample%20width%20in%20bytes.) разрядностью ширину отсчёта измеряют числом байтов, отведённых одному каналу в один момент времени.
 
 Увеличение числа каналов меняет размер кадра. Ширина отдельного отсчёта может остаться прежней.
 
@@ -662,11 +656,7 @@ Lossless compression позволяет точно восстановить ис
 
 <a id="reading-quote-2"></a>
 
-Можно ли по расширению файла заключить, что внутри записаны целые числа?
-
-> контейнер WAV может содержать данные в другом формате
-
-перевод [контейнер WAV может содержать данные в другом формате…](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
+[Расширение `.wav` указывает на устройство](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text) файла. Чтобы узнать, как истолковать байты одного отсчёта, нужно прочитать описание формата внутри файла.
 
 Один файл WAV может хранить 32-битные целые числа, другой — 32-битные числа с плавающей точкой. В обоих случаях отсчёт занимает четыре байта. Способ чтения этих байтов задаёт описание формата.
 
@@ -721,9 +711,7 @@ Audio frame содержит по одному sample каждого channel з�
 
 <a id="reading-quote-3"></a>
 
-> dr_wav может также записывать WAV files.
-
-перевод [dr\_wav может также записывать WAV files…](https://github.com/mackron/dr_libs/blob/master/dr_wav.h#L59-L60).
+[Библиотекой `dr_wav` можно записать в](https://github.com/mackron/dr_libs/blob/master/dr_wav.h#L59-L60) файл WAV отсчёты, полученные при декодировании. Чтобы проверить запись, откройте файл снова и сравните отсчёты в том же порядке и формате.
 
 
 <a id="reading-example-audio-formats-lmx-2"></a>
@@ -760,9 +748,7 @@ audio.dr_flac\drflac_close(decoder)
 
 <a id="reading-quote-4"></a>
 
-> FLAC не поддерживает floating point samples.
-
-перевод [FLAC не…](https://xiph.org/flac/faq.html#:~:text=FLAC%20does%20not%20support%20floating%20point%20samples).
+[Во FLAC хранятся целочисленные отсчёты](https://xiph.org/flac/faq.html#:~:text=FLAC%20does%20not%20support%20floating%20point%20samples). Если программа чтения выдаёт числа с плавающей точкой, преобразование происходит при декодировании.
 
 
 <a id="reading-example-audio-formats-lmx-3"></a>
@@ -1030,23 +1016,23 @@ Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
 
 <a id="reading-source-1"></a>
 
-1. WAV — перевод [стандарт хранения потока звуковых данных на персональных компьютерах…](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
+1. [WAV](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. WAV — перевод [контейнер WAV может содержать данные в другом формате…](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
+2. [WAV](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. dr\_wav: writing — перевод [dr\_wav может также записывать WAV files…](https://github.com/mackron/dr_libs/blob/master/dr_wav.h#L59-L60).
+3. [dr\_wav: writing](https://github.com/mackron/dr_libs/blob/master/dr_wav.h#L59-L60).
 
 <a id="reading-source-4"></a>
 
-4. FLAC FAQ — Supported sample types — перевод [FLAC не…](https://xiph.org/flac/faq.html#:~:text=FLAC%20does%20not%20support%20floating%20point%20samples).
+4. [FLAC FAQ — Supported sample types](https://xiph.org/flac/faq.html#:~:text=FLAC%20does%20not%20support%20floating%20point%20samples).
 
 <a id="reading-source-5"></a>
 
-5. Python — wave.getsampwidth — перевод [Возвращает ширину…](https://docs.python.org/3/library/wave.html#:~:text=Returns%20sample%20width%20in%20bytes.).
+5. [Python — wave.getsampwidth](https://docs.python.org/3/library/wave.html#:~:text=Returns%20sample%20width%20in%20bytes.).
 
 <details>
 <summary>Связанные материалы (567)</summary>

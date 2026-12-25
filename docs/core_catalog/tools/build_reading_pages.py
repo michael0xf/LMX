@@ -57,7 +57,6 @@ def validate_content(taxonomy, content, root=ROOT):
         raise ValueError('Content/topic mismatch: missing=' + str(sorted(expected-set(content)))
                          + ', extra=' + str(sorted(set(content)-expected)))
     exact_words = {}
-    opening_label_words = {}
     for ident, topic in content.items():
         # A literal CR in explanatory text makes Markdown look binary to Git
         # and silently splits the line in readers. Display control spellings
@@ -90,6 +89,12 @@ def validate_content(taxonomy, content, root=ROOT):
                     isinstance(quote['note'].get(lang), str) and quote['note'][lang].strip()
                     for lang in ('en', 'ru'))):
                 raise ValueError('A quotation note needs both language editions: '+ident)
+            explanation = quote.get('explanation')
+            if explanation is not None:
+                if not isinstance(explanation, dict) or not all(
+                        isinstance(explanation.get(lang), str) and explanation[lang].strip()
+                        for lang in ('en', 'ru')):
+                    raise ValueError('A source explanation needs both editions: '+ident)
             label_words = quote.get('label_words', 8)
             if type(label_words) is not int or not 1 <= label_words <= 8:
                 raise ValueError('A quotation label needs 1 to 8 opening words: '+ident)
@@ -101,16 +106,6 @@ def validate_content(taxonomy, content, root=ROOT):
             exact_words.setdefault(key, set()).add(quote['en'])
             if quote.get('source_kind'):
                 exact_words[key].add(quote['ru'])
-            # Newly edited short passages can request compact opening labels.
-            # These labels repeat source words immediately after the passage
-            # and in the footer, so include both appearances in their budget.
-            if 'label_words' in quote:
-                repeated = 0
-                for language in ('ru', 'en'):
-                    paragraphs = quote[language].strip().split('\n\n')
-                    repeated += sum(min(label_words, len(p.split())) for p in paragraphs)
-                    repeated += min(label_words, len(quote[language].split()))
-                opening_label_words[key] = opening_label_words.get(key, 0) + repeated
             if not 0 <= quote.get('after_section', min(len(quotes)-1,1)) < section_count:
                 raise ValueError('Invalid quotation position: '+ident)
         for section in topic['sections']:
@@ -124,7 +119,6 @@ def validate_content(taxonomy, content, root=ROOT):
                 ET.fromstring(render_figure(figure,lang))
     for source, excerpts in exact_words.items():
         count=sum(len(re.findall(r'\S+', text)) for text in excerpts)
-        count += opening_label_words.get(source, 0)
         if count > 25:
             raise ValueError(f'Source quotation budget ({count}>25): '+source)
 
@@ -138,22 +132,35 @@ def source_url(quote):
     return url
 
 
-def passage_label(text, words=8):
-    """Identify a passage by its opening words, in the displayed language."""
-    return ' '.join(text.split()[:words]).rstrip('.,;:!?…') + '…'
+def linked_opening(paragraph, url, words=5):
+    """Link words in place. Never cut a word, a code span or a Markdown link."""
+    # A source can retain its original spelling and punctuation, even on
+    # a short line. Leading inline code belongs to the linked phrase.
+    first=paragraph.splitlines()[0]
+    tokens=list(re.finditer(r'`[^`]+`|[^\s`]+', first))
+    end=0
+    for token in tokens[:words]:
+        if '[' in token[0] or ']' in token[0] or (end and first[end-1] in '.?!,'):
+            break
+        end=token.end()
+    if not end:
+        raise ValueError('Source passage must start with linkable words: '+first)
+    end=len(first[:end].rstrip('.,;:!?…'))
+    return '['+paragraph[:end]+']('+url+')'+paragraph[end:]
 
 
 def quote_block(quote, number, language):
     lines=['<a id="reading-quote-'+str(number)+'"></a>', '']
-    context = quote.get(language + '_context', '').strip()
-    if context:
+    explanation=quote.get('explanation')
+    context=quote.get(language+'_context', '').strip()
+    if context and not explanation:
         lines += [context, '']
-    # Preserve paragraph boundaries. A source link follows every passage,
-    # rather than making the reader look up its provenance in a distant list.
-    for paragraph in quote[language].strip().split('\n\n'):
-        lines += ['> '+line if line else '>' for line in paragraph.splitlines()]
-        prefix='перевод ' if language=='ru' else ''
-        lines += ['', prefix+'['+md_text(passage_label(paragraph, quote.get('label_words', 8)))+']('+source_url(quote)+').', '']
+    # The checked excerpt stays in the source record. Only verbatim text or
+    # its translation is presented as a quotation. A paraphrase is plain prose.
+    passage=explanation[language] if explanation else quote[language]
+    for paragraph in passage.strip().split('\n\n'):
+        linked=linked_opening(paragraph, source_url(quote), 5 if explanation else quote.get('label_words', 5))
+        lines += [linked if explanation else '> '+linked.replace('\n','\n> '), '']
     if 'note' in quote:
         lines += [quote['note'][language].strip(), '']
     return '\n'.join(lines)
@@ -325,12 +332,7 @@ def source_footer(ident, topic, context, language, *, include_heading=True,
     quotes=quotes_for(topic)
     for number, quote in enumerate(quotes,1):
         lines += ['<a id="reading-source-'+str(number)+'"></a>', '']
-        if ru:
-            lines += [str(number)+'. '+md_text(quote['title'])+' — перевод '
-                      '['+md_text(passage_label(quote['ru'], quote.get('label_words', 8)))+']('+source_url(quote)+').']
-        else:
-            lines += [str(number)+'. '+md_text(quote['title'])+' — '
-                      '['+md_text(passage_label(quote['en'], quote.get('label_words', 8)))+']('+source_url(quote)+').']
+        lines += [str(number)+'. ['+md_text(quote['title'])+']('+source_url(quote)+').']
         lines.append('')
     lines += [related_materials(context,language),'']
     if include_attributions:

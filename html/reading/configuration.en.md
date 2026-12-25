@@ -222,11 +222,7 @@ Grouping helps people find settings; the application defines their meanings and 
 
 <a id="reading-quote-1"></a>
 
-INI organises named settings into sections while remaining directly editable as plain text.
-
-> syntax comprising key–value pairs organized in sections
-
-[syntax comprising key–value pairs organized in sections…](https://en.wikipedia.org/wiki/INI_file#:~:text=An%20INI%20file%20is%20a%20configuration%20file).
+[In an INI file a](https://en.wikipedia.org/wiki/INI_file#:~:text=An%20INI%20file%20is%20a%20configuration%20file) section heading establishes the scope of the settings that follow. Each setting has a name and a value.
 
 Suppose both the Window and Print sections have a setting named `width`. A lookup can use the section name and setting name together as its [key](maps-hashes.en.md#reading-content).
 
@@ -253,20 +249,14 @@ This example's contract requires at least one attempt. The field and number can 
 
 <a id="reading-quote-2"></a>
 
-The format trades structural ambition for straightforward reading and parsing of modest configuration sets.
-
-> INI is human-readable and simple to parse
-
-[INI is human-readable and simple to parse…](https://en.wikipedia.org/wiki/INI_file#:~:text=Besides%20Windows%20software%2C%20platform-agnostic%20software).
+[An INI setting pairs a](https://en.wikipedia.org/wiki/INI_file#:~:text=Besides%20Windows%20software%2C%20platform-agnostic%20software) name with a value. A descriptive name tells the reader what the setting controls and gives the program a way to find it.
 
 A timeout setting might contain the number 30. Including the unit in the name, as in `timeout_seconds`, lets a reader distinguish half a minute from thirty milliseconds at a glance.
 
 
 <a id="reading-quote-4"></a>
 
-> always storing them internally as strings
-
-[always storing them…](https://docs.python.org/3/library/configparser.html#:~:text=always%20storing%20them%20internally%20as%20strings).
+[A configuration reader can keep](https://docs.python.org/3/library/configparser.html#:~:text=always%20storing%20them%20internally%20as%20strings) every value as text at first. It can wait until a setting is requested to convert the text to a number or a Boolean value.
 
 This is how Python’s `ConfigParser` reads INI values. For `mute = false`, converting a nonempty string with `bool("false")` yields `True`. The `getboolean` method understands the word `false` in the file. When [reading a setting](../read.html?doc=html/operators/document-config.en.md&lang=en#purpose-lookup), check both the value and how it was obtained.
 
@@ -295,9 +285,7 @@ Differences between formats also appear in [Markdown dialects](../read.html?doc=
 
 <a id="reading-quote-3"></a>
 
-> Unspecified values are invalid.
-
-[Unspecified values are invalid…](https://toml.io/en/v1.0.0#keyvalue-pair).
+[A TOML setting requires a](https://toml.io/en/v1.0.0#keyvalue-pair) value after the equals sign. A caption that has been left blank can be represented by two quotation marks with nothing between them.
 
 
 <a id="reading-example-configuration-exists"></a>
@@ -583,19 +571,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. INI file — [syntax comprising key–value pairs organized in sections…](https://en.wikipedia.org/wiki/INI_file#:~:text=An%20INI%20file%20is%20a%20configuration%20file).
+1. [INI file](https://en.wikipedia.org/wiki/INI_file#:~:text=An%20INI%20file%20is%20a%20configuration%20file).
 
 <a id="reading-source-2"></a>
 
-2. INI file — [INI is human-readable and simple to parse…](https://en.wikipedia.org/wiki/INI_file#:~:text=Besides%20Windows%20software%2C%20platform-agnostic%20software).
+2. [INI file](https://en.wikipedia.org/wiki/INI_file#:~:text=Besides%20Windows%20software%2C%20platform-agnostic%20software).
 
 <a id="reading-source-3"></a>
 
-3. TOML v1.0.0 — Key/Value Pair — [Unspecified values are invalid…](https://toml.io/en/v1.0.0#keyvalue-pair).
+3. [TOML v1.0.0 — Key/Value Pair](https://toml.io/en/v1.0.0#keyvalue-pair).
 
 <a id="reading-source-4"></a>
 
-4. Python — ConfigParser, Supported Datatypes — [always storing them…](https://docs.python.org/3/library/configparser.html#:~:text=always%20storing%20them%20internally%20as%20strings).
+4. [Python — ConfigParser, Supported Datatypes](https://docs.python.org/3/library/configparser.html#:~:text=always%20storing%20them%20internally%20as%20strings).
 
 <details>
 <summary>Related materials (192)</summary>

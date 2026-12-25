@@ -134,11 +134,7 @@ A mismatch detects a problem; a match does not prove the absence of every possib
 
 <a id="reading-quote-1"></a>
 
-How does the article compare Adler-32 with a cyclic redundancy check of the same length?
-
-> it trades reliability for speed
-
-[it trades reliability for speed…](https://en.wikipedia.org/wiki/Adler-32#:~:text=Adler-32%20is%20a%20checksum%20algorithm%20written%20by%20Mark%20Adler).
+[An Adler checksum is fast](https://en.wikipedia.org/wiki/Adler-32#:~:text=Adler-32%20is%20a%20checksum%20algorithm%20written%20by%20Mark%20Adler) to compute. A comparison with a cyclic checksum of the same size must also consider the chance of missing accidental corruption.
 
 Record length matters. If a program checks each short [sensor packet](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content) separately, test how well it detects errors on packets of that length. Checking a complete file answers a different question.
 
@@ -161,11 +157,7 @@ This illustrates detectable corruption, not a promise to distinguish every pair 
 
 <a id="reading-quote-2"></a>
 
-Two accumulated values capture more than a single plain sum of the bytes.
-
-> calculating two 16-bit checksums A and B
-
-[calculating two 16-bit checksums A and B…](https://en.wikipedia.org/wiki/Adler-32#:~:text=An%20Adler-32%20checksum%20is%20obtained%20by%20calculating%20two).
+[For each byte](https://en.wikipedia.org/wiki/Adler-32#:~:text=An%20Adler-32%20checksum%20is%20obtained%20by%20calculating%20two), Adler-32 adds its value to the first sum and then adds the updated first sum to the second. Both sums are periodically reduced modulo 65521.
 
 A and B together occupy 32 bits. The representation specifies which half holds each value.
 
@@ -246,9 +238,7 @@ This is useful when the portions’ contents are no longer adjacent in memory. I
 
 <a id="reading-quote-3"></a>
 
-> Combine two CRC-32 check values into one.
-
-[Combine two CRC-32 check values into one…](https://zlib.net/manual.html#Checksum).
+[Two parts of a large](https://zlib.net/manual.html#Checksum) file can be checked in parallel. Given both CRC-32 values and the length of the second part, zlib can calculate the checksum of the entire file without reading it again.
 
 
 <a id="reading-example-checksums-combine"></a>
@@ -674,15 +664,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Adler-32 — [it trades reliability for speed…](https://en.wikipedia.org/wiki/Adler-32#:~:text=Adler-32%20is%20a%20checksum%20algorithm%20written%20by%20Mark%20Adler).
+1. [Adler-32](https://en.wikipedia.org/wiki/Adler-32#:~:text=Adler-32%20is%20a%20checksum%20algorithm%20written%20by%20Mark%20Adler).
 
 <a id="reading-source-2"></a>
 
-2. Adler-32 — [calculating two 16-bit checksums A and B…](https://en.wikipedia.org/wiki/Adler-32#:~:text=An%20Adler-32%20checksum%20is%20obtained%20by%20calculating%20two).
+2. [Adler-32](https://en.wikipedia.org/wiki/Adler-32#:~:text=An%20Adler-32%20checksum%20is%20obtained%20by%20calculating%20two).
 
 <a id="reading-source-3"></a>
 
-3. zlib manual — Checksum Functions — [Combine two CRC-32 check values into one…](https://zlib.net/manual.html#Checksum).
+3. [zlib manual — Checksum Functions](https://zlib.net/manual.html#Checksum).
 
 <details>
 <summary>Related materials (59)</summary>

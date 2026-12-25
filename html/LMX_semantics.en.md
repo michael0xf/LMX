@@ -36,11 +36,7 @@ How does a program tell an address from an instruction? That depends on what rea
 
 Structures represent records, [configurations](reading/configuration.en.md#reading-content), [tables](reading/spreadsheets.en.md#reading-content) and program bodies. Nested fields define a hierarchy. A table method groups consecutive fields into rows according to the column description.
 
-In LMX field order matters even when every field has a name. Consider the definition of a [JSON](reading/json.en.md#reading-content) object.
-
-“An object is an unordered collection of zero or more name/value pairs.” [RFC 8259, § 1](https://www.rfc-editor.org/rfc/rfc8259.html#section-1)
-
-To preserve the order of LMX fields during exchange, send the pairs as elements of a [JSON array](operators/document-json.en.md#purpose-arrays).
+In LMX, field order matters even when every field has a name. When exchanging data in [JSON](reading/json.en.md#reading-content), put the name/value pairs in an [array](operators/document-json.en.md#purpose-arrays) in field order.
 
 The [grammar](LMX_grammar.en.md) illustrates these forms with a tree and a table.
 
@@ -71,9 +67,7 @@ The interpreter and compiler work with this graph. The interpreter starts first 
 
 The program changes and serializes the graph through explicit operations. The state of an individual call is stored separately from that graph.
 
-The LLVM tutorial describes the goal of an abstract syntax tree as “one object for each construct in the language”. [LLVM, § 2.2](https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/LangImpl02.html#the-abstract-syntax-tree-ast)
-
-In LMX you can [inspect the fields](operators/graph.en.md#base-field-paths) to see what the graph stores. In the [finished graph](#primitive-graph-values) for `send(2 + 2)`, the argument already reads `4` even though `send` has yet to run.
+[Inspect the fields](operators/graph.en.md#base-field-paths) of `send(2 + 2)` in the [finished graph](#primitive-graph-values). The argument already holds `4`. The addition took place when the graph was built, before `send` ran.
 
 <a id="language-levels"></a>
 ## 1. Language levels and execution
@@ -174,11 +168,7 @@ Text, images, decimal notation and machine words become graph values when the ap
 <a id="double-type"></a>
 ### 2.5. Floating-point values
 
-In binary, `1.5` and `2.5` each need just one digit after the point. The binary expansion of decimal `0.1` repeats indefinitely.
-
-“Stop at any finite number of bits, and you get an approximation.” [Python tutorial, Floating-Point Arithmetic](https://docs.python.org/3/tutorial/floatingpoint.html)
-
-A short printed [floating-point number](reading/floating-point.en.md#reading-content) can hide the [rounding](operators/math.en.md#purpose-rounding) error.
+In binary, `1.5` and `2.5` each need just one digit after the point. The binary expansion of decimal `0.1` repeats indefinitely, so a binary [floating-point format](reading/floating-point.en.md#reading-content) can store only an approximation. Printing fewer digits can hide the [rounding](operators/math.en.md#purpose-rounding) error.
 
 [`double`](operators/types.en.md#type-double) is the primitive profile-precision floating-point type. Its representation and machine arithmetic are those of C99 `double` on the target platform. Ordinary declarations and type forms apply:
 
@@ -285,7 +275,7 @@ During traversal a namespace binds names to places. The traversal reads a graph 
 A written identifier's key contains its length and every original token byte. Case and Unicode bytes are preserved. Backticks that shield a token are part of its name: `x` has bytes `78`, while the token `` `x` `` has bytes `60 78 60`. The token `` `a+b` `` is one five-byte name.
 
 <a id="name-bytes-example"></a>
-A **grapheme cluster** is a sequence of code points a text processor can treat as a unit. Unicode uses these groups to approximate “user-perceived characters”. [Unicode Standard Annex #29](https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries)
+A **grapheme cluster** groups one or more code points into a unit of text. For example, an application can move the cursor past a letter and its accent in a single step.
 
 The letter `é` has two spellings. One code point `U+00E9` takes two [UTF-8 bytes](reading/unicode-text.en.md#reading-example-unicode-text-bytes), `C3 A9`. A letter `e` followed by a combining acute accent has two code points, `U+0065 U+0301`, and three bytes, `65 CC 81`.
 
@@ -752,9 +742,7 @@ Ordinary expressions on arrays (Array) apply scalar operations element by elemen
 
 For [slice assignment](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values) with `.:`, the destination shape is fixed. Align the source axes from the right. Each source extent must match the corresponding destination extent or be one. Applying one value at several positions is called **broadcasting**.
 
-In NumPy two dimensions are compatible if “they are equal, or one of them is 1.” [NumPy, Broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html#general-broadcasting-rules)
-
-For `.:` the direction of the write matters. In the [slice fill example](LMX_semantics_guide.en.md#slice-broadcasting-example), one element fills three positions. Reversing the write gives a source extent of 3 and a destination extent of 1. The write fails the shape test even if all three values are equal.
+In the [slice fill example](LMX_semantics_guide.en.md#slice-broadcasting-example), one element fills three positions. Reversing the write gives a source extent of 3 and a destination extent of 1. The `.:` operator rejects the write even if all three values are equal.
 
 The **shape** gives the extent of each axis. It follows from the array type and the way the array is accessed. A [slice of a scientific array](reading/scientific-arrays.en.md#reading-example-scientific-arrays-slice) illustrates the extents of a selected region.
 
@@ -1022,9 +1010,7 @@ Preparing declarations does not run all stored operations. `import`, `copy` and 
 
 ### 7.3. State used by a call
 
-A **call frame** holds places for the parameters and local variables of one execution. “A code block is executed in an execution frame.” [Python reference, Execution model](https://docs.python.org/3/reference/executionmodel.html#structure-of-a-program)
-
-LMX also has a [Frame in the source text](#source-frame). When [one definition runs twice](LMX_semantics_guide.en.md#data-and-local-state), both calls read the same description and each has its own call frame.
+Each call has its own **call frame** with places for parameters and local variables. When [one definition runs twice](LMX_semantics_guide.en.md#data-and-local-state), both calls read the same [Frame in the source text](#source-frame). Each keeps its local variables in its own call frame.
 
 The [frame model](#retained-data-frame) distinguishes an owned input place from the place of an outer lexical variable. An omitted input may obtain its value from an active frame. Writing the input leaves the source place unchanged.
 
@@ -1204,9 +1190,7 @@ Suppose `f` declares inputs `a`, `b`, `c` in that order. The call `f(a := 1, 2, 
 
 A direct call uses a name from the method declaration, a call through a pointer uses a [public label](#fn-public-labels). With repeated names, `(i)a := value` specifies the occurrence. Positional arguments remain available under the ordering rule above.
 
-“No argument may receive a value more than once.” [Python tutorial, Keyword Arguments](https://docs.python.org/3/tutorial/controlflow.html#keyword-arguments)
-
-In LMX, `f(1, a := 2)` supplies the first input `a` twice. The call fails. An unknown label or an extra argument also causes an error.
+If the first input of `f` is `a`, the call `f(1, a := 2)` fails. The positional argument already supplies `1` to `a`, and the named argument tries to supply `2` to the same input. An unknown label or an extra argument also causes an error.
 
 In `f(a := a(5))` the inner call `a(5)` runs once and supplies its result to input `a`. Matching names alone have no effect. An argument written as `a(5)` or `a: 5` supplies the call result by position.
 
@@ -1447,9 +1431,7 @@ Unused fields remain graph data. A specified `test` checks field contents and me
 
 `candidate` is the value being checked. `requirement` describes what the receiving place requires: in the declaration `p :@A`, `A` supplies that description. `Consumer` is the expression that uses the supplied value.
 
-“Structural typing is a way of relating types based solely on their members.” [TypeScript Handbook, Type Compatibility](https://www.typescriptlang.org/docs/handbook/type-compatibility.html)
-
-In LMX the structural model specifies field names and types. `Consumer` determines which fields it needs to read, write or call. The candidate supplies their actual values and locations. The fields may appear in different orders in the model and the candidate.
+The structural model specifies field names and types. The `Consumer` expression determines which fields it reads, changes or calls. The candidate provides their values and locations in memory. The fields may appear in different orders in the model and the candidate.
 
 <a id="satisfies-structural-model-example"></a>
 ##### Example T01. Model and candidate fields
@@ -1779,9 +1761,7 @@ LazyConditional:
         return: 1 ? 42 : Unselected\fail()
 ```
 
-“The operand expression not chosen is not evaluated for that particular evaluation of the conditional expression.” [Java Language Specification, § 15.25](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.25)
-
-In LMX `LazyConditional\run()` returns **42**. The condition `1` selects the left branch. The body of `Unselected\fail` in the right branch remains in the graph. Changing `1` to `0` would propagate its [declared failure](operators/result.en.md#base-failures) `NotChosen` to the caller. [Source example](../docs/spec/examples/expression_slices/003_lazy_conditional.lm3).
+With the condition set to `1`, `LazyConditional\run()` returns **42**. The call to `Unselected\fail()` remains in the graph but never runs. Changing `1` to `0` selects the right branch and propagates the [declared failure](operators/result.en.md#base-failures) `NotChosen` to the caller. [Source example](../docs/spec/examples/expression_slices/003_lazy_conditional.lm3).
 
 ![The condition is one. The result is 42. No call to fail takes place.](figures/LMX_semantics-conditional.en.svg)
 
@@ -3304,9 +3284,7 @@ A client may send an entire LMX command document as text. [`sys.fromLmx`](#from-
 
 Through MCP (Model Context Protocol), a client can use the same operations. Requests follow the agreed version of JSON-RPC, a remote call protocol that encodes data in [JSON](reading/json.en.md#reading-content).
 
-“A Notification is a Request object without an "id" member.” [JSON-RPC 2.0, § 4.1](https://www.jsonrpc.org/specification#notification)
-
-In an ordinary request, `id` matches the request with its response. A notification receives no response.
+The client uses `id` to match each response to its request. To send a notification, the client omits `id`. The server sends no response to a notification.
 
 Building the graph suffices for inspection and cataloguing. Clients explicitly request command execution, tests and compilation. The owner handles admission and execution.
 
@@ -3408,9 +3386,7 @@ The editor changes the program's single graph under the [assignment and composit
 
 The HTTP/REST profile carries Message operations across a service boundary. A service is a set of cooperating Messages; external requests become graphs and pass through admission, execution, and result mapping.
 
-HTTP is stateless, meaning that “each request message's semantics can be understood in isolation”. [RFC 9110, § 3.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.3)
-
-Two calls on the same connection therefore identify the recipient in each [HTTP request](reading/http.en.md#reading-content). Even if the [request arrives in pieces](operators/net-http.en.md#scenario-http-request-in-pieces), it has a single route.
+The service identifies the recipient of each [HTTP request](reading/http.en.md#reading-content) separately, even when several requests share a connection. A request that [arrives in pieces](operators/net-http.en.md#scenario-http-request-in-pieces) has a single route.
 
 An HTTP target combines a normalized endpoint, such as `https://archive.example.org`, with a route such as `/inbox/save`. An explicit local Table resolves the route. The route is neither a raw Thread handle nor authority to perform an operation.
 

@@ -32,11 +32,7 @@ Bessel functions описывают, например, колебания, за�
 
 <a id="reading-quote-1"></a>
 
-Что помогает узнать одну и ту же специальную функцию в формулах из разных областей математики?
-
-> устоявшиеся благодаря их важности названия и обозначения
-
-перевод [устоявшиеся благодаря их важности названия и обозначения…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#mw-content-text).
+[Специальным функциям](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#mw-content-text), которые часто встречаются в разных задачах, дают имена и условные обозначения. По ним можно узнать одну и ту же функцию в таблице, формуле и описании вычислительного метода.
 
 Например, запись B(2, 3) обозначает значение бета-функции. Его можно получить [интегрированием](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-content) выражения x(1 − x)² от 0 до 1. Получится 1/12.
 
@@ -63,20 +59,14 @@ Recurrence связывает значения функции в соседни�
 
 <a id="reading-quote-2"></a>
 
-Откуда берутся многие специальные функции?
-
-> возникают как решения дифференциальных уравнений или интегралы от элементарных функций
-
-перевод [возникают как решения дифференциальных уравнений или интегралы от…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#Tables_of_special_functions).
+[Многие специальные функции впервые появляются](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#Tables_of_special_functions) в задаче как решения дифференциальных уравнений. Другие удобно задать интегралом, в котором один из пределов или параметров меняется.
 
 Верхний предел [интеграла](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-content) можно менять. Например, интеграл от exp(−t²) по t от 0 до x, умноженный на 2/√π, задаёт функцию ошибок erf(x). При x = 0 границы совпадают, поэтому erf(0) = 0.
 
 
 <a id="reading-quote-4"></a>
 
-> Γ(z+1) = zΓ(z).
-
-перевод [Γ(z+1) = zΓ(z)…](https://dlmf.nist.gov/5.5.E1).
+[Увеличение аргумента гамма-функции на единицу](https://dlmf.nist.gov/5.5.E1) умножает её значение на прежний аргумент. Например, из Γ(4) = 6 получаем Γ(5) = 4 × 6 = 24.
 
 
 ## Точность зависит от масштаба
@@ -159,9 +149,7 @@ Zero функции — аргумент, в котором её значени�
 
 <a id="reading-quote-3"></a>
 
-> Натуральный logarithm gamma function
-
-перевод [Натуральный logarithm gamma function…](https://netlib.org/cephes/doubldoc.html#lgam).
+[При больших положительных аргументах гамма-функция](https://netlib.org/cephes/doubldoc.html#lgam) может выйти за пределы числового формата. Её натуральный логарифм растёт медленнее, поэтому его удобно вычислять напрямую.
 
 
 <a id="reading-example-special-functions-lmx-3"></a>
@@ -391,19 +379,19 @@ Standard\assert(math.j0(3.0) < 0.0)
 
 <a id="reading-source-1"></a>
 
-1. Special functions — перевод [устоявшиеся благодаря их важности названия и обозначения…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#mw-content-text).
+1. [Special functions](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Special functions — перевод [возникают как решения дифференциальных уравнений или интегралы от…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#Tables_of_special_functions).
+2. [Special functions](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#Tables_of_special_functions).
 
 <a id="reading-source-3"></a>
 
-3. Cephes: lgam — перевод [Натуральный logarithm gamma function…](https://netlib.org/cephes/doubldoc.html#lgam).
+3. [Cephes: lgam](https://netlib.org/cephes/doubldoc.html#lgam).
 
 <a id="reading-source-4"></a>
 
-4. NIST DLMF: gamma recurrence — перевод [Γ(z+1) = zΓ(z)…](https://dlmf.nist.gov/5.5.E1).
+4. [NIST DLMF: gamma recurrence](https://dlmf.nist.gov/5.5.E1).
 
 <details>
 <summary>Связанные материалы (4)</summary>

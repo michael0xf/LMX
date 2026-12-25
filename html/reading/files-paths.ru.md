@@ -421,20 +421,14 @@ File handle представляет уже открытый доступ к ф�
 
 <a id="reading-quote-1"></a>
 
-Что объединяет все части файла?
-
-> именованная совокупность данных, которую обрабатывают как единое целое
-
-перевод [именованная совокупность данных, которую обрабатывают как единое целое…](https://en.wikipedia.org/wiki/Computer_file#:~:text=A%20computer%20file%20is%20a%20named%20collection%20of%20data).
+[Файловая система позволяет обращаться по](https://en.wikipedia.org/wiki/Computer_file#:~:text=A%20computer%20file%20is%20a%20named%20collection%20of%20data) имени к целому набору данных. Чтобы найти его среди других файлов, программе нужно знать и каталог, в котором это имя записано.
 
 У файлов `src/a.txt` и `tmp/a.txt` одно и то же имя. В [группе выделенных файлов](../commander.ru.md#selection) для различения этих записей нужен путь.
 
 
 <a id="reading-quote-5"></a>
 
-> включая начальную точку
-
-перевод [включая начальную…](https://docs.python.org/3/library/os.path.html#:~:text=including%20the%20leading%20period).
+[Если отнести точку к расширению](https://docs.python.org/3/library/os.path.html#:~:text=including%20the%20leading%20period), имя `map.png` распадается на `map` и `.png`. Для восстановления имени достаточно соединить эти две части.
 
 Так границу расширения проводит функция `splitext`. В имени `.profile` единственная точка стоит в самом начале. Всё имя считается основой, расширение пусто.
 
@@ -491,9 +485,7 @@ return: totalBytes - extensionBytes
 
 <a id="reading-quote-2"></a>
 
-> На некоторых платформах формат обозначается расширением имени файла
-
-перевод [На некоторых платформах формат обозначается расширением имени файла…](https://en.wikipedia.org/wiki/Computer_file#:~:text=On%20some%20platforms%20the%20format%20is%20indicated%20by%20its%20filename%20extension).
+[По расширению имени система может](https://en.wikipedia.org/wiki/Computer_file#:~:text=On%20some%20platforms%20the%20format%20is%20indicated%20by%20its%20filename%20extension) выбрать программу для открытия файла. Это подсказка о предполагаемом формате, которую можно сверить с содержимым.
 
 После переименования `page.txt` в `page.pdf` список покажет новое имя. Содержимое останется прежним.
 
@@ -538,16 +530,12 @@ Lexical operation обрабатывает запись пути как текс
 
 <a id="reading-quote-3"></a>
 
-> UNIX и Windows path styles поддерживаются на всех платформах.
-
-перевод [UNIX и Windows path styles поддерживаются на всех…](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
+[Серверу иногда приходится разбирать имена](https://github.com/likle/cwalk#libcwalk---path-library-for-cc) файлов, записанные на другой машине. Библиотека cwalk позволяет выбрать правила разбора пути независимо от системы, на которой запущена программа.
 
 
 <a id="reading-quote-4"></a>
 
-> Если аргумент — абсолютный путь, предыдущий путь игнорируется.
-
-перевод [Если…](https://docs.python.org/3/library/pathlib.html#:~:text=If%20the%20argument%20is%20an%20absolute%20path%2C%20the%20previous%20path%20is%20ignored.).
+[Относительный путь продолжается от выбранного](https://docs.python.org/3/library/pathlib.html#:~:text=If%20the%20argument%20is%20an%20absolute%20path%2C%20the%20previous%20path%20is%20ignored.) каталога. Если при соединении частей пути встретился абсолютный путь, отсчёт начинается от его корня.
 
 Проверим [соединение путей](../read.html?doc=html/operators/os-path.ru.md&lang=ru#purpose-compose) для имён в стиле Unix. В Python `PurePosixPath("/sky") / "moon.txt"` даёт `/sky/moon.txt`, а `PurePosixPath("/sky") / "/moon.txt"` даёт `/moon.txt`. Единственный знак перед именем изменил точку отсчёта. Оба пути можно получить, даже если такого файла нигде нет.
 
@@ -1343,23 +1331,23 @@ os.path\cwk_path_normalize(@path[0] output 64)
 
 <a id="reading-source-1"></a>
 
-1. Computer file — перевод [именованная совокупность данных, которую обрабатывают как единое целое…](https://en.wikipedia.org/wiki/Computer_file#:~:text=A%20computer%20file%20is%20a%20named%20collection%20of%20data).
+1. [Computer file](https://en.wikipedia.org/wiki/Computer_file#:~:text=A%20computer%20file%20is%20a%20named%20collection%20of%20data).
 
 <a id="reading-source-2"></a>
 
-2. Computer file — перевод [На некоторых платформах формат обозначается расширением имени файла…](https://en.wikipedia.org/wiki/Computer_file#:~:text=On%20some%20platforms%20the%20format%20is%20indicated%20by%20its%20filename%20extension).
+2. [Computer file](https://en.wikipedia.org/wiki/Computer_file#:~:text=On%20some%20platforms%20the%20format%20is%20indicated%20by%20its%20filename%20extension).
 
 <a id="reading-source-3"></a>
 
-3. cwalk — README — перевод [UNIX и Windows path styles поддерживаются на всех…](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
+3. [cwalk — README](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
 
 <a id="reading-source-4"></a>
 
-4. Python — pathlib, Operators — перевод [Если…](https://docs.python.org/3/library/pathlib.html#:~:text=If%20the%20argument%20is%20an%20absolute%20path%2C%20the%20previous%20path%20is%20ignored.).
+4. [Python — pathlib, Operators](https://docs.python.org/3/library/pathlib.html#:~:text=If%20the%20argument%20is%20an%20absolute%20path%2C%20the%20previous%20path%20is%20ignored.).
 
 <a id="reading-source-5"></a>
 
-5. Python — os.path.splitext — перевод [включая начальную…](https://docs.python.org/3/library/os.path.html#:~:text=including%20the%20leading%20period).
+5. [Python — os.path.splitext](https://docs.python.org/3/library/os.path.html#:~:text=including%20the%20leading%20period).
 
 <details>
 <summary>Связанные материалы (342)</summary>

@@ -85,11 +85,7 @@ Entropy здесь означает неопределённость исход�
 
 <a id="reading-quote-1"></a>
 
-Чем отличается генератор случайных чисел, предназначенный для криптографии?
-
-> со свойствами, которые делают его пригодным для криптографии
-
-перевод [со свойствами, которые делают его пригодным для криптографии…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=A%20cryptographically%20secure%20pseudorandom%20number%20generator%20%28CSPRNG%29).
+[При создании секретного ключа важно](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=A%20cryptographically%20secure%20pseudorandom%20number%20generator%20%28CSPRNG%29), чтобы по уже известным результатам генератора нельзя было предсказать следующий.
 
 У [моделирования](random-sampling.ru.md#reading-content) своя задача. Повторяя опыт с теми же начальными данными, исследователь часто хочет получить ту же последовательность.
 
@@ -116,20 +112,14 @@ Context separation в KDF не позволяет случайно считат�
 
 <a id="reading-quote-2"></a>
 
-Разные протоколы предъявляют к одноразовым значениям разные требования.
-
-> в некоторых протоколах от одноразового значения требуется только уникальность
-
-перевод [в некоторых протоколах от одноразового значения требуется только…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=The%20%22quality%22%20of%20the%20randomness%20required%20for%20these%20applications%20varies.).
+[Иногда протокол требует только того](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=The%20%22quality%22%20of%20the%20randomness%20required%20for%20these%20applications%20varies.), чтобы одноразовое значение не повторялось при работе с данным ключом. Тогда для этой цели может подойти и обычный счётчик.
 
 Требование относится к конкретному протоколу и полю. Для других полей, в частности для секретного ключа, действуют свои требования.
 
 
 <a id="reading-quote-4"></a>
 
-> Несколько secret subkeys можно получить из одного master key.
-
-перевод [Несколько…](https://doc.libsodium.org/key_derivation#deriving-keys-from-a-single-high-entropy-key).
+[Из одного главного ключа можно](https://doc.libsodium.org/key_derivation#deriving-keys-from-a-single-high-entropy-key) получить несколько производных ключей для разных задач. Например, программе можно выделить отдельные ключи для каждого из двух хранилищ.
 
 
 ## Одинаковая длина не означает одинаковую роль
@@ -152,9 +142,7 @@ Uniform distribution означает одинаковую вероятност�
 
 <a id="reading-quote-3"></a>
 
-> randombytes_uniform() возвращает непредсказуемое значение от 0 до upper_bound, исключая верхнюю границу.
-
-перевод [randombytes\_uniform() возвращает непредсказуемое значение от 0 до upper\_bound…](https://doc.libsodium.org/generating_random_data#:~:text=The%20randombytes_uniform%28%29%20function%20returns%20an%20unpredictable%20value%20between%200%20and%20upper_bound%20%28excluded%29.).
+[Если в списке десять строк](https://doc.libsodium.org/generating_random_data#:~:text=The%20randombytes_uniform%28%29%20function%20returns%20an%20unpredictable%20value%20between%200%20and%20upper_bound%20%28excluded%29.) и нумерация начинается с нуля, для случайного выбора нужен один из номеров от 0 до 9. Функции равномерного выбора передают верхнюю границу 10, которая в результат не входит.
 
 
 <a id="reading-example-keys-randomness-random-buffer"></a>
@@ -382,19 +370,19 @@ crypto.libsodium\memzero(@key[0] 32)
 
 <a id="reading-source-1"></a>
 
-1. Cryptographically secure pseudorandom number generator — перевод [со свойствами, которые делают его пригодным для криптографии…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=A%20cryptographically%20secure%20pseudorandom%20number%20generator%20%28CSPRNG%29).
+1. [Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=A%20cryptographically%20secure%20pseudorandom%20number%20generator%20%28CSPRNG%29).
 
 <a id="reading-source-2"></a>
 
-2. Cryptographically secure pseudorandom number generator — перевод [в некоторых протоколах от одноразового значения требуется только…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=The%20%22quality%22%20of%20the%20randomness%20required%20for%20these%20applications%20varies.).
+2. [Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=The%20%22quality%22%20of%20the%20randomness%20required%20for%20these%20applications%20varies.).
 
 <a id="reading-source-3"></a>
 
-3. libsodium — Generating random data — перевод [randombytes\_uniform() возвращает непредсказуемое значение от 0 до upper\_bound…](https://doc.libsodium.org/generating_random_data#:~:text=The%20randombytes_uniform%28%29%20function%20returns%20an%20unpredictable%20value%20between%200%20and%20upper_bound%20%28excluded%29.).
+3. [libsodium — Generating random data](https://doc.libsodium.org/generating_random_data#:~:text=The%20randombytes_uniform%28%29%20function%20returns%20an%20unpredictable%20value%20between%200%20and%20upper_bound%20%28excluded%29.).
 
 <a id="reading-source-4"></a>
 
-4. libsodium — Key derivation — перевод [Несколько…](https://doc.libsodium.org/key_derivation#deriving-keys-from-a-single-high-entropy-key).
+4. [libsodium — Key derivation](https://doc.libsodium.org/key_derivation#deriving-keys-from-a-single-high-entropy-key).
 
 <details>
 <summary>Связанные материалы (14)</summary>

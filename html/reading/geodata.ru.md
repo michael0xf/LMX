@@ -222,11 +222,7 @@ Layer, слой, собирает такие объекты для совмес�
 
 <a id="reading-quote-1"></a>
 
-Что позволяет делать геоинформационная система?
-
-> хранить географические данные, управлять ими, анализировать, редактировать, выводить и наглядно представлять их
-
-перевод [хранить географические данные, управлять ими, анализировать, редактировать, выводить…](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text).
+[В геоинформационной системе положение объекта](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text) на карте связано с его свойствами. Поэтому при поиске можно одновременно учитывать, где находится объект и что о нём известно.
 
 Пусть у каждой остановки на карте есть координаты и число проходящих через неё маршрутов. Сначала [отберём остановки](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-content) в радиусе 500 м от дома. Затем среди них выберем те, где сходятся хотя бы три маршрута.
 
@@ -249,9 +245,7 @@ Coordinate reference system, CRS, задаёт систему отсчёта и 
 
 <a id="reading-quote-3"></a>
 
-> У каждой map projection есть достоинства и недостатки.
-
-перевод [У каждой…](https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/coordinate_reference_systems.html#map-projection-in-detail).
+[При переносе поверхности Земли на](https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/coordinate_reference_systems.html#map-projection-in-detail) плоскость неизбежны искажения. Для сравнения площадей стран удобна равновеликая проекция, а для сохранения углов между направлениями в точке — равноугольная.
 
 
 ## Передать весь набор данных
@@ -272,9 +266,7 @@ DBF может существовать и как самостоятельная
 
 <a id="reading-quote-2"></a>
 
-> Dataset формата ESRI Shapefile состоит из нескольких файлов.
-
-перевод [Dataset формата ESRI Shapefile состоит из нескольких файлов…](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
+[При передаче карты в формате](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format) Shapefile соберите вместе файлы с общим именем и разными расширениями. Если оставить только `.shp`, получатель лишится таблицы атрибутов из `.dbf`.
 
 
 <a id="reading-example-geodata-lmx-1"></a>
@@ -575,15 +567,15 @@ Geodesic calculation учитывает модель Земли, а не умн�
 
 <a id="reading-source-1"></a>
 
-1. Geographic information system — перевод [хранить географические данные, управлять ими, анализировать, редактировать, выводить…](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text).
+1. [Geographic information system](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. QGIS: ESRI Shapefile format — перевод [Dataset формата ESRI Shapefile состоит из нескольких файлов…](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
+2. [QGIS: ESRI Shapefile format](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
 
 <a id="reading-source-3"></a>
 
-3. QGIS: coordinate reference systems — перевод [У каждой…](https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/coordinate_reference_systems.html#map-projection-in-detail).
+3. [QGIS: coordinate reference systems](https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/coordinate_reference_systems.html#map-projection-in-detail).
 
 <details>
 <summary>Связанные материалы (155)</summary>

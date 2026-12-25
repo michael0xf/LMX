@@ -109,7 +109,7 @@ class ReadingEntryTests(unittest.TestCase):
         for language, other in (("ru", "en"), ("en", "ru")):
             text = build.quote_block(quote, 1, language)
             context = quote[language + "_context"]
-            self.assertIn(context + "\n\n> " + quote[language].splitlines()[0], text)
+            self.assertIn(context + "\n\n> [" + quote[language].split()[0], text)
             self.assertNotIn(quote[other + "_context"], text)
             self.assertEqual(text.count(context), 1)
 
@@ -118,7 +118,8 @@ class ReadingEntryTests(unittest.TestCase):
         quote["note"] = {"en": "A worked example.", "ru": "Разберём пример."}
         for lang, note in quote["note"].items():
             text = build.quote_block(quote, 1, lang)
-            self.assertTrue(text.endswith(build.source_url(quote) + ").\n\n" + note + "\n"))
+            self.assertTrue(text.endswith("\n\n" + note + "\n"))
+            self.assertLess(text.rindex(build.source_url(quote)), text.index(note))
             self.assertEqual(text.count(note), 1)
 
     def test_each_quote_paragraph_has_its_own_immediate_revision_and_section_link(self):
@@ -126,15 +127,27 @@ class ReadingEntryTests(unittest.TestCase):
         for language in ("en", "ru"):
             text = build.quote_block(quote, 1, language)
             url = build.source_url(quote)
-            self.assertEqual(text.count("](" + url + ")."), 2)
+            self.assertEqual(text.count("](" + url + ")"), 2)
             self.assertEqual(text.count('<a id="reading-quote-1"></a>'), 1)
             self.assertIn("oldid=123#Allocation", url)
+            self.assertNotIn("перевод [", text)
+            self.assertNotIn("…", text)
             for paragraph in quote[language].split("\n\n"):
-                prefix = "перевод " if language == "ru" else ""
-                pattern = r"> " + re.escape(paragraph) + r"\n\n" + prefix + r"\[[^\n]+…\]\(" + re.escape(url) + r"\)\."
-                self.assertRegex(text, pattern)
+                linked = "> [" + paragraph[:-1] + "](" + url + ")."
+                self.assertIn(linked, text)
             self.assertNotIn("CC BY-SA", text)
             self.assertNotIn("contributors and revision history", text)
+
+    def test_explanation_links_the_sentence_and_keeps_the_note_outside_it(self):
+        quote=checked_quote()
+        quote['explanation']={'ru':'В каждом кадре есть номер и адрес.', 'en':'Each frame has a number and an address.'}
+        quote['note']={'ru':'Возьмём кадр 7.', 'en':'Take frame 7.'}
+        text=build.quote_block(quote, 1, 'ru')
+        self.assertIn('[В каждом кадре есть номер]('+build.source_url(quote)+') и адрес.', text)
+        self.assertNotIn('> ', text)
+        self.assertNotIn('…', text)
+        self.assertNotIn(quote['ru'], text)
+        self.assertTrue(text.endswith('\n\nВозьмём кадр 7.\n'))
 
     def test_leaf_keeps_reading_parents_twice_reference_parents_below_and_sources_at_both_ends(self):
         taxonomy, topic, context = small_tree()
@@ -253,8 +266,7 @@ class ReadingEntryTests(unittest.TestCase):
         missing_source = markdown.replace("https://devdocs.io/c/memory", "https://example.test/different")
         with self.assertRaisesRegex(ValueError, "missing from the footer"):
             validation.validate_source_footer(missing_source, context, "ru")
-        paragraph_end = topic["quotes"][0]["ru"].split("\n\n")[0] + "\n\n"
-        moved = markdown.replace(paragraph_end, paragraph_end + "Unrelated paragraph between quote and source.\n\n")
+        moved = markdown.replace("> [", "> Unrelated words [", 1)
         with self.assertRaisesRegex(ValueError, "immediate source link"):
             validation.validate_quote_paragraphs(moved, topic, "ru")
 

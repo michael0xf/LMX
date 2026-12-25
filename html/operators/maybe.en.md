@@ -44,9 +44,7 @@ Consider the [string with a `count` field](../operators.en.md#operator-paths). T
 
 ![The fallback applies only when the field is absent.](../figures/maybe-some.en.svg)
 
-“Returns the contained `Some` value or a provided default.” [Rust standard library, Option::unwrap_or](https://doc.rust-lang.org/std/option/enum.Option.html#method.unwrap_or)
-
-In LMX the first argument to `maybe.orElse` selects the result. Here `current` receives zero and `legacy` receives 42.
+`maybe.orElse` checks whether its first argument contains a value. `maybe.some(0)` contains a value, so `current` gets 0. For `maybe.none()`, the method returns its second argument and `legacy` gets 42.
 
 ```lmx
 current :@ maybe.orElse(maybe.some(0) 42)

@@ -1414,7 +1414,11 @@
             "ru": "В [окне размером 384 × 192](../textbook/textbook.ru.md#frame-size) находится 73 728 точек. При трёх байтах на точку только для их цветов потребуется 221 184 байта.",
             "en": "A 384 × 192 image contains 73,728 pixels. At three bytes per pixel the colours alone take 221,184 bytes. A [video sequence](video-frames.en.md#reading-content) needs a time for each frame as well."
           },
-          "ru_context": "Как описывают устройство растра?"
+          "ru_context": "Как описывают устройство растра?",
+          "explanation": {
+            "ru": "Растровое изображение состоит из рядов пикселей. Чтобы указать нужный пиксель, достаточно назвать номер строки и номер столбца.",
+            "en": "A raster image consists of rows of pixels. A row and a column identify any pixel in the image."
+          }
         },
         {
           "en": "A single numeric value is then stored for each pixel.",
@@ -1432,6 +1436,10 @@
           "note": {
             "ru": "Для карты глубин число 12 может означать 12 метров. При смене палитры клетка станет светлее или темнее, а глубина останется прежней.",
             "en": "On a depth map, 12 might mean 12 metres. Changing the palette makes the cell lighter or darker while the depth stays the same."
+          },
+          "explanation": {
+            "ru": "Для карты одной величины, например глубины водоёма, в каждой ячейке достаточно хранить одно число. Цвет этой ячейки можно подобрать позже, при выводе карты.",
+            "en": "A map of a single quantity, such as water depth, needs only one number per cell. The display software can assign colours later."
           }
         },
         {
@@ -1450,7 +1458,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn803552657view4"
+          "verification_ref": "turn803552657view4",
+          "explanation": {
+            "ru": "При нулевой непрозрачности пикселя сквозь него виден только фон. Поэтому красная и синяя точки с нулевым значением альфа-канала на экране неразличимы.",
+            "en": "A pixel with zero opacity lets the background show through completely. A red pixel and a blue one with zero alpha therefore look alike on the same background."
+          }
         },
         {
           "en": "Data is stored as a one-dimensional array in the RGBA order.",
@@ -1463,7 +1475,6 @@
           "rights_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "checked_at": "2026-12-24",
           "after_section": 0,
-          "label_words": 1,
           "note": {
             "ru": "Посмотрим на `ImageData.data` у холста шириной три точки. Первая строка займёт 12 элементов [массива](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content). Во второй строке красная составляющая первой точки окажется под номером 12, второй — 16, а её непрозрачность — 19. Здесь мы считаем элементы с нуля. Чтобы перейти к байтам, понадобится [размер элемента](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#arrays).",
             "en": "Consider `ImageData.data` on a canvas three pixels wide. The first row takes 12 [array](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) elements. In the second row the first red component is at index 12, the next at 16 and the second pixel’s opacity at 19. We are counting elements from zero. Converting to bytes requires the [element size](../read.html?doc=html/LMX_semantics.en.md&lang=en#arrays)."
@@ -2478,7 +2489,11 @@
             "ru": "Проведите диагональ прямоугольника. Два треугольника получат общее ребро. Если оба закрасят лежащую на нём точку полупрозрачной краской, на рисунке получится шов. Так возникает задача о [правиле закраски](graphics-pipeline.ru.md#reading-content).",
             "en": "A rectangle split along its diagonal gives two triangles with a shared edge. If both paint the same sample on that edge with translucent paint, a seam appears. The [rasterizer](graphics-pipeline.en.md#reading-content) needs a rule to assign the sample to one triangle."
           },
-          "ru_context": "Как подготовить поверхность к отрисовке?"
+          "ru_context": "Как подготовить поверхность к отрисовке?",
+          "explanation": {
+            "ru": "При подготовке поверхности к рисованию её часто разбивают на треугольники. Три вершины, не лежащие на одной прямой, задают плоскую грань, а из многих таких граней можно собрать сложную поверхность.",
+            "en": "A common way to prepare a surface for drawing is to divide it into triangles. Three noncollinear vertices define a flat face, and many such faces can form a complex surface."
+          }
         },
         {
           "en": "the mapping from scene geometry to pixels",
@@ -2496,6 +2511,10 @@
           "note": {
             "ru": "На двух экранах одна и та же линия длиной 2 см займёт разное число пикселей. При 40 пикселях на сантиметр её длина составит 80 пикселей, при 60 — уже 120.",
             "en": "A 2 cm line can span different numbers of pixels on two screens. At 40 pixels per centimetre it spans 80 pixels. At 60 it spans 120."
+          },
+          "explanation": {
+            "ru": "Растеризация определяет, какие точки пиксельной сетки покрывает фигура. Результат зависит и от размеров фигуры, и от разрешения сетки.",
+            "en": "Rasterization determines which points on the pixel grid a shape covers. The result depends on both the size of the shape and the resolution of the grid."
           }
         },
         {
@@ -2514,7 +2533,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn257033575view1"
+          "verification_ref": "turn257033575view1",
+          "explanation": {
+            "ru": "Если поместить рисунок SVG с координатами от 0 до 100 по обеим осям в окно 300 × 300 пикселей, одной единице рисунка будут соответствовать три пикселя. Точка (50, 50) окажется в центре окна.",
+            "en": "Fit an SVG drawing with coordinates from 0 to 100 on both axes into a 300 × 300 pixel viewport. One drawing unit now spans three pixels, and the point (50, 50) lands at the centre."
+          }
         },
         {
           "en": "SVG uses a \"painters model\" of rendering.",
@@ -2526,7 +2549,11 @@
           "source_kind": "documentation",
           "checked_at": "2026-12-20",
           "after_section": 2,
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "Если в SVG поверх синего круга нарисовать непрозрачный красный квадрат, общая часть фигур станет красной. Если последним нарисовать непрозрачный синий круг, она будет синей.",
+            "en": "In SVG, drawing an opaque red square over a blue circle makes the overlap red. Drawing the opaque blue circle last makes it blue."
+          }
         },
         {
           "en": "uppercase means absolute coordinates, lowercase means relative coordinates",
@@ -2543,6 +2570,10 @@
           "note": {
             "ru": "В [SVG](../read.html?doc=html/operators/image-svg.ru.md&lang=ru#purpose-operations) путь `M 10 20 l 5 0` начинается в точке (10, 20). Строчная `l` прибавляет смещение (5, 0), конец отрезка — (15, 20). Заменим её на `L`. Теперь точка назначения задана прямо, и отрезок уйдёт к (5, 0). Так в одной строке встретились [точка и вектор](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content).",
             "en": "In [SVG](../read.html?doc=html/operators/image-svg.en.md&lang=en#purpose-operations) the path `M 10 20 l 5 0` starts at (10, 20). Lowercase `l` adds an offset of (5, 0), ending the segment at (15, 20). Change it to `L` and the destination is given directly. The line now runs to (5, 0). Here we have both a [point and a vector](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) in one line."
+          },
+          "explanation": {
+            "ru": "В описании пути SVG регистр буквы команды задаёт способ отсчёта координат. Прописная буква задаёт положение в текущей системе координат, строчная — смещение от текущей точки.",
+            "en": "In an SVG path, the case of a command letter determines how to read its coordinates. Uppercase gives a position in the current coordinate system, lowercase an offset from the current point."
           }
         }
       ],
@@ -3674,7 +3705,11 @@
             "ru": "На чертеже две вершины могут иметь одну и ту же проекцию. Какая из них ближе к наблюдателю, подскажет глубина. Поэтому при переходе от [пространственных координат](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) к экранным часть сведений о расстоянии сохраняют.",
             "en": "Two vertices can project to the same point. Depth tells us which one lies closer to the viewer. This is why a renderer keeps some distance information when it maps [spatial coordinates](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) to the screen."
           },
-          "ru_context": "Как описывают графический конвейер?"
+          "ru_context": "Как описывают графический конвейер?",
+          "explanation": {
+            "ru": "Графический конвейер делит построение изображения на этапы. Сначала вычисляют положение вершин, затем определяют, какие участки экрана займёт фигура и каким цветом их закрасить.",
+            "en": "A graphics pipeline builds an image in stages. It locates the vertices, determines which parts of the screen the shape covers and computes their colours."
+          }
         },
         {
           "en": "the individual steps of the pipeline often run in parallel",
@@ -3692,6 +3727,10 @@
           "note": {
             "ru": "Пока для первого треугольника вычисляют цвета пикселей, у второго уже можно преобразовать координаты вершин. Для каждого треугольника порядок операций остаётся прежним.",
             "en": "While the device computes pixel colours for the first triangle, it can transform the vertices of the second. Each triangle still goes through the stages in order."
+          },
+          "explanation": {
+            "ru": "Разные ступени графического конвейера могут одновременно работать над разными фигурами. Как только первая ступень передала свои результаты дальше, она может заняться следующей фигурой.",
+            "en": "Different stages of the graphics pipeline can work on different shapes at the same time. Once a stage passes its results to the next one, it can start on another shape."
           }
         },
         {
@@ -3710,7 +3749,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn201429113view0"
+          "verification_ref": "turn201429113view0",
+          "explanation": {
+            "ru": "Пусть модель колеса хранится с центром в начале координат. Вершинный шейдер может повернуть каждую вершину вокруг оси колеса и затем перенести её на нужное место в сцене.",
+            "en": "Suppose the model of a wheel has its centre at the origin. A vertex shader can rotate each vertex about the axle and then move it into place in the scene."
+          }
         },
         {
           "en": "If the test fails, the fragment is discarded.",
@@ -3722,7 +3765,11 @@
           "source_kind": "documentation",
           "checked_at": "2026-12-20",
           "after_section": 4,
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "Пусть на месте будущей точки стены уже видна более близкая ветка. Если проверка глубины пропускает только ближайшие фрагменты, цвет стены в этой точке на экран не попадёт.",
+            "en": "Suppose a branch already covers the spot where a wall would appear. If the depth test accepts only closer fragments, the wall cannot paint over the nearer branch."
+          }
         },
         {
           "en": "Source is placed over the destination.",
@@ -3739,6 +3786,10 @@
           "note": {
             "ru": "В правиле `source-over` источник — новая картинка, назначение — уже нарисованный фон. Наложим на непрозрачный фон две [картинки](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content) с непрозрачностью ½. Верхняя даст половину результата, нижняя — четверть. Ещё четверть придётся на фон. Переставим картинки и заметим, чей цвет стал сильнее.",
             "en": "In the `source-over` rule the source is the incoming image and the destination is what we already drew. Place two [sprites](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) at half opacity over an opaque background. The top one contributes half the result, the lower one a quarter. The background supplies the remaining quarter. Swap the sprites and see which colour grows stronger."
+          },
+          "explanation": {
+            "ru": "Если положить одно изображение поверх другого, непрозрачные участки верхнего слоя закроют нижний. Сквозь полупрозрачные участки будет видна часть его цвета.",
+            "en": "When one image is placed over another, opaque areas in the top image hide the image below. Partly transparent areas let some of the underlying colour through."
           }
         }
       ],
@@ -4957,7 +5008,11 @@
             "ru": "Сложим многочлены 2 + 3x и 5 − x. Получим 7 + 2x. Если записать коэффициенты в [массивы](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content) в порядке возрастания степеней, достаточно сложить пары (2, 3) и (5, −1).",
             "en": "Add the polynomials 2 + 3x and 5 − x to obtain 7 + 2x. Store their coefficients in [arrays](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) in ascending order of powers and the same calculation adds the pairs (2, 3) and (5, −1)."
           },
-          "ru_context": "Векторами могут служить пары координат, последовательности отсчётов и многочлены."
+          "ru_context": "Векторами могут служить пары координат, последовательности отсчётов и многочлены.",
+          "explanation": {
+            "ru": "Линейная алгебра позволяет одинаково рассуждать о координатах точки, отсчётах сигнала и коэффициентах многочлена. Во всех трёх случаях соответствующие числа можно складывать попарно и умножать на общий множитель.",
+            "en": "Linear algebra treats coordinate lists, signal samples and polynomial coefficients in much the same way. In all three cases we can add corresponding entries and scale every entry by the same factor."
+          }
         },
         {
           "en": "two isomorphic vector spaces are \"essentially the same\"",
@@ -4975,6 +5030,10 @@
           "note": {
             "ru": "Пару (2, 5) можно записать столбцом из двух чисел. Прибавим (3, 1) до перехода к столбцам или после него. В обоих случаях сверху окажется 5, снизу 6.",
             "en": "Write the pair (2, 5) as a column of two numbers. Add (3, 1) before or after converting to columns. Either way, the top entry is 5 and the bottom entry is 6."
+          },
+          "explanation": {
+            "ru": "Два способа записи векторов равноправны, если переход между ними обратим и сохраняет сложение векторов и умножение на число. В линейной алгебре такой переход называют изоморфизмом.",
+            "en": "Two representations of vectors are equivalent if the conversion is reversible and preserves vector addition and multiplication by a scalar. Linear algebra calls such a conversion an isomorphism."
           }
         },
         {
@@ -4997,6 +5056,10 @@
           "note": {
             "ru": "Для смещения (3, 4) длина равна 5. Разделим обе координаты на 5 и получим единичное направление с координатами 0,6 и 0,8. При повороте на четверть оборота против часовой стрелки исходный вектор станет (−4, 3). Длина останется равной 5. Это удобная проверка [матричного произведения в LMX](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#matrix-operations).",
             "en": "The displacement (3, 4) has length 5. Divide both components by 5 to obtain the unit direction (0.6, 0.8). A quarter turn counterclockwise takes the original vector to (−4, 3). Its length stays 5. This gives us a useful check on a [matrix product in LMX](../read.html?doc=html/LMX_semantics.en.md&lang=en#matrix-operations)."
+          },
+          "explanation": {
+            "ru": "Евклидова норма вектора равна его геометрической длине. Чтобы её вычислить, складывают квадраты координат и извлекают квадратный корень из суммы.",
+            "en": "The Euclidean norm of a vector is its geometric length. To find it, add the squares of the components and take the square root of the sum."
           }
         }
       ],
@@ -6187,7 +6250,11 @@
             "ru": "В начале [кадра](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-content) мяч был слева от тонкой перегородки, в конце оказался справа. Проверка двух положений может пропустить встречу. Чтобы найти момент касания, надо рассмотреть ещё и движение между ними.",
             "en": "At the start of a [frame](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-content) a ball is to the left of a thin partition. At the end it is on the right. Testing only the endpoints can miss the contact. Finding its time requires examining the motion between them."
           },
-          "ru_context": "На какие вопросы отвечает проверка столкновений?"
+          "ru_context": "На какие вопросы отвечает проверка столкновений?",
+          "explanation": {
+            "ru": "У движущихся тел важно установить место и момент первого соприкосновения. Проверка только в начале и в конце шага может пропустить встречу между этими моментами.",
+            "en": "For moving objects we often need the time and place of first contact. Testing only at the start and end of a step can miss a collision in between."
+          }
         },
         {
           "en": "no further collision test is needed",
@@ -6205,6 +6272,10 @@
           "note": {
             "ru": "Расстояние между центрами двух кругов равно 8, их радиусы равны 2 и 3. Между кругами остаётся зазор в 3 единицы. Какие бы детали ни находились внутри этих кругов, они в этот момент не соприкасаются.",
             "en": "Circles of radii 2 and 3 with centres 8 units apart leave a gap of 3. Whatever shapes lie inside the circles cannot touch at that instant."
+          },
+          "explanation": {
+            "ru": "Сложную фигуру удобно сначала заключить в круг или прямоугольник. Если даже эти области не пересекаются и не касаются друг друга, подробную проверку контуров можно пропустить.",
+            "en": "A circle or rectangle can enclose a complex shape. If two such bounds neither touch nor overlap, there is no need to compare the detailed outlines."
           }
         },
         {
@@ -6227,6 +6298,10 @@
           "note": {
             "ru": "Первый прямоугольник занимает по горизонтали от 0 до 6, второй — от 4 до 9. Если оба идут от 0 до 3 по вертикали, ширина [пересечения](../read.html?doc=html/operators/geo-collision.ru.md&lang=ru#purpose-intersection) равна 2, а площадь — 6. По той же схеме можно узнать, какая часть [картинки](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content) попадёт в окно.",
             "en": "One rectangle spans 0 to 6 horizontally and the other 4 to 9. If both run from 0 to 3 vertically, the [intersection](../read.html?doc=html/operators/geo-collision.en.md&lang=en#purpose-intersection) has width 2 and area 6. The same calculation tells us how much of a [sprite](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) lies inside a window."
+          },
+          "explanation": {
+            "ru": "Чтобы найти общую часть двух прямоугольников со сторонами вдоль осей, по каждой оси берут пересечение двух отрезков. Если хотя бы по одной оси есть зазор, общей части нет.",
+            "en": "To intersect two axis-aligned rectangles, find the overlap of their intervals along each axis. A gap on either axis means the rectangles do not intersect."
           }
         },
         {
@@ -6239,7 +6314,11 @@
           "source_kind": "documentation",
           "checked_at": "2026-12-20",
           "after_section": 1,
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "В Box2D многоугольник занимает всю область внутри контура. Чтобы сквозь раму мог пролететь мяч, её удобно собрать из четырёх узких прямоугольников, оставив середину свободной.",
+            "en": "A Box2D polygon occupies the whole region inside its outline. To let a ball pass through a frame, build it from four narrow rectangles and leave the middle open."
+          }
         }
       ],
       "examples": [
@@ -7272,7 +7351,11 @@
             "ru": "Указатель на [карте](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-content) можно оставить посередине окна, пока карта движется под ним. Для этого достаточно задавать положение указателя относительно окна, а положение объектов карты относительно её начала.",
             "en": "A marker can remain at the centre of a window while a [map](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-content) moves underneath it. Position the marker relative to the window and map objects relative to the map origin."
           },
-          "ru_context": "Как определяют sprite?"
+          "ru_context": "Как определяют sprite?",
+          "explanation": {
+            "ru": "Спрайт — отдельная плоская картинка в составе сцены. Её можно перемещать независимо от фона.",
+            "en": "A sprite is a flat image within a scene. It can move independently of the background."
+          }
         },
         {
           "en": "Hardware varies in the number of sprites supported",
@@ -7290,6 +7373,10 @@
           "note": {
             "ru": "Пусть устройство выводит до восьми спрайтов в одной строке. Девятый спрайт может целиком помещаться на экране, но если он пересекает ту же строку, предел уже превышен.",
             "en": "Suppose a device can display eight sprites per scanline. A ninth object may fit entirely on screen and still exceed the limit for that line."
+          },
+          "explanation": {
+            "ru": "Устройство с аппаратной поддержкой спрайтов может ограничивать их количество и на всём экране, и в отдельной строке. Поэтому иногда важнее расположение картинок, чем их общее число.",
+            "en": "Sprite hardware may limit both the number of sprites on screen and the number on a single scanline. Their placement can matter as much as their total count."
           }
         },
         {
@@ -7312,6 +7399,10 @@
           "note": {
             "ru": "У [упаковки](../read.html?doc=html/operators/image-sprite.ru.md&lang=ru#purpose-packing) есть простая проверка. Прямоугольник 3 × 5 занимает всего 15 ячеек, а на листе 5 × 4 их 20. И всё же он не поместится без поворота. Даже для одной картинки общей площади недостаточно, чтобы принять решение.",
             "en": "Try this check on [packing](../read.html?doc=html/operators/image-sprite.en.md&lang=en#purpose-packing). A 3 × 5 rectangle uses only 15 cells and a 5 × 4 sheet offers 20. Yet it cannot fit without rotation. Even for a single image, total area alone cannot settle the question."
+          },
+          "explanation": {
+            "ru": "При упаковке изображений в атлас без поворота каждое изображение сохраняет свою ширину и высоту. Свободное место должно подходить сразу по обоим размерам.",
+            "en": "When a packer places images in an atlas without rotating them, each image keeps its original width and height. A free space must accommodate both dimensions at once."
           }
         },
         {
@@ -7324,7 +7415,11 @@
           "source_kind": "documentation",
           "checked_at": "2026-12-20",
           "after_section": 1,
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "В Godot узел `Sprite2D` выводит изображение из текстуры. Два таких узла могут пользоваться одной текстурой и показывать её в разных местах сцены.",
+            "en": "In Godot, a `Sprite2D` node draws an image from a texture. Two nodes can share one texture and display it at different positions in the scene."
+          }
         },
         {
           "en": "The region used to draw the atlas.",
@@ -7341,6 +7436,10 @@
           "note": {
             "ru": "Параметр region указывает на прямоугольник внутри общей картинки. Персонаж может двигаться по экрану, пока программа читает один и тот же участок атласа.",
             "en": "The region property selects a rectangle within the shared image. The character can move across the screen while the program keeps reading that same rectangle."
+          },
+          "explanation": {
+            "ru": "Для вывода отдельной картинки из атласа выбирают её левый верхний угол, ширину и высоту. Эти координаты отсчитывают внутри атласа.",
+            "en": "To draw a single image from an atlas, specify its top left corner, width and height. The corner coordinates are measured within the atlas."
           }
         }
       ],
@@ -8614,7 +8713,11 @@
             "ru": "У карты из ста строк и ста столбцов десять тысяч мест. Если для них достаточно двадцати картинок, можно хранить двадцать изображений в [атласе](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content) и по одному номеру на каждое место.",
             "en": "A map with a hundred rows and a hundred columns has ten thousand positions. If twenty pictures suffice, keep the twenty images in an [atlas](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) and store one index for each position."
           },
-          "ru_context": "Из чего складывается карта?"
+          "ru_context": "Из чего складывается карта?",
+          "explanation": {
+            "ru": "Плиточную карту строят на сетке. В каждой занятой клетке указан номер картинки, которую нужно поместить на это место.",
+            "en": "A tile map uses a grid. Each occupied cell gives the number of the image to draw there."
+          }
         },
         {
           "en": "a set of reusable components",
@@ -8632,6 +8735,10 @@
           "note": {
             "ru": "Для полосы из 30 одинаковых секций ограды достаточно одного рисунка. Во всех 30 клетках карты хранится номер этой плитки. Замените рисунок один раз, и изменится вся ограда.",
             "en": "A fence of 30 identical sections needs one drawing. All 30 cells store the same tile number. Replacing the drawing once changes the entire fence."
+          },
+          "explanation": {
+            "ru": "Чем чаще на карте встречается один и тот же рисунок, тем выгоднее хранить его в общем наборе плиток.",
+            "en": "The more often the same image occurs on a map, the more space a shared tile set can save."
           }
         },
         {
@@ -8654,6 +8761,10 @@
           "note": {
             "ru": "Попробуйте заменить вторую ячейку слоя на `0`. Исчезнет одно вхождение картинки. Сама картинка останется на [общем листе](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content), и все остальные ячейки с её номером сохранят прежний вид.",
             "en": "Try setting the second cell of the layer to `0`. One occurrence of the image disappears. The image stays on the [shared sheet](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) and all the other cells carrying its number still look the same."
+          },
+          "explanation": {
+            "ru": "В слое карты Tiled положительный номер указывает на плитку, а нуль оставляет клетку пустой. Поэтому первая плитка получает номер 1.",
+            "en": "In a Tiled map layer a positive global tile ID selects a tile, while zero leaves a cell empty. The first tile therefore has ID 1."
           }
         },
         {
@@ -8666,7 +8777,11 @@
           "source_kind": "documentation",
           "checked_at": "2026-12-20",
           "after_section": 2,
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "В редакторе Tiled можно продолжить карту за её прежней границей. Например, если дорога вышла за левый край, следующие участки дороги можно разместить в столбцах с отрицательными номерами.",
+            "en": "An infinite map in Tiled can grow past its original edges. If a road reaches the left edge, you can continue it into columns with negative indices."
+          }
         }
       ],
       "examples": [
@@ -9761,7 +9876,11 @@
             "ru": "В [Commander](../commander.ru.md#bookmarks) надпись «Закладка» обозначает действие. Звёздочка рядом показывает, что текущий путь уже сохранён.",
             "en": "In [Commander](../commander.en.md#bookmarks), the bookmark button offers an action. The star next to it reports the current state. The path is already saved."
           },
-          "ru_context": "Как пользователь обращается к программе с графическим интерфейсом?"
+          "ru_context": "Как пользователь обращается к программе с графическим интерфейсом?",
+          "explanation": {
+            "ru": "У графического интерфейса две задачи. Он показывает, какие действия доступны, и сообщает, что изменилось после выбора команды.",
+            "en": "A graphical interface shows which actions are available and gives visible feedback when a command changes something."
+          }
         },
         {
           "en": "direct manipulation of the graphical elements",
@@ -9779,6 +9898,10 @@
           "note": {
             "ru": "Растянем правую границу окна с отметки 420 до 500. Если левый край остался на отметке 100, ширина изменится с 320 до 400 пикселей.",
             "en": "Drag the right edge of a window from 420 to 500. With the left edge fixed at 100, the width changes from 320 to 400 pixels."
+          },
+          "explanation": {
+            "ru": "Когда пользователь меняет размер окна, потянув за его край, он воздействует прямо на видимый объект. Такой способ работы называют непосредственным управлением.",
+            "en": "Dragging the edge of a window to resize it acts directly on the object on screen. This style of interaction is called direct manipulation."
           }
         },
         {
@@ -9797,7 +9920,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn803552657view3"
+          "verification_ref": "turn803552657view3",
+          "explanation": {
+            "ru": "В библиотеке MicroUI программа на каждом кадре заново описывает видимые элементы интерфейса. Например, пока открыто окно поиска, программа выводит в нём поле ввода и кнопку поиска.",
+            "en": "With MicroUI the program describes the visible controls on each frame. While the search window is open, for example, it supplies a text field and a search button on every frame."
+          }
         },
         {
           "en": "The character callback is intended for Unicode text input.",
@@ -9809,7 +9936,11 @@
           "source_kind": "documentation",
           "checked_at": "2026-12-20",
           "after_section": 3,
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "Для ввода текста в GLFW регистрируют обработчик символов. Когда пользователь набирает букву, обработчик получает её код в Юникоде с учётом выбранной раскладки.",
+            "en": "For text input, GLFW lets the application register a character callback. When the user types a letter, the callback receives its Unicode code point for the active keyboard layout."
+          }
         },
         {
           "en": "Keys and characters do not map 1:1.",
@@ -9822,7 +9953,6 @@
           "rights_url": "https://www.glfw.org/license.html",
           "checked_at": "2026-12-24",
           "after_section": 4,
-          "label_words": 2,
           "note": {
             "ru": "На раскладке с отдельной клавишей ударения можно сначала набрать ударение, затем `e` и получить `é`. Сочетание для сохранения документа удобнее распознавать по [событиям клавиатуры](../read.html?doc=html/operators/ui-window.ru.md&lang=ru#purpose-events), а в редактируемую строку вставлять готовый [текст](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content). Иначе одна буква рискует попасть туда дважды.",
             "en": "On a layout with a separate accent key, we can type the accent and then `e` to enter `é`. Recognize a shortcut for saving the document through [keyboard events](../read.html?doc=html/operators/ui-window.en.md&lang=en#purpose-events) and insert the resulting [text](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) into the field. Inserting from both sources risks duplicating a letter."
@@ -9843,6 +9973,10 @@
           "note": {
             "ru": "При разметке важно, какую именно ширину измерили. Рамка вокруг окна может занимать дополнительное место за пределами области содержимого.",
             "en": "The measured width matters for layout. A window frame can take up additional space outside the content area."
+          },
+          "explanation": {
+            "ru": "Для размещения текста внутри элемента интерфейса полезно знать, сколько места по горизонтали отведено его содержимому. В GTK эту величину можно запросить у самого элемента.",
+            "en": "To lay out text inside a widget, it helps to know the horizontal space available for its contents. In GTK the widget can report this width directly."
           }
         }
       ],
@@ -10859,7 +10993,11 @@
             "ru": "В [терминале](terminal.ru.md#reading-content) буква `i` и буква `W` занимают по одной колонке. При выборе шрифта для Commander измеряют, на сколько сместится перо после каждой из них.",
             "en": "In a [terminal](terminal.en.md#reading-content), `i` and `W` each occupy one column. Commander checks how far the pen advances after each letter when selecting a font."
           },
-          "ru_context": "Для чего подбирают шрифт и расстояние между буквами?"
+          "ru_context": "Для чего подбирают шрифт и расстояние между буквами?",
+          "explanation": {
+            "ru": "Размер и начертание букв подбирают с учётом того, где предстоит читать текст. В строке программы особенно важно различать похожие знаки, например ноль и букву «О».",
+            "en": "The right type size and style depend on where the text will be read. In source code it is particularly important to distinguish similar characters such as zero and the letter O."
+          }
         },
         {
           "en": "most typographers do not design typefaces",
@@ -10877,6 +11015,10 @@
           "note": {
             "ru": "В строке из десяти букв девять промежутков. Если увеличить каждый промежуток на одну точку, строка удлинится на девять точек. Контуры букв останутся прежними.",
             "en": "A line of ten letters has nine gaps. Add one point to each gap and the line grows by nine points. The letter outlines stay the same."
+          },
+          "explanation": {
+            "ru": "Готовая гарнитура оставляет наборщику выбор размера букв, расстояний между ними и длины строки. Каждый из этих параметров влияет на читаемость текста.",
+            "en": "Even with an existing typeface, the typesetter chooses the type size, letter spacing and line length. Each choice affects readability."
           }
         },
         {
@@ -10895,7 +11037,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn852979143view0"
+          "verification_ref": "turn852979143view0",
+          "explanation": {
+            "ru": "При горизонтальном наборе точка, от которой откладывают положение очередной буквы, движется по базовой линии. У строчной «р» часть штриха опускается ниже этой линии.",
+            "en": "In horizontal text the pen moves along the baseline. The descender of a lowercase “p” extends below that line."
+          }
         },
         {
           "en": "HarfBuzz is a text-shaping engine.",
@@ -10911,6 +11057,10 @@
           "note": {
             "ru": "Две буквы `f` и `i` могут получить один общий рисунок, лигатуру. Если поискать `fi` в исходном [тексте](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content), найдутся обе буквы. Если сосчитать [подготовленные к выводу формы](../read.html?doc=html/operators/text-font.ru.md&lang=ru#purpose-glyphs), в этом месте их может оказаться всего одна.",
             "en": "The letters `f` and `i` can share a single shape called a ligature. Searching the source [text](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) for `fi` still finds both letters. Counting the [glyphs prepared for display](../read.html?doc=html/operators/text-font.en.md&lang=en#purpose-glyphs) may give just one at that position."
+          },
+          "explanation": {
+            "ru": "При подготовке текста к выводу HarfBuzz подбирает в шрифте глифы для последовательности символов и рассчитывает положение каждого глифа.",
+            "en": "To prepare text for display, HarfBuzz selects glyphs from a font for a sequence of characters and calculates the position of each glyph."
           }
         }
       ],
@@ -11877,7 +12027,11 @@
             "ru": "В [командной строке Commander](../commander.ru.md#terminal) можно оставить справа от курсора ещё не набранную до конца команду. Клавиша Enter передаст программе только текст слева от курсора.",
             "en": "In [Commander’s command line](../commander.en.md#terminal), an unfinished command can remain to the right of the cursor. Enter submits only the text on the left."
           },
-          "ru_context": "Как записывают команды?"
+          "ru_context": "Как записывают команды?",
+          "explanation": {
+            "ru": "Команду можно подготовить как строку обычного текста. Пока строка находится в редакторе команд, в ней можно исправить имя файла или дописать параметр.",
+            "en": "A command starts as a line of text. While the line is still in the command editor, you can correct a file name or add an argument."
+          }
         },
         {
           "en": "Most command-line interpreters support scripting, to various extents.",
@@ -11895,6 +12049,10 @@
           "note": {
             "ru": "В сценарий можно записать три действия — перейти в каталог, собрать список файлов и сохранить его. При следующем запуске достаточно передать имя другого каталога.",
             "en": "A script can enter a directory, list its files and save the list. On the next run, supply a different directory name."
+          },
+          "explanation": {
+            "ru": "Повторяющуюся последовательность команд можно сохранить в файле сценария. Имена каталогов, которые меняются от запуска к запуску, удобно передавать ему как параметры.",
+            "en": "A script saves a sequence of commands for reuse. Directory names that change from run to run can be passed as arguments."
           }
         },
         {
@@ -11913,7 +12071,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn852979143view1"
+          "verification_ref": "turn852979143view1",
+          "explanation": {
+            "ru": "Библиотека libvterm разбирает команды терминала и хранит состояние экрана. Получив команду перемещения курсора, она меняет координаты, по которым появится следующий печатный символ.",
+            "en": "The libvterm library interprets terminal commands and tracks the screen state. A cursor movement command changes the position where the next printable character will appear."
+          }
         },
         {
           "en": "relative to the window’s upper-left corner",
@@ -11930,6 +12092,10 @@
           "note": {
             "ru": "Так задано положение курсора в библиотеке curses. Для перехода к экранным координатам надо знать ещё и положение самого окна.",
             "en": "This is how the curses library locates a cursor. Converting to screen coordinates also requires the position of the window itself."
+          },
+          "explanation": {
+            "ru": "У каждого окна терминала может быть своя система координат. Если начало отсчёта находится в левом верхнем углу окна, курсор в этой точке имеет номер строки 0 и номер столбца 0.",
+            "en": "Each terminal window can have its own coordinate system. With a zero-based origin in the top left corner of the window, a cursor there has row 0 and column 0."
           }
         }
       ],
@@ -13448,7 +13614,11 @@
             "ru": "Поверните лист на четверть оборота. Три крупные угловые метки повернутся вместе с сеткой. По их взаимному расположению программа может определить ориентацию [изображения](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-content) до чтения данных.",
             "en": "Rotate the paper by a quarter turn. The three large corner markers rotate with the grid. Their relative positions let a reader establish the orientation of the [image](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-content) before reading the data."
           },
-          "ru_context": "Что видно на изображении QR-кода?"
+          "ru_context": "Что видно на изображении QR-кода?",
+          "explanation": {
+            "ru": "В QR-коде светлые и тёмные клетки образуют квадратную сетку. Часть клеток отведена под метки, по которым считыватель находит код и определяет его ориентацию.",
+            "en": "Light and dark cells form a square grid in a QR code. Some cells make up patterns that let a reader locate the code and determine its orientation."
+          }
         },
         {
           "en": "contains information specific to the labeled item",
@@ -13466,6 +13636,10 @@
           "note": {
             "ru": "Две упаковки одного товара могут нести одинаковый код. Сканер прочтёт номер товара, а цену касса найдёт в каталоге. При изменении цены этикетки с этим кодом останутся пригодными.",
             "en": "Two packages of the same product may carry the same code. The scanner reads a product number and the till looks up its price. A price change leaves those labels usable."
+          },
+          "explanation": {
+            "ru": "Штрихкод на товаре часто содержит только идентификатор. Остальные сведения о товаре программа получает по этому номеру.",
+            "en": "A retail barcode often carries just an identifier. The program uses that number to retrieve the other product details."
           }
         },
         {
@@ -13488,6 +13662,10 @@
           "note": {
             "ru": "Уменьшим масштаб с четырёх до двух [пикселей](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) на сторону модуля. У кода версии 1 сама сетка без полей займёт `42 × 42` вместо `84 × 84`. При [чтении кода](../read.html?doc=html/operators/image-barcode.ru.md&lang=ru#purpose-decoding) в обоих случаях нужно восстановить одну и ту же сетку из 21 ряда модулей.",
             "en": "Reduce the scale from four to two [pixels](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) per side of a module. A version 1 symbol without its margin now takes `42 × 42` in place of `84 × 84`. When [reading the code](../read.html?doc=html/operators/image-barcode.en.md&lang=en#purpose-decoding) we want to recover the 21 rows of modules at either image size."
+          },
+          "explanation": {
+            "ru": "Минимальная ячейка сетки QR-кода называется модулем. Она бывает тёмной или светлой и при выводе может занимать несколько пикселей по каждой стороне.",
+            "en": "The smallest cell of a QR code grid is called a module. A module is either dark or light and can cover several screen pixels on each side."
           }
         },
         {
@@ -13500,7 +13678,11 @@
           "source_kind": "documentation",
           "checked_at": "2026-12-20",
           "after_section": 2,
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "В QR-коде вместе с сообщением записаны данные для исправления ошибок. Если часть этикетки стёрлась, возможность восстановить текст зависит от числа повреждённых кодовых слов и выбранного уровня защиты.",
+            "en": "A QR code stores error correction data alongside the message. Whether a worn label remains readable depends on how many codewords were damaged and the correction level chosen."
+          }
         }
       ],
       "examples": [
@@ -14632,7 +14814,11 @@
             "ru": "Соседние отсчёты расположены в определённом порядке. При 8000 отсчётов в секунду между ними проходит 125 микросекунд. Чтобы восстановить этот интервал, нужно знать и [частоту записи](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-content).",
             "en": "The order of adjacent samples matters. At 8,000 samples per second, neighbouring values are 125 microseconds apart. Recovering that interval requires the [recording rate](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-content)."
           },
-          "ru_context": "Как записывается звуковая волна?"
+          "ru_context": "Как записывается звуковая волна?",
+          "explanation": {
+            "ru": "При цифровой записи измеряют уровень сигнала через равные промежутки времени. Значение одного такого измерения называют отсчётом.",
+            "en": "Digital recording measures the signal level at regular intervals. Each measurement is called a sample."
+          }
         },
         {
           "en": "recorded, edited, modified, and copied using computers",
@@ -14650,6 +14836,10 @@
           "note": {
             "ru": "При частоте 48 000 отсчётов в секунду пауза длиной четверть секунды занимает 12 000 отсчётов на канал. Для удаления паузы в стереозаписи вырезают один и тот же интервал в обоих каналах.",
             "en": "At 48,000 samples per second, a quarter-second pause occupies 12,000 samples per channel. To remove the pause from a stereo recording, cut the same interval from both channels."
+          },
+          "explanation": {
+            "ru": "Звуковой редактор переводит выбранный на шкале времени отрезок в диапазон номеров отсчётов. Этот диапазон можно скопировать, удалить или перенести в другое место записи.",
+            "en": "An audio editor converts a time selection into a range of sample indices. It can then copy, remove or move that range within the recording."
           }
         },
         {
@@ -14668,7 +14858,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn852979143view3"
+          "verification_ref": "turn852979143view3",
+          "explanation": {
+            "ru": "В стереозаписи один звуковой кадр содержит два отсчёта за один и тот же момент времени. Из 100 таких кадров получится 100 отсчётов левого канала и 100 правого.",
+            "en": "A stereo frame holds two samples taken at the same instant. A hundred frames contain a hundred samples for the left channel and a hundred for the right."
+          }
         }
       ],
       "examples": [
@@ -16018,7 +16212,11 @@
             "ru": "У двух файлов с одинаковым расширением могут различаться число каналов и частота отсчётов. Поэтому перед объединением записей проверьте [параметры звука](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content) в заголовках обоих файлов.",
             "en": "Two files with the same extension can differ in channel count and sample rate. Before joining recordings, check the [audio parameters](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) in both headers."
           },
-          "ru_context": "Для чего предназначен WAV?"
+          "ru_context": "Для чего предназначен WAV?",
+          "explanation": {
+            "ru": "В файле WAV вместе со звуковыми данными хранятся сведения, необходимые для их чтения. По заголовку программа узнаёт, как разделить поток байтов на звуковые кадры.",
+            "en": "A WAV file stores audio data along with the information needed to read it. The header tells the reader how to divide the byte stream into audio frames."
+          }
         },
         {
           "en": "a WAV container may hold a different format",
@@ -16036,6 +16234,10 @@
           "note": {
             "ru": "Один файл WAV может хранить 32-битные целые числа, другой — 32-битные числа с плавающей точкой. В обоих случаях отсчёт занимает четыре байта. Способ чтения этих байтов задаёт описание формата.",
             "en": "One WAV file may store 32-bit integers and another 32-bit floating-point values. Both use four bytes per sample. The format description tells the reader how to interpret the bytes."
+          },
+          "explanation": {
+            "ru": "Расширение `.wav` указывает на устройство файла. Чтобы узнать, как истолковать байты одного отсчёта, нужно прочитать описание формата внутри файла.",
+            "en": "The `.wav` extension identifies the container. To interpret the bytes of an individual sample, the reader needs the format information inside the file."
           }
         },
         {
@@ -16054,7 +16256,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn707590038view0"
+          "verification_ref": "turn707590038view0",
+          "explanation": {
+            "ru": "Библиотекой `dr_wav` можно записать в файл WAV отсчёты, полученные при декодировании. Чтобы проверить запись, откройте файл снова и сравните отсчёты в том же порядке и формате.",
+            "en": "With `dr_wav` you can write decoded samples to a WAV file. To check the recording, reopen it and compare the samples in the same order and format."
+          }
         },
         {
           "en": "FLAC does not support floating point samples.",
@@ -16066,7 +16272,11 @@
           "source_kind": "documentation",
           "checked_at": "2026-12-20",
           "after_section": 4,
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "Во FLAC хранятся целочисленные отсчёты. Если программа чтения выдаёт числа с плавающей точкой, преобразование происходит при декодировании.",
+            "en": "FLAC stores integer samples. If a reader supplies floating-point values, it performs the conversion during decoding."
+          }
         },
         {
           "en": "Returns sample width in bytes.",
@@ -16083,6 +16293,10 @@
           "note": {
             "ru": "Увеличение числа каналов меняет размер кадра. Ширина отдельного отсчёта может остаться прежней.",
             "en": "Adding channels changes the size of a frame. The width of an individual sample can stay the same."
+          },
+          "explanation": {
+            "ru": "Для несжатой записи с постоянной разрядностью ширину отсчёта измеряют числом байтов, отведённых одному каналу в один момент времени.",
+            "en": "In uncompressed audio with a fixed sample format, the sample width is the number of bytes used by one channel at a single instant."
           }
         }
       ],
@@ -16866,7 +17080,11 @@
             "ru": "У регулятора на клавиатуре можно записать положение и момент изменения. Такая [запись события](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content) позволяет впоследствии передвинуть момент изменения, не редактируя отдельные отсчёты звуковой волны.",
             "en": "A keyboard control can report its position and the time it changed. This [event record](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content) lets an editor shift the change in time without editing individual waveform samples."
           },
-          "ru_context": "Для каких задач применяют MIDI?"
+          "ru_context": "Для каких задач применяют MIDI?",
+          "explanation": {
+            "ru": "Запись MIDI позволяет отредактировать отдельное действие исполнителя и затем воспроизвести всю последовательность с этой поправкой. Например, можно сдвинуть момент нажатия клавиши.",
+            "en": "A MIDI recording lets you edit one action and replay the sequence with that change. For instance, you can move a keystroke earlier or later."
+          }
         },
         {
           "en": "specifies musical instructions, such as a note's pitch, timing and velocity",
@@ -16884,6 +17102,10 @@
           "note": {
             "ru": "Два исполнителя могут нажать одну клавишу с разной скоростью. При воспроизведении инструмент может учесть эту разницу, выбрав для более резкого нажатия другой образец звука.",
             "en": "Two players can strike the same key at different speeds. During playback an instrument can respond by selecting a different sample for the sharper strike."
+          },
+          "explanation": {
+            "ru": "В записи MIDI у события нажатия есть своё место во времени. Само сообщение указывает номер клавиши и скорость нажатия.",
+            "en": "A note-on event has a time in a MIDI sequence. The message itself specifies the key number and the velocity of the keystroke."
           }
         },
         {
@@ -16902,7 +17124,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn155443630view6"
+          "verification_ref": "turn155443630view6",
+          "explanation": {
+            "ru": "Синтезатор TinySoundFont берёт образцы звучания инструментов из банка SoundFont 2. Сменив инструмент в банке, можно услышать одну и ту же партию в другом тембре.",
+            "en": "TinySoundFont synthesizes audio from instrument samples in a SoundFont 2 bank. Selecting another instrument lets you hear the same part with a different timbre."
+          }
         },
         {
           "en": "MIDI is a music description language in digital (binary) form.",
@@ -16914,7 +17140,11 @@
           "source_kind": "documentation",
           "checked_at": "2026-12-20",
           "after_section": 0,
-          "label_words": 1
+          "label_words": 1,
+          "explanation": {
+            "ru": "В сообщении MIDI можно указать, какую клавишу нажали и с какой скоростью. Чтобы получить звуковую волну, эти сведения нужно передать инструменту или синтезатору.",
+            "en": "A MIDI message can specify which key was pressed and how fast. An instrument or synthesizer turns that information into a sound wave."
+          }
         }
       ],
       "examples": [
@@ -18445,7 +18675,11 @@
             "ru": "Если вычислить преобразование одной и той же записи напрямую и быстрым способом, ожидаются одни и те же коэффициенты. При сравнении чисел с [плавающей точкой](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content) учитывайте округление промежуточных результатов.",
             "en": "Computing the same transform directly and with a fast algorithm should yield the same coefficients. When comparing [floating-point values](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content), allow for rounding in intermediate results."
           },
-          "ru_context": "Что такое FFT?"
+          "ru_context": "Что такое FFT?",
+          "explanation": {
+            "ru": "Быстрое преобразование Фурье часто обозначают сокращением БПФ. Это способ вычислить дискретное преобразование Фурье, используя повторяющиеся части расчёта.",
+            "en": "The fast Fourier transform, or FFT, computes a discrete Fourier transform by reusing intermediate results."
+          }
         },
         {
           "en": "decomposing a sequence of values into components of different frequencies",
@@ -18463,6 +18697,10 @@
           "note": {
             "ru": "За одну секунду медленное колебание совершило два полных периода, быстрое — пять. По одному отсчёту их суммы трудно различить эти колебания. В спектре всей записи видны составляющие на 2 и 5 Гц.",
             "en": "In one second a slow oscillation completes two cycles and a faster one completes five. One sample of their sum reveals little about either term. The spectrum of the full recording shows components at 2 and 5 Hz."
+          },
+          "explanation": {
+            "ru": "Дискретное преобразование Фурье позволяет перейти от отсчётов во времени к коэффициентам отдельных частот. По этим коэффициентам можно судить, какие колебания дают наибольший вклад в сигнал.",
+            "en": "The discrete Fourier transform converts time samples into coefficients for individual frequencies. The coefficients reveal which oscillations contribute most to the signal."
           }
         },
         {
@@ -18481,7 +18719,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn155443630view5"
+          "verification_ref": "turn155443630view5",
+          "explanation": {
+            "ru": "В версии KissFFT с плавающей точкой прямое и обратное преобразования не делят результат на число отсчётов. Для ряда из восьми отсчётов после обоих преобразований надо разделить каждое полученное значение на восемь.",
+            "en": "The floating-point version of KissFFT leaves both transforms unscaled. After a forward and inverse transform of eight samples, divide each result by eight to recover the original values."
+          }
         },
         {
           "en": "cycles per unit of the sample spacing",
@@ -18498,6 +18740,10 @@
           "note": {
             "ru": "Если интервал измеряется в секундах, частота выражается в периодах за секунду, то есть в герцах. В нашем примере один период на весь отрезок соответствует 1000 Гц.",
             "en": "When the interval is in seconds, frequency is measured in cycles per second, or hertz. Here a single cycle over the whole window gives 1000 Hz."
+          },
+          "explanation": {
+            "ru": "Единица частоты зависит от того, в каких единицах измерен шаг между соседними отсчётами. Для пространственного сигнала с шагом в метрах частота показывает число периодов на метр.",
+            "en": "The unit of frequency depends on the unit of the spacing between samples. For a spatial signal sampled at intervals measured in metres, frequency counts cycles per metre."
           }
         }
       ],
@@ -19657,7 +19903,11 @@
             "ru": "При измерении температуры резкий скачок может оказаться помехой или началом настоящего нагрева. Сглаживание подавит одиночный выброс, но способно задержать и сигнал для [регулятора](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-content).",
             "en": "A sudden temperature change may be interference or the start of actual heating. Smoothing can suppress a lone spike, but it can also delay the signal sent to a [controller](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-content)."
           },
-          "ru_context": "Зачем применяют фильтр?"
+          "ru_context": "Зачем применяют фильтр?",
+          "explanation": {
+            "ru": "Фильтр может по-разному усиливать и ослаблять составляющие сигнала. Выбор зависит от того, какие изменения важно сохранить.",
+            "en": "A filter can amplify some components of a signal and attenuate others. The choice depends on which variations matter."
+          }
         },
         {
           "en": "how it will respond to any input",
@@ -19675,6 +19925,10 @@
           "note": {
             "ru": "Фильтр вычитает из каждого показания предыдущее. Для ряда 8, 8, 11, 11 после первого измерения он выдаст 0, 3, 0. Постоянный уровень исчез, а величина скачка сохранилась.",
             "en": "A filter subtracts the previous reading from each new one. After the first reading in 8, 8, 11, 11 it outputs 0, 3, 0. The constant level disappears and the size of the step remains."
+          },
+          "explanation": {
+            "ru": "Если известны правило работы фильтра и его начальное состояние, можно заранее рассчитать, что он выдаст при заданной последовательности измерений.",
+            "en": "Given a filter’s rule and initial state, we can predict its output for a sequence of measurements."
           }
         },
         {
@@ -19693,7 +19947,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn707590038view3"
+          "verification_ref": "turn707590038view3",
+          "explanation": {
+            "ru": "Фильтр с конечной импульсной характеристикой можно вычислить по нескольким последним входным отсчётам. Например, скользящее среднее по трём точкам зависит только от этих трёх значений.",
+            "en": "A finite impulse response filter can compute its output from a fixed number of recent input samples. A three-point moving average, for example, depends only on those three values."
+          }
         },
         {
           "en": "Downsample the signal after applying an anti-aliasing filter.",
@@ -19705,7 +19963,11 @@
           "source_kind": "documentation",
           "checked_at": "2026-12-20",
           "after_section": 4,
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "Чтобы вдвое уменьшить частоту отсчётов, сначала ослабляют составляющие с частотами выше половины новой частоты отсчётов. Иначе после прореживания в сигнале могут появиться ложные низкие частоты.",
+            "en": "Before halving the sample rate, attenuate components above half the new rate. Otherwise they can appear as spurious lower frequencies after downsampling."
+          }
         }
       ],
       "examples": [
@@ -20600,7 +20862,11 @@
             "ru": "Если передатчик выбирает одно из четырёх различных состояний сигнала, выбором можно передать два бита. При тысяче выборов в секунду получается 2000 бит в секунду до учёта служебных данных и [контрольных значений](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-content).",
             "en": "With four distinct signal states, each choice can represent two bits. A thousand choices per second give 2,000 bits per second before allowing for overhead and [check values](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-content)."
           },
-          "ru_context": "Во что модулятор преобразует данные?"
+          "ru_context": "Во что модулятор преобразует данные?",
+          "explanation": {
+            "ru": "Модулятор сопоставляет группам битов различимые состояния сигнала. По звуковому каналу их можно передавать, например, тонами разной частоты.",
+            "en": "A modulator maps groups of bits to distinguishable signal states. Over an audio channel, for example, it can use tones of different frequencies."
+          }
         },
         {
           "en": "can be transmitted easily and decoded reliably",
@@ -20618,6 +20884,10 @@
           "note": {
             "ru": "Пусть нулю соответствует уровень 1, единице — уровень 5, а порог решения равен 3. Приёмник отнесёт измерение 1,4 к нулю, а 4,6 — к единице. В обоих случаях отклонение равно 0,4.",
             "en": "Suppose level 1 represents zero, level 5 represents one and the decision threshold is 3. The receiver reads 1.4 as zero and 4.6 as one. Both levels have shifted by 0.4."
+          },
+          "explanation": {
+            "ru": "По пути к приёмнику сигнал искажается. Чем дальше друг от друга выбранные уровни сигнала, тем сильнее может быть помеха, при которой приёмник ещё различает их.",
+            "en": "A signal can change on its way to the receiver. Separating the signal levels further lets the receiver distinguish them in the presence of stronger noise."
           }
         },
         {
@@ -20636,7 +20906,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn362197303view0"
+          "verification_ref": "turn362197303view0",
+          "explanation": {
+            "ru": "Библиотека Quiet превращает байты сообщения в последовательность звуковых отсчётов. Можно передать эти отсчёты прямо приёмнику в памяти и проверить весь обмен без динамика и микрофона.",
+            "en": "The Quiet library turns message bytes into audio samples. Passing the samples directly to a receiver in memory lets you test the exchange without a speaker or microphone."
+          }
         },
         {
           "en": "a CRC is not an error-correction code.",
@@ -20648,7 +20922,11 @@
           "source_kind": "documentation",
           "checked_at": "2026-12-20",
           "after_section": 2,
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "Если контрольная сумма CRC приёмника отличается от переданной, данные расходятся. По одному этому признаку нельзя установить, какой бит следует исправить.",
+            "en": "If the receiver computes a different CRC from the one sent, the check has detected an error. The mismatch alone does not tell the receiver which bit to correct."
+          }
         }
       ],
       "examples": [
@@ -21402,7 +21680,11 @@
             "ru": "В десятичной записи 3,75 × 10² = 375, а 3,75 × 10⁻² = 0,0375. Значащая часть осталась прежней. Изменился только [показатель степени](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-content).",
             "en": "In decimal notation, 3.75 × 10² = 375 and 3.75 × 10⁻² = 0.0375. The significand stays the same. Only the [exponent](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-content) changes."
           },
-          "ru_context": "Как в определении числа с плавающей точкой описана значащая часть при заданном основании системы счисления?"
+          "ru_context": "Как в определении числа с плавающей точкой описана значащая часть при заданном основании системы счисления?",
+          "explanation": {
+            "ru": "В записи с плавающей точкой значащую часть умножают на целую степень основания. В десятичной системе основание равно десяти, в двоичной — двум.",
+            "en": "A floating-point number is a significand multiplied by an integer power of the base. The base is ten in decimal and two in binary."
+          }
         },
         {
           "en": "rounding any result that is not a floating-point number itself",
@@ -21420,6 +21702,10 @@
           "note": {
             "ru": "Ограничимся пятью значащими десятичными цифрами. Слагаемые 12,345 и 1,0001 помещаются целиком. В сумме 13,3451 уже шесть цифр. При округлении до ближайшего значения останется 13,345.",
             "en": "Allow five significant decimal digits. Both 12.345 and 1.0001 fit exactly. Their sum, 13.3451, needs six digits. Rounding to the nearest representable value gives 13.345."
+          },
+          "explanation": {
+            "ru": "Даже если оба слагаемых представлены точно, их сумма может потребовать больше разрядов, чем позволяет формат. Тогда результат приходится округлять.",
+            "en": "Even when both operands are exact, their sum may require more digits than the format allows. The result must then be rounded."
           }
         },
         {
@@ -21442,6 +21728,10 @@
           "note": {
             "ru": "Отсчитаем от единицы соседние значения `1`, `1 + 2⁻⁵²` и `1 + 2 × 2⁻⁵²`. Первая середина округлится вниз, следующая вверх. В обоих случаях младший разряд выбранного числа чётный. Когда прибавка исчезает при таком округлении, пригодятся [функции для малых изменений](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-content).",
             "en": "Starting at one, mark the neighbours `1`, `1 + 2⁻⁵²` and `1 + 2 × 2⁻⁵²`. The first midpoint rounds down, the next one up. In both cases the chosen number has an even last digit. When rounding swallows an increment, [functions for small changes](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-content) can help."
+          },
+          "explanation": {
+            "ru": "При округлении к ближайшему выбирают представимое число с наименьшей ошибкой. Если оба соседа одинаково близки, выбирают тот, у которого последняя сохраняемая цифра чётная.",
+            "en": "Rounding to nearest selects the representable number with the smallest error. If both neighbours are equally close, the one with an even last retained digit wins."
           }
         },
         {
@@ -21455,7 +21745,11 @@
           "checked_at": "2026-12-20",
           "after_section": 4,
           "translation_scope": "excerpt",
-          "label_words": 4
+          "label_words": 4,
+          "explanation": {
+            "ru": "Наибольшее конечное число зависит от формата. Например, в двоичном формате одинарной точности оно приблизительно равно 3,4 × 10³⁸, а в формате двойной точности — 1,8 × 10³⁰⁸.",
+            "en": "The largest finite value depends on the format. It is about 3.4 × 10³⁸ in IEEE binary32 and 1.8 × 10³⁰⁸ in binary64."
+          }
         },
         {
           "en": "Decimal numbers can be represented exactly.",
@@ -21470,8 +21764,12 @@
           "after_section": 4,
           "label_words": 3,
           "note": {
-            "ru": "Попробуйте в Python после `from decimal import Decimal` сравнить `Decimal(\"0.1\")` и `Decimal(0.1)`. Первая запись задаёт ровно одну десятую. Вторая точно переносит уже округлённое двоичное число, и сравнение на равенство даст `False`. Важно, как мы [прочли число](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content) ещё до начала арифметики.",
-            "en": "In Python, after `from decimal import Decimal` compare `Decimal(\"0.1\")` with `Decimal(0.1)`. The first specifies one tenth exactly. The second exactly converts a binary number that was already rounded, so equality gives `False`. How we [read the number](../read.html?doc=html/reading/json.en.md&lang=en#reading-content) matters before arithmetic even starts."
+            "ru": "Из строки `0.1` можно получить ровно одну десятую. Если сначала округлить число в двоичном формате, перевод в десятичную запись сохранит и ошибку округления.",
+            "en": "The string `0.1` can represent one tenth exactly. If the number is first rounded in binary, conversion to decimal preserves the rounding error as well."
+          },
+          "explanation": {
+            "ru": "Конечную десятичную дробь можно точно задать цифрами и положением десятичной точки. При переводе из другого формата сохраняется то значение, которое получилось на предыдущем шаге.",
+            "en": "A terminating decimal can be specified exactly by its digits and the position of the decimal point. Converting from another format starts with the value already stored in that format."
           }
         }
       ],
@@ -22265,7 +22563,11 @@
             "ru": "Сколько разрядов добавит единица к числу `999999`? Десятичная запись вырастет на один знак, двоичная сохранит 20 разрядов. Проверьте, между какими степенями двойки лежат оба числа. Поэтому при [преобразовании числа в текст](../read.html?doc=html/operators/number-bigint.ru.md&lang=ru#purpose-conversion) размер строки и размер числа в памяти вычисляют по-разному.",
             "en": "How many digits does adding one to `999999` cost? The decimal representation gains one digit, while the binary one still has 20. Check which powers of two bracket both values. When [converting a number to text](../read.html?doc=html/operators/number-bigint.en.md&lang=en#purpose-conversion), the string length and memory size of the number require different calculations."
           },
-          "ru_context": "Чем ограничена длина числа, если разряды можно добавлять по мере надобности?"
+          "ru_context": "Чем ограничена длина числа, если разряды можно добавлять по мере надобности?",
+          "explanation": {
+            "ru": "У целого числа произвольной точности разряды можно добавлять по мере надобности. В конце концов размер числа ограничит доступная память.",
+            "en": "An arbitrary-precision integer can grow as more digits are needed. Available memory ultimately limits the size of the number."
+          }
         },
         {
           "en": "these implementations typically use variable-length arrays of digits",
@@ -22283,6 +22585,10 @@
           "note": {
             "ru": "В системе счисления с основанием 1000 число 2 005 017 можно хранить в трёх [ячейках массива](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content). От старшего разряда к младшему в них записаны 2, 5 и 17. Для печати последние две группы дополняют нулями слева до трёх цифр.",
             "en": "In base 1000, three [array cells](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) can hold 2,005,017. From most to least significant, their values are 2, 5 and 17. For display, pad each of the last two groups on the left with zeros to three digits."
+          },
+          "explanation": {
+            "ru": "Длинное целое можно хранить в массиве разрядов. Чем больше основание системы счисления, тем меньше ячеек понадобится для того же числа.",
+            "en": "A large integer can be stored in an array of digits. A larger base lets the same number fit into fewer entries."
           }
         },
         {
@@ -22301,7 +22607,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn958005032view3"
+          "verification_ref": "turn958005032view3",
+          "explanation": {
+            "ru": "В языке Go тип `big.Int` хранит целое число произвольной точности со знаком. Если взять два таких числа для числителя и знаменателя, можно хранить точную дробь, даже когда её числитель уже не помещается в машинное слово.",
+            "en": "The Go type `big.Int` holds a signed integer of arbitrary precision. Using two such integers for a numerator and denominator keeps a fraction exact even when its numerator outgrows a machine word."
+          }
         },
         {
           "en": "Free the space occupied by x.",
@@ -22314,7 +22624,11 @@
           "checked_at": "2026-12-20",
           "after_section": 4,
           "translation_scope": "excerpt",
-          "label_words": 3
+          "label_words": 3,
+          "explanation": {
+            "ru": "В библиотеке GMP после последнего обращения к большому целому `x` вызывают `mpz_clear(x)`. Вызов освобождает память, которую библиотека отвела под разряды этого числа.",
+            "en": "In GMP, call `mpz_clear(x)` after the last use of a large integer `x`. This releases the storage the library allocated for its digits."
+          }
         }
       ],
       "examples": [
@@ -23303,7 +23617,11 @@
             "ru": "В точке x = 0 экспонента равна 1. Значит, и наклон её графика там равен 1. Касательная при x = 0,01 даёт 1,01. Так можно сделать первый приближённый шаг при решении [дифференциального уравнения](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-content) y′ = y.",
             "en": "At x = 0 the exponential is 1, so its slope there is also 1. The tangent line gives 1.01 at x = 0.01. This gives a first approximate step in solving the [differential equation](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content) y′ = y."
           },
-          "ru_context": "Какое свойство экспоненты позволяет узнать её мгновенную скорость роста по одному значению?"
+          "ru_context": "Какое свойство экспоненты позволяет узнать её мгновенную скорость роста по одному значению?",
+          "explanation": {
+            "ru": "У экспоненты `exp(x)` производная в каждой точке равна значению самой функции. Поэтому по высоте графика можно сразу определить наклон касательной.",
+            "en": "The derivative of `exp(x)` equals the function itself at every point. The height of its graph therefore gives the slope of the tangent."
+          }
         },
         {
           "en": "log1p(x) = log(1+x)",
@@ -23325,6 +23643,10 @@
           "note": {
             "ru": "Возьмём `x = 2⁻⁵⁴`. В [binary64](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content) при округлении к ближайшему `1 + x` превратится в `1`. Тогда `log(1 + x)` даст ноль. Передав саму прибавку в [функцию](../read.html?doc=html/operators/math.ru.md&lang=ru#purpose-transcendental) `log1p`, получим положительное число, очень близкое к `x`.",
             "en": "Take `x = 2⁻⁵⁴`. With [binary64](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content) rounding to nearest, `1 + x` becomes `1`. Then `log(1 + x)` gives zero. Pass the increment itself to the [function](../read.html?doc=html/operators/math.en.md&lang=en#purpose-transcendental) `log1p` and we get a positive number very close to `x`."
+          },
+          "explanation": {
+            "ru": "Функция `log1p(x)` вычисляет натуральный логарифм суммы единицы и `x`. Такой способ позволяет передать малую прибавку отдельно и сохранить её при вычислении.",
+            "en": "The function `log1p(x)` computes the natural logarithm of one plus `x`. Passing a small increment separately lets the calculation retain its contribution."
           }
         },
         {
@@ -23338,7 +23660,11 @@
           "checked_at": "2026-12-20",
           "after_section": 2,
           "translation_scope": "excerpt",
-          "label_words": 4
+          "label_words": 4,
+          "explanation": {
+            "ru": "При малом `x` значение `exp(x)` может округлиться до единицы. Функция `expm1(x)` вычисляет разность `exp(x) − 1` сразу и позволяет сохранить малое приращение.",
+            "en": "For small `x`, `exp(x)` may round to 1. The function `expm1(x)` computes `exp(x) − 1` directly to preserve the small increment."
+          }
         }
       ],
       "examples": [
@@ -24961,7 +25287,11 @@
             "ru": "Например, запись B(2, 3) обозначает значение бета-функции. Его можно получить [интегрированием](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-content) выражения x(1 − x)² от 0 до 1. Получится 1/12.",
             "en": "For example, B(2, 3) denotes a value of the beta function. [Integrating](../read.html?doc=html/reading/integration.en.md&lang=en#reading-content) x(1 − x)² from 0 to 1 gives that value, 1/12."
           },
-          "ru_context": "Что помогает узнать одну и ту же специальную функцию в формулах из разных областей математики?"
+          "ru_context": "Что помогает узнать одну и ту же специальную функцию в формулах из разных областей математики?",
+          "explanation": {
+            "ru": "Специальным функциям, которые часто встречаются в разных задачах, дают имена и условные обозначения. По ним можно узнать одну и ту же функцию в таблице, формуле и описании вычислительного метода.",
+            "en": "Special functions that recur in different problems acquire names and conventional symbols. These help readers recognise the same function in a table, a formula and a numerical method."
+          }
         },
         {
           "en": "appear as solutions of differential equations or integrals of elementary functions",
@@ -24979,6 +25309,10 @@
           "note": {
             "ru": "Верхний предел [интеграла](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-content) можно менять. Например, интеграл от exp(−t²) по t от 0 до x, умноженный на 2/√π, задаёт функцию ошибок erf(x). При x = 0 границы совпадают, поэтому erf(0) = 0.",
             "en": "The upper limit of an [integral](../read.html?doc=html/reading/integration.en.md&lang=en#reading-content) can vary. For example, integrating exp(−t²) with respect to t from 0 to x and multiplying by 2/√π defines the error function erf(x). At x = 0 the limits coincide, so erf(0) = 0."
+          },
+          "explanation": {
+            "ru": "Многие специальные функции впервые появляются в задаче как решения дифференциальных уравнений. Другие удобно задать интегралом, в котором один из пределов или параметров меняется.",
+            "en": "Many special functions arise as solutions of differential equations. Others can be defined by an integral with a variable limit or parameter."
           }
         },
         {
@@ -24997,7 +25331,11 @@
           "after_section": 4,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn958005032view5"
+          "verification_ref": "turn958005032view5",
+          "explanation": {
+            "ru": "При больших положительных аргументах гамма-функция может выйти за пределы числового формата. Её натуральный логарифм растёт медленнее, поэтому его удобно вычислять напрямую.",
+            "en": "For large positive arguments the gamma function can exceed the range of the number format. Its natural logarithm grows more slowly and can be computed directly."
+          }
         },
         {
           "en": "Γ(z+1) = zΓ(z).",
@@ -25010,7 +25348,11 @@
           "checked_at": "2026-12-20",
           "after_section": 1,
           "translation_scope": "excerpt",
-          "label_words": 3
+          "label_words": 3,
+          "explanation": {
+            "ru": "Увеличение аргумента гамма-функции на единицу умножает её значение на прежний аргумент. Например, из Γ(4) = 6 получаем Γ(5) = 4 × 6 = 24.",
+            "en": "Increasing the argument of the gamma function by one multiplies its value by the original argument. For example, Γ(4) = 6 gives Γ(5) = 4 × 6 = 24."
+          }
         }
       ],
       "examples": [
@@ -26615,7 +26957,11 @@
             "ru": "Соединим прямые y = x слева от нуля и y = 2x справа. Обе проходят через начало координат. Слева [наклон](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-content) равен 1, справа 2. Разрыва нет, но в точке стыка виден угол.",
             "en": "Join y = x on the left of zero to y = 2x on the right. Both pass through the origin. The [slope](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content) is 1 on the left and 2 on the right. The graph has a corner at the join even though there is no gap."
           },
-          "ru_context": "Что проверяют в узле, где соединяются две части сплайна?"
+          "ru_context": "Что проверяют в узле, где соединяются две части сплайна?",
+          "explanation": {
+            "ru": "В узле сплайна сходятся две части кривой. Чтобы проверить гладкость стыка, сравнивают значения функции слева и справа, а затем её производные нужных порядков.",
+            "en": "Two pieces of a spline meet at a knot. To check smoothness there, compare the function values on both sides and then the derivatives up to the required order."
+          }
         },
         {
           "en": "curves and surfaces through a set of control points",
@@ -26633,6 +26979,10 @@
           "note": {
             "ru": "Зададим один квадратичный сегмент Безье точками (0, 0), (1, 2) и (2, 0). При параметре ½ их веса равны ¼, ½ и ¼. На кривой получится точка (1, 1). Средняя контрольная точка лежит на единицу выше.",
             "en": "Let (0, 0), (1, 2) and (2, 0) define one quadratic Bézier segment. At parameter ½ their weights are ¼, ½ and ¼. The point on the curve is (1, 1). The middle control point lies one unit higher."
+          },
+          "explanation": {
+            "ru": "В проектировании форму кривой или поверхности удобно задавать управляющими точками. При построении сплайна каждая такая точка вносит свой вклад с определённым весом.",
+            "en": "Control points offer a convenient way to design a curve or surface. In a spline, each control point contributes with a weight that varies along the curve."
           }
         },
         {
@@ -26651,7 +27001,11 @@
           "after_section": 0,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn958005032view6"
+          "verification_ref": "turn958005032view6",
+          "explanation": {
+            "ru": "Степень сплайна и число координат точки выбирают независимо. Кубический сплайн может задавать как линию на плоскости, так и траекторию в пространстве.",
+            "en": "The degree of a spline and the number of coordinates per point are independent choices. A cubic spline can describe a curve in a plane or a path through space."
+          }
         },
         {
           "en": "Piecewise cubic interpolator to fit values (C2 smooth).",
@@ -26668,6 +27022,10 @@
           "note": {
             "ru": "У кубической кривой с гладкостью `C2` в месте стыка совпадают значение и первые две производные с обеих сторон. Представьте, что по горизонтали отложено время, по вертикали — положение [персонажа](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content). Тогда на стыке сохраняются и скорость, и ускорение. Их можно проверить, [вычислив производные](../read.html?doc=html/operators/math-spline.ru.md&lang=ru#purpose-derivatives) по обе стороны стыка.",
             "en": "For a cubic curve with `C2` continuity, the value and the first two derivatives match from both sides of a join. Put time on the horizontal axis and a [character’s](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) position on the vertical axis. Both velocity and acceleration then agree at the join. Check by [evaluating the derivatives](../read.html?doc=html/operators/math-spline.en.md&lang=en#purpose-derivatives) on either side."
+          },
+          "explanation": {
+            "ru": "Кубический сплайн соединяет заданные точки участками полиномов третьей степени. Коэффициенты соседних участков подбирают согласованно, чтобы кривая сохраняла гладкость при переходе через узел.",
+            "en": "A cubic spline interpolates the given points with pieces of cubic polynomials. The coefficients of adjacent pieces are chosen together so the curve stays smooth as it crosses a knot."
           }
         }
       ],
@@ -28298,7 +28656,11 @@
             "ru": "Пусть скорость за две секунды равномерно растёт от 0 до 6 метров в секунду. Под графиком скорости получился треугольник с основанием 2 и высотой 6. Его площадь `2 × 6 / 2 = 6` даёт путь в метрах. С такого ответа удобно начинать проверку [численного интегрирования](../read.html?doc=html/operators/math-integrate.ru.md&lang=ru#purpose-quadrature) скорости вдоль [траектории](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-content).",
             "en": "Suppose speed increases uniformly from 0 to 6 metres per second over two seconds. The graph encloses a triangle with base 2 and height 6. Its area, `2 × 6 / 2 = 6`, gives the distance in metres. This is a handy first check on [numerical integration](../read.html?doc=html/operators/math-integrate.en.md&lang=en#purpose-quadrature) of speed along a [path](../read.html?doc=html/reading/splines.en.md&lang=en#reading-content)."
           },
-          "ru_context": "Какую задачу решает численное интегрирование?"
+          "ru_context": "Какую задачу решает численное интегрирование?",
+          "explanation": {
+            "ru": "Численное интегрирование даёт приближённое значение определённого интеграла по значениям функции в отдельных точках. Так по показаниям спидометра можно оценить пройденный путь.",
+            "en": "Numerical integration estimates a definite integral from values of the function at individual points. For example, speedometer readings can yield an estimate of the distance travelled."
+          }
         },
         {
           "en": "finding a square with the same area as a given plane figure",
@@ -28316,6 +28678,10 @@
           "note": {
             "ru": "Площадь прямоугольника со сторонами 2 и 8 равна 16. У квадрата той же площади сторона равна 4. Периметры различны — 20 у прямоугольника и 16 у квадрата.",
             "en": "A rectangle with sides 2 and 8 has area 16. A square of equal area has side 4. The perimeters differ, 20 for the rectangle and 16 for the square."
+          },
+          "explanation": {
+            "ru": "Изначально задача квадратуры состояла в том, чтобы построить квадрат той же площади, что и заданная фигура. В численных расчётах квадратурой называют способ приближённого вычисления интеграла.",
+            "en": "The original problem of quadrature was to construct a square equal in area to a given figure. In numerical work a quadrature rule approximates a definite integral."
           }
         },
         {
@@ -28334,7 +28700,11 @@
           "after_section": 4,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn424267738view0"
+          "verification_ref": "turn424267738view0",
+          "explanation": {
+            "ru": "У определённого интеграла один из пределов может быть бесконечным. Например, если отодвигать правую границу всё дальше, площадь под убывающей кривой может стремиться к конечному числу.",
+            "en": "A definite integral can have an infinite limit of integration. As the right endpoint moves farther out, the area under a decreasing curve can approach a finite value."
+          }
         },
         {
           "en": "Compute a definite integral using fixed-order Gaussian quadrature.",
@@ -28347,7 +28717,11 @@
           "checked_at": "2026-12-20",
           "after_section": 2,
           "translation_scope": "excerpt",
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "В формуле Гаусса заранее выбирают число узлов. Значение функции в каждом узле умножают на его вес, затем складывают полученные произведения.",
+            "en": "A fixed-order Gaussian quadrature rule uses a predetermined number of nodes. Multiply the function value at each node by its weight and add the products."
+          }
         },
         {
           "en": "using the composite trapezoidal rule",
@@ -28364,6 +28738,10 @@
           "note": {
             "ru": "В составной формуле соседние точки соединяют отрезками, получают по трапеции на каждом промежутке и складывают их площади. Начнём с одного промежутка.",
             "en": "The composite rule joins neighbouring points with straight lines and sums the trapezoid areas over all intervals. Start with a single interval."
+          },
+          "explanation": {
+            "ru": "Если известны лишь отдельные значения функции, интеграл можно приближённо вычислить методом трапеций. На каждом промежутке этот метод берёт среднее арифметическое значений на концах.",
+            "en": "When only sampled values of a function are available, the trapezoidal rule can approximate the integral. It uses the arithmetic mean of the endpoint values on each interval."
           }
         }
       ],
@@ -29468,7 +29846,11 @@
             "ru": "Два маршрута имеют длину 8 и 10 км. При скоростях 16 и 25 км/ч поездка займёт соответственно 30 и 24 минуты. Если минимизировать [длину пути](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-content), выиграет первый маршрут. По времени выгоднее второй.",
             "en": "Two routes are 8 and 10 km long. At speeds of 16 and 25 km/h respectively, they take 30 and 24 minutes. Minimizing [distance](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-content) selects the first route. Minimizing travel time selects the second."
           },
-          "ru_context": "В чём состоит задача оптимизации, когда множество допустимых решений уже задано?"
+          "ru_context": "В чём состоит задача оптимизации, когда множество допустимых решений уже задано?",
+          "explanation": {
+            "ru": "Чтобы выбрать лучшее из допустимых решений, нужно определить, по какому признаку их сравнивать. Если изменить цель, лучшим может оказаться другой вариант.",
+            "en": "Choosing the best feasible solution requires a criterion. A change of objective can change the preferred solution even when the available choices stay the same."
+          }
         },
         {
           "en": "maximizing or minimizing a real function",
@@ -29486,6 +29868,10 @@
           "note": {
             "ru": "Для функции (x − 3)² на всей числовой прямой минимум равен 0 при x = 3. Ограничим поиск отрезком от 0 до 2. Лучшее допустимое значение x теперь равно 2, а значение функции в этой точке равно 1.",
             "en": "The minimum of (x − 3)² on the real line is 0 at x = 3. Restrict the search to the interval from 0 to 2. The best admissible input is now 2, and the function value there is 1."
+          },
+          "explanation": {
+            "ru": "Целевая функция сопоставляет каждому решению число. В зависимости от задачи ищут наименьшее или наибольшее значение этой функции в допустимой области.",
+            "en": "An objective function assigns a number to each candidate. Depending on the problem, we seek its smallest or largest value over the feasible set."
           }
         },
         {
@@ -29504,7 +29890,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn324418178view0"
+          "verification_ref": "turn324418178view0",
+          "explanation": {
+            "ru": "Метод L-BFGS ищет минимум функции без ограничений на параметры. При подборе прямой он может менять наклон и свободный член, чтобы уменьшить сумму квадратов отклонений от измеренных точек.",
+            "en": "L-BFGS minimises a function without constraints on its parameters. When fitting a line, it can adjust the slope and intercept to reduce the sum of squared residuals."
+          }
         },
         {
           "en": "The reason for algorithm termination:",
@@ -29521,6 +29911,10 @@
           "note": {
             "ru": "Ограничим [поиск минимума](../read.html?doc=html/operators/math-optimize.ru.md&lang=ru#purpose-operations) функции `(x − 3)²` отрезком от 0 до 2. Правильный ответ `x = 2` лежит на границе. Наклон там ещё отрицательный, но следующий шаг вправо уже запрещён. Поэтому вместе с причиной остановки стоит проверить, какие шаги были допустимы.",
             "en": "Restrict the [search for a minimum](../read.html?doc=html/operators/math-optimize.en.md&lang=en#purpose-operations) of `(x − 3)²` to the interval from 0 to 2. The correct answer, `x = 2`, lies on the boundary. The slope is still negative, but another step to the right is forbidden. Check which steps were available alongside the reported reason for stopping."
+          },
+          "explanation": {
+            "ru": "Вместе с найденной точкой программа сообщает, почему остановился поиск. Достижение требуемой точности и исчерпание допустимого числа шагов дают разные основания доверять результату.",
+            "en": "Along with the point it found, a solver reports why it stopped. Meeting a tolerance and running out of iterations give different grounds for trusting the result."
           }
         }
       ],
@@ -30752,7 +31146,11 @@
             "ru": "При движении вдоль оси со скоростью 3 м/с уравнение для координаты имеет вид x′ = 3. За 4 секунды [перемещение](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) составит 12 м. Чтобы получить координату 17 м, нужно ещё знать, что движение началось с отметки 5 м.",
             "en": "At a constant speed of 3 m/s along the positive axis, the position satisfies x′ = 3. After 4 seconds the [displacement](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) is 12 m. Obtaining the position 17 m also requires the initial position, 5 m."
           },
-          "ru_context": "Чем отличается дифференциальное уравнение для одной или нескольких неизвестных функций?"
+          "ru_context": "Чем отличается дифференциальное уравнение для одной или нескольких неизвестных функций?",
+          "explanation": {
+            "ru": "В дифференциальном уравнении встречаются производные неизвестной функции. Например, если нужно найти положение движущегося тела в каждый момент времени, в уравнение может входить его скорость.",
+            "en": "A differential equation involves derivatives of an unknown function. For example, an equation for a moving object’s position over time may involve its velocity."
+          }
         },
         {
           "en": "describes dynamically changing phenomena, evolution, and variation",
@@ -30770,6 +31168,10 @@
           "note": {
             "ru": "В комнате 20 °C. Если скорость остывания чая пропорциональна разности температур, то при 80 °C чай остывает вдвое быстрее, чем при 50 °C. Разность в первом случае равна 60 градусам, во втором — 30.",
             "en": "A room is at 20 °C. If tea cools at a rate proportional to the temperature difference, it cools twice as fast at 80 °C as at 50 °C. The differences are 60 degrees and 30 degrees respectively."
+          },
+          "explanation": {
+            "ru": "В модели процесса скорость изменения величины часто зависит от её текущего значения. Дифференциальное уравнение задаёт эту зависимость.",
+            "en": "In a model of a changing process, the rate of change of a quantity often depends on its current value. A differential equation specifies that dependence."
           }
         },
         {
@@ -30788,7 +31190,11 @@
           "after_section": 0,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn958005032view0"
+          "verification_ref": "turn958005032view0",
+          "explanation": {
+            "ru": "Пусть `y` — объём воды в баке, а `t` — время. Уравнение `dy/dt = f(t, y)` позволяет задать скорость наполнения бака с учётом времени и того, сколько воды в нём уже есть.",
+            "en": "Let `y` be the volume of water in a tank at time `t`. The equation `dy/dt = f(t, y)` allows the filling rate to depend on both time and the volume already in the tank."
+          }
         },
         {
           "en": "Solve an initial value problem for a system of ODEs.",
@@ -30801,7 +31207,11 @@
           "checked_at": "2026-12-20",
           "after_section": 0,
           "translation_scope": "excerpt",
-          "label_words": 1
+          "label_words": 1,
+          "explanation": {
+            "ru": "Чтобы рассчитать объём воды к концу часа, нужно знать и начальный объём. Если модель описывает несколько соединённых баков, начальный объём задают для каждого из них.",
+            "en": "To predict the volume at the end of the hour, you also need the starting volume. For a system of connected tanks, specify an initial volume for each tank."
+          }
         }
       ],
       "examples": [
@@ -31817,7 +32227,11 @@
             "ru": "Пусть следующее число — [остаток от деления](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-content) суммы 3x + 1 на 8. Из начального x = 2 получим 7, 6, 3, 2. Как только вернулась двойка, следующие четыре числа уже известны.",
             "en": "Let the next number be the [remainder](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-content) when 3x + 1 is divided by 8. Starting with x = 2 gives 7, 6, 3, 2. Once 2 reappears, the next four numbers are already known."
           },
-          "ru_context": "От чего зависит последовательность псевдослучайных чисел при заданном алгоритме?"
+          "ru_context": "От чего зависит последовательность псевдослучайных чисел при заданном алгоритме?",
+          "explanation": {
+            "ru": "У псевдослучайного генератора каждое следующее состояние определяется предыдущим. Если известны правило перехода и начальное состояние, можно восстановить всю последовательность.",
+            "en": "Each state of a pseudorandom generator follows from its previous state. Knowing the transition rule and the initial state lets you reconstruct the entire sequence."
+          }
         },
         {
           "en": "their speed in number generation and their reproducibility",
@@ -31835,6 +32249,10 @@
           "note": {
             "ru": "Допустим, ошибка появилась на 137-м шаге моделирования. Сохраните начальное состояние генератора. При том же алгоритме и порядке обращений удастся снова получить все числа, на которых возникла ошибка.",
             "en": "Suppose a simulation fails at step 137. Save the generator’s initial state. With the same algorithm and the same sequence of calls, you can reproduce all the numbers that led to the failure."
+          },
+          "explanation": {
+            "ru": "Псевдослучайный генератор позволяет быстро получить длинный ряд чисел и при необходимости воспроизвести его в точности. Это особенно удобно при поиске ошибок в модели.",
+            "en": "A pseudorandom generator can produce a long sequence quickly and reproduce it exactly. That makes it especially useful for tracking down errors in a simulation."
           }
         },
         {
@@ -31853,7 +32271,11 @@
           "after_section": 2,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn958005032view1"
+          "verification_ref": "turn958005032view1",
+          "explanation": {
+            "ru": "Если верхняя граница равна шести и в диапазон не входит, генератор равновероятно выбирает одно из чисел от 0 до 5. Прибавив единицу, получим номер грани игральной кости.",
+            "en": "With an exclusive upper bound of six, the generator picks each integer from 0 through 5 with equal probability. Add one to get the number on a die."
+          }
         },
         {
           "en": "Sobol’ sequences are low-discrepancy, quasi-random numbers.",
@@ -31866,7 +32288,11 @@
           "checked_at": "2026-12-20",
           "after_section": 4,
           "translation_scope": "excerpt",
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "Точки последовательности Соболя распределяются по области так, чтобы доля точек в её частях была близка к доле занимаемого ими объёма. Так можно равномернее обследовать область при ограниченном числе вычислений.",
+            "en": "A Sobol sequence aims to place a fraction of its points in each rectangular region close to that region’s share of the total volume. This can give more even coverage with a limited number of evaluations."
+          }
         },
         {
           "en": "Return a randomly selected element",
@@ -31883,6 +32309,10 @@
           "note": {
             "ru": "Выбирать предстоит из заданного диапазона. Сначала выпишите его крайние элементы. От нуля до пяти включительно получается шесть номеров.",
             "en": "The selection comes from a specified range. Write down the endpoints first. Starting at zero and stopping just before six gives six possible values."
+          },
+          "explanation": {
+            "ru": "При случайном выборе из целочисленного диапазона каждый допустимый элемент должен иметь одинаковый шанс. Шаг диапазона определяет, какие числа вообще могут выпасть.",
+            "en": "A uniform draw from an integer range gives each eligible element the same chance. The step of the range determines which numbers are eligible."
           }
         }
       ],
@@ -32731,7 +33161,11 @@
             "ru": "От полюса до экватора на шаре радиуса 10 см по поверхности нужно пройти четверть окружности, то есть 5π см. Длина [прямого отрезка](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) между теми же точками равна 10√2 см. Этот отрезок проходит внутри шара.",
             "en": "On a sphere of radius 10 cm, the surface path from a pole to the equator spans a quarter circle, 5π cm. The [straight segment](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) between the same points is 10√2 cm long and passes through the sphere."
           },
-          "ru_context": "Какой путь ищут при измерении расстояния по поверхности?"
+          "ru_context": "Какой путь ищут при измерении расстояния по поверхности?",
+          "explanation": {
+            "ru": "Расстояние между двумя точками на поверхности измеряют по кратчайшему пути, который целиком лежит на этой поверхности. На шаре такой путь идёт по дуге.",
+            "en": "Surface distance is the length of the shortest path that stays on the surface. On a sphere that path follows an arc."
+          }
         },
         {
           "en": "the geodesics are great circles",
@@ -32749,6 +33183,10 @@
           "note": {
             "ru": "Плоскость экватора проходит через центр шара. Плоскость параллели 60° северной широты проходит выше. Поэтому из этих двух окружностей только экватор служит геодезической линией.",
             "en": "The plane of the equator passes through the center of the sphere. The plane of the 60° north parallel passes above it. Of these two circles, only the equator is a geodesic."
+          },
+          "explanation": {
+            "ru": "На шаре геодезические линии идут по большим окружностям. Такую окружность получают, рассекая шар плоскостью через его центр.",
+            "en": "On a sphere, geodesics follow great circles. A plane passing through the centre of the sphere cuts out such a circle."
           }
         },
         {
@@ -32767,7 +33205,11 @@
           "after_section": 1,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn424267738view1"
+          "verification_ref": "turn424267738view1",
+          "explanation": {
+            "ru": "Если известны координаты двух портов, по ним можно найти расстояние по поверхности эллипсоида и начальный азимут пути. Это обратная геодезическая задача.",
+            "en": "Given the coordinates of two ports, the inverse geodesic problem yields the surface distance on an ellipsoid and the initial azimuth of the route."
+          }
         },
         {
           "en": "geodesics are also the straightest curves on the surface.",
@@ -32780,7 +33222,11 @@
           "checked_at": "2026-12-20",
           "after_section": 0,
           "translation_scope": "excerpt",
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "Геодезическая линия идёт по поверхности без поворотов в сторону. На шаре вдоль такой линии можно обойти весь свет, хотя путь длиной больше половины окружности уже не будет кратчайшим.",
+            "en": "A geodesic follows a surface without turning sideways. On a sphere you can follow one all the way around, although an arc longer than half the circumference is no longer the shortest route."
+          }
         }
       ],
       "examples": [
@@ -33670,7 +34116,11 @@
             "ru": "На плоском участке [карты](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-content) проведём границу двух ячеек по отметке 100 м. Точки на отметках 99 и 101 м разделяют всего два метра. Поиск в радиусе трёх метров от первой точки должен захватить и соседнюю ячейку.",
             "en": "On a flat [map](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-content), put a cell boundary at 100 m. Points at 99 m and 101 m are only two metres apart. A search within three metres of the first point must include the neighbouring cell."
           },
-          "ru_context": "Как выглядит глобальная сетка, если рассматривать её ячейки вместе?"
+          "ru_context": "Как выглядит глобальная сетка, если рассматривать её ячейки вместе?",
+          "explanation": {
+            "ru": "Глобальная сетка разбивает всю поверхность Земли на ячейки. Чтобы отнести точку на общей границе к одной из них, нужно заранее договориться о правиле выбора.",
+            "en": "A global grid divides the Earth’s surface into cells. Assigning a point on a shared boundary to one cell requires a consistent rule."
+          }
         },
         {
           "en": "progressively finer resolution",
@@ -33688,6 +34138,10 @@
           "note": {
             "ru": "Разделим квадрат со стороной 80 м на четыре равных квадрата, затем каждый из них ещё на четыре. Получится 16 ячеек со стороной 20 м. Так же можно последовательно уточнять [участок карты](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-content).",
             "en": "Split an 80 m square into four equal squares, then split each of those into four. The result is 16 cells with 20 m sides. The same principle applies to successive levels of detail on a [tiled map](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-content)."
+          },
+          "explanation": {
+            "ru": "Чем мельче ячейка, тем точнее её номер указывает положение объекта. Повторное деление ячеек даёт несколько уровней подробности одной карты.",
+            "en": "A smaller cell identifies an object’s location more precisely. Repeated subdivision gives several levels of detail for the same map."
           }
         },
         {
@@ -33706,7 +34160,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn179498290search3"
+          "verification_ref": "turn179498290search3",
+          "explanation": {
+            "ru": "Если известен номер ячейки H3, можно найти её родительскую ячейку на более крупной сетке. Для обратного перехода понадобится список всех дочерних ячеек выбранного уровня.",
+            "en": "Given an H3 cell identifier, you can find its parent on a coarser grid. Going the other way yields a list of child cells at the requested resolution."
+          }
         },
         {
           "en": "A parent hexagon approximately contains seven children",
@@ -33719,7 +34177,11 @@
           "checked_at": "2026-12-20",
           "after_section": 3,
           "translation_scope": "excerpt",
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "У шестиугольной ячейки H3 семь дочерних ячеек на следующем уровне. По краям их общий контур расходится с границей родительского шестиугольника.",
+            "en": "An H3 hexagon has seven children at the next resolution. Their combined outline does not coincide exactly with the boundary of the parent hexagon."
+          }
         }
       ],
       "examples": [
@@ -34586,7 +35048,11 @@
             "ru": "Пусть у каждой остановки на карте есть координаты и число проходящих через неё маршрутов. Сначала [отберём остановки](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-content) в радиусе 500 м от дома. Затем среди них выберем те, где сходятся хотя бы три маршрута.",
             "en": "Suppose each stop on a map has coordinates and a route count. First [find the stops](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-content) within 500 m of home. Then keep those served by at least three routes."
           },
-          "ru_context": "Что позволяет делать геоинформационная система?"
+          "ru_context": "Что позволяет делать геоинформационная система?",
+          "explanation": {
+            "ru": "В геоинформационной системе положение объекта на карте связано с его свойствами. Поэтому при поиске можно одновременно учитывать, где находится объект и что о нём известно.",
+            "en": "A geographic information system links each feature’s location to its attributes. A query can use both where a feature lies and what is known about it."
+          }
         },
         {
           "en": "An ESRI Shapefile format dataset consists of several files.",
@@ -34604,7 +35070,11 @@
           "after_section": 2,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn179498290search5"
+          "verification_ref": "turn179498290search5",
+          "explanation": {
+            "ru": "При передаче карты в формате Shapefile соберите вместе файлы с общим именем и разными расширениями. Если оставить только `.shp`, получатель лишится таблицы атрибутов из `.dbf`.",
+            "en": "To share a Shapefile dataset, collect the files with the same base name and different extensions. Sending only the `.shp` file leaves out the attribute table stored in `.dbf`."
+          }
         },
         {
           "en": "Each map projection has advantages and disadvantages.",
@@ -34617,7 +35087,11 @@
           "checked_at": "2026-12-20",
           "after_section": 1,
           "translation_scope": "excerpt",
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "При переносе поверхности Земли на плоскость неизбежны искажения. Для сравнения площадей стран удобна равновеликая проекция, а для сохранения углов между направлениями в точке — равноугольная.",
+            "en": "Flattening the Earth’s surface introduces distortion. Choose an equal-area projection to compare the sizes of countries or a conformal projection to preserve local angles."
+          }
         }
       ],
       "examples": [
@@ -35538,7 +36012,11 @@
             "ru": "При прохождении планеты перед звездой измеряют, как меняется яркость звезды. Если [ряд измерений](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content) показывает падение со 100 до 99 условных единиц, глубина этого падения равна 1 %.",
             "en": "During a planetary transit we measure how the star’s brightness changes. If the [time series](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content) drops from 100 to 99 arbitrary units, the depth of the dip is 1%."
           },
-          "ru_context": "Что изучает астрономия?"
+          "ru_context": "Что изучает астрономия?",
+          "explanation": {
+            "ru": "Астрономы изучают небесные тела по наблюдаемым явлениям. Например, по тому, как меняется свет звезды со временем, можно судить о движении её спутника.",
+            "en": "Astronomers study celestial objects through observable events. Changes in a star’s light over time can reveal the motion of a companion."
+          }
         },
         {
           "en": "TT = TAI + 32.184",
@@ -35556,7 +36034,11 @@
           "after_section": 1,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn179498290search6"
+          "verification_ref": "turn179498290search6",
+          "explanation": {
+            "ru": "Земное время TT опережает международное атомное время TAI на 32,184 секунды. Когда часы TAI показывают 12:00:00, показание TT для того же момента равно 12:00:32,184.",
+            "en": "Terrestrial Time (TT) runs 32.184 seconds ahead of International Atomic Time (TAI). At 12:00:00 TAI the same instant reads 12:00:32.184 TT."
+          }
         },
         {
           "en": "Julian dates are widely used as time variables within astronomical software.",
@@ -35569,7 +36051,11 @@
           "checked_at": "2026-12-20",
           "after_section": 2,
           "translation_scope": "excerpt",
-          "label_words": 1
+          "label_words": 1,
+          "explanation": {
+            "ru": "Чтобы узнать, сколько времени прошло между наблюдениями, удобно вычесть одну юлианскую дату из другой в одной и той же равномерной шкале времени. Разность 0,25 суток соответствует шести часам, даже если сменилась календарная дата.",
+            "en": "To find the time between observations, subtract their Julian dates on the same uniform time scale. A difference of 0.25 days means six hours, even across a change of calendar date."
+          }
         }
       ],
       "examples": [
@@ -36482,7 +36968,11 @@
             "ru": "Один термометр показывает 20 °C, другой 23 °C. При проверке второй завышал показания на 2 °C. После поправки остаются 20 и 21 °C. Их [среднее](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-example-measure-filters) при равных весах равно 20,5 °C.",
             "en": "Two thermometers read 20 °C and 23 °C. Calibration showed that the second reads 2 °C high. Correcting it leaves 20 °C and 21 °C. Their equally weighted [mean](../read.html?doc=html/reading/filters.en.md&lang=en#reading-example-measure-filters) is 20.5 °C."
           },
-          "ru_context": "Какую роль в измерительной системе играет датчик?"
+          "ru_context": "Какую роль в измерительной системе играет датчик?",
+          "explanation": {
+            "ru": "Датчик превращает изменение физической величины в сигнал, доступный измерительной системе. Чтобы сопоставить показания нескольких датчиков, нужно знать, как каждый из них откалиброван.",
+            "en": "A sensor converts a physical change into a signal the measuring system can read. Comparing several sensors requires knowing how each one was calibrated."
+          }
         },
         {
           "en": "libfixkalman is a Kalman filter computation library for microcontrollers.",
@@ -36500,7 +36990,11 @@
           "after_section": 2,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn424267738view4"
+          "verification_ref": "turn424267738view4",
+          "explanation": {
+            "ru": "Фильтр Калмана можно выполнять на самом микроконтроллере. В библиотеке `libfixkalman` для расчётов используют числа с фиксированной точкой.",
+            "en": "A microcontroller can run a Kalman filter locally. The `libfixkalman` library uses fixed-point arithmetic for the calculations."
+          }
         },
         {
           "en": "the defaults will not give you a functional filter.",
@@ -36514,7 +37008,11 @@
           "after_section": 1,
           "translation_scope": "excerpt",
           "label_words": 2,
-          "rights_url": "https://github.com/rlabbe/filterpy/blob/master/LICENSE"
+          "rights_url": "https://github.com/rlabbe/filterpy/blob/master/LICENSE",
+          "explanation": {
+            "ru": "Перед первым расчётом фильтру Калмана задают, как меняется состояние и что именно измеряет датчик. Задайте также неопределённость начальной оценки и величину помех, чтобы фильтр мог определить вес нового измерения.",
+            "en": "Before running a Kalman filter, specify how the state evolves and what the sensor measures. The uncertainty of the initial estimate and the noise levels help determine how much weight to give a new measurement."
+          }
         }
       ],
       "examples": [
@@ -37568,7 +38066,11 @@
             "ru": "Если передвинуть уставку с 21 до 19 градусов при температуре 18, ошибка уменьшится с трёх градусов до одного. Датчик пока передаёт [то же измерение](fieldbus.ru.md#reading-content).",
             "en": "Changing the setpoint from 21 to 19 degrees when the room is at 18 reduces the error from three degrees to one. The sensor is still sending [the same measurement](fieldbus.en.md#reading-content)."
           },
-          "ru_context": "Как меняется работа регулятора, когда показания датчика поступают одно за другим?"
+          "ru_context": "Как меняется работа регулятора, когда показания датчика поступают одно за другим?",
+          "explanation": {
+            "ru": "При каждом новом измерении регулятор сравнивает показание датчика с заданным значением. По разности он уточняет управляющее воздействие.",
+            "en": "At each measurement the controller compares the sensor reading with the setpoint. It uses the difference to adjust its output."
+          }
         },
         {
           "en": "the cumulative sum of past errors",
@@ -37586,6 +38088,10 @@
           "note": {
             "ru": "Три измерения с интервалом в секунду дали отклонения +3, +2 и −1 градус. Их сумма равна +4. При [интегрировании](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-content) методом прямоугольников с шагом в одну секунду получим 4 градус-секунды. Последнее отклонение уменьшило накопленную величину.",
             "en": "Suppose the errors at one-second intervals are +3, +2 and −1 degrees. They sum to +4. [Integration](../read.html?doc=html/reading/integration.en.md&lang=en#reading-content) by the rectangle rule with a one-second step gives 4 degree-seconds. The last error reduced the accumulated value."
+          },
+          "explanation": {
+            "ru": "Интегральная составляющая учитывает, как долго сохранялась ошибка и насколько она была велика. При равных промежутках между измерениями достаточно сложить ошибки с их знаками и умножить сумму на длительность одного промежутка.",
+            "en": "The integral term takes account of both the size and duration of the error. For equally spaced readings, add the signed errors and multiply by the sampling interval."
           }
         },
         {
@@ -37604,7 +38110,11 @@
           "after_section": 4,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn155443630view1"
+          "verification_ref": "turn155443630view1",
+          "explanation": {
+            "ru": "Два нагревателя могут работать по одному алгоритму, но каждому регулятору нужна собственная память. Иначе при расчёте мощности второго нагревателя в сумму попадут ошибки первого.",
+            "en": "Two heaters can share a control algorithm, but each controller needs its own state. Otherwise the accumulated error for the first heater will affect the power requested for the second."
+          }
         },
         {
           "en": "Another common anti-windup strategy is based on conditional integration.",
@@ -37617,7 +38127,11 @@
           "checked_at": "2026-12-20",
           "after_section": 2,
           "translation_scope": "excerpt",
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "При условном интегрировании регулятор временно перестаёт накапливать ошибку, если нагреватель уже работает на пределе и поправка потребовала бы ещё большей мощности. Поправку в сторону уменьшения мощности можно учитывать сразу.",
+            "en": "With conditional integration, a controller pauses accumulation when the heater is at its limit and the correction would demand even more power. A correction that reduces demand can take effect immediately."
+          }
         }
       ],
       "examples": [
@@ -38673,7 +39187,11 @@
             "ru": "Один слой выдаёт [вектор](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) (4, 6). Следующий узел получает оба числа с весами 1 и −1. При нулевом смещении на вход его функции активации поступит 4 − 6 = −2. Если поменять связи местами, получится 2.",
             "en": "A layer outputs the [vector](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) (4, 6). The next node receives both numbers with weights 1 and −1. With zero bias, its activation function receives 4 − 6 = −2. Swapping the connections changes the input to 2."
           },
-          "ru_context": "Что представляют собой элементы нейронной сети?"
+          "ru_context": "Что представляют собой элементы нейронной сети?",
+          "explanation": {
+            "ru": "Искусственная нейронная сеть состоит из связанных вычислительных узлов. Результат одного узла может служить входом сразу для нескольких других.",
+            "en": "An artificial neural network consists of connected computational units. The output of one unit can feed several others."
+          }
         },
         {
           "en": "called the activation function",
@@ -38691,6 +39209,10 @@
           "note": {
             "ru": "Один из вариантов — ReLU. Эта функция заменяет отрицательные числа нулём, а остальные оставляет без изменения. В предыдущем примере получились две суммы. Для −2 функция вернёт 0, для 2 вернёт 2.",
             "en": "Take the activation function ReLU. It returns the larger of zero and its input. For the two arrangements of connections in the previous example, an input of −2 gives 0 and an input of 2 gives 2."
+          },
+          "explanation": {
+            "ru": "Нейрон умножает каждый вход на его вес, складывает произведения и прибавляет смещение. Функция, которая преобразует полученную сумму в выходное значение, называется функцией активации.",
+            "en": "A neuron multiplies each input by its weight, sums the products and adds a bias. The function that turns this sum into the output is called the activation function."
           }
         },
         {
@@ -38709,7 +39231,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn155443630view2"
+          "verification_ref": "turn155443630view2",
+          "explanation": {
+            "ru": "Один вызов `genann_train` обрабатывает один обучающий пример. Алгоритм обратного распространения ошибки вычисляет, как изменить веса сети с учётом расхождения между полученным и ожидаемым ответами.",
+            "en": "One call to `genann_train` processes one training example. Backpropagation computes how to adjust the network weights from the difference between the actual and expected outputs."
+          }
         },
         {
           "en": "Applies the rectified linear unit function element-wise.",
@@ -38722,7 +39248,11 @@
           "checked_at": "2026-12-20",
           "after_section": 4,
           "translation_scope": "excerpt",
-          "label_words": 2
+          "label_words": 2,
+          "explanation": {
+            "ru": "Функция ReLU обрабатывает каждую координату независимо. Например, из вектора (−2, 0, 3) получится (0, 0, 3).",
+            "en": "ReLU acts on each coordinate independently. For example, it maps the vector (−2, 0, 3) to (0, 0, 3)."
+          }
         }
       ],
       "examples": [
@@ -39637,7 +40167,11 @@
             "ru": "Пусть трём словам соответствуют точки A(1, 1), B(1, 3) и C(4, 1). При измерении [расстояния по прямой](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) от A до B получим 2, а от A до C получим 3. Из двух кандидатов ближе B.",
             "en": "Suppose three words correspond to points A(1, 1), B(1, 3) and C(4, 1). The [straight-line distances](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) from A to B and from A to C are 2 and 3 respectively. Of these two candidates, B is closer."
           },
-          "ru_context": "Какие слова модель считает более похожими при сравнении по расстоянию?"
+          "ru_context": "Какие слова модель считает более похожими при сравнении по расстоянию?",
+          "explanation": {
+            "ru": "Если сходство слов измеряют расстоянием между их векторами, ближайшие точки соответствуют самым похожим словам по оценке модели. Результат зависит от выбора меры расстояния.",
+            "en": "When word similarity is measured by distance between vectors, the closest points represent the words the model considers most alike. The choice of distance measure affects the result."
+          }
         },
         {
           "en": "Calculates the cosine distance between vectors a and b.",
@@ -39655,7 +40189,11 @@
           "after_section": 3,
           "translation_scope": "excerpt",
           "astra_space_addition": true,
-          "verification_ref": "turn155443630view3"
+          "verification_ref": "turn155443630view3",
+          "explanation": {
+            "ru": "Чтобы получить косинусное расстояние между двумя ненулевыми векторами, из единицы вычитают косинус угла между ними. У сонаправленных векторов оно равно нулю даже при разной длине.",
+            "en": "The cosine distance between two nonzero vectors is one minus the cosine of the angle between them. Vectors pointing in the same direction have distance zero even if their lengths differ."
+          }
         },
         {
           "en": "Turns nonnegative integers (indexes) into dense vectors of fixed size.",
@@ -39668,7 +40206,11 @@
           "checked_at": "2026-12-20",
           "after_section": 1,
           "translation_scope": "excerpt",
-          "label_words": 1
+          "label_words": 1,
+          "explanation": {
+            "ru": "Номер слова в словаре указывает на строку таблицы. Заменив каждый номер соответствующей строкой из 64 чисел, из пяти слов получим пять векторов одинаковой длины.",
+            "en": "A word’s vocabulary index selects a row in a table. If each row holds 64 numbers, looking up five words yields five vectors with 64 components each."
+          }
         }
       ],
       "examples": [

@@ -1770,11 +1770,7 @@ This shows the broad order; real interfaces include additional and programmable 
 
 <a id="reading-quote-1"></a>
 
-How is a graphics pipeline described?
-
-> a series of procedures for transforming
-
-[a series of procedures for transforming…](https://en.wikipedia.org/w/index.php?title=Graphics_pipeline&oldid=1376643590#mw-content-text).
+[A graphics pipeline builds an](https://en.wikipedia.org/w/index.php?title=Graphics_pipeline&oldid=1376643590#mw-content-text) image in stages. It locates the vertices, determines which parts of the screen the shape covers and computes their colours.
 
 Two vertices can project to the same point. Depth tells us which one lies closer to the viewer. This is why a renderer keeps some distance information when it maps [spatial coordinates](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) to the screen.
 
@@ -1801,11 +1797,7 @@ Overlapping shapes show why screen position alone cannot identify the visible su
 
 <a id="reading-quote-2"></a>
 
-Pipeline stages describe logical order without implying that all hardware work must happen serially.
-
-> the individual steps of the pipeline often run in parallel
-
-[the individual steps of the pipeline often run…](https://en.wikipedia.org/w/index.php?title=Graphics_pipeline&oldid=1376643590#mw-content-text).
+[Different stages of the graphics](https://en.wikipedia.org/w/index.php?title=Graphics_pipeline&oldid=1376643590#mw-content-text) pipeline can work on different shapes at the same time. Once a stage passes its results to the next one, it can start on another shape.
 
 While the device computes pixel colours for the first triangle, it can transform the vertices of the second. Each triangle still goes through the stages in order.
 
@@ -1862,9 +1854,7 @@ The example node specifies a translation, a displacement, of (2, 3, 4). The libr
 
 <a id="reading-quote-3"></a>
 
-> In the next stage (Vertex Shader) vertices can be transformed
-
-[In the next stage (Vertex Shader) vertices can…](https://docs.vulkan.org/spec/latest/chapters/pipelines.html#:~:text=In%20the%20next%20stage%20%28Vertex%20Shader%29%20vertices%20can%20be%20transformed).
+[Suppose the model of a](https://docs.vulkan.org/spec/latest/chapters/pipelines.html#:~:text=In%20the%20next%20stage%20%28Vertex%20Shader%29%20vertices%20can%20be%20transformed) wheel has its centre at the origin. A vertex shader can rotate each vertex about the axle and then move it into place in the scene.
 
 
 <a id="reading-example-graphics-pipeline-lmx-2"></a>
@@ -1900,16 +1890,12 @@ The final example checks the earliest step separately from drawing. Homogeneous 
 
 <a id="reading-quote-4"></a>
 
-> If the test fails, the fragment is discarded.
-
-[If the…](https://wikis.khronos.org/opengl/Depth_Test#:~:text=If%20the%20test%20fails%2C%20the%20fragment%20is%20discarded).
+[Suppose a branch already covers](https://wikis.khronos.org/opengl/Depth_Test#:~:text=If%20the%20test%20fails%2C%20the%20fragment%20is%20discarded) the spot where a wall would appear. If the depth test accepts only closer fragments, the wall cannot paint over the nearer branch.
 
 
 <a id="reading-quote-5"></a>
 
-> Source is placed over the destination.
-
-[Source is placed…](https://www.w3.org/TR/compositing-1/#:~:text=Source%20is%20placed%20over%20the%20destination.).
+[When one image is placed](https://www.w3.org/TR/compositing-1/#:~:text=Source%20is%20placed%20over%20the%20destination.) over another, opaque areas in the top image hide the image below. Partly transparent areas let some of the underlying colour through.
 
 In the `source-over` rule the source is the incoming image and the destination is what we already drew. Place two [sprites](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-content) at half opacity over an opaque background. The top one contributes half the result, the lower one a quarter. The background supplies the remaining quarter. Swap the sprites and see which colour grows stronger.
 
@@ -9582,23 +9568,23 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Graphics pipeline — [a series of procedures for transforming…](https://en.wikipedia.org/w/index.php?title=Graphics_pipeline&oldid=1376643590#mw-content-text).
+1. [Graphics pipeline](https://en.wikipedia.org/w/index.php?title=Graphics_pipeline&oldid=1376643590#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Graphics pipeline — [the individual steps of the pipeline often run…](https://en.wikipedia.org/w/index.php?title=Graphics_pipeline&oldid=1376643590#mw-content-text).
+2. [Graphics pipeline](https://en.wikipedia.org/w/index.php?title=Graphics_pipeline&oldid=1376643590#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. Vulkan Specification: pipelines — [In the next stage (Vertex Shader) vertices can…](https://docs.vulkan.org/spec/latest/chapters/pipelines.html#:~:text=In%20the%20next%20stage%20%28Vertex%20Shader%29%20vertices%20can%20be%20transformed).
+3. [Vulkan Specification: pipelines](https://docs.vulkan.org/spec/latest/chapters/pipelines.html#:~:text=In%20the%20next%20stage%20%28Vertex%20Shader%29%20vertices%20can%20be%20transformed).
 
 <a id="reading-source-4"></a>
 
-4. OpenGL Wiki — Depth Test — [If the…](https://wikis.khronos.org/opengl/Depth_Test#:~:text=If%20the%20test%20fails%2C%20the%20fragment%20is%20discarded).
+4. [OpenGL Wiki — Depth Test](https://wikis.khronos.org/opengl/Depth_Test#:~:text=If%20the%20test%20fails%2C%20the%20fragment%20is%20discarded).
 
 <a id="reading-source-5"></a>
 
-5. Compositing and Blending Level 1 — source-over — [Source is placed…](https://www.w3.org/TR/compositing-1/#:~:text=Source%20is%20placed%20over%20the%20destination.).
+5. [Compositing and Blending Level 1 — source-over](https://www.w3.org/TR/compositing-1/#:~:text=Source%20is%20placed%20over%20the%20destination.).
 
 <details>
 <summary>Related materials (1738)</summary>

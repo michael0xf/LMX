@@ -1459,20 +1459,14 @@ Two frequency components combine into a more complicated waveform.
 
 <a id="reading-quote-1"></a>
 
-What does “fast” mean in FFT?
-
-> an algorithm that computes the discrete Fourier transform
-
-[an algorithm that computes the discrete Fourier transform…](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
+[The fast Fourier transform](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text), or FFT, computes a discrete Fourier transform by reusing intermediate results.
 
 Computing the same transform directly and with a fast algorithm should yield the same coefficients. When comparing [floating-point values](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content), allow for rounding in intermediate results.
 
 
 <a id="reading-quote-4"></a>
 
-> cycles per unit of the sample spacing
-
-[cycles per…](https://numpy.org/doc/stable/reference/generated/numpy.fft.fftfreq.html#:~:text=cycles%20per%20unit%20of%20the%20sample%20spacing).
+[The unit of frequency depends](https://numpy.org/doc/stable/reference/generated/numpy.fft.fftfreq.html#:~:text=cycles%20per%20unit%20of%20the%20sample%20spacing) on the unit of the spacing between samples. For a spatial signal sampled at intervals measured in metres, frequency counts cycles per metre.
 
 When the interval is in seconds, frequency is measured in cycles per second, or hertz. Here a single cycle over the whole window gives 1000 Hz.
 
@@ -1518,11 +1512,7 @@ Separate peaks identify the example’s components; real spectra also depend on 
 
 <a id="reading-quote-2"></a>
 
-The decomposition reveals frequency components; fast algorithms make larger calculations practical.
-
-> decomposing a sequence of values into components of different frequencies
-
-[decomposing a sequence of values into components of…](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
+[The discrete Fourier transform converts](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text) time samples into coefficients for individual frequencies. The coefficients reveal which oscillations contribute most to the signal.
 
 In one second a slow oscillation completes two cycles and a faster one completes five. One sample of their sum reveals little about either term. The spectrum of the full recording shows components at 2 and 5 Hz.
 
@@ -1582,9 +1572,7 @@ A [scientific dataset](../read.html?doc=html/reading/scientific-arrays.en.md&lan
 
 <a id="reading-quote-3"></a>
 
-> For floating-point builds (float or double), neither direction is normalized.
-
-[For floating-point builds (float or double), neither direction…](https://github.com/mborgerding/kissfft#forward-and-inverse-scaling).
+[The floating-point version of KissFFT](https://github.com/mborgerding/kissfft#forward-and-inverse-scaling) leaves both transforms unscaled. After a forward and inverse transform of eight samples, divide each result by eight to recover the original values.
 
 
 <a id="reading-example-fourier-lmx-2"></a>
@@ -4718,19 +4706,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Fast Fourier transform — [an algorithm that computes the discrete Fourier transform…](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
+1. [Fast Fourier transform](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Fast Fourier transform — [decomposing a sequence of values into components of…](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
+2. [Fast Fourier transform](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. KissFFT: forward and inverse scaling — [For floating-point builds (float or double), neither direction…](https://github.com/mborgerding/kissfft#forward-and-inverse-scaling).
+3. [KissFFT: forward and inverse scaling](https://github.com/mborgerding/kissfft#forward-and-inverse-scaling).
 
 <a id="reading-source-4"></a>
 
-4. NumPy — fftfreq — [cycles per…](https://numpy.org/doc/stable/reference/generated/numpy.fft.fftfreq.html#:~:text=cycles%20per%20unit%20of%20the%20sample%20spacing).
+4. [NumPy — fftfreq](https://numpy.org/doc/stable/reference/generated/numpy.fft.fftfreq.html#:~:text=cycles%20per%20unit%20of%20the%20sample%20spacing).
 
 <details>
 <summary>Related materials (1423)</summary>

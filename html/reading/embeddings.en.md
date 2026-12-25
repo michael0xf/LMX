@@ -45,11 +45,7 @@ Point groups illustrate proximity; this is a teaching projection, not measured e
 
 <a id="reading-quote-1"></a>
 
-Which words are more similar when the model compares them by distance?
-
-> words that are closer in the vector space
-
-[words that are closer in the vector space…](https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1391467987#mw-content-text).
+[When word similarity is measured](https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1391467987#mw-content-text) by distance between vectors, the closest points represent the words the model considers most alike. The choice of distance measure affects the result.
 
 Suppose three words correspond to points A(1, 1), B(1, 3) and C(4, 1). The [straight-line distances](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) from A to B and from A to C are 2 and 3 respectively. Of these two candidates, B is closer.
 
@@ -72,9 +68,7 @@ Search results lead back to original documents that can be read and checked.
 
 <a id="reading-quote-3"></a>
 
-> Turns nonnegative integers (indexes) into dense vectors of fixed size.
-
-[Turns…](https://keras.io/api/layers/core_layers/embedding/#embedding-class).
+[A word’s vocabulary index selects](https://keras.io/api/layers/core_layers/embedding/#embedding-class) a row in a table. If each row holds 64 numbers, looking up five words yields five vectors with 64 components each.
 
 
 ## Averaging while noticing what is lost
@@ -129,9 +123,7 @@ In [SQL, a language for querying tables](../read.html?doc=html/reading/sql.en.md
 
 <a id="reading-quote-2"></a>
 
-> Calculates the cosine distance between vectors a and b.
-
-[Calculates the cosine distance between vectors a and…](https://alexgarcia.xyz/sqlite-vec/api-reference.html#vec-distance-cosine-a-b).
+[The cosine distance between two](https://alexgarcia.xyz/sqlite-vec/api-reference.html#vec-distance-cosine-a-b) nonzero vectors is one minus the cosine of the angle between them. Vectors pointing in the same direction have distance zero even if their lengths differ.
 
 
 <a id="reading-example-embeddings-lmx-2"></a>
@@ -226,15 +218,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Word embedding — [words that are closer in the vector space…](https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1391467987#mw-content-text).
+1. [Word embedding](https://en.wikipedia.org/w/index.php?title=Word_embedding&oldid=1391467987#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. sqlite-vec: cosine distance — [Calculates the cosine distance between vectors a and…](https://alexgarcia.xyz/sqlite-vec/api-reference.html#vec-distance-cosine-a-b).
+2. [sqlite-vec: cosine distance](https://alexgarcia.xyz/sqlite-vec/api-reference.html#vec-distance-cosine-a-b).
 
 <a id="reading-source-3"></a>
 
-3. Keras: Embedding layer — [Turns…](https://keras.io/api/layers/core_layers/embedding/#embedding-class).
+3. [Keras: Embedding layer](https://keras.io/api/layers/core_layers/embedding/#embedding-class).
 
 <details>
 <summary>Related materials (9)</summary>

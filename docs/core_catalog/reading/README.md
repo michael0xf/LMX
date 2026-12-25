@@ -19,7 +19,11 @@ the leaves into eight categories and 24 subcategories.
 
 The optional `ru_context` and `en_context` fields introduce a quotation outside
 the quoted text. A quotation can also carry a bilingual `note` with `ru` and `en` keys.
-The reader sees this original commentary after the final passage and its source link.
+The reader sees this original commentary after the passage. When the selected
+words would be an incomplete quotation, add an original bilingual
+`explanation` instead. The checked excerpt stays in the source record.
+The reader sees the explanation as plain prose, followed by the example in
+`note`. Incorporate any necessary question or context into the explanation.
 Keep commentary and cross-references outside the quoted words.
 
 Technical terms retain their English spelling in Russian prose. In both Russian
@@ -49,9 +53,10 @@ continue a question raised by the preceding one.
 
 Translate the selected excerpt into Russian. Keep the same boundaries in
 both editions. Place original examples and explanations outside the quotation.
-Each passage has an immediate link to the checked source location, using either
-a revision and section or a text fragment. Link labels use the passage's opening
-words; Russian translations have only the prefix `перевод`. Source attribution
+Use the opening words of the quotation or explanation as an inline link to
+the checked source location. Leave the sentence intact. An ellipsis would
+indicate an omission. Each paragraph of a direct quotation links to its
+source in both editions. Source attribution
 and licensing are collected after all content and navigation. The footer uses
 one plain-text label and ends with one short page notice after its full source
 list. Do not invent a permalink,
@@ -88,10 +93,10 @@ rejects stale package spellings without rewriting these local paths.
 New source passages identify `source_kind`, the actual author and the source's
 own terms. Short exact excerpts accompany original explanatory paragraphs;
 the generator tracks the combined excerpt budget across new language editions.
-New short passages may set `label_words` from 1 to 8 to retain a useful opening
-without repeating the whole excerpt. Prefer two or more words when that remains
-within the source budget. Both immediate and footer labels count toward the
-budget for these passages. Existing supplied excerpts keep their default labels.
+Choose self-contained passages that explain the concept used in the LMX
+example. A shared keyword alone does not justify an analogy with another
+language. Set `label_words` from 1 to 8 to adjust the words linked inside
+a quotation. The final list links the source titles to the same locations.
 Public-domain and CC0 material must have verified provenance. A manual must
 never be attributed to Wikipedia merely because older passages came from it.
 
@@ -215,7 +220,7 @@ ordinary full-render check remains separate and strict.
 The tree validator checks every incoming edge, reading parents at both ends,
 complete documentation parents at the bottom, both related-material lists,
 reciprocal cross-links, hierarchy coverage, retained context, filtered displayed
-sources, source links after each quoted paragraph, local targets and SVG syntax. A visual pass must also
+sources, inline links in each quoted paragraph, local targets and SVG syntax. A visual pass must also
 check actual rendered diagrams after a meaningful drawing change. The validator
 also checks exact half-size copies of the pinned index originals, complete
 caption containment, paired examples, all 262 decorations,
@@ -262,8 +267,7 @@ with Pillow 13.0.0).
 
 The preview embeds the SVG drawings and retains local links between topics.
 It puts all topic bodies first, then all source lists, then article attribution
-and one final page notice. A short `перевод` link stays next to each Russian
-quotation. The same related-material dropdown appears at each topic's beginning
+and one final page notice. Links stay in the opening words of each passage. The same related-material dropdown appears at each topic's beginning
 and in its source group at the end of the combined document.
 
 ## Rights

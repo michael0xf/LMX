@@ -1283,22 +1283,14 @@ Links represent computations between layers; real networks may have many more el
 
 <a id="reading-quote-1"></a>
 
-What are the building blocks of a neural network?
-
-> connected units or nodes called artificial neurons
-
-[connected units or nodes called artificial neurons…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
+[An artificial neural network consists](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text) of connected computational units. The output of one unit can feed several others.
 
 A layer outputs the [vector](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) (4, 6). The next node receives both numbers with weights 1 and −1. With zero bias, its activation function receives 4 − 6 = −2. Swapping the connections changes the input to 2.
 
 
 <a id="reading-quote-2"></a>
 
-Weights and activation functions turn the connection structure into a trainable numerical computation.
-
-> called the activation function
-
-[called the activation function…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
+[A neuron multiplies each input](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text) by its weight, sums the products and adds a bias. The function that turns this sum into the output is called the activation function.
 
 Take the activation function ReLU. It returns the larger of zero and its input. For the two arrangements of connections in the previous example, an input of −2 gives 0 and an input of 2 gives 2.
 
@@ -1367,9 +1359,7 @@ That is a local result. Model quality is assessed on new data excluded from fitt
 
 <a id="reading-quote-3"></a>
 
-> genann_train() will perform one update using standard backpropagation.
-
-[genann\_train() will perform one update using standard backpropagation…](https://github.com/codeplea/genann#training-anns).
+[One call to `genann_train` processes](https://github.com/codeplea/genann#training-anns) one training example. Backpropagation computes how to adjust the network weights from the difference between the actual and expected outputs.
 
 
 <a id="reading-example-neural-networks-lmx-2"></a>
@@ -1411,9 +1401,7 @@ Tensor values have finite precision. [Floating-point formats](../read.html?doc=h
 
 <a id="reading-quote-4"></a>
 
-> Applies the rectified linear unit function element-wise.
-
-[Applies the…](https://docs.pytorch.org/docs/2.16/generated/torch.nn.ReLU.html#torch.nn.ReLU).
+[ReLU acts on each coordinate](https://docs.pytorch.org/docs/2.16/generated/torch.nn.ReLU.html#torch.nn.ReLU) independently. For example, it maps the vector (−2, 0, 3) to (0, 0, 3).
 
 
 <a id="reading-example-neural-networks-lmx-3"></a>
@@ -3020,19 +3008,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Neural network (machine learning) — [connected units or nodes called artificial neurons…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
+1. [Neural network (machine learning)](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Neural network (machine learning) — [called the activation function…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
+2. [Neural network (machine learning)](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. Genann: training ANNs — [genann\_train() will perform one update using standard backpropagation…](https://github.com/codeplea/genann#training-anns).
+3. [Genann: training ANNs](https://github.com/codeplea/genann#training-anns).
 
 <a id="reading-source-4"></a>
 
-4. PyTorch: ReLU — [Applies the…](https://docs.pytorch.org/docs/2.16/generated/torch.nn.ReLU.html#torch.nn.ReLU).
+4. [PyTorch: ReLU](https://docs.pytorch.org/docs/2.16/generated/torch.nn.ReLU.html#torch.nn.ReLU).
 
 <details>
 <summary>Related materials (1251)</summary>

@@ -142,11 +142,7 @@ Exponential decay встречается в моделях нагрева и о�
 
 <a id="reading-quote-1"></a>
 
-Какое свойство экспоненты позволяет узнать её мгновенную скорость роста по одному значению?
-
-> имеет производную, в каждой точке равную значению самой функции
-
-перевод [имеет производную, в каждой точке равную значению самой…](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text).
+[У экспоненты `exp(x)` производная в](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text) каждой точке равна значению самой функции. Поэтому по высоте графика можно сразу определить наклон касательной.
 
 В точке x = 0 экспонента равна 1. Значит, и наклон её графика там равен 1. Касательная при x = 0,01 даёт 1,01. Так можно сделать первый приближённый шаг при решении [дифференциального уравнения](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-content) y′ = y.
 
@@ -177,18 +173,14 @@ Floating-point хранит ограниченное число значащих
 
 <a id="reading-quote-2"></a>
 
-> log1p(x) = log(1+x)
-
-перевод [log1p(x) = log(1+x)…](https://netlib.org/cephes/doubldoc.html#unity).
+[Функция `log1p(x)` вычисляет натуральный логарифм](https://netlib.org/cephes/doubldoc.html#unity) суммы единицы и `x`. Такой способ позволяет передать малую прибавку отдельно и сохранить её при вычислении.
 
 Возьмём `x = 2⁻⁵⁴`. В [binary64](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content) при округлении к ближайшему `1 + x` превратится в `1`. Тогда `log(1 + x)` даст ноль. Передав саму прибавку в [функцию](../read.html?doc=html/operators/math.ru.md&lang=ru#purpose-transcendental) `log1p`, получим положительное число, очень близкое к `x`.
 
 
 <a id="reading-quote-3"></a>
 
-> Вычисляет `exp(x) − 1`.
-
-перевод [Вычисляет \`exp(x) − 1\`…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.expm1.html#scipy.special.expm1).
+[При малом `x` значение `exp(x)`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.expm1.html#scipy.special.expm1) может округлиться до единицы. Функция `expm1(x)` вычисляет разность `exp(x) − 1` сразу и позволяет сохранить малое приращение.
 
 
 <a id="reading-example-elementary-functions-lmx-1"></a>
@@ -634,15 +626,15 @@ Standard\assert(math.fabs(turned[2]) < 1e-6)
 
 <a id="reading-source-1"></a>
 
-1. Exponential function — перевод [имеет производную, в каждой точке равную значению самой…](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text).
+1. [Exponential function](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Cephes: unity functions — перевод [log1p(x) = log(1+x)…](https://netlib.org/cephes/doubldoc.html#unity).
+2. [Cephes: unity functions](https://netlib.org/cephes/doubldoc.html#unity).
 
 <a id="reading-source-3"></a>
 
-3. SciPy: expm1 — перевод [Вычисляет \`exp(x) − 1\`…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.expm1.html#scipy.special.expm1).
+3. [SciPy: expm1](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.expm1.html#scipy.special.expm1).
 
 <details>
 <summary>Связанные материалы (106)</summary>

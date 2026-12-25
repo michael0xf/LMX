@@ -260,20 +260,14 @@ Object похож на [map](../read.html?doc=html/reading/maps-hashes.ru.md&lan
 
 <a id="reading-quote-1"></a>
 
-Для чего служит запись в формате JSON?
-
-> понятный человеку текст для хранения и передачи объектов данных
-
-перевод [понятный человеку текст для хранения и передачи объектов…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20%28JavaScript%20Object%20Notation).
+[В формате JSON числа](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20%28JavaScript%20Object%20Notation), строки и составные значения записывают текстом. Такую запись можно сохранить в файле, прочитать в редакторе или передать другой программе.
 
 Записи `{"count":0}` и `{}` обе допустимы. Чтобы выбрать значение по умолчанию, нужно проверить [наличие поля](../operators/sys.ru.md#operator-read). Проверка самого числа на равенство нулю здесь не поможет.
 
 
 <a id="reading-quote-5"></a>
 
-> JSON не задаёт границ сообщений
-
-перевод [JSON не задаёт…](https://docs.python.org/3/library/json.html#:~:text=JSON%20is%20not%20a%20framed%20protocol).
+[При передаче нескольких документов JSON](https://docs.python.org/3/library/json.html#:~:text=JSON%20is%20not%20a%20framed%20protocol) по одному каналу отправитель и получатель должны договориться, как распознать конец каждого документа.
 
 Стоит записать подряд два числа `1` и `2` без разделителя, и читатель получит одно число `12`. Для общего документа подойдёт `[1,2]`. В потоке можно договориться о длине каждой записи, как в [двоичных сообщениях](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content).
 
@@ -302,20 +296,14 @@ Parsing разбирает кавычки, разделители и вложе�
 
 <a id="reading-quote-2"></a>
 
-Для чего нужна схема JSON Schema?
-
-> Она определяет требования к данным JSON
-
-перевод [Она определяет требования к данным JSON…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20Schema%20specifies%20a%20JSON-based%20format).
+[Схема задаёт условия](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20Schema%20specifies%20a%20JSON-based%20format), которым должна отвечать запись JSON в конкретном приложении. В ней можно перечислить обязательные поля и допустимые типы их значений.
 
 У записи о поездке может быть обязательное поле «пассажиры». Если схема требует положительное целое число, значение 2 удовлетворяет требованию, а 2,5 и нуль не подходят. Все три числа сами по себе разрешены форматом JSON.
 
 
 <a id="reading-quote-4"></a>
 
-> Имена внутри object следует делать уникальными.
-
-перевод [Имена внутри…](https://www.rfc-editor.org/rfc/rfc8259.html#section-4).
+[Если в одном объекте дважды](https://www.rfc-editor.org/rfc/rfc8259.html#section-4) указать цену, одни программы возьмут последнее значение, другие сообщат об ошибке. Уникальные имена полей избавляют получателя от такого выбора.
 
 
 ## Сохранённые цифры и полученное число
@@ -352,9 +340,7 @@ JSON передаёт число десятичными цифрами. Прог
 
 <a id="reading-quote-3"></a>
 
-> Их необходимо удалить, иначе возникнет memory leak.
-
-перевод [Их необходимо удалить, иначе возникнет memory leak…](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
+[После разбора документа библиотека cJSON](https://github.com/DaveGamble/cJSON#working-with-the-data-structure) оставляет в памяти дерево значений. Когда работа с ним закончена, владелец освобождает корень вместе с принадлежащими ему узлами.
 
 
 <a id="reading-example-json-parse"></a>
@@ -663,23 +649,23 @@ Lookup не создаёт второго независимого owner.
 
 <a id="reading-source-1"></a>
 
-1. JSON — перевод [понятный человеку текст для хранения и передачи объектов…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20%28JavaScript%20Object%20Notation).
+1. [JSON](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20%28JavaScript%20Object%20Notation).
 
 <a id="reading-source-2"></a>
 
-2. JSON — перевод [Она определяет требования к данным JSON…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20Schema%20specifies%20a%20JSON-based%20format).
+2. [JSON](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20Schema%20specifies%20a%20JSON-based%20format).
 
 <a id="reading-source-3"></a>
 
-3. cJSON — Working with the data structure — перевод [Их необходимо удалить, иначе возникнет memory leak…](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
+3. [cJSON — Working with the data structure](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
 
 <a id="reading-source-4"></a>
 
-4. RFC 8259 — Objects — перевод [Имена внутри…](https://www.rfc-editor.org/rfc/rfc8259.html#section-4).
+4. [RFC 8259 — Objects](https://www.rfc-editor.org/rfc/rfc8259.html#section-4).
 
 <a id="reading-source-5"></a>
 
-5. Python — json.dump — перевод [JSON не задаёт…](https://docs.python.org/3/library/json.html#:~:text=JSON%20is%20not%20a%20framed%20protocol).
+5. [Python — json.dump](https://docs.python.org/3/library/json.html#:~:text=JSON%20is%20not%20a%20framed%20protocol).
 
 <details>
 <summary>Связанные материалы (169)</summary>

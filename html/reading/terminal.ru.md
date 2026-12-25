@@ -214,11 +214,7 @@ Terminal работа чередует ввод команды и показ о�
 
 <a id="reading-quote-1"></a>
 
-Как записывают команды?
-
-> каждая оформлена в виде строки текста
-
-перевод [каждая оформлена в виде строки текста…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#mw-content-text).
+[Команду можно подготовить как строку](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#mw-content-text) обычного текста. Пока строка находится в редакторе команд, в ней можно исправить имя файла или дописать параметр.
 
 В [командной строке Commander](../commander.ru.md#terminal) можно оставить справа от курсора ещё не набранную до конца команду. Клавиша Enter передаст программе только текст слева от курсора.
 
@@ -241,11 +237,7 @@ Scripting сохраняет последовательность команд �
 
 <a id="reading-quote-2"></a>
 
-Как выполнить одну и ту же последовательность команд для нескольких каталогов?
-
-> Большинство интерпретаторов командной строки в той или иной мере поддерживают сценарии.
-
-перевод [Большинство интерпретаторов командной строки в той или иной…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#Scripting).
+[Повторяющуюся последовательность команд можно сохранить](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#Scripting) в файле сценария. Имена каталогов, которые меняются от запуска к запуску, удобно передавать ему как параметры.
 
 В сценарий можно записать три действия — перейти в каталог, собрать список файлов и сохранить его. При следующем запуске достаточно передать имя другого каталога.
 
@@ -264,9 +256,7 @@ Cursor уже установлен в первую cell строки. При п�
 
 <a id="reading-quote-4"></a>
 
-> относительно левого верхнего угла окна
-
-перевод [относительно левого…](https://docs.python.org/3/library/curses.html#:~:text=relative%20to%20the%20window%E2%80%99s%20upper%2Dleft%20corner).
+[У каждого окна терминала может](https://docs.python.org/3/library/curses.html#:~:text=relative%20to%20the%20window%E2%80%99s%20upper%2Dleft%20corner) быть своя система координат. Если начало отсчёта находится в левом верхнем углу окна, курсор в этой точке имеет номер строки 0 и номер столбца 0.
 
 Так задано положение курсора в библиотеке curses. Для перехода к экранным координатам надо знать ещё и положение самого окна.
 
@@ -325,9 +315,7 @@ Libvterm — библиотека поведения terminal emulator. Назв
 
 <a id="reading-quote-3"></a>
 
-> Абстрактная библиотечная реализация terminal emulator VT220/xterm/ECMA-48.
-
-перевод [Абстрактная библиотечная реализация terminal emulator VT220/xterm/ECMA-48…](https://www.leonerd.org.uk/code/libvterm/#:~:text=An%20abstract%20library%20implementation%20of%20a%20VT220%2Fxterm%2FECMA-48%20terminal%20emulator.).
+[Библиотека libvterm разбирает команды терминала](https://www.leonerd.org.uk/code/libvterm/#:~:text=An%20abstract%20library%20implementation%20of%20a%20VT220%2Fxterm%2FECMA-48%20terminal%20emulator.) и хранит состояние экрана. Получив команду перемещения курсора, она меняет координаты, по которым появится следующий печатный символ.
 
 
 <a id="reading-example-terminal-lmx-2"></a>
@@ -725,19 +713,19 @@ Offsets 0 → 1 → 3 → 6 учитывают разную длину code poin
 
 <a id="reading-source-1"></a>
 
-1. Command-line interface — перевод [каждая оформлена в виде строки текста…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#mw-content-text).
+1. [Command-line interface](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Command-line interface — перевод [Большинство интерпретаторов командной строки в той или иной…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#Scripting).
+2. [Command-line interface](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#Scripting).
 
 <a id="reading-source-3"></a>
 
-3. libvterm — перевод [Абстрактная библиотечная реализация terminal emulator VT220/xterm/ECMA-48…](https://www.leonerd.org.uk/code/libvterm/#:~:text=An%20abstract%20library%20implementation%20of%20a%20VT220%2Fxterm%2FECMA-48%20terminal%20emulator.).
+3. [libvterm](https://www.leonerd.org.uk/code/libvterm/#:~:text=An%20abstract%20library%20implementation%20of%20a%20VT220%2Fxterm%2FECMA-48%20terminal%20emulator.).
 
 <a id="reading-source-4"></a>
 
-4. Python — curses.window.getyx — перевод [относительно левого…](https://docs.python.org/3/library/curses.html#:~:text=relative%20to%20the%20window%E2%80%99s%20upper%2Dleft%20corner).
+4. [Python — curses.window.getyx](https://docs.python.org/3/library/curses.html#:~:text=relative%20to%20the%20window%E2%80%99s%20upper%2Dleft%20corner).
 
 <details>
 <summary>Связанные материалы (178)</summary>

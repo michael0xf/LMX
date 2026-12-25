@@ -305,11 +305,7 @@ Dots on the wave mark regularly spaced measurements; no separate sample is store
 
 <a id="reading-quote-1"></a>
 
-How is a sound wave represented?
-
-> encoded as numerical samples in a continuous sequence
-
-[encoded as numerical samples in a continuous sequence…](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text).
+[Digital recording measures the signal](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text) level at regular intervals. Each measurement is called a sample.
 
 The order of adjacent samples matters. At 8,000 samples per second, neighbouring values are 125 microseconds apart. Recovering that interval requires the [recording rate](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-content).
 
@@ -336,11 +332,7 @@ In an interleaved representation, each frame groups left and right values for on
 
 <a id="reading-quote-2"></a>
 
-Conversion into numbers lets the same audio data move through recording, editing and playback tools.
-
-> recorded, edited, modified, and copied using computers
-
-[recorded, edited, modified, and copied using computers…](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text).
+[An audio editor converts a](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text) time selection into a range of sample indices. It can then copy, remove or move that range within the recording.
 
 At 48,000 samples per second, a quarter-second pause occupies 12,000 samples per channel. To remove the pause from a stereo recording, cut the same interval from both channels.
 
@@ -417,9 +409,7 @@ The next example allows a four-frame mono buffer to repeat. A loop, cyclic playb
 
 <a id="reading-quote-3"></a>
 
-> A "frame" is one sample for each channel.
-
-[A "frame" is one sample for each channel…](https://miniaud.io/docs/manual/index.html#:~:text=A%20%22frame%22%20is%20one%20sample%20for%20each%20channel.).
+[A stereo frame holds two](https://miniaud.io/docs/manual/index.html#:~:text=A%20%22frame%22%20is%20one%20sample%20for%20each%20channel.) samples taken at the same instant. A hundred frames contain a hundred samples for the left channel and a hundred for the right.
 
 
 <a id="reading-example-digital-audio-lmx-2"></a>
@@ -2466,15 +2456,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Digital audio — [encoded as numerical samples in a continuous sequence…](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text).
+1. [Digital audio](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Digital audio — [recorded, edited, modified, and copied using computers…](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text).
+2. [Digital audio](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. miniaudio: frames and samples — [A "frame" is one sample for each channel…](https://miniaud.io/docs/manual/index.html#:~:text=A%20%22frame%22%20is%20one%20sample%20for%20each%20channel.).
+3. [miniaudio: frames and samples](https://miniaud.io/docs/manual/index.html#:~:text=A%20%22frame%22%20is%20one%20sample%20for%20each%20channel.).
 
 <details>
 <summary>Related materials (238)</summary>

@@ -435,20 +435,14 @@ IP address — числовой сетевой адрес. Его назнача
 
 <a id="reading-quote-1"></a>
 
-Что представляет собой сетевой сокет?
-
-> конечная точка для отправки и получения данных по сети
-
-перевод [конечная точка для отправки и получения данных по…](https://en.wikipedia.org/wiki/Network_socket#:~:text=A%20network%20socket%20is%20a%20software%20structure).
+[Сокет служит точкой доступа программы](https://en.wikipedia.org/wiki/Network_socket#:~:text=A%20network%20socket%20is%20a%20software%20structure) к сетевому обмену. Через него программа отправляет данные и принимает то, что передала другая сторона.
 
 По одному соединению могут прийти несколько [сообщений](binary-messages.ru.md#reading-content). Если в заголовке записана длина содержимого, программа заранее знает, сколько байтов ей предстоит прочесть.
 
 
 <a id="reading-quote-4"></a>
 
-> IPv6 addresses всех типов назначаются interfaces, а не узлам.
-
-перевод [IPv6…](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.1).
+[У ноутбука с проводным и](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.1) беспроводным подключением два сетевых интерфейса. У каждого могут быть свои адреса IPv6, поэтому при выборе адреса имеет значение, через какой интерфейс идёт обмен.
 
 
 ## Как получатель узнаёт границы сообщения
@@ -473,27 +467,19 @@ UDP, User Datagram Protocol, передаёт отдельные datagrams, со
 
 <a id="reading-quote-2"></a>
 
-Что указывают для одного конца сетевого соединения?
-
-> транспортный протокол, IP-адрес и номер порта
-
-перевод [транспортный протокол, IP-адрес и номер порта…](https://en.wikipedia.org/wiki/Network_socket#:~:text=Because%20of%20the%20standardization%20of%20the%20TCP%2FIP%20protocols).
+[Чтобы указать](https://en.wikipedia.org/wiki/Network_socket#:~:text=Because%20of%20the%20standardization%20of%20the%20TCP%2FIP%20protocols), куда направить данные, одного сетевого адреса недостаточно. Для конечной точки указывают также транспортный протокол и номер порта.
 
 Один узел может принимать запросы на нескольких портах. IP-адрес во всех этих случаях тот же, а номера портов позволяют различать службы.
 
 
 <a id="reading-quote-3"></a>
 
-> TCP предоставляет приложениям надёжный упорядоченный byte stream.
-
-перевод [TCP предоставляет приложениям надёжный упорядоченный byte stream…](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2).
+[Если отправитель записал в соединение](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) TCP сначала заголовок, а затем текст, получатель прочитает байты в том же порядке. За восстановление порядка при передаче отвечает протокол.
 
 
 <a id="reading-quote-5"></a>
 
-> TCP не сохраняет границы отдельных записей.
-
-перевод [TCP не…](https://man7.org/linux/man-pages/man7/tcp.7.html#DESCRIPTION).
+[Две записи отправителя могут прийти](https://man7.org/linux/man-pages/man7/tcp.7.html#DESCRIPTION) за одно чтение, а одна большая запись потребовать нескольких чтений. Чтобы выделить сообщение в потоке TCP, стороны заранее договариваются о признаке конца или передают длину.
 
 
 ## Почему отправитель иногда должен подождать
@@ -2004,23 +1990,23 @@ net.enet\enet_peer_send(peer 0 packet)
 
 <a id="reading-source-1"></a>
 
-1. Network socket — перевод [конечная точка для отправки и получения данных по…](https://en.wikipedia.org/wiki/Network_socket#:~:text=A%20network%20socket%20is%20a%20software%20structure).
+1. [Network socket](https://en.wikipedia.org/wiki/Network_socket#:~:text=A%20network%20socket%20is%20a%20software%20structure).
 
 <a id="reading-source-2"></a>
 
-2. Network socket — перевод [транспортный протокол, IP-адрес и номер порта…](https://en.wikipedia.org/wiki/Network_socket#:~:text=Because%20of%20the%20standardization%20of%20the%20TCP%2FIP%20protocols).
+2. [Network socket](https://en.wikipedia.org/wiki/Network_socket#:~:text=Because%20of%20the%20standardization%20of%20the%20TCP%2FIP%20protocols).
 
 <a id="reading-source-3"></a>
 
-3. RFC 9293 — Key TCP Concepts — перевод [TCP предоставляет приложениям надёжный упорядоченный byte stream…](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2).
+3. [RFC 9293 — Key TCP Concepts](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2).
 
 <a id="reading-source-4"></a>
 
-4. RFC 4291 — Addressing Model — перевод [IPv6…](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.1).
+4. [RFC 4291 — Addressing Model](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.1).
 
 <a id="reading-source-5"></a>
 
-5. Linux man-pages — tcp(7) — перевод [TCP не…](https://man7.org/linux/man-pages/man7/tcp.7.html#DESCRIPTION).
+5. [Linux man-pages — tcp(7)](https://man7.org/linux/man-pages/man7/tcp.7.html#DESCRIPTION).
 
 <details>
 <summary>Связанные материалы (368)</summary>

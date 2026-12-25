@@ -222,11 +222,7 @@ An identifier connects a spatial shape to its descriptive record.
 
 <a id="reading-quote-1"></a>
 
-What can a geographic information system do?
-
-> store, manage, analyze, edit, output, and visualize geographic data
-
-[store, manage, analyze, edit, output, and visualize geographic…](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text).
+[A geographic information system links](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text) each feature’s location to its attributes. A query can use both where a feature lies and what is known about it.
 
 Suppose each stop on a map has coordinates and a route count. First [find the stops](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-content) within 500 m of home. Then keep those served by at least three routes.
 
@@ -249,9 +245,7 @@ Reconciling coordinate reference systems precedes meaningful layer overlay.
 
 <a id="reading-quote-3"></a>
 
-> Each map projection has advantages and disadvantages.
-
-[Each map…](https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/coordinate_reference_systems.html#map-projection-in-detail).
+[Flattening the Earth’s surface introduces](https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/coordinate_reference_systems.html#map-projection-in-detail) distortion. Choose an equal-area projection to compare the sizes of countries or a conformal projection to preserve local angles.
 
 
 ## Transferring the complete dataset
@@ -272,9 +266,7 @@ The illustrative set combines geometry, index, attributes and CRS information. T
 
 <a id="reading-quote-2"></a>
 
-> An ESRI Shapefile format dataset consists of several files.
-
-[An ESRI Shapefile format dataset consists of several…](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
+[To share a Shapefile dataset](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format), collect the files with the same base name and different extensions. Sending only the `.shp` file leaves out the attribute table stored in `.dbf`.
 
 
 <a id="reading-example-geodata-lmx-1"></a>
@@ -575,15 +567,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Geographic information system — [store, manage, analyze, edit, output, and visualize geographic…](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text).
+1. [Geographic information system](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. QGIS: ESRI Shapefile format — [An ESRI Shapefile format dataset consists of several…](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
+2. [QGIS: ESRI Shapefile format](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
 
 <a id="reading-source-3"></a>
 
-3. QGIS: coordinate reference systems — [Each map…](https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/coordinate_reference_systems.html#map-projection-in-detail).
+3. [QGIS: coordinate reference systems](https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/coordinate_reference_systems.html#map-projection-in-detail).
 
 <details>
 <summary>Related materials (155)</summary>

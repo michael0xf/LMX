@@ -72,27 +72,19 @@ The method uses the rate rule to advance an approximate state in time.
 
 <a id="reading-quote-1"></a>
 
-What distinguishes a differential equation for one or more unknown functions?
-
-> involves the derivatives of those functions
-
-[involves the derivatives of those functions…](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#mw-content-text).
+[A differential equation involves derivatives](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#mw-content-text) of an unknown function. For example, an equation for a moving object’s position over time may involve its velocity.
 
 At a constant speed of 3 m/s along the positive axis, the position satisfies x′ = 3. After 4 seconds the [displacement](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) is 12 m. Obtaining the position 17 m also requires the initial position, 5 m.
 
 
 <a id="reading-quote-3"></a>
 
-> dy/dt = f(t,y)
-
-[dy/dt = f(t,y)…](https://github.com/sdwfrost/liblsoda#liblsoda).
+[Let `y` be the volume](https://github.com/sdwfrost/liblsoda#liblsoda) of water in a tank at time `t`. The equation `dy/dt = f(t, y)` allows the filling rate to depend on both time and the volume already in the tank.
 
 
 <a id="reading-quote-4"></a>
 
-> Solve an initial value problem for a system of ODEs.
-
-[Solve…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html#scipy.integrate.solve_ivp).
+[To predict the volume at](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html#scipy.integrate.solve_ivp) the end of the hour, you also need the starting volume. For a system of connected tanks, specify an initial volume for each tank.
 
 
 ## Steps adapt to the change
@@ -109,11 +101,7 @@ Step density can vary along a trajectory as accuracy requirements change.
 
 <a id="reading-quote-2"></a>
 
-Rates of change become a language for modelling systems that evolve.
-
-> describes dynamically changing phenomena, evolution, and variation
-
-[describes dynamically changing phenomena, evolution, and variation…](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#Context).
+[In a model of a](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#Context) changing process, the rate of change of a quantity often depends on its current value. A differential equation specifies that dependence.
 
 A room is at 20 °C. If tea cools at a rate proportional to the temperature difference, it cools twice as fast at 80 °C as at 50 °C. The differences are 60 degrees and 30 degrees respectively.
 
@@ -299,19 +287,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Ordinary differential equation — [involves the derivatives of those functions…](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#mw-content-text).
+1. [Ordinary differential equation](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Ordinary differential equation — [describes dynamically changing phenomena, evolution, and variation…](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#Context).
+2. [Ordinary differential equation](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#Context).
 
 <a id="reading-source-3"></a>
 
-3. liblsoda: initial-value equation — [dy/dt = f(t,y)…](https://github.com/sdwfrost/liblsoda#liblsoda).
+3. [liblsoda: initial-value equation](https://github.com/sdwfrost/liblsoda#liblsoda).
 
 <a id="reading-source-4"></a>
 
-4. SciPy: initial-value integration — [Solve…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html#scipy.integrate.solve_ivp).
+4. [SciPy: initial-value integration](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html#scipy.integrate.solve_ivp).
 
 <details>
 <summary>Related materials (5)</summary>

@@ -124,9 +124,7 @@ The source graph retains the call. When the enclosing structure consumes the res
 
 [Copy, merge and import](../LMX_semantics.en.md#composition) · [Instance header](../LMX_semantics.en.md#header-receivers) · [Type description](../LMX_semantics.en.md#get-type-descriptor)
 
-“A shallow copy constructs a new compound object…” [Python reference, Shallow and deep copy operations](https://docs.python.org/3/library/copy.html)
-
-For `copy(@Original)`, distinguish two kinds of write. Change the shared target of `x` from 5 to 9 and both `Original\x` and `Copied\x` read 9. Replace the second field reference in the copy and `Original\y` still points to the original 8.
+Changing the value at the shared address of `x` from 5 to 9 makes both `Original\x` and `Copied\x` read 9. The slots themselves are independent. Storing a different address in the `Copied\y` slot leaves `Original\y` pointing to the original 8.
 
 See [fields sharing a target](../LMX_semantics.en.md#copy-shared-target-example), [passing an array by address](../LMX_semantics.en.md#array-copy-reference-example) and [object lifetimes](../reading/memory.en.md#reading-content).
 

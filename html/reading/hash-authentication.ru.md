@@ -115,11 +115,7 @@ Hash не использует secret key и сам по себе не дока�
 
 <a id="reading-quote-1"></a>
 
-Как описать вход и выход хеш-функции?
-
-> отображение произвольной двоичной строки в двоичную строку
-
-перевод [отображение произвольной двоичной строки в двоичную строку…](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20cryptographic%20hash%20function%20%28CHF%29%20is%20a%20hash%20algorithm).
+[Хеш-функция принимает последовательность байтов и](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20cryptographic%20hash%20function%20%28CHF%29%20is%20a%20hash%20algorithm) вычисляет по ней короткое значение. У функций с фиксированной длиной результата она одинакова и для одной строки, и для целой книги.
 
 Длину [сообщения](binary-messages.ru.md#reading-content) часто указывают в байтах, длину результата — в битах. Так, 256 бит занимают 32 байта.
 
@@ -146,9 +142,7 @@ HMAC — конкретный способ построения MAC на осн�
 
 <a id="reading-quote-2"></a>
 
-> Эта операция не шифрует message.
-
-перевод [Эта операция не шифрует message…](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
+[Код подлинности позволяет получателю с](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.) общим секретным ключом проверить сообщение. Содержание при этом остаётся доступным всякому, кто видит переданные данные.
 
 
 ## Как выбрать подходящий API
@@ -955,11 +949,11 @@ crypto.libsodium\crypto_generichash(@digest[0] 32 @message[0] 4 @hashKey[0] 32)
 
 <a id="reading-source-1"></a>
 
-1. Cryptographic hash function — перевод [отображение произвольной двоичной строки в двоичную строку…](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20cryptographic%20hash%20function%20%28CHF%29%20is%20a%20hash%20algorithm).
+1. [Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20cryptographic%20hash%20function%20%28CHF%29%20is%20a%20hash%20algorithm).
 
 <a id="reading-source-2"></a>
 
-2. libsodium — Secret-key authentication — перевод [Эта операция не шифрует message…](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
+2. [libsodium — Secret-key authentication](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
 
 <details>
 <summary>Связанные материалы (48)</summary>

@@ -279,11 +279,7 @@ Frequency response описывает, как filter меняет amplitude, в�
 
 <a id="reading-quote-1"></a>
 
-Зачем применяют фильтр?
-
-> ослабить или усилить отдельные составляющие этого сигнала
-
-перевод [ослабить или усилить отдельные составляющие этого сигнала…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#mw-content-text).
+[Фильтр может по-разному усиливать и](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#mw-content-text) ослаблять составляющие сигнала. Выбор зависит от того, какие изменения важно сохранить.
 
 При измерении температуры резкий скачок может оказаться помехой или началом настоящего нагрева. Сглаживание подавит одиночный выброс, но способно задержать и сигнал для [регулятора](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-content).
 
@@ -329,11 +325,7 @@ IIR filter использует текущий input вместе с сохра�
 
 <a id="reading-quote-2"></a>
 
-Что позволяет предсказать математическое описание фильтра?
-
-> как он отреагирует на любой входной сигнал
-
-перевод [как он отреагирует на любой входной сигнал…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#Characterization).
+[Если известны правило работы фильтра](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#Characterization) и его начальное состояние, можно заранее рассчитать, что он выдаст при заданной последовательности измерений.
 
 Фильтр вычитает из каждого показания предыдущее. Для ряда 8, 8, 11, 11 после первого измерения он выдаст 0, 3, 0. Постоянный уровень исчез, а величина скачка сохранилась.
 
@@ -402,9 +394,7 @@ Convolution повторяет такое взвешенное суммиров�
 
 <a id="reading-quote-3"></a>
 
-> FIR filters, также называемые non-recursive filters
-
-перевод [FIR filters, также называемые non-recursive filters…](https://liquidsdr.org/doc/firfilt/#:~:text=FIR%20filters%20%28also%20known%20as%20non-recursive%20filters%29).
+[Фильтр с конечной импульсной характеристикой](https://liquidsdr.org/doc/firfilt/#:~:text=FIR%20filters%20%28also%20known%20as%20non-recursive%20filters%29) можно вычислить по нескольким последним входным отсчётам. Например, скользящее среднее по трём точкам зависит только от этих трёх значений.
 
 
 <a id="reading-example-filters-lmx-2"></a>
@@ -448,9 +438,7 @@ AGC, automatic gain control, подстраивает усиление по из
 
 <a id="reading-quote-4"></a>
 
-> Выполнить downsampling сигнала после применения anti-aliasing filter.
-
-перевод [Выполнить downsampling…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.decimate.html#:~:text=Downsample%20the%20signal%20after%20applying%20an%20anti-aliasing%20filter).
+[Чтобы вдвое уменьшить частоту отсчётов](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.decimate.html#:~:text=Downsample%20the%20signal%20after%20applying%20an%20anti-aliasing%20filter), сначала ослабляют составляющие с частотами выше половины новой частоты отсчётов. Иначе после прореживания в сигнале могут появиться ложные низкие частоты.
 
 
 <a id="reading-example-filters-lmx-3"></a>
@@ -2360,19 +2348,19 @@ Read без loop после позиции 3 получает один frame, х
 
 <a id="reading-source-1"></a>
 
-1. Digital filter — перевод [ослабить или усилить отдельные составляющие этого сигнала…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#mw-content-text).
+1. [Digital filter](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Digital filter — перевод [как он отреагирует на любой входной сигнал…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#Characterization).
+2. [Digital filter](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#Characterization).
 
 <a id="reading-source-3"></a>
 
-3. liquid-dsp: FIR filters — перевод [FIR filters, также называемые non-recursive filters…](https://liquidsdr.org/doc/firfilt/#:~:text=FIR%20filters%20%28also%20known%20as%20non-recursive%20filters%29).
+3. [liquid-dsp: FIR filters](https://liquidsdr.org/doc/firfilt/#:~:text=FIR%20filters%20%28also%20known%20as%20non-recursive%20filters%29).
 
 <a id="reading-source-4"></a>
 
-4. SciPy — scipy.signal.decimate — перевод [Выполнить downsampling…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.decimate.html#:~:text=Downsample%20the%20signal%20after%20applying%20an%20anti-aliasing%20filter).
+4. [SciPy — scipy.signal.decimate](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.decimate.html#:~:text=Downsample%20the%20signal%20after%20applying%20an%20anti-aliasing%20filter).
 
 <details>
 <summary>Связанные материалы (216)</summary>

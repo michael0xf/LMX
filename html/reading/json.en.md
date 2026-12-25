@@ -260,20 +260,14 @@ Names identify value roles; nested arrays and objects carry structure.
 
 <a id="reading-quote-1"></a>
 
-A small set of textual data forms can carry nested records between independent programs.
-
-> human-readable text to store and transmit data objects
-
-[human-readable text to store and transmit data objects…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20%28JavaScript%20Object%20Notation).
+[JSON represents numbers](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20%28JavaScript%20Object%20Notation), strings and compound values as text. The same representation can be saved in a file, inspected in an editor or sent to another program.
 
 Both `{"count":0}` and `{}` are valid. Choosing a default calls for a [field presence check](../operators/sys.en.md#operator-read). A comparison with zero cannot distinguish these inputs.
 
 
 <a id="reading-quote-5"></a>
 
-> JSON is not a framed protocol
-
-[JSON is not…](https://docs.python.org/3/library/json.html#:~:text=JSON%20is%20not%20a%20framed%20protocol).
+[When several JSON documents share](https://docs.python.org/3/library/json.html#:~:text=JSON%20is%20not%20a%20framed%20protocol) a stream, the sender and receiver need a convention for finding the end of each document.
 
 Write `1` and `2` in succession without a separator and the reader gets one number, `12`. For one document, use `[1,2]`. In a stream, we can agree to send the length of each record, as in [binary messages](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content).
 
@@ -302,20 +296,14 @@ Correct brackets do not guarantee values suitable for the application.
 
 <a id="reading-quote-2"></a>
 
-A schema adds explicit expectations to a representation whose syntax alone leaves application meaning open.
-
-> It provides a contract for the JSON data
-
-[It provides a contract for the JSON data…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20Schema%20specifies%20a%20JSON-based%20format).
+[A schema specifies what an](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20Schema%20specifies%20a%20JSON-based%20format) application expects from a JSON record. It can list required fields and the permitted types of their values.
 
 A trip record might require a passenger count. If the schema calls for a positive integer, 2 passes while 2.5 and zero fail. All three numbers are valid JSON values in their own right.
 
 
 <a id="reading-quote-4"></a>
 
-> The names within an object SHOULD be unique.
-
-[The names…](https://www.rfc-editor.org/rfc/rfc8259.html#section-4).
+[If an object gives a](https://www.rfc-editor.org/rfc/rfc8259.html#section-4) price twice, some readers keep the last value and others report an error. Giving each field a distinct name removes that ambiguity.
 
 
 ## Written digits and the received number
@@ -352,9 +340,7 @@ In the examples a buffer holds the input bytes, a pointer locates a node of the 
 
 <a id="reading-quote-3"></a>
 
-> Note that you have to delete them at some point, otherwise you will get a memory leak.
-
-[Note that you have to delete them at…](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
+[After parsing a document](https://github.com/DaveGamble/cJSON#working-with-the-data-structure), cJSON leaves a tree of values in memory. When the owner has finished with the tree, deleting its root also releases the nodes it owns.
 
 
 <a id="reading-example-json-parse"></a>
@@ -663,23 +649,23 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. JSON — [human-readable text to store and transmit data objects…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20%28JavaScript%20Object%20Notation).
+1. [JSON](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20%28JavaScript%20Object%20Notation).
 
 <a id="reading-source-2"></a>
 
-2. JSON — [It provides a contract for the JSON data…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20Schema%20specifies%20a%20JSON-based%20format).
+2. [JSON](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20Schema%20specifies%20a%20JSON-based%20format).
 
 <a id="reading-source-3"></a>
 
-3. cJSON — Working with the data structure — [Note that you have to delete them at…](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
+3. [cJSON — Working with the data structure](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
 
 <a id="reading-source-4"></a>
 
-4. RFC 8259 — Objects — [The names…](https://www.rfc-editor.org/rfc/rfc8259.html#section-4).
+4. [RFC 8259 — Objects](https://www.rfc-editor.org/rfc/rfc8259.html#section-4).
 
 <a id="reading-source-5"></a>
 
-5. Python — json.dump — [JSON is not…](https://docs.python.org/3/library/json.html#:~:text=JSON%20is%20not%20a%20framed%20protocol).
+5. [Python — json.dump](https://docs.python.org/3/library/json.html#:~:text=JSON%20is%20not%20a%20framed%20protocol).
 
 <details>
 <summary>Related materials (169)</summary>

@@ -792,11 +792,7 @@ Rotation changes vertex coordinates while preserving distances within the shape.
 
 <a id="reading-quote-1"></a>
 
-Coordinate pairs, sequences of samples and polynomials can all serve as vectors.
-
-> Linear algebra is concerned with the properties of such objects
-
-[Linear algebra is concerned with the properties of…](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Vector_spaces).
+[Linear algebra treats coordinate lists](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Vector_spaces), signal samples and polynomial coefficients in much the same way. In all three cases we can add corresponding entries and scale every entry by the same factor.
 
 Add the polynomials 2 + 3x and 5 − x to obtain 7 + 2x. Store their coefficients in [arrays](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) in ascending order of powers and the same calculation adds the pairs (2, 3) and (5, −1).
 
@@ -845,11 +841,7 @@ Both examples start at (1, 0), rotate 90° counterclockwise around the origin, a
 
 <a id="reading-quote-2"></a>
 
-A reversible linear mapping preserves the structure that linear algebra studies, even when representations differ.
-
-> two isomorphic vector spaces are "essentially the same"
-
-[two isomorphic vector spaces are "essentially the same"…](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Linear_maps).
+[Two representations of vectors are](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Linear_maps) equivalent if the conversion is reversible and preserves vector addition and multiplication by a scalar. Linear algebra calls such a conversion an isomorphism.
 
 Write the pair (2, 5) as a column of two numbers. Add (3, 1) before or after converting to columns. Either way, the top entry is 5 and the bottom entry is 6.
 
@@ -914,9 +906,7 @@ Sine, cosine and their units are explained with [elementary functions, basic mat
 
 <a id="reading-quote-3"></a>
 
-> euclidean norm (magnitude), also called L2 norm
-
-[euclidean norm (magnitude), also called L2 norm…](https://cglm.readthedocs.io/en/latest/vec3.html#c.glm_vec3_norm).
+[The Euclidean norm of a](https://cglm.readthedocs.io/en/latest/vec3.html#c.glm_vec3_norm) vector is its geometric length. To find it, add the squares of the components and take the square root of the sum.
 
 The displacement (3, 4) has length 5. Divide both components by 5 to obtain the unit direction (0.6, 0.8). A quarter turn counterclockwise takes the original vector to (−4, 3). Its length stays 5. This gives us a useful check on a [matrix product in LMX](../read.html?doc=html/LMX_semantics.en.md&lang=en#matrix-operations).
 
@@ -6061,15 +6051,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Linear algebra — [Linear algebra is concerned with the properties of…](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Vector_spaces).
+1. [Linear algebra](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Vector_spaces).
 
 <a id="reading-source-2"></a>
 
-2. Linear algebra — [two isomorphic vector spaces are "essentially the same"…](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Linear_maps).
+2. [Linear algebra](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Linear_maps).
 
 <a id="reading-source-3"></a>
 
-3. cglm: vec3 norm — [euclidean norm (magnitude), also called L2 norm…](https://cglm.readthedocs.io/en/latest/vec3.html#c.glm_vec3_norm).
+3. [cglm: vec3 norm](https://cglm.readthedocs.io/en/latest/vec3.html#c.glm_vec3_norm).
 
 <details>
 <summary>Related materials (721)</summary>

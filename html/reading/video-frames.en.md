@@ -429,9 +429,7 @@ An [event loop](../read.html?doc=html/reading/events-async.en.md&lang=en#reading
 
 <a id="reading-quote-3"></a>
 
-> the timestamp of the video in microseconds
-
-[the timestamp…](https://developer.mozilla.org/en-US/docs/Web/API/VideoFrame/timestamp#:~:text=the%20timestamp%20of%20the%20video%20in%20microseconds).
+[A timestamp gives a frame’s](https://developer.mozilla.org/en-US/docs/Web/API/VideoFrame/timestamp#:~:text=the%20timestamp%20of%20the%20video%20in%20microseconds) position on the presentation timeline. WebCodecs expresses it as an integer number of microseconds.
 
 The `VideoFrame.timestamp` unit is one thousandth of a millisecond. Timestamps of 40,000 and 100,000 are 60,000 microseconds apart, or 60 ms.
 
@@ -504,9 +502,7 @@ The residual supplies a difference from the prediction. These numbers illustrate
 
 <a id="reading-quote-1"></a>
 
-> Frames using references SHOULD be stored in “coding order”…
-
-[Frames using references SHOULD be stored in “coding…](https://www.matroska.org/technical/notes.html#cluster-blocks).
+[A decoder can reconstruct a](https://www.matroska.org/technical/notes.html#cluster-blocks) dependent frame once all its reference frames are ready. The file can therefore carry frames in decoding order even when they appear on screen in a different order.
 
 Decode P3 second. The decoder receives I0, P3, B1, B2. The audience sees I0, B1, B2, P3.
 
@@ -592,9 +588,7 @@ In this simple chain, each P-frame uses the previous frame. Seeking to 80 ms fir
 
 <a id="reading-quote-2"></a>
 
-> An encoded chunk that does not depend on any other frames for decoding.
-
-[An encoded chunk that does not depend on…](https://www.w3.org/TR/webcodecs/#key-chunk).
+[Seeking into a recording starts](https://www.w3.org/TR/webcodecs/#key-chunk) with locating a key frame. A decoder can start there and skip all earlier frames.
 
 Our I0 needs no other picture. The decoder still needs the codec settings.
 
@@ -1165,15 +1159,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Matroska — Cluster Blocks — [Frames using references SHOULD be stored in “coding…](https://www.matroska.org/technical/notes.html#cluster-blocks).
+1. [Matroska — Cluster Blocks](https://www.matroska.org/technical/notes.html#cluster-blocks).
 
 <a id="reading-source-2"></a>
 
-2. WebCodecs — Key Chunk — [An encoded chunk that does not depend on…](https://www.w3.org/TR/webcodecs/#key-chunk).
+2. [WebCodecs — Key Chunk](https://www.w3.org/TR/webcodecs/#key-chunk).
 
 <a id="reading-source-3"></a>
 
-3. VideoFrame: timestamp property — [the timestamp…](https://developer.mozilla.org/en-US/docs/Web/API/VideoFrame/timestamp#:~:text=the%20timestamp%20of%20the%20video%20in%20microseconds).
+3. [VideoFrame: timestamp property](https://developer.mozilla.org/en-US/docs/Web/API/VideoFrame/timestamp#:~:text=the%20timestamp%20of%20the%20video%20in%20microseconds).
 
 <details>
 <summary>Related materials (362)</summary>

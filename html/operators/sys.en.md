@@ -90,11 +90,9 @@ For an L3 Thread, serialization includes its arena tables and native descriptors
 <a id="operator-read"></a>
 ### Reading a field after parsing
 
-[Parsing JSON](../reading/json.en.md#reading-example-json-parse) gives the program a document. Reading the [counter](../operators.en.md#operator-paths) requires two pieces of information. The first records whether [the field was found](../reading/json.en.md#reading-example-json-field). The second holds the number itself.
+To read the [counter](../operators.en.md#operator-paths) after [parsing JSON](../reading/json.en.md#reading-example-json-parse), first [look up the field](../reading/json.en.md#reading-example-json-field). If it exists, check its type, pass the number as `count` and set `present` to 1. If it is missing, set `present` to 0.
 
-“Return the value for key if key is in the dictionary, else default.” [Python reference, dict.get](https://docs.python.org/3/library/stdtypes.html#dict.get)
-
-Once the field type is known, the [conditional operator](basic.en.md#operator-price) expresses this choice.
+The [conditional operator](basic.en.md#operator-price) tests `present`. This preserves a count of zero and uses the fallback value 42 only when the field is missing.
 
 ```lmx
 CounterValue:

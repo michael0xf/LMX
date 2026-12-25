@@ -1,0 +1,117 @@
+include: "<unistd.h>"
+include: "<fcntl.h>"
+include: "<utf8proc.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<stdio.h>"
+# The caller owns the returned path. Start with a canonical absolute root.
+# Do not follow aliases into either another tree or a hidden source.
+mcp_files:
+    path:
+        root :@char
+        relative :@char
+        return: @char
+        resolve:
+            if: root = 0 || relative = 0 || root[0] != '/' || relative[0] = 0 || relative[0] = '/'
+                return: 0
+            n :size_t c.strlen(relative)
+            if: n > 4095U || c.strchr(relative '\\') != 0
+                return: 0
+            i :size_t 0U
+            while: i < n
+                if: (cast: (byte) relative[i]) < 32U
+                    return: 0
+                if: (i = 0U || relative[i - 1U] = '/') && relative[i] = '.'
+                    return: 0
+                i += 1U
+            size :size_t c.strlen(root) + n + 2U
+            joined :@char (cast: (@char) c.malloc(size))
+            if: joined = 0
+                return: 0
+            c.snprintf(joined size "%s/%s" root relative)
+            actual :@char c.realpath(joined 0)
+            if: actual != 0 && c.strcmp(actual joined) != 0
+                c.free(actual)
+                actual := 0
+            c.free(joined)
+            return: actual
+    utf8:
+        data :@char
+        size :size_t
+        return: int
+        valid:
+            i :size_t 0U
+            while: i < size
+                if: (cast: (byte) data[i]) < 128U
+                    i += 1U
+                else:
+                    ch :int 0
+                    n :longlong (cast: (longlong) c.utf8proc_iterate((cast: (@uchar) (data + i)), size - i, @ch))
+                    if: n <= 0LL
+                        return: 0
+                    i += (cast: (size_t) n)
+            return: 1
+    # Only a readable, seekable file up to 16 MiB. A probe distinguishes
+    # a zero-length file from e.g. a directory. Never wait for a pipe.
+    fd_size:
+        handle :int
+        return: longlong
+        measure:
+            count :longlong (cast: (longlong) c.lseek(handle 0 c.SEEK_END))
+            if: count < 0LL || count > 16777216LL || c.lseek(handle 0 c.SEEK_SET) != 0
+                return: -1LL
+            ch :char 0
+            n :longlong (cast: (longlong) c.read(handle, @ch, 1U))
+            if: n < 0LL || (n = 0LL && count != 0LL) || c.lseek(handle 0 c.SEEK_SET) != 0
+                return: -1LL
+            return: count
+    regular:
+        path :@char
+        return: int
+        open:
+            if: path = 0
+                return: -1
+            return: c.open(path, c.O_RDONLY | c.O_NOFOLLOW | c.O_NONBLOCK)
+        allowed:
+            fd :int mcp_files.regular\open(path)
+            if: fd < 0
+                return: 0
+            count :longlong mcp_files.fd_size\measure(fd)
+            c.close(fd)
+            return: count >= 0LL
+    # Use one descriptor for both the size check and the read. Caller
+    # owns the NUL-terminated result (c.free). size excludes that NUL.
+    path_size:
+        path :@char
+        size :@size_t
+        return: @char
+        read:
+            fd :int mcp_files.regular\open(path)
+            if: fd < 0
+                return: 0
+            count :longlong mcp_files.fd_size\measure(fd)
+            if: count < 0LL
+                c.close(fd)
+                return: 0
+            length :size_t (cast: (size_t) count)
+            result :@char (cast: (@char) c.malloc(length + 1U))
+            if: result = 0
+                c.close(fd)
+                return: 0
+            used :size_t 0U
+            while: used <= length
+                got :longlong (cast: (longlong) c.read(fd, result + used, length + 1U - used))
+                if: got = 0LL
+                    break
+                if: got < 0LL
+                    c.close(fd)
+                    c.free(result)
+                    return: 0
+                used += (cast: (size_t) got)
+            c.close(fd)
+            if: used != length
+                c.free(result)
+                return: 0
+            result[used] := 0
+            size@ := used
+            return: result

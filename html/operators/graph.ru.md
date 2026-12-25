@@ -124,9 +124,7 @@ Copied:
 
 [Copy, merge и import](../LMX_semantics.ru.md#composition) · [Заголовок экземпляра](../LMX_semantics.ru.md#header-receivers) · [Описание типа](../LMX_semantics.ru.md#get-type-descriptor)
 
-«Поверхностная копия создаёт новый составной объект…» [Справочник Python, поверхностное и глубокое копирование, перевод](https://docs.python.org/3/library/copy.html)
-
-При работе с копией различайте две операции. Если изменить общую цель `x` с 5 на 9, оба пути, `Original\x` и `Copied\x`, покажут 9. Если же заменить в копии саму ссылку на второе поле, у `Original\y` останется прежняя цель со значением 8.
+Если изменить значение по общему адресу поля `x` с 5 на 9, оба пути, `Original\x` и `Copied\x`, дадут 9. Сами ячейки независимы. Если записать в ячейку `Copied\y` другой адрес, `Original\y` по-прежнему укажет на значение 8.
 
 См. [поля с общей целью](../LMX_semantics.ru.md#copy-shared-target-example), [передачу массива по адресу](../LMX_semantics.ru.md#array-copy-reference-example) и [срок жизни данных](../reading/memory.ru.md#reading-content).
 

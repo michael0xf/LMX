@@ -136,11 +136,7 @@ Domain name — имя в иерархии DNS: его части разделе
 
 <a id="reading-quote-1"></a>
 
-Как организована служба DNS?
-
-> иерархическая распределённая служба имён
-
-перевод [иерархическая распределённая служба имён…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20%28DNS%29%20is%20a%20hierarchical%20and%20distributed).
+[Служба доменных имён DNS помогает](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20%28DNS%29%20is%20a%20hierarchical%20and%20distributed) по имени узла получить необходимые для связи сведения, например его сетевой адрес. За ответы по разным ветвям дерева имён отвечают разные серверы.
 
 В адресах `https://example.org/a` и `https://example.org/b` имя узла одно. Пути `/a` и `/b` различит сервер, получив [запрос HTTP](http.ru.md#reading-content).
 
@@ -163,11 +159,7 @@ TTL ограничивает повторное использование от�
 
 <a id="reading-quote-2"></a>
 
-Почему служба DNS распределена между многими узлами?
-
-> спроектирована так, чтобы обойтись без единой большой централизованной базы данных
-
-перевод [спроектирована так, чтобы обойтись без единой большой централизованной…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20delegates%20the%20responsibility).
+[Сведения обо всех доменах трудно](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20delegates%20the%20responsibility) поддерживать в одном месте. В системе DNS каждую часть дерева можно поручить тем, кто знает об изменениях в ней раньше других.
 
 Владелец домена может передать обслуживание поддомена другой организации. Для этого в родительской зоне указывают серверы имён поддомена.
 
@@ -200,9 +192,7 @@ URI, Uniform Resource Identifier, — структурированная зап�
 
 <a id="reading-quote-3"></a>
 
-> Domain name space имеет структуру дерева.
-
-перевод [Domain name space имеет структуру дерева…](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1).
+[В доменном имени путь от](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1) корня к нужной ветви читают справа налево. Например, в `shop.example.org` за областью `org` следует `example`, а затем `shop`.
 
 
 <a id="reading-example-names-addresses-parse-address"></a>
@@ -906,15 +896,15 @@ Context готов до вызова: completion может произойти �
 
 <a id="reading-source-1"></a>
 
-1. Domain Name System — перевод [иерархическая распределённая служба имён…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20%28DNS%29%20is%20a%20hierarchical%20and%20distributed).
+1. [Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20%28DNS%29%20is%20a%20hierarchical%20and%20distributed).
 
 <a id="reading-source-2"></a>
 
-2. Domain Name System — перевод [спроектирована так, чтобы обойтись без единой большой централизованной…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20delegates%20the%20responsibility).
+2. [Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20delegates%20the%20responsibility).
 
 <a id="reading-source-3"></a>
 
-3. RFC 1034 — Name space specifications and terminology — перевод [Domain name space имеет структуру дерева…](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1).
+3. [RFC 1034 — Name space specifications and terminology](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1).
 
 <details>
 <summary>Связанные материалы (104)</summary>

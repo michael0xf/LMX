@@ -367,11 +367,7 @@ The transmitter selects a waveform; the receiver recovers data from the distorte
 
 <a id="reading-quote-1"></a>
 
-What does a modulator convert data into?
-
-> a format suitable for an analog transmission medium
-
-[a format suitable for an analog transmission medium…](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text).
+[A modulator maps groups of](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text) bits to distinguishable signal states. Over an audio channel, for example, it can use tones of different frequencies.
 
 With four distinct signal states, each choice can represent two bits. A thousand choices per second give 2,000 bits per second before allowing for overhead and [check values](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-content).
 
@@ -394,11 +390,7 @@ Illustrative waveforms represent different transmitted states; noise makes them 
 
 <a id="reading-quote-2"></a>
 
-The channel need not be a telephone line; the central requirement is distinguishable, recoverable signalling.
-
-> can be transmitted easily and decoded reliably
-
-[can be transmitted easily and decoded reliably…](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text).
+[A signal can change on](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text) its way to the receiver. Separating the signal levels further lets the receiver distinguish them in the presence of stronger noise.
 
 Suppose level 1 represents zero, level 5 represents one and the decision threshold is 3. The receiver reads 1.4 as zero and 4.6 as one. Both levels have shifted by 0.4.
 
@@ -421,9 +413,7 @@ Both rows carry six identical payload units and two header units. The lower exam
 
 <a id="reading-quote-4"></a>
 
-> a CRC is not an error-correction code.
-
-[a CRC…](https://liquidsdr.org/doc/crc/#:~:text=a%20CRC%20is%20not%20an%20error-correction%20code).
+[If the receiver computes a](https://liquidsdr.org/doc/crc/#:~:text=a%20CRC%20is%20not%20an%20error-correction%20code) different CRC from the one sent, the check has detected an error. The mismatch alone does not tell the receiver which bit to correct.
 
 
 <a id="reading-example-modems-lmx-1"></a>
@@ -463,9 +453,7 @@ A sound channel follows ordinary [digital audio](../read.html?doc=html/reading/d
 
 <a id="reading-quote-3"></a>
 
-> This library uses liquid SDR to transmit data through sound.
-
-[This library uses liquid SDR to transmit data…](https://github.com/quiet/quiet#quiet).
+[The Quiet library turns message](https://github.com/quiet/quiet#quiet) bytes into audio samples. Passing the samples directly to a receiver in memory lets you test the exchange without a speaker or microphone.
 
 
 <a id="reading-example-modems-lmx-2"></a>
@@ -1113,19 +1101,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Modem — [a format suitable for an analog transmission medium…](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text).
+1. [Modem](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Modem — [can be transmitted easily and decoded reliably…](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text).
+2. [Modem](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. Quiet: overview — [This library uses liquid SDR to transmit data…](https://github.com/quiet/quiet#quiet).
+3. [Quiet: overview](https://github.com/quiet/quiet#quiet).
 
 <a id="reading-source-4"></a>
 
-4. liquid-dsp — Cyclic Redundancy Check — [a CRC…](https://liquidsdr.org/doc/crc/#:~:text=a%20CRC%20is%20not%20an%20error-correction%20code).
+4. [liquid-dsp — Cyclic Redundancy Check](https://liquidsdr.org/doc/crc/#:~:text=a%20CRC%20is%20not%20an%20error-correction%20code).
 
 <details>
 <summary>Related materials (339)</summary>

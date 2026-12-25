@@ -310,11 +310,7 @@
 
 <a id="reading-quote-1"></a>
 
-Чем одну запись отличают от другой?
-
-> ключ, однозначно определяющий запись
-
-перевод [ключ, однозначно определяющий запись…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=A%20key-value%20database%2C%20or%20key-value%20store).
+[Для каждой записи выбирают ключ](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=A%20key-value%20database%2C%20or%20key-value%20store), по которому её можно однозначно найти среди остальных. Особенно удобно, когда ключ сохраняется при изменении самих данных.
 
 Два города могут называться одинаково. Если станциям выданы разные номера, по номеру станции можно получить последнее показание. Для [выборки всех станций](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content) города понадобится ещё и связь между городом и номерами.
 
@@ -341,11 +337,7 @@ Expiration — удаление после заданного срока — у�
 
 <a id="reading-quote-2"></a>
 
-Кто должен знать внутреннее устройство записи?
-
-> в системах «ключ — значение» содержимое значения скрыто от самой базы данных
-
-перевод [в системах «ключ — значение» содержимое значения скрыто…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=Key-value%20databases%20differ%20from%20the%20better%20known%20relational%20databases).
+[В простейшем хранилище пар «ключ](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=Key-value%20databases%20differ%20from%20the%20better%20known%20relational%20databases) — значение» база выдаёт программе значение целиком. Как разобрать его на части, знает программа, которая договорилась о формате записи.
 
 Пусть значение — почтовый адрес. База найдёт его по номеру клиента. Для поиска всех клиентов из одного города нужен ещё один способ доступа, например [индекс по городу](sql.ru.md#reading-content).
 
@@ -436,9 +428,7 @@ Round trip — путь запроса к серверу и ответа обр�
 
 <a id="reading-quote-3"></a>
 
-> Большинство Redis clients поддерживают pipelining.
-
-перевод [Большинство Redis clients поддерживают pipelining…](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
+[Чтобы прочитать сотню независимых записей](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining), клиент Redis может отправить сразу несколько команд и затем разобрать ответы по порядку. Так программе не приходится после каждой команды ждать ответа по сети.
 
 
 <a id="reading-example-key-value-reply"></a>
@@ -1119,15 +1109,15 @@ db.redis\hiredis\redisGetReply(connection @reply)
 
 <a id="reading-source-1"></a>
 
-1. Key–value database — перевод [ключ, однозначно определяющий запись…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=A%20key-value%20database%2C%20or%20key-value%20store).
+1. [Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=A%20key-value%20database%2C%20or%20key-value%20store).
 
 <a id="reading-source-2"></a>
 
-2. Key–value database — перевод [в системах «ключ — значение» содержимое значения скрыто…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=Key-value%20databases%20differ%20from%20the%20better%20known%20relational%20databases).
+2. [Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=Key-value%20databases%20differ%20from%20the%20better%20known%20relational%20databases).
 
 <a id="reading-source-3"></a>
 
-3. Redis — Pipelining — перевод [Большинство Redis clients поддерживают pipelining…](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
+3. [Redis — Pipelining](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
 
 <details>
 <summary>Связанные материалы (243)</summary>

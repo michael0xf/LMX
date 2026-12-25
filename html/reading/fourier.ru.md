@@ -1459,20 +1459,14 @@ FFT, fast Fourier transform, — семейство быстрых способ�
 
 <a id="reading-quote-1"></a>
 
-Что такое FFT?
-
-> алгоритм вычисления дискретного преобразования Фурье
-
-перевод [алгоритм вычисления дискретного преобразования Фурье…](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
+[Быстрое преобразование Фурье часто обозначают](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text) сокращением БПФ. Это способ вычислить дискретное преобразование Фурье, используя повторяющиеся части расчёта.
 
 Если вычислить преобразование одной и той же записи напрямую и быстрым способом, ожидаются одни и те же коэффициенты. При сравнении чисел с [плавающей точкой](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content) учитывайте округление промежуточных результатов.
 
 
 <a id="reading-quote-4"></a>
 
-> число периодов на единицу измерения интервала дискретизации
-
-перевод [число периодов…](https://numpy.org/doc/stable/reference/generated/numpy.fft.fftfreq.html#:~:text=cycles%20per%20unit%20of%20the%20sample%20spacing).
+[Единица частоты зависит от того](https://numpy.org/doc/stable/reference/generated/numpy.fft.fftfreq.html#:~:text=cycles%20per%20unit%20of%20the%20sample%20spacing), в каких единицах измерен шаг между соседними отсчётами. Для пространственного сигнала с шагом в метрах частота показывает число периодов на метр.
 
 Если интервал измеряется в секундах, частота выражается в периодах за секунду, то есть в герцах. В нашем примере один период на весь отрезок соответствует 1000 Гц.
 
@@ -1518,11 +1512,7 @@ return: binIndex * rate / samples
 
 <a id="reading-quote-2"></a>
 
-Что позволяет увидеть дискретное преобразование Фурье?
-
-> разложение последовательности значений на составляющие разных частот
-
-перевод [разложение последовательности значений на составляющие разных частот…](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
+[Дискретное преобразование Фурье позволяет перейти](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text) от отсчётов во времени к коэффициентам отдельных частот. По этим коэффициентам можно судить, какие колебания дают наибольший вклад в сигнал.
 
 За одну секунду медленное колебание совершило два полных периода, быстрое — пять. По одному отсчёту их суммы трудно различить эти колебания. В спектре всей записи видны составляющие на 2 и 5 Гц.
 
@@ -1582,9 +1572,7 @@ Normalization задаёт множитель преобразования. Kiss
 
 <a id="reading-quote-3"></a>
 
-> В floating-point builds оба направления обходятся без normalization.
-
-перевод [В floating-point builds оба направления обходятся без normalization…](https://github.com/mborgerding/kissfft#forward-and-inverse-scaling).
+[В версии KissFFT с плавающей](https://github.com/mborgerding/kissfft#forward-and-inverse-scaling) точкой прямое и обратное преобразования не делят результат на число отсчётов. Для ряда из восьми отсчётов после обоих преобразований надо разделить каждое полученное значение на восемь.
 
 
 <a id="reading-example-fourier-lmx-2"></a>
@@ -4718,19 +4706,19 @@ math.transform\idwt(transform @output[0])
 
 <a id="reading-source-1"></a>
 
-1. Fast Fourier transform — перевод [алгоритм вычисления дискретного преобразования Фурье…](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
+1. [Fast Fourier transform](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Fast Fourier transform — перевод [разложение последовательности значений на составляющие разных частот…](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
+2. [Fast Fourier transform](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. KissFFT: forward and inverse scaling — перевод [В floating-point builds оба направления обходятся без normalization…](https://github.com/mborgerding/kissfft#forward-and-inverse-scaling).
+3. [KissFFT: forward and inverse scaling](https://github.com/mborgerding/kissfft#forward-and-inverse-scaling).
 
 <a id="reading-source-4"></a>
 
-4. NumPy — fftfreq — перевод [число периодов…](https://numpy.org/doc/stable/reference/generated/numpy.fft.fftfreq.html#:~:text=cycles%20per%20unit%20of%20the%20sample%20spacing).
+4. [NumPy — fftfreq](https://numpy.org/doc/stable/reference/generated/numpy.fft.fftfreq.html#:~:text=cycles%20per%20unit%20of%20the%20sample%20spacing).
 
 <details>
 <summary>Связанные материалы (1423)</summary>

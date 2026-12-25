@@ -548,11 +548,7 @@ Repeating the initial state and evaluation order reproduces the value stream.
 
 <a id="reading-quote-1"></a>
 
-For a given algorithm, what determines the sequence of pseudorandom numbers?
-
-> completely determined by an initial value or state
-
-[completely determined by an initial value or state…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
+[Each state of a pseudorandom](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text) generator follows from its previous state. Knowing the transition rule and the initial state lets you reconstruct the entire sequence.
 
 Let the next number be the [remainder](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-content) when 3x + 1 is divided by 8. Starting with x = 2 gives 7, 6, 3, 2. Once 2 reappears, the next four numbers are already known.
 
@@ -575,20 +571,14 @@ Illustrative equal intervals show equal chance on the left and more frequent cen
 
 <a id="reading-quote-2"></a>
 
-Reproducibility is useful when repeating a simulation or investigating a failed test.
-
-> their speed in number generation and their reproducibility
-
-[their speed in number generation and their reproducibility…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
+[A pseudorandom generator can produce](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text) a long sequence quickly and reproduce it exactly. That makes it especially useful for tracking down errors in a simulation.
 
 Suppose a simulation fails at step 137. Save the generator’s initial state. With the same algorithm and the same sequence of calls, you can reproduce all the numbers that led to the failure.
 
 
 <a id="reading-quote-5"></a>
 
-> Return a randomly selected element
-
-[Return a…](https://docs.python.org/3/library/random.html#:~:text=Return%20a%20randomly%20selected%20element).
+[A uniform draw from an](https://docs.python.org/3/library/random.html#:~:text=Return%20a%20randomly%20selected%20element) integer range gives each eligible element the same chance. The step of the range determines which numbers are eligible.
 
 The selection comes from a specified range. Write down the endpoints first. Starting at zero and stopping just before six gives six possible values.
 
@@ -629,9 +619,7 @@ The comparison is illustrative: random samples may cluster, while low-discrepanc
 
 <a id="reading-quote-3"></a>
 
-> Generates a uniformly distributed 32-bit unsigned integer less than bound
-
-[Generates a uniformly distributed 32-bit unsigned integer less…](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
+[With an exclusive upper bound](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r) of six, the generator picks each integer from 0 through 5 with equal probability. Add one to get the number on a die.
 
 
 <a id="reading-example-random-sampling-lmx-1"></a>
@@ -711,9 +699,7 @@ In a [graphics pipeline, the sequence of image-building operations](../read.html
 
 <a id="reading-quote-4"></a>
 
-> Sobol’ sequences are low-discrepancy, quasi-random numbers.
-
-[Sobol’ sequences…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html#scipy.stats.qmc.Sobol).
+[A Sobol sequence aims to](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html#scipy.stats.qmc.Sobol) place a fraction of its points in each rectangular region close to that region’s share of the total volume. This can give more even coverage with a limited number of evaluations.
 
 
 <a id="reading-example-random-sampling-lmx-3"></a>
@@ -1342,23 +1328,23 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Pseudorandom number generator — [completely determined by an initial value or state…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
+1. [Pseudorandom number generator](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Pseudorandom number generator — [their speed in number generation and their reproducibility…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
+2. [Pseudorandom number generator](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. PCG: bounded random values — [Generates a uniformly distributed 32-bit unsigned integer less…](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
+3. [PCG: bounded random values](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
 
 <a id="reading-source-4"></a>
 
-4. SciPy: Sobol sequences — [Sobol’ sequences…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html#scipy.stats.qmc.Sobol).
+4. [SciPy: Sobol sequences](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html#scipy.stats.qmc.Sobol).
 
 <a id="reading-source-5"></a>
 
-5. Python — randrange — [Return a…](https://docs.python.org/3/library/random.html#:~:text=Return%20a%20randomly%20selected%20element).
+5. [Python — randrange](https://docs.python.org/3/library/random.html#:~:text=Return%20a%20randomly%20selected%20element).
 
 <details>
 <summary>Related materials (516)</summary>

@@ -258,22 +258,14 @@ Partitioning lets a query search regions before individual objects.
 
 <a id="reading-quote-1"></a>
 
-What do the cells of a global grid form together?
-
-> a mosaic that covers the entire Earth's surface
-
-[a mosaic that covers the entire Earth's surface…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
+[A global grid divides the](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text) Earth’s surface into cells. Assigning a point on a shared boundary to one cell requires a consistent rule.
 
 On a flat [map](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-content), put a cell boundary at 100 m. Points at 99 m and 101 m are only two metres apart. A search within three metres of the first point must include the neighbouring cell.
 
 
 <a id="reading-quote-2"></a>
 
-Recursive subdivision supplies related levels of spatial detail.
-
-> progressively finer resolution
-
-[progressively finer resolution…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
+[A smaller cell identifies an](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text) object’s location more precisely. Repeated subdivision gives several levels of detail for the same map.
 
 Split an 80 m square into four equal squares, then split each of those into four. The result is 16 cells with 20 m sides. The same principle applies to successive levels of detail on a [tiled map](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-content).
 
@@ -353,16 +345,12 @@ The logical parent-child relation is exact. However, H3 boundaries at different 
 
 <a id="reading-quote-3"></a>
 
-> The functions produce parent cells (coarser), or child cells (finer).
-
-[The functions produce parent cells (coarser), or child…](https://h3geo.org/docs/api/hierarchy/#celltoparent).
+[Given an H3 cell identifier](https://h3geo.org/docs/api/hierarchy/#celltoparent), you can find its parent on a coarser grid. Going the other way yields a list of child cells at the requested resolution.
 
 
 <a id="reading-quote-4"></a>
 
-> A parent hexagon approximately contains seven children
-
-[A parent…](https://h3geo.org/docs/highlights/indexing/#:~:text=A%20parent%20hexagon%20approximately%20contains%20seven%20children).
+[An H3 hexagon has seven](https://h3geo.org/docs/highlights/indexing/#:~:text=A%20parent%20hexagon%20approximately%20contains%20seven%20children) children at the next resolution. Their combined outline does not coincide exactly with the boundary of the parent hexagon.
 
 
 <a id="reading-example-spatial-index-lmx-2"></a>
@@ -669,19 +657,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Discrete global grid — [a mosaic that covers the entire Earth's surface…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
+1. [Discrete global grid](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Discrete global grid — [progressively finer resolution…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
+2. [Discrete global grid](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. H3: hierarchical grid functions — [The functions produce parent cells (coarser), or child…](https://h3geo.org/docs/api/hierarchy/#celltoparent).
+3. [H3: hierarchical grid functions](https://h3geo.org/docs/api/hierarchy/#celltoparent).
 
 <a id="reading-source-4"></a>
 
-4. H3: geometric and logical containment — [A parent…](https://h3geo.org/docs/highlights/indexing/#:~:text=A%20parent%20hexagon%20approximately%20contains%20seven%20children).
+4. [H3: geometric and logical containment](https://h3geo.org/docs/highlights/indexing/#:~:text=A%20parent%20hexagon%20approximately%20contains%20seven%20children).
 
 <details>
 <summary>Related materials (195)</summary>

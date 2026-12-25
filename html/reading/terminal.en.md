@@ -214,11 +214,7 @@ Terminal work alternates command input and displayed responses; some application
 
 <a id="reading-quote-1"></a>
 
-How are the individual commands written?
-
-> each formatted as a line of text
-
-[each formatted as a line of text…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#mw-content-text).
+[A command starts as a](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#mw-content-text) line of text. While the line is still in the command editor, you can correct a file name or add an argument.
 
 In [Commander’s command line](../commander.en.md#terminal), an unfinished command can remain to the right of the cursor. Enter submits only the text on the left.
 
@@ -241,11 +237,7 @@ One program’s standard output can become the next program’s input.
 
 <a id="reading-quote-2"></a>
 
-The same command language can describe a saved sequence of actions as well as individual interactive requests.
-
-> Most command-line interpreters support scripting, to various extents.
-
-[Most command-line interpreters support scripting, to various extents…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#Scripting).
+[A script saves a sequence](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#Scripting) of commands for reuse. Directory names that change from run to run can be passed as arguments.
 
 A script can enter a directory, list its files and save the list. On the next run, supply a different directory name.
 
@@ -264,9 +256,7 @@ The cursor is already at the first cell of the line. Receiving Z makes the emula
 
 <a id="reading-quote-4"></a>
 
-> relative to the window’s upper-left corner
-
-[relative to…](https://docs.python.org/3/library/curses.html#:~:text=relative%20to%20the%20window%E2%80%99s%20upper%2Dleft%20corner).
+[Each terminal window can have](https://docs.python.org/3/library/curses.html#:~:text=relative%20to%20the%20window%E2%80%99s%20upper%2Dleft%20corner) its own coordinate system. With a zero-based origin in the top left corner of the window, a cursor there has row 0 and column 0.
 
 This is how the curses library locates a cursor. Converting to screen coordinates also requires the position of the window itself.
 
@@ -325,9 +315,7 @@ Libvterm implements terminal-emulator behaviour as a library. VT220, xterm and E
 
 <a id="reading-quote-3"></a>
 
-> An abstract library implementation of a VT220/xterm/ECMA-48 terminal emulator.
-
-[An abstract library implementation of a VT220/xterm/ECMA-48 terminal…](https://www.leonerd.org.uk/code/libvterm/#:~:text=An%20abstract%20library%20implementation%20of%20a%20VT220%2Fxterm%2FECMA-48%20terminal%20emulator.).
+[The libvterm library interprets terminal](https://www.leonerd.org.uk/code/libvterm/#:~:text=An%20abstract%20library%20implementation%20of%20a%20VT220%2Fxterm%2FECMA-48%20terminal%20emulator.) commands and tracks the screen state. A cursor movement command changes the position where the next printable character will appear.
 
 
 <a id="reading-example-terminal-lmx-2"></a>
@@ -725,19 +713,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Command-line interface — [each formatted as a line of text…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#mw-content-text).
+1. [Command-line interface](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Command-line interface — [Most command-line interpreters support scripting, to various extents…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#Scripting).
+2. [Command-line interface](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#Scripting).
 
 <a id="reading-source-3"></a>
 
-3. libvterm — [An abstract library implementation of a VT220/xterm/ECMA-48 terminal…](https://www.leonerd.org.uk/code/libvterm/#:~:text=An%20abstract%20library%20implementation%20of%20a%20VT220%2Fxterm%2FECMA-48%20terminal%20emulator.).
+3. [libvterm](https://www.leonerd.org.uk/code/libvterm/#:~:text=An%20abstract%20library%20implementation%20of%20a%20VT220%2Fxterm%2FECMA-48%20terminal%20emulator.).
 
 <a id="reading-source-4"></a>
 
-4. Python — curses.window.getyx — [relative to…](https://docs.python.org/3/library/curses.html#:~:text=relative%20to%20the%20window%E2%80%99s%20upper%2Dleft%20corner).
+4. [Python — curses.window.getyx](https://docs.python.org/3/library/curses.html#:~:text=relative%20to%20the%20window%E2%80%99s%20upper%2Dleft%20corner).
 
 <details>
 <summary>Related materials (178)</summary>

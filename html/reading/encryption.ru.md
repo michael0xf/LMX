@@ -116,11 +116,7 @@ Symmetric encryption использует общий secret key, секретн�
 
 <a id="reading-quote-1"></a>
 
-В статье разбирается, какие гарантии даёт само шифрование.
-
-> без дополнительных процедур, таких как проверка подлинности или целостности
-
-перевод [без дополнительных процедур, таких как проверка подлинности или…](https://en.wikipedia.org/wiki/Cryptography#:~:text=Historically%2C%20ciphers%20were%20often%20used%20directly%20for%20encryption%20or%20decryption).
+[Шифрование позволяет скрыть содержание сообщения](https://en.wikipedia.org/wiki/Cryptography#:~:text=Historically%2C%20ciphers%20were%20often%20used%20directly%20for%20encryption%20or%20decryption) от посторонних. Чтобы обнаруживать изменения при передаче, используют также проверку целостности и подлинности.
 
 При чтении документа различают два вопроса. Кто может прочитать содержимое? Можно ли [подтвердить подлинность](hash-authentication.ru.md#reading-content) документа?
 
@@ -143,11 +139,7 @@ Associated data может быть открытым, но включённым 
 
 <a id="reading-quote-2"></a>
 
-Что означает симметрия в данном случае?
-
-> одно и то же секретное значение ключа служит для шифрования и расшифрования сообщения
-
-перевод [одно и то же секретное значение ключа служит…](https://en.wikipedia.org/wiki/Cryptography#:~:text=There%20are%20two%20main%20types%20of%20cryptosystems%3A%20symmetric%20and%20asymmetric.).
+[При симметричном шифровании обеим сторонам](https://en.wikipedia.org/wiki/Cryptography#:~:text=There%20are%20two%20main%20types%20of%20cryptosystems%3A%20symmetric%20and%20asymmetric.) нужен один и тот же секретный ключ. По нему получатель восстанавливает исходный текст.
 
 Слово «симметричный» относится здесь к ключу. Отправитель и получатель выполняют разные действия с одним ключом.
 
@@ -188,9 +180,7 @@ Buffer — область памяти под данные — и его дли�
 
 <a id="reading-quote-3"></a>
 
-> Нельзя дважды использовать один nonce с одним key.
-
-перевод [Нельзя дважды использовать один nonce с одним key…](https://monocypher.org/manual/aead#DESCRIPTION).
+[Для каждого сообщения](https://monocypher.org/manual/aead#DESCRIPTION), зашифрованного одним ключом, нужен свой одноразовый номер. Если номером служит счётчик, после перезапуска программы он должен продолжить счёт без повторов.
 
 
 <a id="reading-example-encryption-seal"></a>
@@ -1629,15 +1619,15 @@ Wipe одного buffer не обещает уничтожить все copies,
 
 <a id="reading-source-1"></a>
 
-1. Cryptography — перевод [без дополнительных процедур, таких как проверка подлинности или…](https://en.wikipedia.org/wiki/Cryptography#:~:text=Historically%2C%20ciphers%20were%20often%20used%20directly%20for%20encryption%20or%20decryption).
+1. [Cryptography](https://en.wikipedia.org/wiki/Cryptography#:~:text=Historically%2C%20ciphers%20were%20often%20used%20directly%20for%20encryption%20or%20decryption).
 
 <a id="reading-source-2"></a>
 
-2. Cryptography — перевод [одно и то же секретное значение ключа служит…](https://en.wikipedia.org/wiki/Cryptography#:~:text=There%20are%20two%20main%20types%20of%20cryptosystems%3A%20symmetric%20and%20asymmetric.).
+2. [Cryptography](https://en.wikipedia.org/wiki/Cryptography#:~:text=There%20are%20two%20main%20types%20of%20cryptosystems%3A%20symmetric%20and%20asymmetric.).
 
 <a id="reading-source-3"></a>
 
-3. Monocypher — Authenticated encryption — перевод [Нельзя дважды использовать один nonce с одним key…](https://monocypher.org/manual/aead#DESCRIPTION).
+3. [Monocypher — Authenticated encryption](https://monocypher.org/manual/aead#DESCRIPTION).
 
 <details>
 <summary>Связанные материалы (49)</summary>

@@ -1,0 +1,2 @@
+default.include=cjson
+default.include=mongo_c_driver/src/utf8proc-2.11.3

@@ -634,11 +634,7 @@ Element обозначает часть документа: heading — заго
 
 <a id="reading-quote-1"></a>
 
-Какую роль играет язык HTML?
-
-> Он определяет содержание и структуру веб-страницы.
-
-перевод [Он определяет содержание и структуру веб-страницы…](https://en.wikipedia.org/wiki/HTML#:~:text=Hypertext%20Markup%20Language%20%28HTML%29%20is%20the%20standard%20markup%20language).
+[Разметка HTML сообщает браузеру](https://en.wikipedia.org/wiki/HTML#:~:text=Hypertext%20Markup%20Language%20%28HTML%29%20is%20the%20standard%20markup%20language), где на странице заголовок, где абзац и как они связаны с остальным текстом. По этим сведениям браузер строит дерево документа.
 
 При уменьшении ширины окна заголовок может занять две строки. В дереве страницы это всё ещё один заголовок. Сравните с [нумерацией строк в Commander](../commander.ru.md#document).
 
@@ -663,11 +659,7 @@ CSS selector выбирает элементы, к которым относит
 
 <a id="reading-quote-2"></a>
 
-Что можно сделать со свойствами оформления, заданными браузером по умолчанию?
-
-> эти свойства можно изменить или дополнить
-
-перевод [эти свойства можно изменить или дополнить…](https://en.wikipedia.org/wiki/HTML#:~:text=HTML%20is%20a%20markup%20language%20that%20web%20browsers%20use).
+[У элементов страницы есть исходное](https://en.wikipedia.org/wiki/HTML#:~:text=HTML%20is%20a%20markup%20language%20that%20web%20browsers%20use) оформление, которое задаёт браузер. Автор может изменить отдельные свойства, сохранив остальные правила оформления.
 
 При подготовке страницы к печати у ссылки можно убрать цвет и сохранить подчёркивание. На бумаге читатель по-прежнему увидит, какие слова служили ссылкой. В дереве документа её адрес останется прежним.
 
@@ -696,9 +688,7 @@ HTML parser строит дерево по правилам языка, вклю
 
 <a id="reading-quote-3"></a>
 
-> Tree order — обход дерева в глубину с посещением parent перед children.
-
-перевод [Tree order — обход дерева в глубину с…](https://dom.spec.whatwg.org/#trees).
+[При обходе дерева документа сначала](https://dom.spec.whatwg.org/#trees) посещают сам узел, затем по очереди его дочерние узлы. Каждую ветвь проходят до конца, прежде чем перейти к соседней.
 
 Пусть внутри `article` идут `h1` и `p`, а внутри `h1` — `em`. При [обходе дерева](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content) выпишем только элементы. Получится `article, h1, em, p`. Мы закончили заголовок со всем его содержимым, прежде чем перейти к абзацу.
 
@@ -2938,15 +2928,15 @@ Gumbo output принадлежит первой строке.
 
 <a id="reading-source-1"></a>
 
-1. HTML — перевод [Он определяет содержание и структуру веб-страницы…](https://en.wikipedia.org/wiki/HTML#:~:text=Hypertext%20Markup%20Language%20%28HTML%29%20is%20the%20standard%20markup%20language).
+1. [HTML](https://en.wikipedia.org/wiki/HTML#:~:text=Hypertext%20Markup%20Language%20%28HTML%29%20is%20the%20standard%20markup%20language).
 
 <a id="reading-source-2"></a>
 
-2. HTML — перевод [эти свойства можно изменить или дополнить…](https://en.wikipedia.org/wiki/HTML#:~:text=HTML%20is%20a%20markup%20language%20that%20web%20browsers%20use).
+2. [HTML](https://en.wikipedia.org/wiki/HTML#:~:text=HTML%20is%20a%20markup%20language%20that%20web%20browsers%20use).
 
 <a id="reading-source-3"></a>
 
-3. DOM Standard — Trees — перевод [Tree order — обход дерева в глубину с…](https://dom.spec.whatwg.org/#trees).
+3. [DOM Standard — Trees](https://dom.spec.whatwg.org/#trees).
 
 <details>
 <summary>Связанные материалы (561)</summary>

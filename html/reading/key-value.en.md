@@ -310,11 +310,7 @@ Direct lookup works well when the key is known; searching internal fields requir
 
 <a id="reading-quote-1"></a>
 
-What distinguishes one record from another?
-
-> a key that uniquely identifies the record
-
-[a key that uniquely identifies the record…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=A%20key-value%20database%2C%20or%20key-value%20store).
+[A key identifies a single](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=A%20key-value%20database%2C%20or%20key-value%20store) record among all the others. It is particularly useful when the key remains stable as the record changes.
 
 Two towns can share a name. With a distinct number for each station, its number retrieves its latest reading. [Listing all the stations](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content) in a town also needs an association between the town and its station numbers.
 
@@ -341,11 +337,7 @@ A conditional update can detect a change that happened after the read.
 
 <a id="reading-quote-2"></a>
 
-Treating values as opaque simplifies the contract but leaves internal-field interpretation to another layer.
-
-> key-value systems treat the value as opaque to the database itself
-
-[key-value systems treat the value as opaque to…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=Key-value%20databases%20differ%20from%20the%20better%20known%20relational%20databases).
+[A basic key–value store returns](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=Key-value%20databases%20differ%20from%20the%20better%20known%20relational%20databases) the entire value. The application that knows the record format is responsible for interpreting its parts.
 
 Suppose the value holds a postal address. A customer number retrieves it. Finding every customer in one city requires another access path, such as a [city index](sql.en.md#reading-content).
 
@@ -436,9 +428,7 @@ A sent request and a ready reply also differ in [asynchronous I/O](../read.html?
 
 <a id="reading-quote-3"></a>
 
-> Pipelining is supported by most Redis clients.
-
-[Pipelining is supported by most Redis clients…](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
+[To read a hundred independent](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining) records, a Redis client can send several commands together and then process the replies in order. This saves a network round trip for each individual command.
 
 
 <a id="reading-example-key-value-reply"></a>
@@ -1119,15 +1109,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Key–value database — [a key that uniquely identifies the record…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=A%20key-value%20database%2C%20or%20key-value%20store).
+1. [Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=A%20key-value%20database%2C%20or%20key-value%20store).
 
 <a id="reading-source-2"></a>
 
-2. Key–value database — [key-value systems treat the value as opaque to…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=Key-value%20databases%20differ%20from%20the%20better%20known%20relational%20databases).
+2. [Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=Key-value%20databases%20differ%20from%20the%20better%20known%20relational%20databases).
 
 <a id="reading-source-3"></a>
 
-3. Redis — Pipelining — [Pipelining is supported by most Redis clients…](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
+3. [Redis — Pipelining](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
 
 <details>
 <summary>Related materials (243)</summary>

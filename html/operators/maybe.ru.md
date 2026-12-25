@@ -44,9 +44,7 @@
 
 ![Резервное значение используется только при отсутствии поля.](../figures/maybe-some.ru.svg)
 
-«Возвращает значение из Some или переданное значение по умолчанию». [Стандартная библиотека Rust, Option::unwrap_or, перевод](https://doc.rust-lang.org/std/option/enum.Option.html#method.unwrap_or)
-
-В LMX выбор задаёт первый аргумент `maybe.orElse`. Ниже `current` получает ноль, `legacy` получает 42.
+`maybe.orElse` проверяет, есть ли значение в первом аргументе. В `maybe.some(0)` оно есть, поэтому `current` получает 0. Для `maybe.none()` метод возвращает второй аргумент, и `legacy` получает 42.
 
 ```lmx
 current :@ maybe.orElse(maybe.some(0) 42)

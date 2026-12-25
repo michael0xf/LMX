@@ -88,20 +88,14 @@ Coordinates locate a cell; headers and value types explain what it means.
 
 <a id="reading-quote-1"></a>
 
-How is an Excel worksheet organised?
-
-> a grid of cells arranged in numbered rows
-
-[a grid of cells arranged in numbered rows…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=Microsoft%20Excel%20has%20the%20basic%20features%20of%20all%20spreadsheets).
+[A cell’s column and row](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=Microsoft%20Excel%20has%20the%20basic%20features%20of%20all%20spreadsheets) identify its position on the sheet. Its address still locates the cell after the value changes.
 
 After sorting, row 17 may contain a different order. Keep the order number in a separate column and use it as a [lookup key](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-content) to find that order again.
 
 
 <a id="reading-quote-5"></a>
 
-> zero based index for both row and column
-
-[zero based…](https://xlsxwriter.readthedocs.io/working_with_cell_notation.html#:~:text=zero%20based%20index%20for%20both%20row%20and%20column).
+[With zero-based indexing on both](https://xlsxwriter.readthedocs.io/working_with_cell_notation.html#:~:text=zero%20based%20index%20for%20both%20row%20and%20column) axes, the top left cell is at (0, 0). The first coordinate specifies the row and the second specifies the column.
 
 In XlsxWriter, C4 means row 3 and column 2. The sheet and the program start counting at different numbers, so subtract one from both coordinates.
 
@@ -141,11 +135,7 @@ Changing input cells requires recalculating formulas that depend on them.
 
 <a id="reading-quote-2"></a>
 
-A pivot table reorganises a dataset for comparison without making one fixed view the only interpretation.
-
-> It allows sectioning of data to view its dependencies
-
-[It allows sectioning of data to view its…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=It%20allows%20sectioning%20of%20data%20to%20view%20its%20dependencies).
+[A pivot table groups records](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=It%20allows%20sectioning%20of%20data%20to%20view%20its%20dependencies) by selected fields and computes a summary for each group. Changing the grouping lets you examine the same data from several angles.
 
 Each row in a sales log represents one purchase. Group the records by month to compare summer and winter revenue. Now group the same records by store to see whether the difference appears in every store.
 
@@ -176,9 +166,7 @@ The large frame contains workbook parts and their relationships. CSV on the righ
 
 <a id="reading-quote-4"></a>
 
-> is returned as a list of strings
-
-[is returned as…](https://docs.python.org/3/library/csv.html#:~:text=is%20returned%20as%20a%20list%20of%20strings).
+[A row can be read](https://docs.python.org/3/library/csv.html#:~:text=is%20returned%20as%20a%20list%20of%20strings) in two steps. First split the row into a list of text fields, then choose how to interpret each column.
 
 That is how Python’s `csv.reader` [reads a table row](../read.html?doc=html/operators/document-table.en.md&lang=en#purpose-reading) with its default settings. Consider `007,6`. The first column holds a product code and we want its leading zeros. The second is a quantity that we can convert to a number for summation.
 
@@ -197,9 +185,7 @@ After recognizing headings, columns can be located through a [map](../read.html?
 
 <a id="reading-quote-3"></a>
 
-> This library does not require Microsoft(R) Excel(TM) to be installed.
-
-[This library does not require Microsoft(R) Excel(TM) to…](https://brechtsanders.github.io/xlsxio/#:~:text=This%20library%20does%20not%20require%20Microsoft%28R%29%20Excel%28TM%29%20to%20be%20installed.).
+[A server can collect instrument](https://brechtsanders.github.io/xlsxio/#:~:text=This%20library%20does%20not%20require%20Microsoft%28R%29%20Excel%28TM%29%20to%20be%20installed.) readings in a spreadsheet every night. XLSX I/O works directly with the file, so the server needs no spreadsheet application.
 
 
 <a id="reading-example-spreadsheets-next-row"></a>
@@ -476,23 +462,23 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Microsoft Excel — [a grid of cells arranged in numbered rows…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=Microsoft%20Excel%20has%20the%20basic%20features%20of%20all%20spreadsheets).
+1. [Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=Microsoft%20Excel%20has%20the%20basic%20features%20of%20all%20spreadsheets).
 
 <a id="reading-source-2"></a>
 
-2. Microsoft Excel — [It allows sectioning of data to view its…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=It%20allows%20sectioning%20of%20data%20to%20view%20its%20dependencies).
+2. [Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=It%20allows%20sectioning%20of%20data%20to%20view%20its%20dependencies).
 
 <a id="reading-source-3"></a>
 
-3. XLSX I/O — Documentation — [This library does not require Microsoft(R) Excel(TM) to…](https://brechtsanders.github.io/xlsxio/#:~:text=This%20library%20does%20not%20require%20Microsoft%28R%29%20Excel%28TM%29%20to%20be%20installed.).
+3. [XLSX I/O — Documentation](https://brechtsanders.github.io/xlsxio/#:~:text=This%20library%20does%20not%20require%20Microsoft%28R%29%20Excel%28TM%29%20to%20be%20installed.).
 
 <a id="reading-source-4"></a>
 
-4. Python — csv.reader — [is returned as…](https://docs.python.org/3/library/csv.html#:~:text=is%20returned%20as%20a%20list%20of%20strings).
+4. [Python — csv.reader](https://docs.python.org/3/library/csv.html#:~:text=is%20returned%20as%20a%20list%20of%20strings).
 
 <a id="reading-source-5"></a>
 
-5. XlsxWriter — Working with cell notation — [zero based…](https://xlsxwriter.readthedocs.io/working_with_cell_notation.html#:~:text=zero%20based%20index%20for%20both%20row%20and%20column).
+5. [XlsxWriter — Working with cell notation](https://xlsxwriter.readthedocs.io/working_with_cell_notation.html#:~:text=zero%20based%20index%20for%20both%20row%20and%20column).
 
 <details>
 <summary>Related materials (7)</summary>

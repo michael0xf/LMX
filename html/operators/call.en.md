@@ -149,9 +149,7 @@ ScaleBy:
 
 The two results add up to 14 in `ScaleBy.run()`. Omitting `factor` in the second call as well raises the sum to 28.
 
-“The default value is evaluated only once.” [Python tutorial, Default argument values](https://docs.python.org/3/tutorial/controlflow.html#default-argument-values)
-
-Python evaluates the default when the function is defined. In LMX, replace 2 with a method call to see when the default is used. A new place evaluates the [stored call](../LMX_semantics.en.md#selection-examples) when it needs the initial value. An explicit zero fills the place and skips that call.
+The initializer for `factor` can be a method call in place of the constant `2`. In the first example, `multiply` makes the [stored call](../LMX_semantics.en.md#selection-examples) when it needs `factor` for the multiplication. In the second example, `factor` already has the value 0, so `multiply` skips the call.
 
 A similar choice arises when reading [configuration](../reading/configuration.en.md#reading-content) with [a missing value or an explicit zero](maybe.en.md#operator-absence).
 

@@ -25,11 +25,7 @@ LMX has two source profiles. **L2** includes low-level machine operations and di
 
 An integer such as 5 is a primitive value. A Structure groups fields in a definite order. An [**Array**](reading/arrays-lists.en.md#reading-content) stores elements under one type requirement, such as integers or pointers. A reference points to an existing value without copying its contents.
 
-Two references to one Structure share a target. Two cells holding the same number remain distinct cells.
-
-“Every object has an identity, a type and a value.” [Python reference, Data model](https://docs.python.org/3/reference/datamodel.html#objects-values-and-types)
-
-How can we test [identity](LMX_semantics.en.md#identity) in practice? Change a field through one reference and read it through the other. Our experiment with [`copy` and `merge`](#guide-composition) shows which data are still shared.
+Two distinct cells can hold the same number. Two references can point to the same Structure. To check the [identity](LMX_semantics.en.md#identity) of that Structure, change a field through one reference and read it through the other. The [`copy` and `merge` examples](#guide-composition) use this test to find out which data are still shared.
 
 <a id="declarations-and-values"></a>
 <a id="receiver-arities"></a>
@@ -964,9 +960,7 @@ A declaration can itself be supplied as DATA for another method to execute. Pass
 
 The selected input must admit that Structure. A failure does not retry another input or substitute producer's result. `Producer()` executes as a call when the receiving contract requires its evaluation as CODE; in the DATA role it remains the written Structure.
 
-How can a step signal the end of a sequence? “If there are no further items, raise the `StopIteration` exception.” [Python reference, Iterator types](https://docs.python.org/3/library/stdtypes.html#iterator.__next__)
-
-In this LMX example, the author of the iterator chooses the [failure](LMX_semantics.en.md#exceptions) name. We use `Stop`.
+In the next example, the iteration step signals the end of the sequence with a named [failure](LMX_semantics.en.md#exceptions). The author of the iterator chooses the name. We use `Stop`.
 
 `catch` groups handlers for named failures. Handlers can share DATA and have several child CODE bodies with their own inputs and results. An explicit handler call returns to its call site. After a delivered failure is handled, execution resumes beyond the entire `catch` in the scope that caught it.
 
@@ -1270,7 +1264,7 @@ OverlapShift:
 
 ![Four values from the original array are written to positions 1 through 4.](figures/LMX_semantics_guide-overlap.en.svg)
 
-Why does this matter? The first write has already replaced the one with a zero. Reading the changed cell for the next write would propagate the zero to the end. In the words of the Go specification on slice copying, “the result is independent of whether the memory referenced by the arguments overlaps.” [Go specification, Appending and copying slices](https://go.dev/ref/spec#Appending_and_copying_slices)
+The first write replaces the one at position `1` with zero. Position `2` receives the original one. Without the saved values, the zero would propagate to the end of the array.
 
 In the method header, `throws` combines the [declared failures](operators/result.en.md#base-failures) of `slice` and `.:`.
 
@@ -1516,11 +1510,9 @@ A declared Structure's name retains its established frame binding. An explicit p
 <a id="composition-examples"></a>
 ## 7. Composing values and methods
 
-A Structure's slots hold addresses. [`copy`](LMX_semantics.en.md#explicit-copy) copies slots that share their targets; [`merge`](LMX_semantics.en.md#merge-two-forms) copies the used graph. The examples below show which changes are visible through each kind of copy.
+When [copying a Structure](operators/graph.en.md#base-graph-composition), distinguish a cell from the value at the address it holds. The [`copy`](LMX_semantics.en.md#explicit-copy) operation copies the cells and keeps their targets shared. The [`merge`](LMX_semantics.en.md#merge-two-forms) operation copies the graph in use.
 
-“Assignment statements in Python do not copy objects”. [Python documentation, `copy` module](https://docs.python.org/3/library/copy.html)
-
-When [copying a structure](operators/graph.en.md#base-graph-composition) in LMX, distinguish the cells from their contents. First replace a reference in a cell. In a separate experiment, change a value through a reference. This reveals which parts of the structure are still shared.
+First we replace the address in a cell, then we write a value through the new address. We check how each operation affects the original Structure.
 
 <a id="field-streams"></a>
 ### 7.1 Copying slots
@@ -1682,9 +1674,7 @@ A Message with its own execution is an **actor** (Thread or L3Thread). An actor 
 
 One step of an actor’s work is a **turn**. Its next turn begins when the previous one finishes. Turns of different actors can run in parallel. See [how work is scheduled](LMX_semantics.en.md#one-owner-one-active-turn).
 
-“Synchronous communication can be broken down into multiple asynchronous signals.” [Erlang reference, Processes](https://www.erlang.org/doc/system/ref_man_processes.html#signals)
-
-For example, a request may already be with the recipient while the sender waits for a reply. Follow both sides [from dispatch to delivery of the result](#post-transport).
+The sender can wait for a reply while the recipient processes the request. Follow both sides [from dispatch to delivery of the result](#post-transport).
 
 An [event loop](reading/events-async.en.md#reading-example-events-async-turn) is also easier to study one step at a time. When several [OS threads](operators/os-thread.en.md#purpose-threads) change shared data, a different question arises. How can they coordinate access? Compare the [mutex example](reading/threads-locks.en.md#reading-example-threads-locks-mutex), which lets one thread at a time enter a protected region.
 
@@ -1797,9 +1787,7 @@ A failed check stops machine compilation. The effects of earlier actions persist
 
 A native implementation is associated with a particular Structure and can be queried through `sys.native`. Declaring a signature describes an interface but does not create an executable implementation.
 
-Compiling while a program runs is called **just-in-time compilation** (JIT). “JIT compilation takes into account the possibility that some code might never be called during execution.” [Microsoft, The managed execution process](https://learn.microsoft.com/en-us/dotnet/standard/managed-execution-process#compilation-by-the-jit-compiler)
-
-[Machine code size](reading/jit-executables.en.md#reading-example-jit-executables-code-size) describes an implementation already produced. [Instruction operations](operators/code-jit.en.md#purpose-instructions) work on individual instructions. When changing a live graph in LMX, we also need to know when a call will use the new implementation.
+Compiling code while a program runs is called **just-in-time compilation** (JIT). Once the code is compiled, you can measure its [size](reading/jit-executables.en.md#reading-example-jit-executables-code-size) and examine [individual instructions](operators/code-jit.en.md#purpose-instructions). When a running program changes its graph, it also matters which call will first use the new implementation.
 
 [`copy` and `merge`](#guide-composition) can retain references to reusable machine code. Neither operation compiles a new implementation. Explicit compilation or restoration establishes a new binding. Even with shared machine code, each callable occurrence retains its own lexical links and DATA owner.
 

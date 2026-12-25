@@ -432,40 +432,28 @@ Database engine — часть системы, выполняющая запро
 
 <a id="reading-quote-1"></a>
 
-Для чего служит SQL?
-
-> используется для управления данными, особенно в реляционной системе управления базами данных
-
-перевод [используется для управления данными, особенно в реляционной системе…](https://en.wikipedia.org/wiki/SQL#:~:text=Structured%20Query%20Language%20%28SQL%29).
+[На языке SQL описывают устройство](https://en.wikipedia.org/wiki/SQL#:~:text=Structured%20Query%20Language%20%28SQL%29) таблиц, выбирают из них данные и вносят изменения. В один запрос можно включить сведения сразу из нескольких связанных таблиц.
 
 В одной таблице хранятся заказы, в другой — строки каждого заказа. Общий номер связывает записи. Чтобы получить итог по заказу, достаточно отобрать нужные строки и сложить суммы. Сравните [расчёт по ячейкам](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content).
 
 
 <a id="reading-quote-2"></a>
 
-В чём преимущество работы с множеством записей?
-
-> обращение ко многим записям одной командой
-
-перевод [обращение ко многим записям одной командой…](https://en.wikipedia.org/wiki/SQL#:~:text=Introduced%20in%20the%201970s%2C%20SQL%20offered%20two%20main%20advantages).
+[В запросе SQL можно задать](https://en.wikipedia.org/wiki/SQL#:~:text=Introduced%20in%20the%201970s%2C%20SQL%20offered%20two%20main%20advantages) условие отбора сразу для целого множества строк. Какие именно строки ему удовлетворяют, определит сама база при выполнении запроса.
 
 Чтобы выбрать заказы за май, указывают границы дат. Если завтра в таблице появится ещё один майский заказ, тот же запрос найдёт и его.
 
 
 <a id="reading-quote-5"></a>
 
-> порядок возврата строк не определён.
-
-перевод [порядок возврата…](https://www.sqlite.org/lang_select.html#:~:text=the%20order%20in%20which%20the%20rows%20are%20returned%20is%20undefined.).
+[Без явной сортировки запрос может](https://www.sqlite.org/lang_select.html#:~:text=the%20order%20in%20which%20the%20rows%20are%20returned%20is%20undefined.) вернуть одни и те же строки в разном порядке. Если нужна ровно одна строка, важно заранее решить и то, как выбирать между строками с равными ключами.
 
 Чтобы найти самый большой спутник, запишем `SELECT name FROM moons ORDER BY radius DESC, name ASC LIMIT 1`. Сначала идёт наибольший радиус. Если радиусы равны, выбираем первое имя в порядке сравнения текста. В [сортировке массива](../read.html?doc=html/operators/seq.ru.md&lang=ru#purpose-sorting) такое же правило понадобится при равенстве двух ключей.
 
 
 <a id="reading-quote-6"></a>
 
-> сколько раз X отличен от NULL
-
-перевод [сколько раз…](https://www.sqlite.org/lang_aggfunc.html#:~:text=the%20number%20of%20times%20that%20X%20is%20not%20NULL).
+[В выражении `COUNT(x)` каждая строка](https://www.sqlite.org/lang_aggfunc.html#:~:text=the%20number%20of%20times%20that%20X%20is%20not%20NULL) добавляет к счётчику единицу, если в ней есть значение `x`. Даже нуль и пустая строка считаются значениями.
 
 SQLite обозначает отсутствие значения словом NULL. Когда считают значения столбца, пропуски исключают. При подсчёте самих строк сохраняются все три.
 
@@ -509,9 +497,7 @@ Transaction связывает несколько действий; точные
 
 <a id="reading-quote-3"></a>
 
-> Все reads и writes выполняются внутри transaction.
-
-перевод [Все reads и writes выполняются внутри transaction…](https://www.sqlite.org/lang_transaction.html#:~:text=No%20reads%20or%20writes%20occur%20except%20within%20a%20transaction.).
+[В SQLite даже одиночный запрос](https://www.sqlite.org/lang_transaction.html#:~:text=No%20reads%20or%20writes%20occur%20except%20within%20a%20transaction.) на чтение выполняется в транзакции. Если программа не открыла её заранее, база откроет её сама при обращении к данным.
 
 
 ## Сначала структура запроса, потом значения
@@ -538,9 +524,7 @@ Statement handle, объект доступа к подготовленному 
 
 <a id="reading-quote-4"></a>
 
-> Первый слева SQL parameter имеет index 1.
-
-перевод [Первый слева…](https://www.sqlite.org/c3ref/bind_blob.html).
+[В подготовленном запросе SQLite с](https://www.sqlite.org/c3ref/bind_blob.html) двумя обычными знаками вопроса первое значение подставляют по номеру 1, второе по номеру 2. Номера относятся к местам для параметров в тексте запроса.
 
 
 <a id="reading-example-sql-prepare"></a>
@@ -1936,27 +1920,27 @@ db.sql\sqlite3\step(stmt)
 
 <a id="reading-source-1"></a>
 
-1. SQL — перевод [используется для управления данными, особенно в реляционной системе…](https://en.wikipedia.org/wiki/SQL#:~:text=Structured%20Query%20Language%20%28SQL%29).
+1. [SQL](https://en.wikipedia.org/wiki/SQL#:~:text=Structured%20Query%20Language%20%28SQL%29).
 
 <a id="reading-source-2"></a>
 
-2. SQL — перевод [обращение ко многим записям одной командой…](https://en.wikipedia.org/wiki/SQL#:~:text=Introduced%20in%20the%201970s%2C%20SQL%20offered%20two%20main%20advantages).
+2. [SQL](https://en.wikipedia.org/wiki/SQL#:~:text=Introduced%20in%20the%201970s%2C%20SQL%20offered%20two%20main%20advantages).
 
 <a id="reading-source-3"></a>
 
-3. SQLite — Transactions — перевод [Все reads и writes выполняются внутри transaction…](https://www.sqlite.org/lang_transaction.html#:~:text=No%20reads%20or%20writes%20occur%20except%20within%20a%20transaction.).
+3. [SQLite — Transactions](https://www.sqlite.org/lang_transaction.html#:~:text=No%20reads%20or%20writes%20occur%20except%20within%20a%20transaction.).
 
 <a id="reading-source-4"></a>
 
-4. SQLite — Binding Values To Prepared Statements — перевод [Первый слева…](https://www.sqlite.org/c3ref/bind_blob.html).
+4. [SQLite — Binding Values To Prepared Statements](https://www.sqlite.org/c3ref/bind_blob.html).
 
 <a id="reading-source-5"></a>
 
-5. SQLite — SELECT, The ORDER BY clause — перевод [порядок возврата…](https://www.sqlite.org/lang_select.html#:~:text=the%20order%20in%20which%20the%20rows%20are%20returned%20is%20undefined.).
+5. [SQLite — SELECT, The ORDER BY clause](https://www.sqlite.org/lang_select.html#:~:text=the%20order%20in%20which%20the%20rows%20are%20returned%20is%20undefined.).
 
 <a id="reading-source-6"></a>
 
-6. SQLite — Aggregate Functions — перевод [сколько раз…](https://www.sqlite.org/lang_aggfunc.html#:~:text=the%20number%20of%20times%20that%20X%20is%20not%20NULL).
+6. [SQLite — Aggregate Functions](https://www.sqlite.org/lang_aggfunc.html#:~:text=the%20number%20of%20times%20that%20X%20is%20not%20NULL).
 
 <details>
 <summary>Связанные материалы (339)</summary>

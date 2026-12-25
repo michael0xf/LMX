@@ -281,11 +281,7 @@ Broker сопоставляет topic публикации с subscriptions за
 
 <a id="reading-quote-1"></a>
 
-Для каких устройств особенно важен малый объём обмена?
-
-> устройства с ограниченными ресурсами или небольшой пропускной способностью сети
-
-перевод [устройства с ограниченными ресурсами или небольшой пропускной способностью…](https://en.wikipedia.org/wiki/MQTT#:~:text=MQTT%20is%20a%20lightweight%2C%20publish%E2%80%93subscribe).
+[У автономного датчика может быть](https://en.wikipedia.org/wiki/MQTT#:~:text=MQTT%20is%20a%20lightweight%2C%20publish%E2%80%93subscribe) мало памяти, а канал связи пропускает лишь несколько коротких сообщений в минуту. Протокол MQTT позволяет сократить объём служебных данных при регулярной передаче показаний.
 
 Пусть датчик передаёт показания раз в минуту. Сокращение каждого [сообщения](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content) на десять байтов экономит за сутки 14 400 байтов при 1440 отправках. Расход на установку соединения считают отдельно.
 
@@ -308,9 +304,7 @@ Retained message удобно сравнить с [хранимым value](../re
 
 <a id="reading-quote-2"></a>
 
-> Каждый клиент может как передавать, так и получать данные
-
-перевод [Каждый клиент может как передавать, так и получать…](https://en.wikipedia.org/wiki/MQTT#:~:text=Each%20client%20can%20both%20produce%20and%20receive%20data).
+[В MQTT один и тот](https://en.wikipedia.org/wiki/MQTT#:~:text=Each%20client%20can%20both%20produce%20and%20receive%20data) же клиент может публиковать сообщения и подписываться на сообщения других участников.
 
 Контроллер оранжереи публикует температуру и получает значение, которое ему следует поддерживать. Для этого достаточно одного клиента, работающего с двумя темами сообщений.
 
@@ -343,9 +337,7 @@ Client заранее передаёт Broker сообщение Last will. По
 
 <a id="reading-quote-3"></a>
 
-> coreMQTT — компактный MQTT v5.0 client.
-
-перевод [coreMQTT — компактный MQTT v5.0 client…](https://github.com/FreeRTOS/coreMQTT#readme).
+[Контроллер с небольшим запасом памяти](https://github.com/FreeRTOS/coreMQTT#readme) может сам публиковать показания датчика и принимать команды по протоколу MQTT. Для таких устройств предназначена компактная клиентская библиотека coreMQTT.
 
 
 <a id="reading-example-mqtt-packet-id"></a>
@@ -689,15 +681,15 @@ net.mqtt\coremqtt\MQTT_ProcessLoop(@context)
 
 <a id="reading-source-1"></a>
 
-1. MQTT — перевод [устройства с ограниченными ресурсами или небольшой пропускной способностью…](https://en.wikipedia.org/wiki/MQTT#:~:text=MQTT%20is%20a%20lightweight%2C%20publish%E2%80%93subscribe).
+1. [MQTT](https://en.wikipedia.org/wiki/MQTT#:~:text=MQTT%20is%20a%20lightweight%2C%20publish%E2%80%93subscribe).
 
 <a id="reading-source-2"></a>
 
-2. MQTT — перевод [Каждый клиент может как передавать, так и получать…](https://en.wikipedia.org/wiki/MQTT#:~:text=Each%20client%20can%20both%20produce%20and%20receive%20data).
+2. [MQTT](https://en.wikipedia.org/wiki/MQTT#:~:text=Each%20client%20can%20both%20produce%20and%20receive%20data).
 
 <a id="reading-source-3"></a>
 
-3. coreMQTT — Client Library — перевод [coreMQTT — компактный MQTT v5.0 client…](https://github.com/FreeRTOS/coreMQTT#readme).
+3. [coreMQTT — Client Library](https://github.com/FreeRTOS/coreMQTT#readme).
 
 <details>
 <summary>Связанные материалы (218)</summary>

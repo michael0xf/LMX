@@ -792,11 +792,7 @@ Linear algebra изучает общие правила таких операц�
 
 <a id="reading-quote-1"></a>
 
-Векторами могут служить пары координат, последовательности отсчётов и многочлены.
-
-> Линейная алгебра изучает свойства таких объектов
-
-перевод [Линейная алгебра изучает свойства таких объектов…](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Vector_spaces).
+[Линейная алгебра позволяет одинаково рассуждать](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Vector_spaces) о координатах точки, отсчётах сигнала и коэффициентах многочлена. Во всех трёх случаях соответствующие числа можно складывать попарно и умножать на общий множитель.
 
 Сложим многочлены 2 + 3x и 5 − x. Получим 7 + 2x. Если записать коэффициенты в [массивы](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content) в порядке возрастания степеней, достаточно сложить пары (2, 3) и (5, −1).
 
@@ -845,11 +841,7 @@ Matrix — прямоугольная таблица чисел — задаёт
 
 <a id="reading-quote-2"></a>
 
-В каком смысле две разные записи векторов могут быть равноправны?
-
-> два изоморфных векторных пространства «по существу одинаковы»
-
-перевод [два изоморфных векторных пространства «по существу одинаковы»…](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Linear_maps).
+[Два способа записи векторов равноправны](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Linear_maps), если переход между ними обратим и сохраняет сложение векторов и умножение на число. В линейной алгебре такой переход называют изоморфизмом.
 
 Пару (2, 5) можно записать столбцом из двух чисел. Прибавим (3, 1) до перехода к столбцам или после него. В обоих случаях сверху окажется 5, снизу 6.
 
@@ -914,9 +906,7 @@ Sine, cosine и их единицы подробно раскрыты среди
 
 <a id="reading-quote-3"></a>
 
-> Euclidean norm, длина, также называется L2 norm
-
-перевод [Euclidean norm, длина, также называется L2 norm…](https://cglm.readthedocs.io/en/latest/vec3.html#c.glm_vec3_norm).
+[Евклидова норма вектора равна его](https://cglm.readthedocs.io/en/latest/vec3.html#c.glm_vec3_norm) геометрической длине. Чтобы её вычислить, складывают квадраты координат и извлекают квадратный корень из суммы.
 
 Для смещения (3, 4) длина равна 5. Разделим обе координаты на 5 и получим единичное направление с координатами 0,6 и 0,8. При повороте на четверть оборота против часовой стрелки исходный вектор станет (−4, 3). Длина останется равной 5. Это удобная проверка [матричного произведения в LMX](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#matrix-operations).
 
@@ -6061,15 +6051,15 @@ Angle задан в radians; результат (0,1,0) сохраняет дл�
 
 <a id="reading-source-1"></a>
 
-1. Linear algebra — перевод [Линейная алгебра изучает свойства таких объектов…](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Vector_spaces).
+1. [Linear algebra](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Vector_spaces).
 
 <a id="reading-source-2"></a>
 
-2. Linear algebra — перевод [два изоморфных векторных пространства «по существу одинаковы»…](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Linear_maps).
+2. [Linear algebra](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Linear_maps).
 
 <a id="reading-source-3"></a>
 
-3. cglm: vec3 norm — перевод [Euclidean norm, длина, также называется L2 norm…](https://cglm.readthedocs.io/en/latest/vec3.html#c.glm_vec3_norm).
+3. [cglm: vec3 norm](https://cglm.readthedocs.io/en/latest/vec3.html#c.glm_vec3_norm).
 
 <details>
 <summary>Связанные материалы (721)</summary>

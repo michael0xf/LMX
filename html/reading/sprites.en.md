@@ -34,11 +34,7 @@ Image selection and position are updated together before drawing the scene.
 
 <a id="reading-quote-1"></a>
 
-What is a sprite?
-
-> a two-dimensional bitmap that is integrated into a larger scene
-
-[a two-dimensional bitmap that is integrated into a…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
+[A sprite is a flat](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text) image within a scene. It can move independently of the background.
 
 A marker can remain at the centre of a window while a [map](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-content) moves underneath it. Position the marker relative to the window and map objects relative to the map origin.
 
@@ -57,27 +53,19 @@ Separate image regions hold the frames referenced by sprites.
 
 <a id="reading-quote-2"></a>
 
-Sprite capabilities and limits depend on the rendering system rather than on the name alone.
-
-> Hardware varies in the number of sprites supported
-
-[Hardware varies in the number of sprites supported…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
+[Sprite hardware may limit both](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text) the number of sprites on screen and the number on a single scanline. Their placement can matter as much as their total count.
 
 Suppose a device can display eight sprites per scanline. A ninth object may fit entirely on screen and still exceed the limit for that line.
 
 
 <a id="reading-quote-4"></a>
 
-> A node that displays a 2D texture.
-
-[A node…](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html#:~:text=A%20node%20that%20displays%20a%202D%20texture).
+[In Godot](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html#:~:text=A%20node%20that%20displays%20a%202D%20texture), a `Sprite2D` node draws an image from a texture. Two nodes can share one texture and display it at different positions in the scene.
 
 
 <a id="reading-quote-5"></a>
 
-> The region used to draw the atlas.
-
-[The region…](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html#:~:text=The%20region%20used%20to%20draw%20the%20atlas.).
+[To draw a single image](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html#:~:text=The%20region%20used%20to%20draw%20the%20atlas.) from an atlas, specify its top left corner, width and height. The corner coordinates are measured within the atlas.
 
 The region property selects a rectangle within the shared image. The character can move across the screen while the program keeps reading that same rectangle.
 
@@ -164,9 +152,7 @@ A shared atlas needs a shared [lifetime](../read.html?doc=html/reading/memory.en
 
 <a id="reading-quote-3"></a>
 
-> Useful for e.g. packing rectangular textures into an atlas. Does not do rotation.
-
-[Useful for e.g. packing rectangular textures into an…](https://github.com/nothings/stb/blob/master/stb_rect_pack.h#L1-L13).
+[When a packer places images](https://github.com/nothings/stb/blob/master/stb_rect_pack.h#L1-L13) in an atlas without rotating them, each image keeps its original width and height. A free space must accommodate both dimensions at once.
 
 Try this check on [packing](../read.html?doc=html/operators/image-sprite.en.md&lang=en#purpose-packing). A 3 × 5 rectangle uses only 15 cells and a 5 × 4 sheet offers 20. Yet it cannot fit without rotation. Even for a single image, total area alone cannot settle the question.
 
@@ -289,23 +275,23 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Sprite (computer graphics) — [a two-dimensional bitmap that is integrated into a…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
+1. [Sprite (computer graphics)](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Sprite (computer graphics) — [Hardware varies in the number of sprites supported…](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
+2. [Sprite (computer graphics)](https://en.wikipedia.org/w/index.php?title=Sprite_(computer_graphics)&oldid=1355854187#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. stb\_rect\_pack — [Useful for e.g. packing rectangular textures into an…](https://github.com/nothings/stb/blob/master/stb_rect_pack.h#L1-L13).
+3. [stb\_rect\_pack](https://github.com/nothings/stb/blob/master/stb_rect_pack.h#L1-L13).
 
 <a id="reading-source-4"></a>
 
-4. Godot Engine — Sprite2D — [A node…](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html#:~:text=A%20node%20that%20displays%20a%202D%20texture).
+4. [Godot Engine — Sprite2D](https://docs.godotengine.org/en/stable/classes/class_sprite2d.html#:~:text=A%20node%20that%20displays%20a%202D%20texture).
 
 <a id="reading-source-5"></a>
 
-5. Godot — AtlasTexture — [The region…](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html#:~:text=The%20region%20used%20to%20draw%20the%20atlas.).
+5. [Godot — AtlasTexture](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html#:~:text=The%20region%20used%20to%20draw%20the%20atlas.).
 
 <details>
 <summary>Related materials (6)</summary>

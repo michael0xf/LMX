@@ -48,9 +48,7 @@ Suppose a [configuration file](../reading/configuration.en.md#reading-content) c
 
 ![Reading 7x consumes one digit and leaves the letter x.](../figures/result-parse.en.svg)
 
-“The member `ptr` of the return value points to the first character not matching the pattern…” [C++ draft, from_chars](https://eel.is/c++draft/charconv.from.chars)
-
-In LMX, counting the leading digits gives the same position. Decimal digits occupy codes 48 through 57 in [ASCII](../reading/unicode-text.en.md#reading-content). The [bounds check](basic.en.md#operator-guard) comes first, so the loop never reads past the end of the string.
+The counter `i` tracks the number of consecutive digits read from the start of the string. [ASCII](../reading/unicode-text.en.md#reading-content) digit codes range from 48 to 57. The [bounds check](basic.en.md#operator-guard) comes first, so when `i = length(text)` the loop stops before reading `text[i]`.
 
 ```lmx
 PrefixLength:

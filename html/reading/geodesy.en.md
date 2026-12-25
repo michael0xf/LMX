@@ -116,20 +116,14 @@ The arc follows an illustrative Earth surface; a straight chord through the inte
 
 <a id="reading-quote-1"></a>
 
-Which path measures distance when travel is restricted to the surface?
-
-> the shortest path between two points on a curved surface
-
-[the shortest path between two points on a…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
+[Surface distance is the length](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text) of the shortest path that stays on the surface. On a sphere that path follows an arc.
 
 On a sphere of radius 10 cm, the surface path from a pole to the equator spans a quarter circle, 5π cm. The [straight segment](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) between the same points is 10√2 cm long and passes through the sphere.
 
 
 <a id="reading-quote-4"></a>
 
-> geodesics are also the straightest curves on the surface.
-
-[geodesics are…](https://proj.org/en/stable/geodesic.html#introduction).
+[A geodesic follows a surface](https://proj.org/en/stable/geodesic.html#introduction) without turning sideways. On a sphere you can follow one all the way around, although an arc longer than half the circumference is no longer the shortest route.
 
 
 ## Two reciprocal questions about a route
@@ -154,20 +148,14 @@ The surface model is an input to the calculation alongside the coordinates.
 
 <a id="reading-quote-2"></a>
 
-A spherical model simplifies routes, while flattening changes their geometry.
-
-> the geodesics are great circles
-
-[the geodesics are great circles…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
+[On a sphere](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text), geodesics follow great circles. A plane passing through the centre of the sphere cuts out such a circle.
 
 The plane of the equator passes through the center of the sphere. The plane of the 60° north parallel passes above it. Of these two circles, only the equator is a geodesic.
 
 
 <a id="reading-quote-3"></a>
 
-> Solve the inverse geodesic problem.
-
-[Solve the inverse geodesic problem…](https://geographiclib.sourceforge.io/html/C/geodesic_8h.html#:~:text=Solve%20the%20inverse%20geodesic%20problem.).
+[Given the coordinates of two](https://geographiclib.sourceforge.io/html/C/geodesic_8h.html#:~:text=Solve%20the%20inverse%20geodesic%20problem.) ports, the inverse geodesic problem yields the surface distance on an ellipsoid and the initial azimuth of the route.
 
 
 ## Coordinates need a reference
@@ -386,19 +374,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Geodesics on an ellipsoid — [the shortest path between two points on a…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
+1. [Geodesics on an ellipsoid](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Geodesics on an ellipsoid — [the geodesics are great circles…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
+2. [Geodesics on an ellipsoid](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. GeographicLib C: geod\_inverse — [Solve the inverse geodesic problem…](https://geographiclib.sourceforge.io/html/C/geodesic_8h.html#:~:text=Solve%20the%20inverse%20geodesic%20problem.).
+3. [GeographicLib C: geod\_inverse](https://geographiclib.sourceforge.io/html/C/geodesic_8h.html#:~:text=Solve%20the%20inverse%20geodesic%20problem.).
 
 <a id="reading-source-4"></a>
 
-4. PROJ: geodesic calculations — [geodesics are…](https://proj.org/en/stable/geodesic.html#introduction).
+4. [PROJ: geodesic calculations](https://proj.org/en/stable/geodesic.html#introduction).
 
 <details>
 <summary>Related materials (88)</summary>

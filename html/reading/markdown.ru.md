@@ -36,11 +36,7 @@ Heading — заголовок раздела, list — список однор�
 
 <a id="reading-quote-1"></a>
 
-Какое требование предъявлялось к записи в Markdown?
-
-> язык был читаем в исходном виде
-
-перевод [язык был читаем в исходном виде…](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
+[Текст с разметкой Markdown рассчитан](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability) и на чтение в обычном редакторе. Даже без преобразования в веб-страницу видны границы разделов и пунктов списка.
 
 В исходной записи строку заголовка легко узнать по знакам `#` в её начале. После преобразования в [HTML](html-dom.ru.md#reading-content) этот же заголовок становится элементом документа.
 
@@ -65,11 +61,7 @@ Dialect — конкретный вариант правил Markdown. CommonMar
 
 <a id="reading-quote-2"></a>
 
-Что произошло по мере распространения Markdown?
-
-> появилось множество реализаций Markdown
-
-перевод [появилось множество реализаций Markdown…](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
+[Разные программы обработки Markdown поддерживают](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly) разные дополнения к основной разметке. Поэтому один и тот же файл может выглядеть в них по-разному.
 
 Для проверки переноса документа откройте небольшую таблицу в обеих программах. Если одна из них показывает строки с вертикальными чертами, выясните, поддерживает ли она таблицы и включено ли это расширение.
 
@@ -98,9 +90,7 @@ Block parsing сначала выделяет paragraphs и code blocks — аб
 
 <a id="reading-quote-3"></a>
 
-> Любая последовательность characters является допустимым CommonMark document.
-
-перевод [Любая последовательность characters является допустимым CommonMark document…](https://spec.commonmark.org/0.31.2/#characters-and-lines).
+[Любую последовательность символов можно разобрать](https://spec.commonmark.org/0.31.2/#characters-and-lines) по правилам CommonMark. Если строка не подходит под правило разметки, знаки разметки могут остаться частью обычного текста.
 
 Сравните `# Луна` и `#Луна`. В первом случае после решётки есть пробел и CommonMark распознаёт заголовок. Во втором получится обычный абзац. Если оглавление пропустило строку, посмотрите, какой [узел разметки](../read.html?doc=html/operators/document-markup.ru.md&lang=ru#purpose-nodes) получился при разборе.
 
@@ -181,15 +171,15 @@ Callbacks позволяют выбрать нужный результат бе
 
 <a id="reading-source-1"></a>
 
-1. Markdown — перевод [язык был читаем в исходном виде…](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
+1. [Markdown](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
 
 <a id="reading-source-2"></a>
 
-2. Markdown — перевод [появилось множество реализаций Markdown…](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
+2. [Markdown](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
 
 <a id="reading-source-3"></a>
 
-3. CommonMark 0.31.2 — Characters and lines — перевод [Любая последовательность characters является допустимым CommonMark document…](https://spec.commonmark.org/0.31.2/#characters-and-lines).
+3. [CommonMark 0.31.2 — Characters and lines](https://spec.commonmark.org/0.31.2/#characters-and-lines).
 
 <details>
 <summary>Связанные материалы (6)</summary>

@@ -103,11 +103,7 @@ Regular expression, или regex, — запись образца текста, 
 
 <a id="reading-quote-1"></a>
 
-Что сравнивают при поиске по шаблону?
-
-> Шаблон регулярного выражения сопоставляется с заданной строкой.
-
-перевод [Шаблон регулярного выражения сопоставляется с заданной строкой…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=A%20regex%20pattern%20matches%20a%20target%20string.).
+[Регулярное выражение описывает допустимое сочетание](https://en.wikipedia.org/wiki/Regular_expression#:~:text=A%20regex%20pattern%20matches%20a%20target%20string.) знаков. Перед поиском стоит решить, должен ли образец совпасть со всей строкой или достаточно найти подходящий фрагмент.
 
 В `7x` есть цифра. Из этого не следует, что всю запись можно прочесть как число. [Поиск и полная проверка](../operators/pattern.ru.md#operator-match) отвечают на разные вопросы.
 
@@ -140,9 +136,7 @@ Parser, программа разбора, применяет grammar к пос�
 
 <a id="reading-quote-2"></a>
 
-> После буквального совпадения самое простое понятие регулярных выражений — класс символов.
-
-перевод [После буквального совпадения самое простое понятие регулярных выражений…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=The%20character%20class%20is%20the%20most%20basic%20regex%20concept).
+> [После буквального совпадения самое простое](https://en.wikipedia.org/wiki/Regular_expression#:~:text=The%20character%20class%20is%20the%20most%20basic%20regex%20concept) понятие регулярных выражений — класс символов.
 
 В номере вагона перед тремя цифрами стоит одна из двух букв, А или Б. Класс `[АБ]` занимает в образце одно место. В этом месте подойдёт любая из двух букв, но не обе подряд.
 
@@ -175,9 +169,7 @@ Parser, программа разбора, применяет grammar к пос�
 
 <a id="reading-quote-3"></a>
 
-> Atomic groups не являются capture groups.
-
-перевод [Atomic groups не являются capture groups…](https://www.pcre.org/current/doc/html/pcre2pattern.html#:~:text=Atomic%20groups%20are%20not%20capture%20groups.).
+[Выйдя из атомарной группы](https://www.pcre.org/current/doc/html/pcre2pattern.html#:~:text=Atomic%20groups%20are%20not%20capture%20groups.), механизм поиска уже не перебирает другие варианты внутри неё. Чтобы сохранить найденный фрагмент для последующего обращения, внутри ставят отдельную группу захвата.
 
 
 <a id="reading-example-patterns-parsing-compile"></a>
@@ -231,9 +223,7 @@ Offset отсчитывается с нуля; длина найденного �
 
 <a id="reading-quote-4"></a>
 
-> Если вся строка соответствует этому регулярному выражению
-
-перевод [Если вся…](https://docs.python.org/3/library/re.html#:~:text=If%20the%20whole%20string%20matches%20this%20regular%20expression).
+[Если образец задаёт формат поля](https://docs.python.org/3/library/re.html#:~:text=If%20the%20whole%20string%20matches%20this%20regular%20expression), проверка должна охватить всё значение от первого символа до последнего. При поиске достаточно совпадения на любом участке строки.
 
 В Python сравним два вызова для `p = re.compile("[0-9]+")`. Вызов `p.search("moon42")` найдёт цифры. Вызов `p.fullmatch("moon42")` вернёт `None`, признак отсутствия совпадения. Образец остался тем же, поменялся вопрос.
 
@@ -867,19 +857,19 @@ text.tiny_regex_c\re_match(@whole[0] @sourceText[0] @length)
 
 <a id="reading-source-1"></a>
 
-1. Regular expression — перевод [Шаблон регулярного выражения сопоставляется с заданной строкой…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=A%20regex%20pattern%20matches%20a%20target%20string.).
+1. [Regular expression](https://en.wikipedia.org/wiki/Regular_expression#:~:text=A%20regex%20pattern%20matches%20a%20target%20string.).
 
 <a id="reading-source-2"></a>
 
-2. Regular expression — перевод [После буквального совпадения самое простое понятие регулярных выражений…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=The%20character%20class%20is%20the%20most%20basic%20regex%20concept).
+2. [Regular expression](https://en.wikipedia.org/wiki/Regular_expression#:~:text=The%20character%20class%20is%20the%20most%20basic%20regex%20concept).
 
 <a id="reading-source-3"></a>
 
-3. PCRE2 pattern syntax — Atomic grouping — перевод [Atomic groups не являются capture groups…](https://www.pcre.org/current/doc/html/pcre2pattern.html#:~:text=Atomic%20groups%20are%20not%20capture%20groups.).
+3. [PCRE2 pattern syntax — Atomic grouping](https://www.pcre.org/current/doc/html/pcre2pattern.html#:~:text=Atomic%20groups%20are%20not%20capture%20groups.).
 
 <a id="reading-source-4"></a>
 
-4. Python — re.fullmatch — перевод [Если вся…](https://docs.python.org/3/library/re.html#:~:text=If%20the%20whole%20string%20matches%20this%20regular%20expression).
+4. [Python — re.fullmatch](https://docs.python.org/3/library/re.html#:~:text=If%20the%20whole%20string%20matches%20this%20regular%20expression).
 
 <details>
 <summary>Связанные материалы (38)</summary>

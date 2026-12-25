@@ -335,11 +335,7 @@ External operations have different contracts; support for one group does not gua
 
 <a id="reading-quote-1"></a>
 
-What does the C standard library provide?
-
-> macros, type definitions and functions
-
-[macros, type definitions and functions…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20C%20standard%20library%20provides%20and%20includes).
+[The C standard library supplies](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20C%20standard%20library%20provides%20and%20includes) functions, data types and macros. Its headers group their declarations and definitions by purpose.
 
 Reading a [file](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-content) brings all three into play. FILE names the stream type, the function fgetc reads the next character and the macro EOF signals end of input or an error.
 
@@ -360,11 +356,7 @@ Each contract promises its own facilities: the C standard library supplies a com
 
 <a id="reading-quote-2"></a>
 
-Headers describe available interfaces; they are the declarations a caller uses when being compiled.
-
-> Each header file contains one or more function declarations
-
-[Each header file contains one or more function…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20application%20programming%20interface%20%28API%29%20of%20the%20C%20standard%20library).
+[A function declaration gives the](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20application%20programming%20interface%20%28API%29%20of%20the%20C%20standard%20library) result type and the types of its parameters. With the appropriate header included, the compiler can check a call before the program is linked.
 
 The memory comparison function memcmp takes three arguments. Its declaration shows where to pass the two addresses and where to pass the number of bytes to compare.
 
@@ -389,9 +381,7 @@ Knowing the call shape and having an executable implementation are checked at di
 
 <a id="reading-quote-4"></a>
 
-> excluding the terminating null byte
-
-[excluding the…](https://man7.org/linux/man-pages/man3/strlen.3.html#:~:text=excluding%20the%20terminating%20null%20byte).
+[In a C string](https://man7.org/linux/man-pages/man3/strlen.3.html#:~:text=excluding%20the%20terminating%20null%20byte), the first zero byte marks the end of the text. Count the bytes before that marker to find the string length.
 
 This is how `strlen` measures length. The result, 5, tells us both how much space a copy needs once we add the terminator and where to append another letter.
 
@@ -440,9 +430,7 @@ For [Base64, a textual representation of binary data](../read.html?doc=html/read
 
 <a id="reading-quote-3"></a>
 
-> The strlen function returns the length of the string s in bytes.
-
-[The strlen function returns the length of the…](https://sourceware.org/glibc/manual/latest/html_node/String-Length.html#:~:text=The%20strlen%20function%20returns%20the%20length%20of%20the%20string%20s%20in%20bytes.).
+[The three Cyrillic letters in](https://sourceware.org/glibc/manual/latest/html_node/String-Length.html#:~:text=The%20strlen%20function%20returns%20the%20length%20of%20the%20string%20s%20in%20bytes.) “кот” occupy two bytes each in UTF-8. The result of `strlen` is six because it excludes the terminating zero byte.
 
 
 <a id="reading-example-portable-c-length"></a>
@@ -2130,19 +2118,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. C standard library — [macros, type definitions and functions…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20C%20standard%20library%20provides%20and%20includes).
+1. [C standard library](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20C%20standard%20library%20provides%20and%20includes).
 
 <a id="reading-source-2"></a>
 
-2. C standard library — [Each header file contains one or more function…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20application%20programming%20interface%20%28API%29%20of%20the%20C%20standard%20library).
+2. [C standard library](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20application%20programming%20interface%20%28API%29%20of%20the%20C%20standard%20library).
 
 <a id="reading-source-3"></a>
 
-3. GNU C Library — String Length — [The strlen function returns the length of the…](https://sourceware.org/glibc/manual/latest/html_node/String-Length.html#:~:text=The%20strlen%20function%20returns%20the%20length%20of%20the%20string%20s%20in%20bytes.).
+3. [GNU C Library — String Length](https://sourceware.org/glibc/manual/latest/html_node/String-Length.html#:~:text=The%20strlen%20function%20returns%20the%20length%20of%20the%20string%20s%20in%20bytes.).
 
 <a id="reading-source-4"></a>
 
-4. Linux man-pages — strlen(3) — [excluding the…](https://man7.org/linux/man-pages/man3/strlen.3.html#:~:text=excluding%20the%20terminating%20null%20byte).
+4. [Linux man-pages — strlen(3)](https://man7.org/linux/man-pages/man3/strlen.3.html#:~:text=excluding%20the%20terminating%20null%20byte).
 
 <details>
 <summary>Related materials (278)</summary>

@@ -228,11 +228,7 @@ Ready events receive short handlers; a busy handler holds up the queue.
 
 <a id="reading-quote-1"></a>
 
-Events provide a common entry point for human input, devices and notifications from other software.
-
-> the flow of the program is determined by external events
-
-[the flow of the program is determined by…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=In%20computer%20programming%2C%20event-driven%20programming%20is%20a%20programming%20paradigm).
+[In an event-driven program](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=In%20computer%20programming%2C%20event-driven%20programming%20is%20a%20programming%20paradigm), the next event determines what happens next. It might be a keystroke or a notification from the window system.
 
 Uncovering part of a window requests a repaint. Advancing the pen on every repaint would make its speed depend on how often a nearby window obscures it. Separate the drawing step from the [display of a frame](video-frames.en.md#reading-content).
 
@@ -273,11 +269,7 @@ The upper row holds the first three message bytes. Another event supplies two mo
 
 <a id="reading-quote-2"></a>
 
-A reusable loop handles dispatch, while application-specific handlers decide what each notification should do.
-
-> the application developer only needs to write the event handlers
-
-[the application developer only needs to write the…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=Because%20the%20event%20loop%20that%20retrieves%20and%20dispatches%20events).
+[When a library already receives](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=Because%20the%20event%20loop%20that%20retrieves%20and%20dispatches%20events) and distributes events, the developer associates each event of interest with the code that responds to it. This code is called an event handler.
 
 In a search window, typing a letter changes the filter, while pressing an arrow key moves the selection through the results. The library delivers the events. Application handlers decide which rows remain and which one to select.
 
@@ -318,16 +310,12 @@ In Dyad, a stream is a network communication object; dyad_update advances its ev
 
 <a id="reading-quote-3"></a>
 
-> Dyad.c is an asynchronous networking library which aims to be lightweight, portable and easy to use.
-
-[Dyad.c is an asynchronous networking library which aims…](https://github.com/rxi/dyad#dyadc).
+[A server can handle several](https://github.com/rxi/dyad#dyadc) connections in one event loop. Dyad reports events on each connection so the program can process data as it arrives.
 
 
 <a id="reading-quote-4"></a>
 
-> allowing other tasks to run
-
-[allowing other tasks…](https://docs.python.org/3/library/asyncio-task.html#:~:text=allowing%20other%20tasks%20to%20run).
+[A task can yield control](https://docs.python.org/3/library/asyncio-task.html#:~:text=allowing%20other%20tasks%20to%20run) to the event loop. The loop may run another ready task before it resumes the first one.
 
 In Python, `await asyncio.sleep(0)` gives other tasks a chance to run. Even with a zero delay, the [window state](../read.html?doc=html/reading/gui.en.md&lang=en#reading-content) can change at this line. Check the request number again on resuming.
 
@@ -1252,19 +1240,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Event-driven programming — [the flow of the program is determined by…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=In%20computer%20programming%2C%20event-driven%20programming%20is%20a%20programming%20paradigm).
+1. [Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=In%20computer%20programming%2C%20event-driven%20programming%20is%20a%20programming%20paradigm).
 
 <a id="reading-source-2"></a>
 
-2. Event-driven programming — [the application developer only needs to write the…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=Because%20the%20event%20loop%20that%20retrieves%20and%20dispatches%20events).
+2. [Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=Because%20the%20event%20loop%20that%20retrieves%20and%20dispatches%20events).
 
 <a id="reading-source-3"></a>
 
-3. Dyad.c — README — [Dyad.c is an asynchronous networking library which aims…](https://github.com/rxi/dyad#dyadc).
+3. [Dyad.c — README](https://github.com/rxi/dyad#dyadc).
 
 <a id="reading-source-4"></a>
 
-4. Python — asyncio.sleep — [allowing other tasks…](https://docs.python.org/3/library/asyncio-task.html#:~:text=allowing%20other%20tasks%20to%20run).
+4. [Python — asyncio.sleep](https://docs.python.org/3/library/asyncio-task.html#:~:text=allowing%20other%20tasks%20to%20run).
 
 <details>
 <summary>Related materials (147)</summary>

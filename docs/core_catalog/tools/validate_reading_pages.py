@@ -48,25 +48,25 @@ def validate_quote_paragraphs(markdown, topic, language):
         marker = '<a id="reading-quote-' + str(number) + '"></a>'
         if body.count(marker) != 1:
             raise ValueError("Missing or duplicated quotation anchor: " + marker)
-        cursor = body.index(marker) + len(marker)
-        remaining = body[cursor:].splitlines()
-        offset = 0
-        for expected in quote[language].strip().split("\n\n"):
-            while offset < len(remaining) and not remaining[offset].startswith(">"):
-                offset += 1
-            actual = []
-            while offset < len(remaining) and remaining[offset].startswith(">"):
-                actual.append(remaining[offset][1:].removeprefix(" "))
-                offset += 1
-            if "\n".join(actual).strip() != expected.strip():
-                raise ValueError("Quotation paragraph differs from its authored source: " + str(number))
-            while offset < len(remaining) and not remaining[offset].strip():
-                offset += 1
-            line = remaining[offset] if offset < len(remaining) else ""
-            if not (line.startswith("перевод [" if language == "ru" else "[") and
-                    line.endswith("](" + build.source_url(quote) + ").")):
-                raise ValueError("Quotation paragraph lacks its immediate source link: " + str(number))
-            offset += 1
+        remaining=body.split(marker, 1)[1].strip().split('\n\n')
+        explanation=quote.get('explanation')
+        if not explanation and quote.get(language+'_context'):
+            context=quote[language+'_context'].strip().split('\n\n')
+            if remaining[:len(context)] != context:
+                raise ValueError('Source context has changed: '+str(number))
+            remaining=remaining[len(context):]
+        passage=explanation[language] if explanation else quote[language]
+        for expected in passage.strip().split('\n\n'):
+            block=remaining.pop(0) if remaining else ''
+            if not explanation:
+                if not all(line.startswith('> ') for line in block.splitlines()):
+                    raise ValueError('Missing quotation markup: '+str(number))
+                block='\n'.join(line[2:] for line in block.splitlines())
+            match=re.match(r'^\[([^\]\n]+)\]\('+re.escape(build.source_url(quote))+r'\)', block)
+            if not match:
+                raise ValueError('Passage lacks its immediate source link: '+str(number))
+            if match[1]+block[match.end():] != expected:
+                raise ValueError('Inline link changed the source passage: '+str(number))
             checked += 1
     return checked
 

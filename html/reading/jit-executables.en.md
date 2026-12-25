@@ -223,11 +223,7 @@ Checking and transforming the representation precede executing the generated ins
 
 <a id="reading-quote-1"></a>
 
-When does a JIT compiler run?
-
-> compilation of computer code during execution of a program
-
-[compilation of computer code during execution of a…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=Just-in-time%20%28JIT%29%20compilation%20%28also%20dynamic%20translation).
+[Compilation of a particular calculation](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=Just-in-time%20%28JIT%29%20compilation%20%28also%20dynamic%20translation) can wait until the running program needs it. The resulting machine instructions can be reused on later calls.
 
 A spreadsheet may spend time compiling a [formula](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content) the first time it evaluates it. If only the cell values change, the compiled code can run again. Time the first calculation separately from a series of recalculations.
 
@@ -244,11 +240,7 @@ Both sides must agree on how arguments and results are represented and transferr
 
 <a id="reading-quote-2"></a>
 
-Translation has a cost, so useful JIT work targets code where later execution can repay it.
-
-> speedup gained from compilation or recompilation
-
-[speedup gained from compilation or recompilation…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=A%20system%20implementing%20a%20JIT%20compiler%20typically%20continuously%20analyses).
+[Generating machine code takes time](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=A%20system%20implementing%20a%20JIT%20compiler%20typically%20continuously%20analyses). The payoff depends on how often the program uses that code and how much time each call saves.
 
 Suppose compiling takes 12 milliseconds and saves 3 milliseconds per call. Four calls recover the initial cost. The fifth brings the first net saving of 3 milliseconds.
 
@@ -273,9 +265,7 @@ SLJIT is a library that accepts low-level operations and emits machine code for 
 
 <a id="reading-quote-3"></a>
 
-> SLJIT is a low-level, platform-independent JIT compiler
-
-[SLJIT is a low-level, platform-independent JIT compiler…](https://github.com/zherczeg/sljit#purpose).
+[A running program can assemble](https://github.com/zherczeg/sljit#purpose) a sequence of simple operations and ask SLJIT to translate it into machine instructions. The same description of a computation can then serve several processor families.
 
 
 <a id="reading-example-jit-executables-status"></a>
@@ -561,15 +551,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Just-in-time compilation — [compilation of computer code during execution of a…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=Just-in-time%20%28JIT%29%20compilation%20%28also%20dynamic%20translation).
+1. [Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=Just-in-time%20%28JIT%29%20compilation%20%28also%20dynamic%20translation).
 
 <a id="reading-source-2"></a>
 
-2. Just-in-time compilation — [speedup gained from compilation or recompilation…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=A%20system%20implementing%20a%20JIT%20compiler%20typically%20continuously%20analyses).
+2. [Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=A%20system%20implementing%20a%20JIT%20compiler%20typically%20continuously%20analyses).
 
 <a id="reading-source-3"></a>
 
-3. SLJIT — Purpose — [SLJIT is a low-level, platform-independent JIT compiler…](https://github.com/zherczeg/sljit#purpose).
+3. [SLJIT — Purpose](https://github.com/zherczeg/sljit#purpose).
 
 <details>
 <summary>Related materials (197)</summary>

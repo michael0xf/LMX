@@ -1,0 +1,243 @@
+include: "<cJSON.h>"
+include: "<string.h>"
+include: "<stdlib.h>"
+include: "<stdio.h>"
+
+mcp_query:
+    # The connection is opened read-only. SQLite must also classify the
+    # sole statement as a read. No PRAGMA, ATTACH, schema or extension API.
+    permission:
+        data :@
+        action :int
+        const: first :@char
+        const: second :@char
+        const: base :@char
+        const: trigger :@char
+        return: int
+        allow:
+            if: action = c.SQLITE_SELECT || action = c.SQLITE_RECURSIVE
+                return: c.SQLITE_OK
+            if: action = c.SQLITE_FUNCTION && second != 0 && c.strcasecmp(second "load_extension") != 0
+                return: c.SQLITE_OK
+            if: action = c.SQLITE_READ && first != 0 && (base = 0 || c.strcmp(base "main") = 0) && c.strncmp(first "sqlite_" 7U) != 0
+                return: c.SQLITE_OK
+            return: c.SQLITE_DENY
+    time:
+        data :@
+        return: int
+        stop:
+            end :@uint64_t (cast: (@uint64_t) data)
+            return: Platform.uint64_t\read() >= end@
+    fresh:
+        root :@char
+        db :@
+        calls :int
+        return: int
+        stale:
+            sql :@char "SELECT path, hash, length FROM file"
+            if: calls
+                sql := "SELECT path, hash, length FROM walk_source UNION ALL SELECT path, hash, length FROM walk_recipe"
+            st :@ Sqlite.db_text_to_ref\prepare(db sql)
+            if: st = 0
+                return: -1
+            stale :int 0
+            rc :int Sqlite.statement_to_int\step(st)
+            while: rc = c.SQLITE_ROW
+                key :@char (cast: (@char) c.sqlite3_column_text(st 0))
+                hash :@char (cast: (@char) c.sqlite3_column_text(st 1))
+                length :longlong (cast: (longlong) c.sqlite3_column_int64(st 2))
+                path :@char mcp_files.path\resolve(root key)
+                if: path = 0 || hash = 0
+                    stale += 1
+                else:
+                    size :size_t 0U
+                    bytes :@char mcp_files.path_size\read(path @size)
+                    crc :uint32_t 0U
+                    if: bytes = 0 || size != (cast: (size_t) length) || Catalogue.crc32\hash(bytes size @crc) != 0 || crc != (cast: (uint32_t) c.strtoul(hash 0 16))
+                        stale += 1
+                    c.free(bytes)
+                c.free(path)
+                rc := Sqlite.statement_to_int\step(st)
+            Sqlite.statement_to_int\finalize(st)
+            if: rc != c.SQLITE_DONE
+                return: -1
+            return: stale
+    sql:
+        name :@char
+        return: @char
+        named:
+            if: c.strcmp(name "callers") = 0
+                return: "SELECT m.path AS method,o.path AS caller,count(*) AS sites FROM call c JOIN method m ON m.number=c.callee JOIN method o ON o.number=c.caller WHERE m.path=:name OR substr(m.path,-length(:name)-1)=char(92)||:name GROUP BY m.path,o.path ORDER BY 1,2"
+            if: c.strcmp(name "callees") = 0
+                return: "SELECT m.path AS method,o.path AS callee,count(*) AS sites FROM call c JOIN method m ON m.number=c.caller JOIN method o ON o.number=c.callee WHERE m.path=:name OR substr(m.path,-length(:name)-1)=char(92)||:name GROUP BY m.path,o.path ORDER BY 1,2"
+            if: c.strcmp(name "diagnostics") = 0
+                return: "SELECT f.path AS file,d.line,d.col AS 'column',d.message FROM diag d JOIN file f ON f.id=d.file WHERE :file IS NULL OR f.path=:file ORDER BY f.path,d.line"
+            if: c.strcmp(name "forms") = 0
+                return: "SELECT f.path AS file,n.kind,n.name,n.type,n.value,n.file AS _file,n.id AS _node FROM node n JOIN file f ON f.id=n.file LEFT JOIN node p ON p.file=n.file AND p.id=n.parent LEFT JOIN node s ON s.file=n.file AND s.parent=n.parent AND s.idx=n.idx-1 WHERE n.name=:head AND (:file IS NULL OR f.path=:file) AND (:parentHead IS NULL OR p.name=:parentHead) AND (:prevSiblingHead IS NULL OR s.name=:prevSiblingHead) ORDER BY f.path,n.id"
+            if: c.strcmp(name "definition") = 0
+                return: "SELECT f.path AS file,n.kind,n.name,n.type,n.value,n.file AS _file,n.id AS _node FROM node n JOIN file f ON f.id=n.file WHERE n.name=:name AND n.kind IN ('record','declaration','frame') AND (:file IS NULL OR f.path=:file) ORDER BY f.path,n.id"
+            if: c.strcmp(name "references") = 0
+                return: "SELECT f.path AS file,n.kind,n.name,n.type,n.value,n.file AS _file,n.id AS _node FROM node n JOIN file f ON f.id=n.file WHERE n.name=:name AND n.kind IN ('atom','frame') AND (:file IS NULL OR f.path=:file) ORDER BY f.path,n.id"
+            return: 0
+    bind:
+        st :@
+        args :@c.cJSON
+        return: int
+        named:
+            member :@c.cJSON c.cJSON_GetArrayItem(args 0)
+            while: member != 0
+                if: c.cJSON_IsString(member) = 0
+                    return: 1
+                key :@char c.sqlite3_mprintf(":%s" member\string)
+                pos :int c.sqlite3_bind_parameter_index(st key)
+                c.sqlite3_free(key)
+                if: pos = 0 || CatalogueStore.put\text(st pos c.cJSON_GetStringValue(member) 0LL)
+                    return: 1
+                member := member\next
+            if: c.sqlite3_bind_parameter_index(st ":name") && mcp_registry.text\get(args "name") = 0
+                return: 1
+            if: c.sqlite3_bind_parameter_index(st ":head") && mcp_registry.text\get(args "head") = 0
+                return: 1
+            return: 0
+    path:
+        db :@
+        row :@c.cJSON
+        st :@
+        return: int
+        add:
+            file :longlong (cast: (longlong) c.sqlite3_column_int64(st 5))
+            node :longlong (cast: (longlong) c.sqlite3_column_int64(st 6))
+            up :@ Sqlite.db_text_to_ref\prepare(db "SELECT parent,idx,coalesce(nullif(name,''),'('||kind||')') FROM node WHERE file=?1 AND id=?2")
+            if: up = 0
+                return: 1
+            names :@c.cJSON c.cJSON_AddArrayToObject(row "path")
+            places :@c.cJSON c.cJSON_AddArrayToObject(row "places")
+            while: node != 0LL && c.cJSON_GetArraySize(names) < 512
+                if: CatalogueStore.put\number(up 1 0 file) || CatalogueStore.put\number(up 2 0 node) || Sqlite.statement_to_int\step(up) != c.SQLITE_ROW
+                    break
+                node := (cast: (longlong) c.sqlite3_column_int64(up 0))
+                value :@char (cast: (@char) c.sqlite3_column_text(up 2))
+                c.cJSON_InsertItemInArray(names 0 c.cJSON_CreateString(value))
+                c.cJSON_InsertItemInArray(places 0 c.cJSON_CreateNumber(c.sqlite3_column_int(up 1)))
+                Sqlite.statement_to_int\reset(up)
+            Sqlite.statement_to_int\finalize(up)
+            c.cJSON_AddBoolToObject(row "resolved" 0)
+            return: node != 0LL
+    result:
+        db :@
+        st :@
+        path :int
+        args :@c.cJSON
+        return: @c.cJSON
+        read:
+            limit :int mcp_registry.number\get(args "limit")
+            offset :int mcp_registry.number\get(args "offset")
+            out :@c.cJSON c.cJSON_CreateObject()
+            rows :@c.cJSON c.cJSON_AddArrayToObject(out "items")
+            count :int c.sqlite3_column_count(st)
+            if: path
+                count := 5
+            seen :int 0
+            bytes :size_t 0U
+            rc :int Sqlite.statement_to_int\step(st)
+            while: rc = c.SQLITE_ROW && c.cJSON_GetArraySize(rows) < limit
+                if: seen >= offset
+                    row :@c.cJSON c.cJSON_CreateObject()
+                    c.cJSON_AddItemToArray(rows row)
+                    col :int 0
+                    while: col < count
+                        key :@char (cast: (@char) c.sqlite3_column_name(st col))
+                        kind :int c.sqlite3_column_type(st col)
+                        if: mcp_registry.json\get(row key) != 0 || kind = c.SQLITE_BLOB
+                            return: 0
+                        if: kind = c.SQLITE_NULL
+                            c.cJSON_AddNullToObject(row key)
+                        else:
+                            value :@char (cast: (@char) c.sqlite3_column_text(st col))
+                            if: value = 0
+                                return: 0
+                            length :size_t c.strlen(value)
+                            bytes += length
+                            if: bytes > 1000000U || length != (cast: (size_t) c.sqlite3_column_bytes(st col)) || mcp_files.utf8\valid(value length) = 0
+                                return: 0
+                            if: kind = c.SQLITE_INTEGER
+                                c.cJSON_AddItemToObject(row key c.cJSON_CreateRaw(value))
+                            else:
+                                if: kind = c.SQLITE_FLOAT
+                                    c.cJSON_AddNumberToObject(row key c.sqlite3_column_double(st col))
+                                else:
+                                    c.cJSON_AddStringToObject(row key value)
+                        col += 1
+                    if: path && mcp_query.path\add(db row st)
+                        return: 0
+                seen += 1
+                rc := Sqlite.statement_to_int\step(st)
+            if: rc = c.SQLITE_ROW
+                c.cJSON_AddNumberToObject(out "nextOffset" ((cast: (double) offset) + (cast: (double) limit)))
+            else:
+                if: rc != c.SQLITE_DONE
+                    return: 0
+                c.cJSON_AddNullToObject(out "nextOffset")
+            c.cJSON_AddNumberToObject(out "offset" offset)
+            return: out
+    call:
+        root :@char
+        db :@
+        args :@c.cJSON
+        return: @c.cJSON
+        run:
+            name :@char mcp_registry.text\get(args "query")
+            sql :@char mcp_registry.text\get(args "sql")
+            if: (name[0] = 0) = (sql[0] = 0)
+                return: 0
+            named :int (cast: (int) (name[0] != 0))
+            paths :int 0
+            calls :int 0
+            if: named
+                sql := mcp_query.sql\named(name)
+                if: sql = 0
+                    return: 0
+                calls := (cast: (int) (c.strcmp(name "callers") = 0 || c.strcmp(name "callees") = 0))
+                paths := (cast: (int) (calls = 0 && c.strcmp(name "diagnostics") != 0))
+            stale :int mcp_query.fresh\stale(root db calls)
+            if: stale < 0 || (calls && stale != 0)
+                return: 0
+            if: calls
+                if: mcp_walk.listing\fresh(root db) != 0
+                    return: 0
+                tree :@char mcp_registry.text\get(args "tree_root")
+                walk :@ Sqlite.db_text_to_ref\prepare(db "SELECT 1 FROM walk WHERE id=1 AND tree=?1 AND EXISTS(SELECT 1 FROM walk_source)")
+                if: walk = 0
+                    return: 0
+                wrong :int CatalogueStore.put\text(walk 1 tree 0LL) || Sqlite.statement_to_int\step(walk) != c.SQLITE_ROW
+                Sqlite.statement_to_int\finalize(walk)
+                if: wrong
+                    return: 0
+            timeout :int mcp_registry.number\get(args "timeout_ms")
+            if: timeout < 1 || timeout > 30000
+                return: 0
+            if: CatalogueStore.db\run(db "PRAGMA query_only=ON; PRAGMA trusted_schema=OFF")
+                return: 0
+            c.sqlite3_limit(db c.SQLITE_LIMIT_LENGTH 1048576)
+            c.sqlite3_limit(db c.SQLITE_LIMIT_SQL_LENGTH 131072)
+            c.sqlite3_limit(db c.SQLITE_LIMIT_COLUMN 128)
+            if: c.sqlite3_set_authorizer(db, (cast: (@) @(mcp_query.permission\allow)), 0) != 0
+                return: 0
+            deadline :uint64_t Platform.uint64_t\read() + (cast: (uint64_t) timeout)
+            c.sqlite3_progress_handler(db, 1000, (cast: (@) @(mcp_query.time\stop)), (cast: (@) @deadline))
+            stmt :@c.sqlite3_stmt 0
+            rest :@char 0
+            out :@c.cJSON 0
+            if: c.sqlite3_prepare_v2(db sql -1 @stmt (cast: (@) @rest)) = 0 && stmt != 0 && c.sqlite3_stmt_readonly(stmt)
+                if: rest != 0 && c.strspn(rest " \t\r\n") = c.strlen(rest)
+                    if: (named && mcp_query.bind\named(stmt mcp_registry.json\get(args "parameters")) = 0) || (named = 0 && c.sqlite3_bind_parameter_count(stmt) = 0)
+                        out := mcp_query.result\read(db stmt paths args)
+            c.sqlite3_finalize(stmt)
+            c.sqlite3_progress_handler(db 0 0 0)
+            if: out != 0
+                c.cJSON_AddNumberToObject(out "staleFiles" stale)
+                c.cJSON_AddBoolToObject(out "stale" (stale != 0))
+                c.cJSON_AddStringToObject(out "operation" "query_catalogue")
+                c.cJSON_AddStringToObject(out "execution" "completed")
+                c.cJSON_AddStringToObject(out "result" "passed")
+            return: out

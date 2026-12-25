@@ -136,11 +136,7 @@ The hierarchy delegates management of separate naming regions.
 
 <a id="reading-quote-1"></a>
 
-DNS associates names with records of information, not solely one permanent address.
-
-> a hierarchical and distributed name service
-
-[a hierarchical and distributed name service…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20%28DNS%29%20is%20a%20hierarchical%20and%20distributed).
+[The Domain Name System provides](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20%28DNS%29%20is%20a%20hierarchical%20and%20distributed) information needed to reach a host, such as its network address. Different servers answer for different branches of the name tree.
 
 The addresses `https://example.org/a` and `https://example.org/b` share a host name. The server distinguishes `/a` from `/b` when it receives the [HTTP request](http.en.md#reading-content).
 
@@ -163,11 +159,7 @@ A TTL limits answer reuse; a successful DNS lookup does not guarantee server rea
 
 <a id="reading-quote-2"></a>
 
-Delegation distributes naming responsibility instead of putting every authoritative answer in one central place.
-
-> designed to avoid a single large central database
-
-[designed to avoid a single large central database…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20delegates%20the%20responsibility).
+[Keeping every domain up to](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20delegates%20the%20responsibility) date in one place would be difficult. DNS allows each part of the tree to be managed by the people who learn about local changes first.
 
 A domain owner can delegate a subdomain to another organisation. The parent zone identifies the subdomain’s name servers.
 
@@ -200,9 +192,7 @@ After extracting the host and finding its address, an [HTTP request](../read.htm
 
 <a id="reading-quote-3"></a>
 
-> The domain name space is a tree structure.
-
-[The domain name space is a tree structure…](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1).
+[A domain name traces a](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1) path from the root down the tree when read from right to left. In `shop.example.org`, `org` leads to `example` and then to `shop`.
 
 
 <a id="reading-example-names-addresses-parse-address"></a>
@@ -906,15 +896,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Domain Name System — [a hierarchical and distributed name service…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20%28DNS%29%20is%20a%20hierarchical%20and%20distributed).
+1. [Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20%28DNS%29%20is%20a%20hierarchical%20and%20distributed).
 
 <a id="reading-source-2"></a>
 
-2. Domain Name System — [designed to avoid a single large central database…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20delegates%20the%20responsibility).
+2. [Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20delegates%20the%20responsibility).
 
 <a id="reading-source-3"></a>
 
-3. RFC 1034 — Name space specifications and terminology — [The domain name space is a tree structure…](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1).
+3. [RFC 1034 — Name space specifications and terminology](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1).
 
 <details>
 <summary>Related materials (104)</summary>

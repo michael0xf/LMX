@@ -458,11 +458,7 @@ Different object types share the page coordinate system.
 
 <a id="reading-quote-1"></a>
 
-What does a PDF file contain?
-
-> a complete description of a fixed-layout document
-
-[a complete description of a fixed-layout document…](https://en.wikipedia.org/wiki/PDF#:~:text=Portable%20Document%20Format%20%28PDF%29%2C%20standardized%20as%20ISO%2032000).
+[A PDF specifies where text](https://en.wikipedia.org/wiki/PDF#:~:text=Portable%20Document%20Format%20%28PDF%29%2C%20standardized%20as%20ISO%2032000) and illustrations belong on each page. Zooming scales the page while preserving the arrangement of its contents.
 
 A footnote at the bottom of page three remains on page three even on a narrow screen. A [web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-content) can reflow its lines and change paragraph heights when the window width changes.
 
@@ -483,11 +479,7 @@ The four numbers mark text fragments: the left column is read before the right. 
 
 <a id="reading-quote-2"></a>
 
-Logical tagging adds reading structure that cannot always be recovered from page coordinates alone.
-
-> enable reliable text extraction and accessibility
-
-[enable reliable text extraction and accessibility…](https://en.wikipedia.org/wiki/PDF#:~:text=A%20tagged%20PDF%20%28see%20clause%2014.8%20in%20ISO%2032000%29).
+[The positions of lines on](https://en.wikipedia.org/wiki/PDF#:~:text=A%20tagged%20PDF%20%28see%20clause%2014.8%20in%20ISO%2032000%29) a page may not reveal how to read two columns or where a note ends. Logical structure helps text extraction tools and screen readers recover the intended order.
 
 A running header may repeat the book title on every page. Marking it as a page decoration lets a screen reader skip it and continue the sentence that began on the preceding page.
 
@@ -510,9 +502,7 @@ Reproducing the layout requires attention to fonts, scale and final resolution.
 
 <a id="reading-quote-4"></a>
 
-> one point equals 1/72 inches.
-
-[one point…](https://pymupdf.readthedocs.io/en/latest/app3.html#:~:text=one%20point%20equals%201%2F72%20inches.).
+[There are 72 points in](https://pymupdf.readthedocs.io/en/latest/app3.html#:~:text=one%20point%20equals%201%2F72%20inches.) an inch. A line 36 points long measures half an inch when printed at actual size.
 
 This is the usual unit of length on a PDF page. It lets us position the text in points before choosing a printer.
 
@@ -545,9 +535,7 @@ In these PDFGen pages, a point is 1/72 inch, about 0.353 mm. Font size, baseline
 
 <a id="reading-quote-3"></a>
 
-> Useful for embedding into other programs that require rudimentary PDF output.
-
-[Useful for embedding into other programs that require…](https://github.com/AndreRenaud/PDFGen#pdfgen).
+[An application can lay out](https://github.com/AndreRenaud/PDFGen#pdfgen) text and lines on a receipt and save the page as a PDF. PDFGen lets the application do this as part of its own workflow.
 
 
 <a id="reading-example-pdf-print-text"></a>
@@ -1055,19 +1043,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. PDF — [a complete description of a fixed-layout document…](https://en.wikipedia.org/wiki/PDF#:~:text=Portable%20Document%20Format%20%28PDF%29%2C%20standardized%20as%20ISO%2032000).
+1. [PDF](https://en.wikipedia.org/wiki/PDF#:~:text=Portable%20Document%20Format%20%28PDF%29%2C%20standardized%20as%20ISO%2032000).
 
 <a id="reading-source-2"></a>
 
-2. PDF — [enable reliable text extraction and accessibility…](https://en.wikipedia.org/wiki/PDF#:~:text=A%20tagged%20PDF%20%28see%20clause%2014.8%20in%20ISO%2032000%29).
+2. [PDF](https://en.wikipedia.org/wiki/PDF#:~:text=A%20tagged%20PDF%20%28see%20clause%2014.8%20in%20ISO%2032000%29).
 
 <a id="reading-source-3"></a>
 
-3. PDFGen — README — [Useful for embedding into other programs that require…](https://github.com/AndreRenaud/PDFGen#pdfgen).
+3. [PDFGen — README](https://github.com/AndreRenaud/PDFGen#pdfgen).
 
 <a id="reading-source-4"></a>
 
-4. PyMuPDF — Coordinates — [one point…](https://pymupdf.readthedocs.io/en/latest/app3.html#:~:text=one%20point%20equals%201%2F72%20inches.).
+4. [PyMuPDF — Coordinates](https://pymupdf.readthedocs.io/en/latest/app3.html#:~:text=one%20point%20equals%201%2F72%20inches.).
 
 <details>
 <summary>Related materials (420)</summary>

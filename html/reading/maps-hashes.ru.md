@@ -811,11 +811,7 @@ Hash сужает поиск, но окончательное совпадени
 
 <a id="reading-quote-1"></a>
 
-Что хранится в словаре?
-
-> соответствие между ключом и значением
-
-перевод [соответствие между ключом и значением…](https://en.wikipedia.org/wiki/Associative_array#:~:text=In%20an%20associative%20array%2C%20the%20association%20between).
+[Словарь связывает значение с ключом](https://en.wikipedia.org/wiki/Associative_array#:~:text=In%20an%20associative%20array%2C%20the%20association%20between), по которому его потом можно найти. Таким ключом может служить, например, имя настройки.
 
 Если с именем `count` связано число 0, ключ найден. Когда такого ключа нет, программа вправе выбрать запасное значение. [Обе ситуации на LMX](../operators/sys.ru.md#operator-read) дают разные результаты.
 
@@ -840,11 +836,7 @@ Collision требует различить записи внутри выбра
 
 <a id="reading-quote-2"></a>
 
-Как связать с одним ключом несколько значений?
-
-> Многозначное отображение обобщает ассоциативный массив
-
-перевод [Многозначное отображение обобщает ассоциативный массив…](https://en.wikipedia.org/wiki/Associative_array#:~:text=A%20multimap%20generalizes%20an%20associative%20array).
+[Одному ключу иногда соответствует сразу](https://en.wikipedia.org/wiki/Associative_array#:~:text=A%20multimap%20generalizes%20an%20associative%20array) несколько значений. Тогда по ключу удобно получать всю группу и уже в ней выбирать нужное.
 
 В предметном указателе к слову «массив» могут относиться сразу страницы 8, 14 и 32. В многозначном отображении (multimap) добавление страницы 32 сохраняет и две первые ссылки.
 
@@ -863,9 +855,7 @@ Iterator отмечает текущее место обхода и умеет �
 
 <a id="reading-quote-4"></a>
 
-> Словари сохраняют порядок вставки.
-
-перевод [Словари сохраняют порядок…](https://docs.python.org/3/builtins/stdtypes.html#:~:text=Dictionaries%20preserve%20insertion%20order.).
+[Порядок обхода словаря зависит от](https://docs.python.org/3/builtins/stdtypes.html#:~:text=Dictionaries%20preserve%20insertion%20order.) правил его реализации. Например, словарь Python выдаёт ключи в том порядке, в котором их впервые добавили.
 
 Это обещание даёт конкретный тип `dict` в Python. Изменим высоту южных ворот, и они останутся первыми. Удалим запись и добавим заново — южные ворота окажутся последними. Чтобы получить [упорядоченный результат запроса](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content), порядок задают отдельно.
 
@@ -876,9 +866,7 @@ Iterator отмечает текущее место обхода и умеет �
 
 <a id="reading-quote-3"></a>
 
-> Все variants стабильны.
-
-перевод [Все variants стабильны…](https://xxhash.com/#choosing-a-variant).
+[Если хеш записан в файл](https://xxhash.com/#choosing-a-variant), его придётся воспроизвести и через несколько лет. У каждого варианта xxHash результат для тех же байтов и того же начального значения сохраняется от версии к версии.
 
 
 <a id="reading-example-maps-hashes-one-shot"></a>
@@ -1873,19 +1861,19 @@ hash.xxhash_modern\XXH32_digest(state)
 
 <a id="reading-source-1"></a>
 
-1. Associative array — перевод [соответствие между ключом и значением…](https://en.wikipedia.org/wiki/Associative_array#:~:text=In%20an%20associative%20array%2C%20the%20association%20between).
+1. [Associative array](https://en.wikipedia.org/wiki/Associative_array#:~:text=In%20an%20associative%20array%2C%20the%20association%20between).
 
 <a id="reading-source-2"></a>
 
-2. Associative array — перевод [Многозначное отображение обобщает ассоциативный массив…](https://en.wikipedia.org/wiki/Associative_array#:~:text=A%20multimap%20generalizes%20an%20associative%20array).
+2. [Associative array](https://en.wikipedia.org/wiki/Associative_array#:~:text=A%20multimap%20generalizes%20an%20associative%20array).
 
 <a id="reading-source-3"></a>
 
-3. xxHash — Choosing a variant — перевод [Все variants стабильны…](https://xxhash.com/#choosing-a-variant).
+3. [xxHash — Choosing a variant](https://xxhash.com/#choosing-a-variant).
 
 <a id="reading-source-4"></a>
 
-4. Python — Mapping Types, dict — перевод [Словари сохраняют порядок…](https://docs.python.org/3/builtins/stdtypes.html#:~:text=Dictionaries%20preserve%20insertion%20order.).
+4. [Python — Mapping Types, dict](https://docs.python.org/3/builtins/stdtypes.html#:~:text=Dictionaries%20preserve%20insertion%20order.).
 
 <details>
 <summary>Связанные материалы (734)</summary>

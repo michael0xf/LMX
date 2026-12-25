@@ -1,0 +1,163 @@
+include: "<cJSON.h>"
+include: "<string.h>"
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<unistd.h>"
+
+# Only schema forms used in tools.json. Validate before a worker sees a
+# request, including unknown fields, the phase enum and array element types.
+mcp_registry:
+    json:
+        obj :@c.cJSON
+        key :@char
+        return: @c.cJSON
+        get:
+            return: c.cJSON_GetObjectItemCaseSensitive(obj key)
+    text:
+        obj :@c.cJSON
+        key :@char
+        return: @char
+        get:
+            return: c.cJSON_GetStringValue(mcp_registry.json\get(obj key))
+    number:
+        obj :@c.cJSON
+        key :@char
+        return: int
+        get:
+            value :@c.cJSON mcp_registry.json\get(obj key)
+            if: value = 0
+                return: 0
+            return: value\valueint
+    schema:
+        tools :@c.cJSON
+        name :@char
+        return: @c.cJSON
+        find:
+            if: name = 0
+                return: 0
+            item :@c.cJSON c.cJSON_GetArrayItem(mcp_registry.json\get(tools "tools") 0)
+            while: item != 0
+                key :@char mcp_registry.text\get(item "name")
+                if: key != 0 && c.strcmp(key name) = 0
+                    return: mcp_registry.json\get(item "inputSchema")
+                item := item\next
+            return: 0
+    type:
+        v :@c.cJSON
+        kind :@char
+        return: int
+        matches:
+            if: kind = 0
+                return: 0
+            if: c.strcmp(kind "integer") = 0
+                return: c.cJSON_IsNumber(v) && c.cJSON_GetNumberValue(v) = (cast: (double) v\valueint)
+            if: c.strcmp(kind "string") = 0
+                return: c.cJSON_IsString(v)
+            if: c.strcmp(kind "boolean") = 0
+                return: c.cJSON_IsBool(v)
+            if: c.strcmp(kind "null") = 0
+                return: c.cJSON_IsNull(v)
+            if: c.strcmp(kind "object") = 0
+                return: c.cJSON_IsObject(v)
+            if: c.strcmp(kind "array") = 0
+                return: c.cJSON_IsArray(v)
+            return: 0
+    value:
+        v :@c.cJSON
+        spec :@c.cJSON
+        return: int
+        accepts:
+            choices :@c.cJSON mcp_registry.json\get(spec "anyOf")
+            if: choices != 0
+                branch :@c.cJSON c.cJSON_GetArrayItem(choices 0)
+                while: branch != 0
+                    if: mcp_registry.value\accepts(v branch)
+                        return: 1
+                    branch := branch\next
+                return: 0
+            kind :@c.cJSON mcp_registry.json\get(spec "type")
+            if: c.cJSON_IsArray(kind)
+                one :@c.cJSON c.cJSON_GetArrayItem(kind 0)
+                while: one != 0
+                    if: mcp_registry.type\matches(v c.cJSON_GetStringValue(one))
+                        return: 1
+                    one := one\next
+                return: 0
+            if: mcp_registry.type\matches(v c.cJSON_GetStringValue(kind)) = 0
+                return: 0
+            if: c.cJSON_IsArray(v)
+                item :@c.cJSON c.cJSON_GetArrayItem(v 0)
+                while: item != 0
+                    if: c.cJSON_IsString(item) = 0
+                        return: 0
+                    item := item\next
+            values :@c.cJSON mcp_registry.json\get(spec "enum")
+            if: values = 0
+                return: 1
+            candidate :@c.cJSON c.cJSON_GetArrayItem(values 0)
+            while: candidate != 0
+                if: c.cJSON_Compare(candidate v 1)
+                    return: 1
+                candidate := candidate\next
+            return: 0
+    inputs:
+        spec :@c.cJSON
+        args :@c.cJSON
+        return: int
+        fill:
+            fields :@c.cJSON mcp_registry.json\get(spec "properties")
+            if: c.cJSON_IsObject(fields) = 0 || c.cJSON_IsObject(args) = 0
+                return: 0
+            item :@c.cJSON args\child
+            while: item != 0
+                field :@c.cJSON mcp_registry.json\get(fields item\string)
+                if: field = 0 || mcp_registry.value\accepts(item field) = 0
+                    return: 0
+                item := item\next
+            item := fields\child
+            while: item != 0
+                if: mcp_registry.json\get(args item\string) = 0
+                    preset :@c.cJSON mcp_registry.json\get(item "default")
+                    if: preset = 0 || c.cJSON_AddItemToObject(args item\string c.cJSON_Duplicate(preset 1)) = 0
+                        return: 0
+                item := item\next
+            return: 1
+    reply:
+        name :@char
+        reason :@char
+        return: @c.cJSON
+        unavailable:
+            payload :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(payload "operation" name)
+            c.cJSON_AddStringToObject(payload "execution" "unavailable")
+            c.cJSON_AddStringToObject(payload "result" "notRun")
+            c.cJSON_AddStringToObject(payload "message" reason)
+            return: payload
+    tool:
+        payload :@c.cJSON
+        return: @c.cJSON
+        wrap:
+            if: payload = 0
+                return: 0
+            execution :@char mcp_registry.text\get(payload "execution")
+            status :@char mcp_registry.text\get(payload "status")
+            failure :int 0
+            if: execution != 0 && (c.strcmp(execution "unavailable") = 0 || c.strcmp(execution "protocolError") = 0 || c.strcmp(execution "timeout") = 0 || c.strcmp(execution "crash") = 0 || c.strcmp(execution "resourceLimit") = 0)
+                failure := 1
+            if: status != 0 && (c.strcmp(status "invalidRequest") = 0 || c.strcmp(status "indexError") = 0)
+                failure := 1
+            text :@char c.cJSON_PrintUnformatted(payload)
+            if: text = 0 || c.strlen(text) > 1250000U
+                c.cJSON_free(text)
+                c.cJSON_Delete(payload)
+                return: 0
+            result :@c.cJSON c.cJSON_CreateObject()
+            content :@c.cJSON c.cJSON_AddArrayToObject(result "content")
+            part :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(part "type" "text")
+            c.cJSON_AddStringToObject(part "text" text)
+            c.cJSON_free(text)
+            c.cJSON_AddItemToArray(content part)
+            c.cJSON_AddItemToObject(result "structuredContent" payload)
+            c.cJSON_AddBoolToObject(result "isError" failure)
+            return: result

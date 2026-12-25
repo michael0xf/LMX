@@ -1,6 +1,6 @@
 #!/bin/sh
 # Integration check, run from the repository root with a built directory.
-# Only the development MCP provider uses Python. The product serves HTTP.
+# Only this external test client uses Node. The application and provider run with an empty PATH.
 set -eu
 [ "$#" = 1 ] || { [ "$#" = 2 ] && [ "$2" = --development ]; } || exit 2
 [ -x "$1/product/lmx" ] || { echo "check.sh BUILD_DIRECTORY [--development]" >&2; exit 2; }
@@ -20,8 +20,9 @@ const token = randomBytes(24).toString('hex')
 const env = {...process.env}
 for (const key of Object.keys(env)) if (/^LMX_(AI|MCP)_/.test(key)) delete env[key]
 env.LMX_AI_TOKEN = token
-env.LMX_MCP_ARGV = JSON.stringify(['python3', '-E', '-s', '-S', '-B', '-X', 'utf8',
-    resolve('tools/astra_mcp/entry.py')])
+env.LMX_MCP_ROOT = resolve('.')
+env.LMX_MCP_ARGV = JSON.stringify([resolve(cwd, 'astra/product/lmx')])
+env.PATH = ''
 const app = spawn('./product/lmx', [], {cwd, env, stdio: ['ignore', 'pipe', 'inherit']})
 const exited = once(app, 'close')
 const lines = createInterface({input: app.stdout})[Symbol.asyncIterator]()
@@ -105,12 +106,21 @@ try {
     const rule = await tool('get_spec_rule', 'topic: "runtime.text_api"\n                    max_chars: 8000')
     assert.equal(rule.status, 'found')
     assert.equal(createHash('sha256').update(rule.text).digest('hex'), rule.sectionHash)
-    assert.equal((await tool('service_status')).server.stale, false)
+    const service = await tool('service_status')
+    assert.equal(service.server.implementation, 'astra-mcp-lmx')
+    assert.equal(service.server.stale, false)
     const file = await tool('check_file', 'file: "lmx-dev/libraries/ai/ai.lm2"\n                    phase: "syntax"')
     assert.equal(file.result, 'accepted')
     const samples = await tool('check_doc_examples', 'files: ["html/commander-service.ru.md"]')
     assert.equal(samples.result, 'accepted')
     assert.equal(samples.total, 2)
+    const examples = readFileSync('tools/astra_mcp/native/README.md', 'utf8')
+    const packets = [...examples.matchAll(/^```lmx\n([\s\S]*?)^```$/gm)].map(m => m[1])
+    assert.equal(packets.length, 2)
+    const built = result((await exchange('/agent', packets[0])).toString())
+    assert.equal(built.structuredContent.files, 1)
+    const found = result((await exchange('/agent', packets[1])).toString())
+    assert.equal(found.structuredContent.items[0].name, 'LmxTextEndpoint')
     const background = 'invoke:\n            method: "tools/call"\n            background: true\n' +
         '            params:\n                name: "get_spec_rule"\n                arguments:\n' +
         '                    topic: "runtime.text_api"\n                    max_chars: 8000'
@@ -139,9 +149,7 @@ try {
         assert(bytes.subarray(0, 16).equals(Buffer.from('SQLite format 3\0')))
         assert(bytes.equals(readFileSync(resolve(cwd, db))), db)
     }
-    // These tools use the developer's checkout. They may create a derived
-    // catalogue or docs report. An unavailable backend is distinct from
-    // an unavailable transport. Never start a bootstrap from a test.
+    // The private catalogue and report belong to this connection.
     if (development) {
         for (const [name, args] of [
             ['catalogue_build', 'scope: ["docs/runtime_server/src/text_api.lmx"]'],
@@ -157,17 +165,13 @@ try {
                 response = result(await post('poll-' + name + i, 'invoke:\n            method: "receipt/read"\n' +
                     '            params:\n                requestId: "' + id + '"'))
             }
+            assert.equal(response.isError, false, JSON.stringify(response).slice(0, 280))
             const data = response.structuredContent
             assert.equal(data.operation, name)
-            assert.equal(response.isError, data.execution === "unavailable", name)
-            if (data.execution === 'unavailable') {
-                assert.equal(data.result, 'notRun')
-                assert(data.message)
-                console.log(name, data.result, data.message)
-            } else {
-                assert.equal(data.result, 'passed', name)
-                console.log(name, data.result)
-            }
+            assert.equal(data.result, 'passed', name)
+            if (name === 'catalogue_build') assert.equal(data.files, 1)
+            if (name === 'query_catalogue') assert.equal(data.items[0].path, 'docs/runtime_server/src/text_api.lmx')
+            console.log(name, data.result)
         }
     }
     await exchange('/finish', '')

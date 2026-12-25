@@ -5373,13 +5373,11 @@ Find:
         return: squares[2]
 ```
 
-`Find.run()` returns 9. A slice `squares[2:5]` instead of `squares[2]` would select indices 2, 3 and 4. Returning three numbers would require a different [result type](../LMX_semantics.en.md#return-in-data).
+`Find.run()` returns the number 9. The slice `squares[2:5]` would select three numbers at indices 2, 3 and 4. Returning them all would require a different [result type](../LMX_semantics.en.md#return-in-data).
 
 ![squares[2] selects 9. The slice from 2 up to but excluding 5 gives 9, 16, 25.](../figures/seq-slice.en.svg)
 
-“the start is always included, and the end always excluded” [Python tutorial, Slice bounds](https://docs.python.org/3/tutorial/introduction.html#text)
-
-For a [slice](../../docs/spec/TERNARY_AND_SLICES.ru.md#slice-values) with step 1 and ordered bounds the element count is the difference between the bounds. Here `5 − 2 = 3`. Add these elements using an explicit starting index and stopping condition.
+The lower bound of this [slice](../../docs/spec/TERNARY_AND_SLICES.ru.md#slice-values) is the first index to include. The upper bound is the first index to exclude. With a step of 1 the slice contains `5 − 2 = 3` elements. To sum them, start at `i = 2` and continue while `i < 5`.
 
 ```lmx
 SumRange:

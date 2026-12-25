@@ -603,20 +603,14 @@ The container and codec describe how to obtain PCM samples and interpret their c
 
 <a id="reading-quote-1"></a>
 
-What is WAV used for?
-
-> standard for storing an audio bitstream on personal computers
-
-[standard for storing an audio bitstream on personal…](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
+[A WAV file stores audio](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text) data along with the information needed to read it. The header tells the reader how to divide the byte stream into audio frames.
 
 Two files with the same extension can differ in channel count and sample rate. Before joining recordings, check the [audio parameters](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) in both headers.
 
 
 <a id="reading-quote-5"></a>
 
-> Returns sample width in bytes.
-
-[Returns sample…](https://docs.python.org/3/library/wave.html#:~:text=Returns%20sample%20width%20in%20bytes.).
+[In uncompressed audio with a](https://docs.python.org/3/library/wave.html#:~:text=Returns%20sample%20width%20in%20bytes.) fixed sample format, the sample width is the number of bytes used by one channel at a single instant.
 
 Adding channels changes the size of a frame. The width of an individual sample can stay the same.
 
@@ -662,11 +656,7 @@ Both branches start from the same short sequence. Lossless returns identical num
 
 <a id="reading-quote-2"></a>
 
-A familiar container name does not guarantee one particular codec.
-
-> a WAV container may hold a different format
-
-[a WAV container may hold a different format…](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
+[The `.wav` extension identifies the](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text) container. To interpret the bytes of an individual sample, the reader needs the format information inside the file.
 
 One WAV file may store 32-bit integers and another 32-bit floating-point values. Both use four bytes per sample. The format description tells the reader how to interpret the bytes.
 
@@ -721,9 +711,7 @@ An audio frame contains one sample per channel at one instant; in mono, a frame 
 
 <a id="reading-quote-3"></a>
 
-> dr_wav can also be used to output WAV files.
-
-[dr\_wav can also be used to output WAV…](https://github.com/mackron/dr_libs/blob/master/dr_wav.h#L59-L60).
+[With `dr_wav` you can write](https://github.com/mackron/dr_libs/blob/master/dr_wav.h#L59-L60) decoded samples to a WAV file. To check the recording, reopen it and compare the samples in the same order and format.
 
 
 <a id="reading-example-audio-formats-lmx-2"></a>
@@ -760,9 +748,7 @@ The final example performs a separate conversion of numerical representation, fl
 
 <a id="reading-quote-4"></a>
 
-> FLAC does not support floating point samples.
-
-[FLAC does…](https://xiph.org/flac/faq.html#:~:text=FLAC%20does%20not%20support%20floating%20point%20samples).
+[FLAC stores integer samples](https://xiph.org/flac/faq.html#:~:text=FLAC%20does%20not%20support%20floating%20point%20samples). If a reader supplies floating-point values, it performs the conversion during decoding.
 
 
 <a id="reading-example-audio-formats-lmx-3"></a>
@@ -1030,23 +1016,23 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. WAV — [standard for storing an audio bitstream on personal…](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
+1. [WAV](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. WAV — [a WAV container may hold a different format…](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
+2. [WAV](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. dr\_wav: writing — [dr\_wav can also be used to output WAV…](https://github.com/mackron/dr_libs/blob/master/dr_wav.h#L59-L60).
+3. [dr\_wav: writing](https://github.com/mackron/dr_libs/blob/master/dr_wav.h#L59-L60).
 
 <a id="reading-source-4"></a>
 
-4. FLAC FAQ — Supported sample types — [FLAC does…](https://xiph.org/flac/faq.html#:~:text=FLAC%20does%20not%20support%20floating%20point%20samples).
+4. [FLAC FAQ — Supported sample types](https://xiph.org/flac/faq.html#:~:text=FLAC%20does%20not%20support%20floating%20point%20samples).
 
 <a id="reading-source-5"></a>
 
-5. Python — wave.getsampwidth — [Returns sample…](https://docs.python.org/3/library/wave.html#:~:text=Returns%20sample%20width%20in%20bytes.).
+5. [Python — wave.getsampwidth](https://docs.python.org/3/library/wave.html#:~:text=Returns%20sample%20width%20in%20bytes.).
 
 <details>
 <summary>Related materials (567)</summary>

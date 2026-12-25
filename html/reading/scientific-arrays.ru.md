@@ -116,18 +116,14 @@ HDF5 и netCDF — форматы и libraries для хранения подо�
 
 <a id="reading-quote-1"></a>
 
-> В одном файле HDF могут храниться разные связанные объекты
-
-перевод [В одном файле HDF могут храниться разные связанные…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=HDF%20is%20self-describing%2C%20allowing%20an%20application%20to%20interpret).
+[В файле HDF можно объединить](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=HDF%20is%20self-describing%2C%20allowing%20an%20application%20to%20interpret) несколько наборов данных разной формы и разного типа. Это удобно, когда одни данные поясняют, как читать другие.
 
 У снимка с орбиты можно хранить рядом матрицу [яркостей](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) и таблицу времени съёмки каждой строки. Если строки пронумерованы одинаково, к любому измерению удастся подобрать его время.
 
 
 <a id="reading-quote-4"></a>
 
-> шаги в байтах по каждому измерению
-
-перевод [шаги в…](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html#:~:text=bytes%20to%20step%20in%20each%20dimension).
+[Увеличим один индекс массива на](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html#:~:text=bytes%20to%20step%20in%20each%20dimension) единицу, оставив остальные индексы прежними. Разность адресов нового и исходного элементов в байтах даёт шаг вдоль этой оси.
 
 Для каждой оси можно задать отдельный шаг, stride. Два шага вместе с начальными координатами позволяют найти любой элемент прямоугольного слоя.
 
@@ -176,9 +172,7 @@ Chunking разбивает dataset на chunks, части, которые хр
 
 <a id="reading-quote-2"></a>
 
-> Метаданные хранятся в виде именованных атрибутов, которые задаёт пользователь
-
-перевод [Метаданные хранятся в виде именованных атрибутов, которые задаёт…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=This%20results%20in%20a%20truly%20hierarchical%2C%20filesystem-like%20data%20format.).
+[К набору данных можно добавить](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=This%20results%20in%20a%20truly%20hierarchical%2C%20filesystem-like%20data%20format.) именованные атрибуты. Так общее для всех измерений свойство достаточно записать один раз.
 
 Например, у массива температур может быть атрибут `units`. Без него число 18 нельзя однозначно истолковать как 18 градусов Цельсия.
 
@@ -219,9 +213,7 @@ Variable в netCDF — именованный array, привязанный к d
 
 <a id="reading-quote-3"></a>
 
-> Variables хранят многомерные arrays данных.
-
-перевод [Variables хранят многомерные arrays данных…](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html#:~:text=Variables%20hold%20multi-dimensional%20arrays%20of%20data.).
+[В файле научных данных netCDF](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html#:~:text=Variables%20hold%20multi-dimensional%20arrays%20of%20data.) одна переменная может содержать все измерения температуры за год. Чтобы выбрать одно из них, задают положение по каждой оси, например время, широту и долготу.
 
 
 <a id="reading-example-scientific-arrays-variable"></a>
@@ -5548,19 +5540,19 @@ document.netcdf\nc_close(file_id)
 
 <a id="reading-source-1"></a>
 
-1. Hierarchical Data Format — перевод [В одном файле HDF могут храниться разные связанные…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=HDF%20is%20self-describing%2C%20allowing%20an%20application%20to%20interpret).
+1. [Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=HDF%20is%20self-describing%2C%20allowing%20an%20application%20to%20interpret).
 
 <a id="reading-source-2"></a>
 
-2. Hierarchical Data Format — перевод [Метаданные хранятся в виде именованных атрибутов, которые задаёт…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=This%20results%20in%20a%20truly%20hierarchical%2C%20filesystem-like%20data%20format.).
+2. [Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=This%20results%20in%20a%20truly%20hierarchical%2C%20filesystem-like%20data%20format.).
 
 <a id="reading-source-3"></a>
 
-3. netCDF-C — Variables — перевод [Variables хранят многомерные arrays данных…](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html#:~:text=Variables%20hold%20multi-dimensional%20arrays%20of%20data.).
+3. [netCDF-C — Variables](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html#:~:text=Variables%20hold%20multi-dimensional%20arrays%20of%20data.).
 
 <a id="reading-source-4"></a>
 
-4. NumPy — ndarray.strides — перевод [шаги в…](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html#:~:text=bytes%20to%20step%20in%20each%20dimension).
+4. [NumPy — ndarray.strides](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html#:~:text=bytes%20to%20step%20in%20each%20dimension).
 
 <details>
 <summary>Связанные материалы (17)</summary>

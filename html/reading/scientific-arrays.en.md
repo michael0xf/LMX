@@ -116,20 +116,14 @@ A value becomes a measurement only together with coordinates and units.
 
 <a id="reading-quote-1"></a>
 
-Self-description preserves structural information alongside data, rather than requiring a separate undocumented layout.
-
-> One HDF file can hold a mix of related objects
-
-[One HDF file can hold a mix of…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=HDF%20is%20self-describing%2C%20allowing%20an%20application%20to%20interpret).
+[An HDF file can hold](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=HDF%20is%20self-describing%2C%20allowing%20an%20application%20to%20interpret) several datasets of different shapes and types. This is useful when one dataset helps interpret another.
 
 A satellite image can keep a matrix of [brightness values](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) beside a table of acquisition times for each row. Matching row numbers identify the time of any measurement.
 
 
 <a id="reading-quote-4"></a>
 
-> bytes to step in each dimension
-
-[bytes to…](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html#:~:text=bytes%20to%20step%20in%20each%20dimension).
+[Increase one array index by](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html#:~:text=bytes%20to%20step%20in%20each%20dimension) one and leave the others unchanged. Subtracting the old address from the new one gives the stride along that axis in bytes.
 
 A stride measures one step along a particular axis. Two strides and an origin locate any element in a rectangular layer.
 
@@ -178,11 +172,7 @@ Chunk size and shape affect how much unrelated data a partial read must process.
 
 <a id="reading-quote-2"></a>
 
-Groups organise related datasets, while attached attributes carry descriptions needed to interpret them.
-
-> Metadata is stored in the form of user-defined, named attributes
-
-[Metadata is stored in the form of user-defined…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=This%20results%20in%20a%20truly%20hierarchical%2C%20filesystem-like%20data%20format.).
+[A dataset can carry named](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=This%20results%20in%20a%20truly%20hierarchical%2C%20filesystem-like%20data%20format.) attributes. A property shared by all the measurements then needs to be recorded only once.
 
 A temperature array might have a `units` attribute. Without it the number 18 alone cannot tell us whether the measurement is in degrees Celsius.
 
@@ -223,9 +213,7 @@ A [floating-point type](../read.html?doc=html/reading/floating-point.en.md&lang=
 
 <a id="reading-quote-3"></a>
 
-> Variables hold multi-dimensional arrays of data.
-
-[Variables hold multi-dimensional arrays of data…](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html#:~:text=Variables%20hold%20multi-dimensional%20arrays%20of%20data.).
+[One netCDF variable can hold](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html#:~:text=Variables%20hold%20multi-dimensional%20arrays%20of%20data.) a full year of temperature readings. A single reading is selected by specifying a position along each axis, such as time, latitude and longitude.
 
 
 <a id="reading-example-scientific-arrays-variable"></a>
@@ -5552,19 +5540,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Hierarchical Data Format — [One HDF file can hold a mix of…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=HDF%20is%20self-describing%2C%20allowing%20an%20application%20to%20interpret).
+1. [Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=HDF%20is%20self-describing%2C%20allowing%20an%20application%20to%20interpret).
 
 <a id="reading-source-2"></a>
 
-2. Hierarchical Data Format — [Metadata is stored in the form of user-defined…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=This%20results%20in%20a%20truly%20hierarchical%2C%20filesystem-like%20data%20format.).
+2. [Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=This%20results%20in%20a%20truly%20hierarchical%2C%20filesystem-like%20data%20format.).
 
 <a id="reading-source-3"></a>
 
-3. netCDF-C — Variables — [Variables hold multi-dimensional arrays of data…](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html#:~:text=Variables%20hold%20multi-dimensional%20arrays%20of%20data.).
+3. [netCDF-C — Variables](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html#:~:text=Variables%20hold%20multi-dimensional%20arrays%20of%20data.).
 
 <a id="reading-source-4"></a>
 
-4. NumPy — ndarray.strides — [bytes to…](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html#:~:text=bytes%20to%20step%20in%20each%20dimension).
+4. [NumPy — ndarray.strides](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.strides.html#:~:text=bytes%20to%20step%20in%20each%20dimension).
 
 <details>
 <summary>Related materials (17)</summary>

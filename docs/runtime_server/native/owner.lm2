@@ -200,7 +200,10 @@ ai_owner:
             if: value = 0
                 return: 0
             rule :@char 0
-            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method arguments value @rule 0 0)
+            # Pass named, payload and letter explicitly. Reading an omitted
+            # input from the program graph would require a hidden argument
+            # that the HTTP callback cannot receive.
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method arguments value @rule 0 0 0)
             result :int 0
             if: flow = Interpreter\flows\returned && value\state = Static\states\known && value\type = integer && value\magnitude <= 2147483647ULL
                 result := (cast: (int) value\magnitude)

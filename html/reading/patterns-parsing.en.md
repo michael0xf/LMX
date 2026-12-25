@@ -103,11 +103,7 @@ Recognising individual units and building nested structure solve different parts
 
 <a id="reading-quote-1"></a>
 
-What does a pattern match?
-
-> A regex pattern matches a target string.
-
-[A regex pattern matches a target string…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=A%20regex%20pattern%20matches%20a%20target%20string.).
+[A regular expression describes a](https://en.wikipedia.org/wiki/Regular_expression#:~:text=A%20regex%20pattern%20matches%20a%20target%20string.) pattern of characters. Before matching, decide whether the pattern must cover the entire string or whether a matching substring will do.
 
 There is a digit in `7x`. That alone does not make the input a number. [Search and full matching](../operators/pattern.en.md#operator-match) answer different questions.
 
@@ -142,9 +138,7 @@ A tree makes expression parts and nesting explicit; a flat token list does not.
 
 A class describes a set of possible characters rather than one fixed spelling.
 
-> The character class is the most basic regex concept after a literal match.
-
-[The character class is the most basic regex…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=The%20character%20class%20is%20the%20most%20basic%20regex%20concept).
+> [The character class is the](https://en.wikipedia.org/wiki/Regular_expression#:~:text=The%20character%20class%20is%20the%20most%20basic%20regex%20concept) most basic regex concept after a literal match.
 
 A carriage number starts with one of two Cyrillic letters, А or Б, followed by three digits. The class `[АБ]` occupies one position in the pattern. Either letter fits in that position, but the pair does not.
 
@@ -177,9 +171,7 @@ Another library, PCRE2, supports groups. A capture group remembers a matched fra
 
 <a id="reading-quote-3"></a>
 
-> Atomic groups are not capture groups.
-
-[Atomic groups are not capture groups…](https://www.pcre.org/current/doc/html/pcre2pattern.html#:~:text=Atomic%20groups%20are%20not%20capture%20groups.).
+[Once a match leaves an](https://www.pcre.org/current/doc/html/pcre2pattern.html#:~:text=Atomic%20groups%20are%20not%20capture%20groups.) atomic group, the matcher cannot go back and try other alternatives inside it. An inner capturing group can save matched text for later use.
 
 
 <a id="reading-example-patterns-parsing-compile"></a>
@@ -233,9 +225,7 @@ A compiled pattern has a [lifetime](../read.html?doc=html/reading/memory.en.md&l
 
 <a id="reading-quote-4"></a>
 
-> If the whole string matches this regular expression
-
-[If the…](https://docs.python.org/3/library/re.html#:~:text=If%20the%20whole%20string%20matches%20this%20regular%20expression).
+[When a pattern specifies a](https://docs.python.org/3/library/re.html#:~:text=If%20the%20whole%20string%20matches%20this%20regular%20expression) field format, the match must cover the entire value. A match somewhere inside the string is enough for a search.
 
 Compare two Python calls for `p = re.compile("[0-9]+")`. The call `p.search("moon42")` finds the digits. The call `p.fullmatch("moon42")` returns `None`, signalling no match. We kept the pattern and changed the question.
 
@@ -869,19 +859,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Regular expression — [A regex pattern matches a target string…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=A%20regex%20pattern%20matches%20a%20target%20string.).
+1. [Regular expression](https://en.wikipedia.org/wiki/Regular_expression#:~:text=A%20regex%20pattern%20matches%20a%20target%20string.).
 
 <a id="reading-source-2"></a>
 
-2. Regular expression — [The character class is the most basic regex…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=The%20character%20class%20is%20the%20most%20basic%20regex%20concept).
+2. [Regular expression](https://en.wikipedia.org/wiki/Regular_expression#:~:text=The%20character%20class%20is%20the%20most%20basic%20regex%20concept).
 
 <a id="reading-source-3"></a>
 
-3. PCRE2 pattern syntax — Atomic grouping — [Atomic groups are not capture groups…](https://www.pcre.org/current/doc/html/pcre2pattern.html#:~:text=Atomic%20groups%20are%20not%20capture%20groups.).
+3. [PCRE2 pattern syntax — Atomic grouping](https://www.pcre.org/current/doc/html/pcre2pattern.html#:~:text=Atomic%20groups%20are%20not%20capture%20groups.).
 
 <a id="reading-source-4"></a>
 
-4. Python — re.fullmatch — [If the…](https://docs.python.org/3/library/re.html#:~:text=If%20the%20whole%20string%20matches%20this%20regular%20expression).
+4. [Python — re.fullmatch](https://docs.python.org/3/library/re.html#:~:text=If%20the%20whole%20string%20matches%20this%20regular%20expression).
 
 <details>
 <summary>Related materials (38)</summary>

@@ -432,40 +432,28 @@ A query selects data by a condition; an index changes lookup strategy, not the c
 
 <a id="reading-quote-1"></a>
 
-What is SQL used for?
-
-> used to manage data, especially in a relational database management system
-
-[used to manage data, especially in a relational…](https://en.wikipedia.org/wiki/SQL#:~:text=Structured%20Query%20Language%20%28SQL%29).
+[SQL describes table structures](https://en.wikipedia.org/wiki/SQL#:~:text=Structured%20Query%20Language%20%28SQL%29), retrieves data and makes changes. A single query can combine information from several related tables.
 
 One table holds orders and another holds line items. The order number ties them together. To find an order total, select its line items and add up their amounts. Compare a [calculation across cells](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content).
 
 
 <a id="reading-quote-2"></a>
 
-Set-oriented commands separate the requested result from the engine’s access strategy.
-
-> accessing many records with one single command
-
-[accessing many records with one single command…](https://en.wikipedia.org/wiki/SQL#:~:text=Introduced%20in%20the%201970s%2C%20SQL%20offered%20two%20main%20advantages).
+[An SQL query can specify](https://en.wikipedia.org/wiki/SQL#:~:text=Introduced%20in%20the%201970s%2C%20SQL%20offered%20two%20main%20advantages) a selection condition for an entire set of rows. The database determines which rows meet it when the query runs.
 
 To retrieve orders placed in May, specify the date range. If another May order is entered tomorrow, the same query will find it too.
 
 
 <a id="reading-quote-5"></a>
 
-> the order in which the rows are returned is undefined.
-
-[the order…](https://www.sqlite.org/lang_select.html#:~:text=the%20order%20in%20which%20the%20rows%20are%20returned%20is%20undefined.).
+[Without an explicit sort order](https://www.sqlite.org/lang_select.html#:~:text=the%20order%20in%20which%20the%20rows%20are%20returned%20is%20undefined.), a query can return the same rows in different orders. When selecting a single row, decide how to break ties as well.
 
 To find the largest moon, write `SELECT name FROM moons ORDER BY radius DESC, name ASC LIMIT 1`. The largest radius comes first. For equal radii we take the first name under the text comparison rule. [Sorting an array](../read.html?doc=html/operators/seq.en.md&lang=en#purpose-sorting) needs a similar rule when two keys tie.
 
 
 <a id="reading-quote-6"></a>
 
-> the number of times that X is not NULL
-
-[the number…](https://www.sqlite.org/lang_aggfunc.html#:~:text=the%20number%20of%20times%20that%20X%20is%20not%20NULL).
+[In `COUNT(x)`](https://www.sqlite.org/lang_aggfunc.html#:~:text=the%20number%20of%20times%20that%20X%20is%20not%20NULL), each row adds one to the count if it supplies a value for `x`. Both zero and the empty string count as values.
 
 SQLite represents a missing value with NULL. Counting values in a column skips missing entries. Counting the rows themselves includes all three.
 
@@ -509,9 +497,7 @@ A transaction connects several actions; isolation determines what other particip
 
 <a id="reading-quote-3"></a>
 
-> No reads or writes occur except within a transaction.
-
-[No reads or writes occur except within a…](https://www.sqlite.org/lang_transaction.html#:~:text=No%20reads%20or%20writes%20occur%20except%20within%20a%20transaction.).
+[Even a single read in](https://www.sqlite.org/lang_transaction.html#:~:text=No%20reads%20or%20writes%20occur%20except%20within%20a%20transaction.) SQLite takes place in a transaction. If the program has not opened one, SQLite starts one when the statement accesses the data.
 
 
 ## Query structure first, values afterwards
@@ -538,9 +524,7 @@ The statement handle, the object used to access the prepared query, is finalised
 
 <a id="reading-quote-4"></a>
 
-> The leftmost SQL parameter has an index of 1.
-
-[The leftmost…](https://www.sqlite.org/c3ref/bind_blob.html).
+[In a prepared SQLite statement](https://www.sqlite.org/c3ref/bind_blob.html) with two plain question marks, the first value binds to slot 1 and the second to slot 2. The numbers identify parameter positions in the statement.
 
 
 <a id="reading-example-sql-prepare"></a>
@@ -1936,27 +1920,27 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. SQL — [used to manage data, especially in a relational…](https://en.wikipedia.org/wiki/SQL#:~:text=Structured%20Query%20Language%20%28SQL%29).
+1. [SQL](https://en.wikipedia.org/wiki/SQL#:~:text=Structured%20Query%20Language%20%28SQL%29).
 
 <a id="reading-source-2"></a>
 
-2. SQL — [accessing many records with one single command…](https://en.wikipedia.org/wiki/SQL#:~:text=Introduced%20in%20the%201970s%2C%20SQL%20offered%20two%20main%20advantages).
+2. [SQL](https://en.wikipedia.org/wiki/SQL#:~:text=Introduced%20in%20the%201970s%2C%20SQL%20offered%20two%20main%20advantages).
 
 <a id="reading-source-3"></a>
 
-3. SQLite — Transactions — [No reads or writes occur except within a…](https://www.sqlite.org/lang_transaction.html#:~:text=No%20reads%20or%20writes%20occur%20except%20within%20a%20transaction.).
+3. [SQLite — Transactions](https://www.sqlite.org/lang_transaction.html#:~:text=No%20reads%20or%20writes%20occur%20except%20within%20a%20transaction.).
 
 <a id="reading-source-4"></a>
 
-4. SQLite — Binding Values To Prepared Statements — [The leftmost…](https://www.sqlite.org/c3ref/bind_blob.html).
+4. [SQLite — Binding Values To Prepared Statements](https://www.sqlite.org/c3ref/bind_blob.html).
 
 <a id="reading-source-5"></a>
 
-5. SQLite — SELECT, The ORDER BY clause — [the order…](https://www.sqlite.org/lang_select.html#:~:text=the%20order%20in%20which%20the%20rows%20are%20returned%20is%20undefined.).
+5. [SQLite — SELECT, The ORDER BY clause](https://www.sqlite.org/lang_select.html#:~:text=the%20order%20in%20which%20the%20rows%20are%20returned%20is%20undefined.).
 
 <a id="reading-source-6"></a>
 
-6. SQLite — Aggregate Functions — [the number…](https://www.sqlite.org/lang_aggfunc.html#:~:text=the%20number%20of%20times%20that%20X%20is%20not%20NULL).
+6. [SQLite — Aggregate Functions](https://www.sqlite.org/lang_aggfunc.html#:~:text=the%20number%20of%20times%20that%20X%20is%20not%20NULL).
 
 <details>
 <summary>Related materials (339)</summary>

@@ -335,11 +335,7 @@ C standard library — стандартная библиотека языка C:
 
 <a id="reading-quote-1"></a>
 
-Что входит в стандартную библиотеку C?
-
-> макросы, определения типов и функции
-
-перевод [макросы, определения типов и функции…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20C%20standard%20library%20provides%20and%20includes).
+[Стандартная библиотека языка Си даёт](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20C%20standard%20library%20provides%20and%20includes) программе готовые функции, типы данных и макросы. Их объявления и определения собраны в заголовочных файлах по назначению.
 
 При чтении [файла](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-content) встречаются все три средства. У открытого потока есть тип FILE, функция fgetc читает очередной знак, а макрос EOF обозначает особый результат при конце ввода или ошибке.
 
@@ -360,11 +356,7 @@ API (application programming interface) — доступные программ�
 
 <a id="reading-quote-2"></a>
 
-Какие сведения о функциях ищут в заголовочных файлах?
-
-> Каждый заголовочный файл содержит одно или несколько объявлений функций
-
-перевод [Каждый заголовочный файл содержит одно или несколько объявлений…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20application%20programming%20interface%20%28API%29%20of%20the%20C%20standard%20library).
+[В объявлении функции указаны тип](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20application%20programming%20interface%20%28API%29%20of%20the%20C%20standard%20library) результата и типы параметров. Подключив нужный заголовочный файл, компилятор может проверить вызов ещё до сборки программы.
 
 Например, у функции сравнения двух участков памяти memcmp три параметра. В объявлении видно, куда передать оба адреса и куда передать число сравниваемых байтов.
 
@@ -389,9 +381,7 @@ Header сообщает compiler, переводчику программы, к�
 
 <a id="reading-quote-4"></a>
 
-> без завершающего нулевого байта
-
-перевод [без завершающего…](https://man7.org/linux/man-pages/man3/strlen.3.html#:~:text=excluding%20the%20terminating%20null%20byte).
+[В строке языка C первый](https://man7.org/linux/man-pages/man3/strlen.3.html#:~:text=excluding%20the%20terminating%20null%20byte) нулевой байт отмечает конец текста. Длину строки получают, подсчитав все байты перед этой отметкой.
 
 Именно так функция `strlen` считает длину. Из числа 5 легко получить и место для копии, и позицию, с которой начнётся продолжение слова.
 
@@ -440,9 +430,7 @@ return: letters + marker
 
 <a id="reading-quote-3"></a>
 
-> strlen возвращает длину строки s в bytes.
-
-перевод [strlen возвращает длину строки s в bytes…](https://sourceware.org/glibc/manual/latest/html_node/String-Length.html#:~:text=The%20strlen%20function%20returns%20the%20length%20of%20the%20string%20s%20in%20bytes.).
+[В строке «кот» три буквы](https://sourceware.org/glibc/manual/latest/html_node/String-Length.html#:~:text=The%20strlen%20function%20returns%20the%20length%20of%20the%20string%20s%20in%20bytes.), каждая занимает два байта в кодировке Юникода UTF-8. Функция `strlen` вернёт шесть, поскольку завершающий нулевой байт в длину строки не входит.
 
 
 <a id="reading-example-portable-c-length"></a>
@@ -2130,19 +2118,19 @@ text.ea_libc\lmx_ea_strncmp(@first[0] @second[0] 5)
 
 <a id="reading-source-1"></a>
 
-1. C standard library — перевод [макросы, определения типов и функции…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20C%20standard%20library%20provides%20and%20includes).
+1. [C standard library](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20C%20standard%20library%20provides%20and%20includes).
 
 <a id="reading-source-2"></a>
 
-2. C standard library — перевод [Каждый заголовочный файл содержит одно или несколько объявлений…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20application%20programming%20interface%20%28API%29%20of%20the%20C%20standard%20library).
+2. [C standard library](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20application%20programming%20interface%20%28API%29%20of%20the%20C%20standard%20library).
 
 <a id="reading-source-3"></a>
 
-3. GNU C Library — String Length — перевод [strlen возвращает длину строки s в bytes…](https://sourceware.org/glibc/manual/latest/html_node/String-Length.html#:~:text=The%20strlen%20function%20returns%20the%20length%20of%20the%20string%20s%20in%20bytes.).
+3. [GNU C Library — String Length](https://sourceware.org/glibc/manual/latest/html_node/String-Length.html#:~:text=The%20strlen%20function%20returns%20the%20length%20of%20the%20string%20s%20in%20bytes.).
 
 <a id="reading-source-4"></a>
 
-4. Linux man-pages — strlen(3) — перевод [без завершающего…](https://man7.org/linux/man-pages/man3/strlen.3.html#:~:text=excluding%20the%20terminating%20null%20byte).
+4. [Linux man-pages — strlen(3)](https://man7.org/linux/man-pages/man3/strlen.3.html#:~:text=excluding%20the%20terminating%20null%20byte).
 
 <details>
 <summary>Связанные материалы (278)</summary>

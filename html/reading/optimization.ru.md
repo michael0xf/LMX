@@ -95,11 +95,7 @@ Objective function присваивает набору параметров чи
 
 <a id="reading-quote-1"></a>
 
-В чём состоит задача оптимизации, когда множество допустимых решений уже задано?
-
-> выбор наилучшего элемента
-
-перевод [выбор наилучшего элемента…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
+[Чтобы выбрать лучшее из допустимых](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text) решений, нужно определить, по какому признаку их сравнивать. Если изменить цель, лучшим может оказаться другой вариант.
 
 Два маршрута имеют длину 8 и 10 км. При скоростях 16 и 25 км/ч поездка займёт соответственно 30 и 24 минуты. Если минимизировать [длину пути](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-content), выиграет первый маршрут. По времени выгоднее второй.
 
@@ -118,11 +114,7 @@ L-BFGS хранит ограниченную историю изменений g
 
 <a id="reading-quote-2"></a>
 
-Как формулируется цель поиска, когда каждому допустимому решению сопоставлено число?
-
-> максимизация или минимизация вещественной функции
-
-перевод [максимизация или минимизация вещественной функции…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
+[Целевая функция сопоставляет каждому решению](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text) число. В зависимости от задачи ищут наименьшее или наибольшее значение этой функции в допустимой области.
 
 Для функции (x − 3)² на всей числовой прямой минимум равен 0 при x = 3. Ограничим поиск отрезком от 0 до 2. Лучшее допустимое значение x теперь равно 2, а значение функции в этой точке равно 1.
 
@@ -145,9 +137,7 @@ Local minimum лучше соседних вариантов; global minimum л�
 
 <a id="reading-quote-4"></a>
 
-> Причина завершения алгоритма:
-
-перевод [Причина завершения алгоритма…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html#:~:text=The%20reason%20for%20algorithm%20termination).
+[Вместе с найденной точкой программа](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html#:~:text=The%20reason%20for%20algorithm%20termination) сообщает, почему остановился поиск. Достижение требуемой точности и исчерпание допустимого числа шагов дают разные основания доверять результату.
 
 Ограничим [поиск минимума](../read.html?doc=html/operators/math-optimize.ru.md&lang=ru#purpose-operations) функции `(x − 3)²` отрезком от 0 до 2. Правильный ответ `x = 2` лежит на границе. Наклон там ещё отрицательный, но следующий шаг вправо уже запрещён. Поэтому вместе с причиной остановки стоит проверить, какие шаги были допустимы.
 
@@ -202,9 +192,7 @@ Calibration может предшествовать [sensor fusion — объе�
 
 <a id="reading-quote-3"></a>
 
-> L-BFGS решает задачу minimization без ограничений
-
-перевод [L-BFGS решает задачу minimization без ограничений…](https://www.chokkan.org/software/liblbfgs/#:~:text=The%20L-BFGS%20method%20solves%20the%20unconstrainted%20minimization%20problem).
+[Метод L-BFGS ищет минимум функции](https://www.chokkan.org/software/liblbfgs/#:~:text=The%20L-BFGS%20method%20solves%20the%20unconstrainted%20minimization%20problem) без ограничений на параметры. При подборе прямой он может менять наклон и свободный член, чтобы уменьшить сумму квадратов отклонений от измеренных точек.
 
 
 <a id="reading-example-optimization-lmx-2"></a>
@@ -358,19 +346,19 @@ Starting point 1 приводит к положительному root √2; э�
 
 <a id="reading-source-1"></a>
 
-1. Mathematical optimization — перевод [выбор наилучшего элемента…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
+1. [Mathematical optimization](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Mathematical optimization — перевод [максимизация или минимизация вещественной функции…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
+2. [Mathematical optimization](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. libLBFGS: introduction — перевод [L-BFGS решает задачу minimization без ограничений…](https://www.chokkan.org/software/liblbfgs/#:~:text=The%20L-BFGS%20method%20solves%20the%20unconstrainted%20minimization%20problem).
+3. [libLBFGS: introduction](https://www.chokkan.org/software/liblbfgs/#:~:text=The%20L-BFGS%20method%20solves%20the%20unconstrainted%20minimization%20problem).
 
 <a id="reading-source-4"></a>
 
-4. SciPy: least\_squares result status — перевод [Причина завершения алгоритма…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html#:~:text=The%20reason%20for%20algorithm%20termination).
+4. [SciPy: least\_squares result status](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html#:~:text=The%20reason%20for%20algorithm%20termination).
 
 <details>
 <summary>Связанные материалы (67)</summary>

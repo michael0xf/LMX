@@ -2249,11 +2249,7 @@ An event changes state; the updated screen shows its consequences.
 
 <a id="reading-quote-1"></a>
 
-How does a graphical interface let a user interact with a program?
-
-> through graphical icons and visual indicators
-
-[through graphical icons and visual indicators…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
+[A graphical interface shows which](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text) actions are available and gives visible feedback when a command changes something.
 
 In [Commander](../commander.en.md#bookmarks), the bookmark button offers an action. The star next to it reports the current state. The path is already saved.
 
@@ -2276,20 +2272,14 @@ The tree distinguishes the window from controls that receive events and focus.
 
 <a id="reading-quote-2"></a>
 
-The interaction idea applies across many device sizes and purposes.
-
-> direct manipulation of the graphical elements
-
-[direct manipulation of the graphical elements…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
+[Dragging the edge of a](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text) window to resize it acts directly on the object on screen. This style of interaction is called direct manipulation.
 
 Drag the right edge of a window from 420 to 500. With the left edge fixed at 100, the width changes from 320 to 400 pixels.
 
 
 <a id="reading-quote-6"></a>
 
-> Returns the content width of the widget.
-
-[Returns the…](https://docs.gtk.org/gtk4/method.Widget.get_width.html#:~:text=Returns%20the%20content%20width%20of%20the%20widget.).
+[To lay out text inside](https://docs.gtk.org/gtk4/method.Widget.get_width.html#:~:text=Returns%20the%20content%20width%20of%20the%20widget.) a widget, it helps to know the horizontal space available for its contents. In GTK the widget can report this width directly.
 
 The measured width matters for layout. A window frame can take up additional space outside the content area.
 
@@ -2370,16 +2360,12 @@ Text input is followed by [shaping](../read.html?doc=html/reading/fonts.en.md&la
 
 <a id="reading-quote-3"></a>
 
-> A tiny immediate-mode UI library
-
-[A tiny immediate-mode UI library…](https://github.com/rxi/microui#readme).
+[With MicroUI the program describes](https://github.com/rxi/microui#readme) the visible controls on each frame. While the search window is open, for example, it supplies a text field and a search button on every frame.
 
 
 <a id="reading-quote-4"></a>
 
-> The character callback is intended for Unicode text input.
-
-[The character…](https://www.glfw.org/docs/latest/group__input.html#:~:text=The%20character%20callback%20is%20intended%20for%20Unicode%20text%20input).
+[For text input](https://www.glfw.org/docs/latest/group__input.html#:~:text=The%20character%20callback%20is%20intended%20for%20Unicode%20text%20input), GLFW lets the application register a character callback. When the user types a letter, the callback receives its Unicode code point for the active keyboard layout.
 
 
 <a id="reading-example-gui-lmx-2"></a>
@@ -2421,9 +2407,7 @@ An interface field often changes [configuration](../read.html?doc=html/reading/c
 
 <a id="reading-quote-5"></a>
 
-> Keys and characters do not map 1:1.
-
-[Keys and…](https://www.glfw.org/docs/latest/input_guide.html#:~:text=Keys%20and%20characters%20do%20not%20map%201%3A1.).
+> [Keys and characters do not](https://www.glfw.org/docs/latest/input_guide.html#:~:text=Keys%20and%20characters%20do%20not%20map%201%3A1.) map 1:1.
 
 On a layout with a separate accent key, we can type the accent and then `e` to enter `é`. Recognize a shortcut for saving the document through [keyboard events](../read.html?doc=html/operators/ui-window.en.md&lang=en#purpose-events) and insert the resulting [text](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) into the field. Inserting from both sources risks duplicating a letter.
 
@@ -6134,27 +6118,27 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Graphical user interface — [through graphical icons and visual indicators…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
+1. [Graphical user interface](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Graphical user interface — [direct manipulation of the graphical elements…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
+2. [Graphical user interface](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. MicroUI — [A tiny immediate-mode UI library…](https://github.com/rxi/microui#readme).
+3. [MicroUI](https://github.com/rxi/microui#readme).
 
 <a id="reading-source-4"></a>
 
-4. GLFW — Character callback — [The character…](https://www.glfw.org/docs/latest/group__input.html#:~:text=The%20character%20callback%20is%20intended%20for%20Unicode%20text%20input).
+4. [GLFW — Character callback](https://www.glfw.org/docs/latest/group__input.html#:~:text=The%20character%20callback%20is%20intended%20for%20Unicode%20text%20input).
 
 <a id="reading-source-5"></a>
 
-5. GLFW — Input guide, Text input — [Keys and…](https://www.glfw.org/docs/latest/input_guide.html#:~:text=Keys%20and%20characters%20do%20not%20map%201%3A1.).
+5. [GLFW — Input guide, Text input](https://www.glfw.org/docs/latest/input_guide.html#:~:text=Keys%20and%20characters%20do%20not%20map%201%3A1.).
 
 <a id="reading-source-6"></a>
 
-6. GTK — Widget.get\_width — [Returns the…](https://docs.gtk.org/gtk4/method.Widget.get_width.html#:~:text=Returns%20the%20content%20width%20of%20the%20widget.).
+6. [GTK — Widget.get\_width](https://docs.gtk.org/gtk4/method.Widget.get_width.html#:~:text=Returns%20the%20content%20width%20of%20the%20widget.).
 
 <details>
 <summary>Related materials (2182)</summary>

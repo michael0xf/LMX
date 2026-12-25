@@ -422,11 +422,7 @@ Significand — значащая часть, например 1.25; exponent —
 
 <a id="reading-quote-1"></a>
 
-Как в определении числа с плавающей точкой описана значащая часть при заданном основании системы счисления?
-
-> умноженная на целую степень этого основания
-
-перевод [умноженная на целую степень этого основания…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
+[В записи с плавающей точкой](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text) значащую часть умножают на целую степень основания. В десятичной системе основание равно десяти, в двоичной — двум.
 
 В десятичной записи 3,75 × 10² = 375, а 3,75 × 10⁻² = 0,0375. Значащая часть осталась прежней. Изменился только [показатель степени](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-content).
 
@@ -453,20 +449,14 @@ Rounding — округление — выбирает представимое 
 
 <a id="reading-quote-2"></a>
 
-Какую дополнительную операцию приходится выполнять при вычислениях с ограниченной точностью?
-
-> округление любого результата, который сам не является числом с плавающей точкой
-
-перевод [округление любого результата, который сам не является числом…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
+[Даже если оба слагаемых представлены](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text) точно, их сумма может потребовать больше разрядов, чем позволяет формат. Тогда результат приходится округлять.
 
 Ограничимся пятью значащими десятичными цифрами. Слагаемые 12,345 и 1,0001 помещаются целиком. В сумме 13,3451 уже шесть цифр. При округлении до ближайшего значения останется 13,345.
 
 
 <a id="reading-quote-3"></a>
 
-> Округление к ближайшему; при равенстве — к чётному
-
-перевод [Округление к ближайшему; при равенстве — к чётному…](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
+[При округлении к ближайшему выбирают](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1) представимое число с наименьшей ошибкой. Если оба соседа одинаково близки, выбирают тот, у которого последняя сохраняемая цифра чётная.
 
 Отсчитаем от единицы соседние значения `1`, `1 + 2⁻⁵²` и `1 + 2 × 2⁻⁵²`. Первая середина округлится вниз, следующая вверх. В обоих случаях младший разряд выбранного числа чётный. Когда прибавка исчезает при таком округлении, пригодятся [функции для малых изменений](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-content).
 
@@ -567,18 +557,14 @@ Hex 0x3E00 представляет 1.5; не все float values пережив
 
 <a id="reading-quote-4"></a>
 
-> Наибольшее представимое число.
-
-перевод [Наибольшее представимое число…](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html#:~:text=The%20largest%20representable%20number.).
+[Наибольшее конечное число зависит от](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html#:~:text=The%20largest%20representable%20number.) формата. Например, в двоичном формате одинарной точности оно приблизительно равно 3,4 × 10³⁸, а в формате двойной точности — 1,8 × 10³⁰⁸.
 
 
 <a id="reading-quote-5"></a>
 
-> Десятичные числа можно представить точно.
+[Конечную десятичную дробь можно точно](https://docs.python.org/3/library/decimal.html#:~:text=Decimal%20numbers%20can%20be%20represented%20exactly.) задать цифрами и положением десятичной точки. При переводе из другого формата сохраняется то значение, которое получилось на предыдущем шаге.
 
-перевод [Десятичные числа можно…](https://docs.python.org/3/library/decimal.html#:~:text=Decimal%20numbers%20can%20be%20represented%20exactly.).
-
-Попробуйте в Python после `from decimal import Decimal` сравнить `Decimal("0.1")` и `Decimal(0.1)`. Первая запись задаёт ровно одну десятую. Вторая точно переносит уже округлённое двоичное число, и сравнение на равенство даст `False`. Важно, как мы [прочли число](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content) ещё до начала арифметики.
+Из строки `0.1` можно получить ровно одну десятую. Если сначала округлить число в двоичном формате, перевод в десятичную запись сохранит и ошибку округления.
 
 
 <a id="reading-example-floating-point-lmx-3"></a>
@@ -2724,23 +2710,23 @@ Decimal context сохраняет сумму 0.10 + 0.20 как 0.30.
 
 <a id="reading-source-1"></a>
 
-1. Floating-point arithmetic — перевод [умноженная на целую степень этого основания…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
+1. [Floating-point arithmetic](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Floating-point arithmetic — перевод [округление любого результата, который сам не является числом…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
+2. [Floating-point arithmetic](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. SoftFloat: rounding modes — перевод [Округление к ближайшему; при равенстве — к чётному…](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
+3. [SoftFloat: rounding modes](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
 
 <a id="reading-source-4"></a>
 
-4. NumPy: floating-point limits — перевод [Наибольшее представимое число…](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html#:~:text=The%20largest%20representable%20number.).
+4. [NumPy: floating-point limits](https://numpy.org/doc/stable/reference/generated/numpy.finfo.html#:~:text=The%20largest%20representable%20number.).
 
 <a id="reading-source-5"></a>
 
-5. Python — decimal — перевод [Десятичные числа можно…](https://docs.python.org/3/library/decimal.html#:~:text=Decimal%20numbers%20can%20be%20represented%20exactly.).
+5. [Python — decimal](https://docs.python.org/3/library/decimal.html#:~:text=Decimal%20numbers%20can%20be%20represented%20exactly.).
 
 <details>
 <summary>Связанные материалы (343)</summary>

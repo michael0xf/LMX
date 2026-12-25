@@ -1172,6 +1172,10 @@
           "note": {
             "ru": "Итак, вторым нужен P3. Декодер получит I0, P3, B1, B2, а зритель увидит I0, B1, B2, P3.",
             "en": "Decode P3 second. The decoder receives I0, P3, B1, B2. The audience sees I0, B1, B2, P3."
+          },
+          "explanation": {
+            "ru": "Кадр со ссылками можно восстановить, когда уже готовы все его опорные кадры. Поэтому данные в файле располагают в порядке декодирования, который может отличаться от порядка показа.",
+            "en": "A decoder can reconstruct a dependent frame once all its reference frames are ready. The file can therefore carry frames in decoding order even when they appear on screen in a different order."
           }
         },
         {
@@ -1189,6 +1193,10 @@
           "note": {
             "ru": "Для нашего I0 не понадобятся другие картинки. Параметры кодека всё равно нужны.",
             "en": "Our I0 needs no other picture. The decoder still needs the codec settings."
+          },
+          "explanation": {
+            "ru": "При переходе к середине записи ищут ключевой кадр. С него можно начать декодирование, пропустив все предшествующие кадры.",
+            "en": "Seeking into a recording starts with locating a key frame. A decoder can start there and skip all earlier frames."
           }
         },
         {
@@ -1207,6 +1215,10 @@
           "note": {
             "ru": "У свойства `VideoFrame.timestamp` единица измерения в тысячу раз мельче миллисекунды. Метки 40 000 и 100 000 дают промежуток 60 000 микросекунд, то есть 60 ms.",
             "en": "The `VideoFrame.timestamp` unit is one thousandth of a millisecond. Timestamps of 40,000 and 100,000 are 60,000 microseconds apart, or 60 ms."
+          },
+          "explanation": {
+            "ru": "Метка времени задаёт положение кадра на шкале показа. В интерфейсе WebCodecs её записывают целым числом микросекунд.",
+            "en": "A timestamp gives a frame’s position on the presentation timeline. WebCodecs expresses it as an integer number of microseconds."
           }
         }
       ],

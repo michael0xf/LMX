@@ -900,9 +900,7 @@ Lossless compression допускает точное восстановлени�
 
 <a id="reading-quote-1"></a>
 
-> При сжатии без потерь вся информация сохраняется.
-
-перевод [При сжатии без потерь вся информация сохраняется…](https://en.wikipedia.org/wiki/Data_compression#:~:text=In%20information%20theory%2C%20data%20compression%2C%20source%20coding).
+[Сжатие без потерь позволяет восстановить](https://en.wikipedia.org/wiki/Data_compression#:~:text=In%20information%20theory%2C%20data%20compression%2C%20source%20coding) каждый байт исходных данных. Для программы и для текста, в котором важна точная запись, это обязательное условие.
 
 Проверка для [текстового файла](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content) строже, чем сравнение открытых страниц. Если при распаковке исчез перевод строки в конце файла, байты уже отличаются, хотя последний абзац может выглядеть по-прежнему.
 
@@ -929,9 +927,7 @@ Lossy compression намеренно не сохраняет все исходн
 
 <a id="reading-quote-2"></a>
 
-> Lossy compression уменьшает число bits, удаляя ненужную или менее важную информацию. Обычно устройство, выполняющее data compression, называют encoder, а выполняющее обратный процесс, decompression, — decoder.
-
-перевод [Lossy compression уменьшает число bits, удаляя ненужную или…](https://en.wikipedia.org/wiki/Data_compression#:~:text=Lossy%20compression%20reduces%20bits%20by%20removing%20unnecessary).
+[При сжатии фотографии с потерями](https://en.wikipedia.org/wiki/Data_compression#:~:text=Lossy%20compression%20reduces%20bits%20by%20removing%20unnecessary) можно пожертвовать мелкими различиями в оттенках, которые глаз почти не замечает. После распаковки исходные оттенки уже не восстановить в точности.
 
 
 ## Почему маленький вход не обещает маленький результат
@@ -956,9 +952,7 @@ Streaming — обработка данных последовательными
 
 <a id="reading-quote-4"></a>
 
-> верхняя граница увеличения размера
-
-перевод [верхняя граница…](https://www.zlib.net/zlib_tech.html#:~:text=an%20upper%20limit%20on%20the%20expansion).
+[После сжатия короткая запись иногда](https://www.zlib.net/zlib_tech.html#:~:text=an%20upper%20limit%20on%20the%20expansion) занимает больше места, чем до него. Верхняя граница показывает, насколько может вырасти запись в худшем случае.
 
 В zlib граница нужна, чтобы заранее выделить [буфер](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content) для любого входа заданной длины. Реальный размер записи станет известен только после сжатия.
 
@@ -994,9 +988,7 @@ LZSS, LZMA, LZ4 и Zstandard по-разному развивают и соче�
 
 <a id="reading-quote-3"></a>
 
-> Функция прежде всего помогает выделить память под destination buffer.
-
-перевод [Функция прежде всего помогает выделить память под destination…](https://github.com/lz4/lz4/blob/dev/lib/lz4.h#:~:text=This%20function%20is%20primarily%20useful%20for%20memory%20allocation%20purposes%20%28destination%20buffer%20size%29.).
+[Иногда упакованный блок занимает больше](https://github.com/lz4/lz4/blob/dev/lib/lz4.h#:~:text=This%20function%20is%20primarily%20useful%20for%20memory%20allocation%20purposes%20%28destination%20buffer%20size%29.) места, чем исходный. По размеру исходного блока библиотека LZ4 позволяет заранее вычислить, сколько места хватит для результата даже в худшем случае.
 
 
 <a id="reading-example-compression-bound"></a>
@@ -2835,19 +2827,19 @@ if: restored_size < 0
 
 <a id="reading-source-1"></a>
 
-1. Data compression — перевод [При сжатии без потерь вся информация сохраняется…](https://en.wikipedia.org/wiki/Data_compression#:~:text=In%20information%20theory%2C%20data%20compression%2C%20source%20coding).
+1. [Data compression](https://en.wikipedia.org/wiki/Data_compression#:~:text=In%20information%20theory%2C%20data%20compression%2C%20source%20coding).
 
 <a id="reading-source-2"></a>
 
-2. Data compression — перевод [Lossy compression уменьшает число bits, удаляя ненужную или…](https://en.wikipedia.org/wiki/Data_compression#:~:text=Lossy%20compression%20reduces%20bits%20by%20removing%20unnecessary).
+2. [Data compression](https://en.wikipedia.org/wiki/Data_compression#:~:text=Lossy%20compression%20reduces%20bits%20by%20removing%20unnecessary).
 
 <a id="reading-source-3"></a>
 
-3. LZ4 API — LZ4\_compressBound — перевод [Функция прежде всего помогает выделить память под destination…](https://github.com/lz4/lz4/blob/dev/lib/lz4.h#:~:text=This%20function%20is%20primarily%20useful%20for%20memory%20allocation%20purposes%20%28destination%20buffer%20size%29.).
+3. [LZ4 API — LZ4\_compressBound](https://github.com/lz4/lz4/blob/dev/lib/lz4.h#:~:text=This%20function%20is%20primarily%20useful%20for%20memory%20allocation%20purposes%20%28destination%20buffer%20size%29.).
 
 <a id="reading-source-4"></a>
 
-4. zlib — Maximum Expansion Factor — перевод [верхняя граница…](https://www.zlib.net/zlib_tech.html#:~:text=an%20upper%20limit%20on%20the%20expansion).
+4. [zlib — Maximum Expansion Factor](https://www.zlib.net/zlib_tech.html#:~:text=an%20upper%20limit%20on%20the%20expansion).
 
 <details>
 <summary>Связанные материалы (829)</summary>

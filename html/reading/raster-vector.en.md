@@ -88,20 +88,14 @@ A diagonal boundary crosses grid cells; edge pixels require a coverage decision.
 
 <a id="reading-quote-1"></a>
 
-Triangles provide a common unit for converting model surfaces into covered screen positions.
-
-> individual polygons are triangulated
-
-[individual polygons are triangulated…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#Triangle_rasterization).
+[A common way to prepare](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#Triangle_rasterization) a surface for drawing is to divide it into triangles. Three noncollinear vertices define a flat face, and many such faces can form a complex surface.
 
 A rectangle split along its diagonal gives two triangles with a shared edge. If both paint the same sample on that edge with translucent paint, a seam appears. The [rasterizer](graphics-pipeline.en.md#reading-content) needs a rule to assign the sample to one triangle.
 
 
 <a id="reading-quote-5"></a>
 
-> uppercase means absolute coordinates, lowercase means relative coordinates
-
-[uppercase means…](https://www.w3.org/TR/SVG2/paths.html#:~:text=uppercase%20means%20absolute%20coordinates%2C%20lowercase%20means%20relative%20coordinates).
+[In an SVG path](https://www.w3.org/TR/SVG2/paths.html#:~:text=uppercase%20means%20absolute%20coordinates%2C%20lowercase%20means%20relative%20coordinates), the case of a command letter determines how to read its coordinates. Uppercase gives a position in the current coordinate system, lowercase an offset from the current point.
 
 In [SVG](../read.html?doc=html/operators/image-svg.en.md&lang=en#purpose-operations) the path `M 10 20 l 5 0` starts at (10, 20). Lowercase `l` adds an offset of (5, 0), ending the segment at (15, 20). Change it to `L` and the destination is given directly. The line now runs to (5, 0). Here we have both a [point and a vector](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) in one line.
 
@@ -124,11 +118,7 @@ Geometry, coverage and colour are separate steps in producing an image.
 
 <a id="reading-quote-2"></a>
 
-Coverage and colour calculation are distinct concerns, even when they belong to one rendering pipeline.
-
-> the mapping from scene geometry to pixels
-
-[the mapping from scene geometry to pixels…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#3D_images).
+[Rasterization determines which points on](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#3D_images) the pixel grid a shape covers. The result depends on both the size of the shape and the resolution of the grid.
 
 A 2 cm line can span different numbers of pixels on two screens. At 40 pixels per centimetre it spans 80 pixels. At 60 it spans 120.
 
@@ -177,9 +167,7 @@ The same shapes occupy the same positions but are painted in the reverse order. 
 
 <a id="reading-quote-4"></a>
 
-> SVG uses a "painters model" of rendering.
-
-[SVG uses…](https://www.w3.org/TR/SVG2/render.html#:~:text=SVG%20uses%20a%20%22painters%20model%22%20of%20rendering).
+[In SVG](https://www.w3.org/TR/SVG2/render.html#:~:text=SVG%20uses%20a%20%22painters%20model%22%20of%20rendering), drawing an opaque red square over a blue circle makes the overlap red. Drawing the opaque blue circle last makes it blue.
 
 
 <a id="reading-example-raster-vector-lmx-1"></a>
@@ -215,9 +203,7 @@ Once the size is chosen, drawing still needs a boundary. Clipping keeps only the
 
 <a id="reading-quote-3"></a>
 
-> All SVG content is drawn inside SVG viewports.
-
-[All SVG content is drawn inside SVG viewports…](https://www.w3.org/TR/SVG2/coords.html#Introduction).
+[Fit an SVG drawing with](https://www.w3.org/TR/SVG2/coords.html#Introduction) coordinates from 0 to 100 on both axes into a 300 × 300 pixel viewport. One drawing unit now spans three pixels, and the point (50, 50) lands at the centre.
 
 
 <a id="reading-example-raster-vector-lmx-2"></a>
@@ -367,23 +353,23 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Rasterisation — [individual polygons are triangulated…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#Triangle_rasterization).
+1. [Rasterisation](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#Triangle_rasterization).
 
 <a id="reading-source-2"></a>
 
-2. Rasterisation — [the mapping from scene geometry to pixels…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#3D_images).
+2. [Rasterisation](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#3D_images).
 
 <a id="reading-source-3"></a>
 
-3. SVG 2: coordinate systems — [All SVG content is drawn inside SVG viewports…](https://www.w3.org/TR/SVG2/coords.html#Introduction).
+3. [SVG 2: coordinate systems](https://www.w3.org/TR/SVG2/coords.html#Introduction).
 
 <a id="reading-source-4"></a>
 
-4. SVG 2 — The painters model — [SVG uses…](https://www.w3.org/TR/SVG2/render.html#:~:text=SVG%20uses%20a%20%22painters%20model%22%20of%20rendering).
+4. [SVG 2 — The painters model](https://www.w3.org/TR/SVG2/render.html#:~:text=SVG%20uses%20a%20%22painters%20model%22%20of%20rendering).
 
 <a id="reading-source-5"></a>
 
-5. SVG 2 — Paths — [uppercase means…](https://www.w3.org/TR/SVG2/paths.html#:~:text=uppercase%20means%20absolute%20coordinates%2C%20lowercase%20means%20relative%20coordinates).
+5. [SVG 2 — Paths](https://www.w3.org/TR/SVG2/paths.html#:~:text=uppercase%20means%20absolute%20coordinates%2C%20lowercase%20means%20relative%20coordinates).
 
 <details>
 <summary>Related materials (56)</summary>

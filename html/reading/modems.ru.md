@@ -367,11 +367,7 @@ Carrier — несущее колебание — переносит сообщ�
 
 <a id="reading-quote-1"></a>
 
-Во что модулятор преобразует данные?
-
-> форма, пригодная для передачи по аналоговому каналу
-
-перевод [форма, пригодная для передачи по аналоговому каналу…](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text).
+[Модулятор сопоставляет группам битов различимые](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text) состояния сигнала. По звуковому каналу их можно передавать, например, тонами разной частоты.
 
 Если передатчик выбирает одно из четырёх различных состояний сигнала, выбором можно передать два бита. При тысяче выборов в секунду получается 2000 бит в секунду до учёта служебных данных и [контрольных значений](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-content).
 
@@ -394,11 +390,7 @@ Carrier — несущее колебание — переносит сообщ�
 
 <a id="reading-quote-2"></a>
 
-Передатчик должен сформировать сигнал, который получатель сможет распознать даже при помехах.
-
-> можно легко передать и надёжно декодировать
-
-перевод [можно легко передать и надёжно декодировать…](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text).
+[По пути к приёмнику сигнал](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text) искажается. Чем дальше друг от друга выбранные уровни сигнала, тем сильнее может быть помеха, при которой приёмник ещё различает их.
 
 Пусть нулю соответствует уровень 1, единице — уровень 5, а порог решения равен 3. Приёмник отнесёт измерение 1,4 к нулю, а 4,6 — к единице. В обоих случаях отклонение равно 0,4.
 
@@ -421,9 +413,7 @@ Quiet-пример сначала проверяет эту цепочку в п
 
 <a id="reading-quote-4"></a>
 
-> CRC не является кодом исправления ошибок.
-
-перевод [CRC не…](https://liquidsdr.org/doc/crc/#:~:text=a%20CRC%20is%20not%20an%20error-correction%20code).
+[Если контрольная сумма CRC приёмника](https://liquidsdr.org/doc/crc/#:~:text=a%20CRC%20is%20not%20an%20error-correction%20code) отличается от переданной, данные расходятся. По одному этому признаку нельзя установить, какой бит следует исправить.
 
 
 <a id="reading-example-modems-lmx-1"></a>
@@ -463,9 +453,7 @@ Encoder принимает три bytes `LMX` и выдаёт PCM blocks, пор
 
 <a id="reading-quote-3"></a>
 
-> Эта библиотека использует liquid SDR для передачи данных через звук.
-
-перевод [Эта библиотека использует liquid SDR для передачи данных…](https://github.com/quiet/quiet#quiet).
+[Библиотека Quiet превращает байты сообщения](https://github.com/quiet/quiet#quiet) в последовательность звуковых отсчётов. Можно передать эти отсчёты прямо приёмнику в памяти и проверить весь обмен без динамика и микрофона.
 
 
 <a id="reading-example-modems-lmx-2"></a>
@@ -1113,19 +1101,19 @@ code.channel\libcorrect\correct_reed_solomon_destroy(codec)
 
 <a id="reading-source-1"></a>
 
-1. Modem — перевод [форма, пригодная для передачи по аналоговому каналу…](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text).
+1. [Modem](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Modem — перевод [можно легко передать и надёжно декодировать…](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text).
+2. [Modem](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. Quiet: overview — перевод [Эта библиотека использует liquid SDR для передачи данных…](https://github.com/quiet/quiet#quiet).
+3. [Quiet: overview](https://github.com/quiet/quiet#quiet).
 
 <a id="reading-source-4"></a>
 
-4. liquid-dsp — Cyclic Redundancy Check — перевод [CRC не…](https://liquidsdr.org/doc/crc/#:~:text=a%20CRC%20is%20not%20an%20error-correction%20code).
+4. [liquid-dsp — Cyclic Redundancy Check](https://liquidsdr.org/doc/crc/#:~:text=a%20CRC%20is%20not%20an%20error-correction%20code).
 
 <details>
 <summary>Связанные материалы (339)</summary>

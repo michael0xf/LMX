@@ -32,11 +32,7 @@ Branches represent distinct families; the problem determines the choice, not sim
 
 <a id="reading-quote-1"></a>
 
-How do we recognize the same special function in formulas from different fields?
-
-> established names and notations due to their importance
-
-[established names and notations due to their importance…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#mw-content-text).
+[Special functions that recur in](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#mw-content-text) different problems acquire names and conventional symbols. These help readers recognise the same function in a table, a formula and a numerical method.
 
 For example, B(2, 3) denotes a value of the beta function. [Integrating](../read.html?doc=html/reading/integration.en.md&lang=en#reading-content) x(1 − x)² from 0 to 1 gives that value, 1/12.
 
@@ -63,20 +59,14 @@ Different argument regions may require different ways to evaluate the same funct
 
 <a id="reading-quote-2"></a>
 
-These functions often connect a differential equation with an integral representation.
-
-> appear as solutions of differential equations or integrals of elementary functions
-
-[appear as solutions of differential equations or integrals…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#Tables_of_special_functions).
+[Many special functions arise as](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#Tables_of_special_functions) solutions of differential equations. Others can be defined by an integral with a variable limit or parameter.
 
 The upper limit of an [integral](../read.html?doc=html/reading/integration.en.md&lang=en#reading-content) can vary. For example, integrating exp(−t²) with respect to t from 0 to x and multiplying by 2/√π defines the error function erf(x). At x = 0 the limits coincide, so erf(0) = 0.
 
 
 <a id="reading-quote-4"></a>
 
-> Γ(z+1) = zΓ(z).
-
-[Γ(z+1) = zΓ(z)…](https://dlmf.nist.gov/5.5.E1).
+[Increasing the argument of the](https://dlmf.nist.gov/5.5.E1) gamma function by one multiplies its value by the original argument. For example, Γ(4) = 6 gives Γ(5) = 4 × 6 = 24.
 
 
 ## Accuracy depends on scale
@@ -159,9 +149,7 @@ At the other end of a problem, values can grow rapidly. Log-gamma computes the n
 
 <a id="reading-quote-3"></a>
 
-> Natural logarithm of gamma function
-
-[Natural logarithm of gamma function…](https://netlib.org/cephes/doubldoc.html#lgam).
+[For large positive arguments the](https://netlib.org/cephes/doubldoc.html#lgam) gamma function can exceed the range of the number format. Its natural logarithm grows more slowly and can be computed directly.
 
 
 <a id="reading-example-special-functions-lmx-3"></a>
@@ -391,19 +379,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Special functions — [established names and notations due to their importance…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#mw-content-text).
+1. [Special functions](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Special functions — [appear as solutions of differential equations or integrals…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#Tables_of_special_functions).
+2. [Special functions](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#Tables_of_special_functions).
 
 <a id="reading-source-3"></a>
 
-3. Cephes: lgam — [Natural logarithm of gamma function…](https://netlib.org/cephes/doubldoc.html#lgam).
+3. [Cephes: lgam](https://netlib.org/cephes/doubldoc.html#lgam).
 
 <a id="reading-source-4"></a>
 
-4. NIST DLMF: gamma recurrence — [Γ(z+1) = zΓ(z)…](https://dlmf.nist.gov/5.5.E1).
+4. [NIST DLMF: gamma recurrence](https://dlmf.nist.gov/5.5.E1).
 
 <details>
 <summary>Related materials (4)</summary>

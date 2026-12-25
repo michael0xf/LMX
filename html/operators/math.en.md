@@ -6391,7 +6391,7 @@ The latest frame began at 120 ms. The method returns 5. With [variable frame dur
 <a id="operator-power"></a>
 #### What gets raised to a power?
 
-In `2 ** 3 ** 2` the rightmost pair `3 ** 2` gives 9. Two to the ninth power is 512. Parentheses around the first pair change the order.
+LMX groups a chain of powers from right to left. The expression `2 ** 3 ** 2` means `2 ** (3 ** 2)`. The exponent is 9, so the result is 512. Parentheses can change the grouping.
 
 ```lmx
 Power:
@@ -6400,13 +6400,11 @@ Power:
         return: (2 ** 3) ** 2
 ```
 
-`Power.run()` returns 64. Without parentheses the exponent is 9 and the result is 512.
+`Power.run()` squares the result of `2 ** 3`, which is 8. The method returns 64.
 
 ![Grouping powers from the right gives 512. Grouping from the left gives 64.](../figures/math-power.en.svg)
 
-“The exponentiation operator is right-associative” [MDN, Exponentiation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Exponentiation)
-
-Another rule for [powers in LMX](../LMX_semantics.en.md#power-priority) concerns the minus sign. A leading minus binds less tightly than exponentiation. To square a negative number, put the minus inside the parentheses.
+[Exponentiation](../LMX_semantics.en.md#power-priority) takes precedence over a leading minus sign. Thus `-2 ** 2` means `-(2 ** 2)`. To square the negative number itself, put it in parentheses.
 
 ```lmx
 TwoPowers:

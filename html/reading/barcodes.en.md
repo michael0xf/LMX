@@ -242,11 +242,7 @@ This illustrates a cell representation; it is not a scannable code.
 
 <a id="reading-quote-1"></a>
 
-What is visible in a QR code?
-
-> squares within a square grid featuring fiducial markers
-
-[squares within a square grid featuring fiducial markers…](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text).
+[Light and dark cells form](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text) a square grid in a QR code. Some cells make up patterns that let a reader locate the code and determine its orientation.
 
 Rotate the paper by a quarter turn. The three large corner markers rotate with the grid. Their relative positions let a reader establish the orientation of the [image](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-content) before reading the data.
 
@@ -269,11 +265,7 @@ Reading includes grid recovery and data checks before returning the message.
 
 <a id="reading-quote-2"></a>
 
-A recovered payload has an application-level meaning beyond the light and dark pattern.
-
-> contains information specific to the labeled item
-
-[contains information specific to the labeled item…](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text).
+[A retail barcode often carries](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text) just an identifier. The program uses that number to retrieve the other product details.
 
 Two packages of the same product may carry the same code. The scanner reads a product number and the till looks up its price. A price change leaves those labels usable.
 
@@ -300,9 +292,7 @@ This teaching example repeats a bit three times and takes the majority: 101 reco
 
 <a id="reading-quote-4"></a>
 
-> QR Code has error correction capability…
-
-[QR Code…](https://www.qrcode.com/en/about/error_correction.html#:~:text=QR%20Code%20has%20error%20correction%20capability).
+[A QR code stores error](https://www.qrcode.com/en/about/error_correction.html#:~:text=QR%20Code%20has%20error%20correction%20capability) correction data alongside the message. Whether a worn label remains readable depends on how many codewords were damaged and the correction level chosen.
 
 
 <a id="reading-example-barcodes-lmx-1"></a>
@@ -343,9 +333,7 @@ A larger message needs more room within the symbol. In the next example, the fir
 
 <a id="reading-quote-3"></a>
 
-> A dark or light pixel in a QR Code symbol.
-
-[A dark or light pixel in a QR…](https://www.nayuki.io/page/qr-code-generator-library#terminology).
+[The smallest cell of a](https://www.nayuki.io/page/qr-code-generator-library#terminology) QR code grid is called a module. A module is either dark or light and can cover several screen pixels on each side.
 
 Reduce the scale from four to two [pixels](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) per side of a module. A version 1 symbol without its margin now takes `42 × 42` in place of `84 × 84`. When [reading the code](../read.html?doc=html/operators/image-barcode.en.md&lang=en#purpose-decoding) we want to recover the 21 rows of modules at either image size.
 
@@ -647,19 +635,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. QR code — [squares within a square grid featuring fiducial markers…](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text).
+1. [QR code](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. QR code — [contains information specific to the labeled item…](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text).
+2. [QR code](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. QR Code generator: module — [A dark or light pixel in a QR…](https://www.nayuki.io/page/qr-code-generator-library#terminology).
+3. [QR Code generator: module](https://www.nayuki.io/page/qr-code-generator-library#terminology).
 
 <a id="reading-source-4"></a>
 
-4. QRcode.com — Error Correction Feature — [QR Code…](https://www.qrcode.com/en/about/error_correction.html#:~:text=QR%20Code%20has%20error%20correction%20capability).
+4. [QRcode.com — Error Correction Feature](https://www.qrcode.com/en/about/error_correction.html#:~:text=QR%20Code%20has%20error%20correction%20capability).
 
 <details>
 <summary>Related materials (214)</summary>

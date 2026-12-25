@@ -254,11 +254,7 @@ Different information sources contribute to a shared state estimate.
 
 <a id="reading-quote-1"></a>
 
-What does a sensor do in a measurement system?
-
-> receives and responds to a signal or stimulus
-
-[receives and responds to a signal or stimulus…](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text).
+[A sensor converts a physical](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text) change into a signal the measuring system can read. Comparing several sensors requires knowing how each one was calibrated.
 
 Two thermometers read 20 °C and 23 °C. Calibration showed that the second reads 2 °C high. Correcting it leaves 20 °C and 21 °C. Their equally weighted [mean](../read.html?doc=html/reading/filters.en.md&lang=en#reading-example-measure-filters) is 20.5 °C.
 
@@ -277,9 +273,7 @@ Prediction advances the model in time; an update incorporates a new measurement.
 
 <a id="reading-quote-3"></a>
 
-> the defaults will not give you a functional filter.
-
-[the defaults…](https://filterpy.readthedocs.io/en/latest/kalman/KalmanFilter.html#filterpy.kalman.KalmanFilter).
+[Before running a Kalman filter](https://filterpy.readthedocs.io/en/latest/kalman/KalmanFilter.html#filterpy.kalman.KalmanFilter), specify how the state evolves and what the sensor measures. The uncertainty of the initial estimate and the noise levels help determine how much weight to give a new measurement.
 
 
 ## Calculating one correction by hand
@@ -312,9 +306,7 @@ After three measurements, the line continues under the model. Uncertainty widens
 
 <a id="reading-quote-2"></a>
 
-> libfixkalman is a Kalman filter computation library for microcontrollers.
-
-[libfixkalman is a Kalman filter computation library for…](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
+[A microcontroller can run a](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library) Kalman filter locally. The `libfixkalman` library uses fixed-point arithmetic for the calculations.
 
 
 <a id="reading-example-sensor-fusion-lmx-1"></a>
@@ -647,15 +639,15 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Sensor — [receives and responds to a signal or stimulus…](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text).
+1. [Sensor](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. libfixkalman: overview — [libfixkalman is a Kalman filter computation library for…](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
+2. [libfixkalman: overview](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
 
 <a id="reading-source-3"></a>
 
-3. FilterPy: setting the Kalman model — [the defaults…](https://filterpy.readthedocs.io/en/latest/kalman/KalmanFilter.html#filterpy.kalman.KalmanFilter).
+3. [FilterPy: setting the Kalman model](https://filterpy.readthedocs.io/en/latest/kalman/KalmanFilter.html#filterpy.kalman.KalmanFilter).
 
 <details>
 <summary>Related materials (167)</summary>

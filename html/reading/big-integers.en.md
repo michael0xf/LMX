@@ -358,11 +358,7 @@ A carry connects neighbouring parts during big-integer addition.
 
 <a id="reading-quote-1"></a>
 
-Precision can grow with storage instead of being fixed by one hardware word.
-
-> limited only by the available memory of the host system
-
-[limited only by the available memory of the…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
+[An arbitrary-precision integer can grow](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text) as more digits are needed. Available memory ultimately limits the size of the number.
 
 How many digits does adding one to `999999` cost? The decimal representation gains one digit, while the binary one still has 20. Check which powers of two bracket both values. When [converting a number to text](../read.html?doc=html/operators/number-bigint.en.md&lang=en#purpose-conversion), the string length and memory size of the number require different calculations.
 
@@ -381,11 +377,7 @@ The cycle illustrates adding one modulo 5: after 4, the result returns to 0.
 
 <a id="reading-quote-2"></a>
 
-Variable-sized storage explains how larger numbers can be represented and manipulated.
-
-> these implementations typically use variable-length arrays of digits
-
-[these implementations typically use variable-length arrays of digits…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
+[A large integer can be](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text) stored in an array of digits. A larger base lets the same number fit into fewer entries.
 
 In base 1000, three [array cells](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) can hold 2,005,017. From most to least significant, their values are 2, 5 and 17. For display, pad each of the last two groups on the left with zeros to three digits.
 
@@ -445,9 +437,7 @@ With [rational numbers](../read.html?doc=html/operators/number-bigint.en.md&lang
 
 <a id="reading-quote-3"></a>
 
-> An Int represents a signed multi-precision integer.
-
-[An Int represents a signed multi-precision integer…](https://pkg.go.dev/math/big#Int).
+[The Go type `big.Int` holds](https://pkg.go.dev/math/big#Int) a signed integer of arbitrary precision. Using two such integers for a numerator and denominator keeps a fraction exact even when its numerator outgrows a machine word.
 
 
 <a id="reading-example-big-integers-lmx-2"></a>
@@ -486,9 +476,7 @@ Exact integer storage is also used inside [public-key APIs, operations with publ
 
 <a id="reading-quote-4"></a>
 
-> Free the space occupied by x.
-
-[Free the space…](https://gmplib.org/gmp-man-6.2.0.pdf#page=36).
+[In GMP](https://gmplib.org/gmp-man-6.2.0.pdf#page=36), call `mpz_clear(x)` after the last use of a large integer `x`. This releases the storage the library allocated for its digits.
 
 
 <a id="reading-example-big-integers-lmx-3"></a>
@@ -1431,19 +1419,19 @@ Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. Arbitrary-precision arithmetic — [limited only by the available memory of the…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
+1. [Arbitrary-precision arithmetic](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Arbitrary-precision arithmetic — [these implementations typically use variable-length arrays of digits…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
+2. [Arbitrary-precision arithmetic](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. Go math/big: Int — [An Int represents a signed multi-precision integer…](https://pkg.go.dev/math/big#Int).
+3. [Go math/big: Int](https://pkg.go.dev/math/big#Int).
 
 <a id="reading-source-4"></a>
 
-4. GNU MP: integer initialization and clearing — [Free the space…](https://gmplib.org/gmp-man-6.2.0.pdf#page=36).
+4. [GNU MP: integer initialization and clearing](https://gmplib.org/gmp-man-6.2.0.pdf#page=36).
 
 <details>
 <summary>Related materials (328)</summary>

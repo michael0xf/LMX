@@ -2249,11 +2249,7 @@ Event — сообщение о произошедшем действии — п
 
 <a id="reading-quote-1"></a>
 
-Как пользователь обращается к программе с графическим интерфейсом?
-
-> с помощью графических значков и визуальных индикаторов
-
-перевод [с помощью графических значков и визуальных индикаторов…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
+[У графического интерфейса две задачи](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text). Он показывает, какие действия доступны, и сообщает, что изменилось после выбора команды.
 
 В [Commander](../commander.ru.md#bookmarks) надпись «Закладка» обозначает действие. Звёздочка рядом показывает, что текущий путь уже сохранён.
 
@@ -2276,20 +2272,14 @@ Event — сообщение о произошедшем действии — п
 
 <a id="reading-quote-2"></a>
 
-Как называется способ работы, при котором пользователь действует прямо на видимый объект?
-
-> непосредственное управление графическими элементами
-
-перевод [непосредственное управление графическими элементами…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
+[Когда пользователь меняет размер окна](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text), потянув за его край, он воздействует прямо на видимый объект. Такой способ работы называют непосредственным управлением.
 
 Растянем правую границу окна с отметки 420 до 500. Если левый край остался на отметке 100, ширина изменится с 320 до 400 пикселей.
 
 
 <a id="reading-quote-6"></a>
 
-> Возвращает ширину области содержимого элемента.
-
-перевод [Возвращает ширину…](https://docs.gtk.org/gtk4/method.Widget.get_width.html#:~:text=Returns%20the%20content%20width%20of%20the%20widget.).
+[Для размещения текста внутри элемента](https://docs.gtk.org/gtk4/method.Widget.get_width.html#:~:text=Returns%20the%20content%20width%20of%20the%20widget.) интерфейса полезно знать, сколько места по горизонтали отведено его содержимому. В GTK эту величину можно запросить у самого элемента.
 
 При разметке важно, какую именно ширину измерили. Рамка вокруг окна может занимать дополнительное место за пределами области содержимого.
 
@@ -2370,16 +2360,12 @@ Text становится hello; Ctrl остаётся held, а Shift отпущ
 
 <a id="reading-quote-3"></a>
 
-> Небольшая библиотека immediate-mode UI
-
-перевод [Небольшая библиотека immediate-mode UI…](https://github.com/rxi/microui#readme).
+[В библиотеке MicroUI программа на](https://github.com/rxi/microui#readme) каждом кадре заново описывает видимые элементы интерфейса. Например, пока открыто окно поиска, программа выводит в нём поле ввода и кнопку поиска.
 
 
 <a id="reading-quote-4"></a>
 
-> Character callback предназначен для ввода текста Unicode.
-
-перевод [Character callback…](https://www.glfw.org/docs/latest/group__input.html#:~:text=The%20character%20callback%20is%20intended%20for%20Unicode%20text%20input).
+[Для ввода текста в GLFW](https://www.glfw.org/docs/latest/group__input.html#:~:text=The%20character%20callback%20is%20intended%20for%20Unicode%20text%20input) регистрируют обработчик символов. Когда пользователь набирает букву, обработчик получает её код в Юникоде с учётом выбранной раскладки.
 
 
 <a id="reading-example-gui-lmx-2"></a>
@@ -2421,9 +2407,7 @@ Mouse и touch дают pointer, управляемую позицию, а contr
 
 <a id="reading-quote-5"></a>
 
-> Клавиши и символы не соответствуют друг другу один к одному.
-
-перевод [Клавиши и…](https://www.glfw.org/docs/latest/input_guide.html#:~:text=Keys%20and%20characters%20do%20not%20map%201%3A1.).
+> [Клавиши и символы не соответствуют](https://www.glfw.org/docs/latest/input_guide.html#:~:text=Keys%20and%20characters%20do%20not%20map%201%3A1.) друг другу один к одному.
 
 На раскладке с отдельной клавишей ударения можно сначала набрать ударение, затем `e` и получить `é`. Сочетание для сохранения документа удобнее распознавать по [событиям клавиатуры](../read.html?doc=html/operators/ui-window.ru.md&lang=ru#purpose-events), а в редактируемую строку вставлять готовый [текст](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content). Иначе одна буква рискует попасть туда дважды.
 
@@ -6134,27 +6118,27 @@ Standard\assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" ori
 
 <a id="reading-source-1"></a>
 
-1. Graphical user interface — перевод [с помощью графических значков и визуальных индикаторов…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
+1. [Graphical user interface](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
 
 <a id="reading-source-2"></a>
 
-2. Graphical user interface — перевод [непосредственное управление графическими элементами…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
+2. [Graphical user interface](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
 
 <a id="reading-source-3"></a>
 
-3. MicroUI — перевод [Небольшая библиотека immediate-mode UI…](https://github.com/rxi/microui#readme).
+3. [MicroUI](https://github.com/rxi/microui#readme).
 
 <a id="reading-source-4"></a>
 
-4. GLFW — Character callback — перевод [Character callback…](https://www.glfw.org/docs/latest/group__input.html#:~:text=The%20character%20callback%20is%20intended%20for%20Unicode%20text%20input).
+4. [GLFW — Character callback](https://www.glfw.org/docs/latest/group__input.html#:~:text=The%20character%20callback%20is%20intended%20for%20Unicode%20text%20input).
 
 <a id="reading-source-5"></a>
 
-5. GLFW — Input guide, Text input — перевод [Клавиши и…](https://www.glfw.org/docs/latest/input_guide.html#:~:text=Keys%20and%20characters%20do%20not%20map%201%3A1.).
+5. [GLFW — Input guide, Text input](https://www.glfw.org/docs/latest/input_guide.html#:~:text=Keys%20and%20characters%20do%20not%20map%201%3A1.).
 
 <a id="reading-source-6"></a>
 
-6. GTK — Widget.get\_width — перевод [Возвращает ширину…](https://docs.gtk.org/gtk4/method.Widget.get_width.html#:~:text=Returns%20the%20content%20width%20of%20the%20widget.).
+6. [GTK — Widget.get\_width](https://docs.gtk.org/gtk4/method.Widget.get_width.html#:~:text=Returns%20the%20content%20width%20of%20the%20widget.).
 
 <details>
 <summary>Связанные материалы (2182)</summary>

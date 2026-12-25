@@ -1,0 +1,12 @@
+Probe:
+    return: int
+    run:
+        checks :int 0
+        sends :int 0
+        while: sends < 2
+            checks += 1
+            retryable:
+                sends += 1
+                if: sends = 1
+                    retry
+        return: checks * 10 + sends

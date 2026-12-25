@@ -1,0 +1,11 @@
+Produce:
+    n :int
+    return: int
+    next:
+        if: n > 0
+            yield: n
+        return: 42
+Probe:
+    return: int
+    run:
+        return: Produce\next(0)

@@ -1,0 +1,336 @@
+include: "<errno.h>"
+include: "<fcntl.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<sys/file.h>"
+include: "<unistd.h>"
+include: "<arpa/inet.h>"
+include: "<port_operations.h>"
+include: "<sodium/crypto_generichash.h>"
+
+# One exclusive owner. The committed boundary lives beside the private
+# key, separately from the document. Protect this directory against
+# rollback as well if the storage administrator is outside the trust base.
+# The sealed head is generation[16], count[4], last packet digest[32].
+# A record is length[4], nonce[24], ciphertext[length], tag[16].
+# Associated data is the previous head. Substitution, loss or reordering
+# of any committed record thus prevents recovery. Integers are big endian.
+MixVault:
+    import: @layout
+    State:
+        keys :int -1
+        data :int -1
+        file :int -1
+        key :@byte 0
+        head :@byte 0
+        tip :@byte 0
+        packet :@byte 0
+        total :int 0
+        seen :int 0
+        size :longlong 0
+        ready :int 0
+    ---
+    directory:
+        path :@char
+        return: int
+        lock:
+            if: path = 0
+                return: -1
+            fd :int c.open(path (c.O_DIRECTORY | c.O_CLOEXEC | c.O_RDONLY | c.O_NOFOLLOW))
+            if: fd < 0
+                return: -1
+            s :c.CmdFsStat sys.c\zero(c.CmdFsStat)
+            if: c.fstat(fd @s) = 0 && s\st_uid = c.geteuid() && (s\st_mode & 4095U) = 448U && c.flock(fd (c.LOCK_EX | c.LOCK_NB)) = 0
+                return: fd
+            c.close(fd)
+            return: -1
+    file:
+        parent :int
+        name :@char
+        flags :int
+        length :int
+        return: int
+        open:
+            fd :int c.openat(parent name (flags | c.O_NONBLOCK | c.O_CLOEXEC | c.O_NOFOLLOW) 0600)
+            if: fd < 0
+                return: -1
+            s :c.CmdFsStat sys.c\zero(c.CmdFsStat)
+            if: c.fstat(fd @s) = 0 && c.S_ISREG(s\st_mode) && s\st_uid = c.geteuid() && (s\st_mode & 4095U) = 384U && s\st_nlink = 1U
+                if: length < 0 || s\st_size = length
+                    return: fd
+            c.close(fd)
+            return: -1
+    bytes:
+        fd :int
+        buf :@byte
+        length :int
+        return: int
+        read:
+            i :int 0
+            while: i < length
+                n :int (cast: (int) c.read(fd buf + i length - i))
+                if: n < 0 && c.errno = c.EINTR
+                    continue
+                if: n <= 0
+                    return: 0
+                i += n
+            return: 1
+        write:
+            i :int 0
+            while: i < length
+                n :int (cast: (int) c.write(fd buf + i length - i))
+                if: n < 0 && c.errno = c.EINTR
+                    continue
+                if: n <= 0
+                    return: 0
+                i += n
+            return: 1
+    fixed:
+        name :@char
+        buf :@byte
+        length :int
+        return: int
+        load:
+            fd :int file\open(State\keys name c.O_RDONLY length)
+            if: fd < 0
+                return: 0
+            ok :int bytes\read(fd buf length)
+            return: c.close(fd) = 0 && ok
+        store:
+            fd :int file\open(State\keys name (c.O_WRONLY | c.O_CREAT | c.O_EXCL) 0)
+            if: fd < 0
+                return: 0
+            ok :int bytes\write(fd buf length) && c.fsync(fd) = 0
+            return: c.close(fd) = 0 && ok
+    number:
+        field :@byte
+        return: int
+        read:
+            wire :c.uint32_t sys.c\zero(c.uint32_t)
+            c.memcpy(@wire field 4U)
+            return: (cast: (int) c.ntohl(wire))
+    encode:
+        field :@byte
+        value :int
+        put:
+            wire :c.uint32_t c.htonl(value)
+            c.memcpy(field @wire 4U)
+    marker:
+        return: int
+        publish:
+            storage :[92]byte
+            blob :@byte @storage[0]
+            context :@byte (cast: (@byte) "wwm:head:1")
+            if: MixSodium\field\seal(State\key blob State\tip 52U context 10U (blob + 24) 68U) = 0
+                return: 0
+            if: fixed\store("vault.next" blob 92) = 0
+                return: 0
+            if: c.renameat(State\keys "vault.next" State\keys "vault.head") != 0
+                return: 0
+            if: c.fsync(State\keys) != 0
+                return: 0
+            c.memcpy(State\head State\tip 52U)
+            State\total := State\seen
+            return: 1
+        load:
+            storage :[92]byte
+            blob :@byte @storage[0]
+            context :@byte (cast: (@byte) "wwm:head:1")
+            if: fixed\load("vault.head" blob 92) = 0
+                return: 0
+            if: MixSodium\field\open(State\key blob (blob + 24) 68U context 10U State\head 52U) = 0
+                return: 0
+            State\total := number\read(State\head + 16)
+            return: State\total >= 0
+    chain:
+        n :int
+        return: int
+        advance:
+            if: c.crypto_generichash(State\tip + 20 32U State\packet (cast: (ulonglong) (n + 44)) 0 0U) != 0
+                return: 0
+            State\seen += 1
+            State\size += n + 44
+            encode\put(State\tip + 16 State\seen)
+            return: 1
+    record:
+        return: @char
+        read:
+            packet :@byte State\packet
+            if: bytes\read(State\file packet 4) = 0
+                return: 0
+            n :int number\read(packet)
+            if: n <= 0 || n > 500000 || bytes\read(State\file packet + 4 n + 40) = 0
+                return: 0
+            size :size_t (cast: (size_t) n)
+            row :@char (cast: (@char) c.malloc(size + 1U))
+            if: row = 0
+                return: 0
+            row[n] := 0
+            if: MixSodium\field\open(State\key (packet + 4) (packet + 28) (size + 16U) State\tip 52U (cast: (@byte) row) size) && c.memchr(row 0 size) = 0 && chain\advance(n)
+                return: row
+            c.sodium_memzero(row size)
+            c.free(row)
+            return: 0
+    recovery:
+        reset:
+            State\seen := 0
+            State\size := 0
+            c.memcpy(State\tip State\head 16U)
+            c.memset(State\tip + 16 0 36U)
+    journal:
+        return: int
+        verify:
+            recovery\reset()
+            while: State\seen < State\total
+                row :@char record\read()
+                if: row = 0
+                    return: 0
+                c.sodium_memzero(row c.strlen(row))
+                c.free(row)
+            if: c.sodium_memcmp(State\tip State\head 52U) != 0
+                return: 0
+            # This prefix alone is committed. Only now discard any tail.
+            actual :longlong c.lseek(State\file 0 c.SEEK_END)
+            if: actual < State\size
+                return: 0
+            if: actual > State\size
+                if: c.ftruncate(State\file State\size) != 0 || c.fsync(State\file) != 0
+                    return: 0
+            if: c.unlinkat(State\keys "vault.next" 0) != 0 && c.errno != c.ENOENT
+                return: 0
+            recovery\reset()
+            return: c.lseek(State\file 0 c.SEEK_SET) = 0
+        new:
+            info :c.CmdFsStat sys.c\zero(c.CmdFsStat)
+            if: c.fstatat(State\keys "vault.head" @info c.AT_SYMLINK_NOFOLLOW) != -1 || c.errno != c.ENOENT
+                return: 0
+            if: c.fstatat(State\keys "vault.next" @info c.AT_SYMLINK_NOFOLLOW) != -1 || c.errno != c.ENOENT
+                return: 0
+            if: c.fstatat(State\data "vault.log" @info c.AT_SYMLINK_NOFOLLOW) != -1 || c.errno != c.ENOENT
+                return: 0
+            State\key := MixSodium\keys\create()
+            if: State\key = 0 || fixed\store("vault.key" State\key 32) = 0
+                return: 0
+            State\file := file\open(State\data "vault.log" (c.O_CREAT | c.O_EXCL | c.O_RDWR | c.O_APPEND) 0)
+            if: State\file < 0 || c.fsync(State\file) != 0 || c.fsync(State\data) != 0
+                return: 0
+            c.randombytes_buf(State\head 16U)
+            recovery\reset()
+            return: marker\publish()
+        recover:
+            State\key := (cast: (@byte) c.sodium_malloc(32U))
+            if: State\key = 0 || fixed\load("vault.key" State\key 32) = 0 || marker\load() = 0
+                return: 0
+            State\file := file\open(State\data "vault.log" (c.O_RDWR | c.O_APPEND) -1)
+            if: State\file < 0
+                return: 0
+            return: journal\verify()
+    setup:
+        keys :@char
+        data :@char
+        fresh :int
+        return: int
+        begin:
+            if: State\keys >= 0 || MixSodium\start\ready() = 0
+                return: 0
+            State\keys := directory\lock(keys)
+            if: State\keys < 0
+                return: 0
+            State\data := directory\lock(data)
+            State\head := (cast: (@byte) c.calloc(52U 1U))
+            State\tip := (cast: (@byte) c.calloc(52U 1U))
+            State\packet := (cast: (@byte) c.malloc(500044U))
+            if: State\data >= 0 && State\head != 0 && State\tip != 0 && State\packet != 0
+                if: fresh
+                    State\ready := journal\new()
+                else:
+                    State\ready := journal\recover()
+            if: State\ready = 0
+                finish\close()
+                return: 0
+            return: 1
+    start:
+        keys :@char
+        data :@char
+        return: int
+        create:
+            return: setup\begin(keys data 1)
+        open:
+            return: setup\begin(keys data 0)
+    scan:
+        return: int
+        count:
+            # count is the number of rows already committed, including
+            # any writes by this instance. Exhaust the scan before append.
+            if: State\ready
+                return: State\total
+            return: -1
+    row:
+        return: @char
+        next:
+            if: State\ready = 0 || State\seen >= State\total
+                return: 0
+            row :@char record\read()
+            if: row = 0 || (State\seen = State\total && c.sodium_memcmp(State\tip State\head 52U) != 0)
+                State\ready := 0
+                if: row != 0
+                    c.sodium_memzero(row c.strlen(row))
+                    c.free(row)
+                return: 0
+            return: row
+    finish:
+        close:
+            State\ready := 0
+            if: State\file >= 0
+                c.close(State\file)
+            if: State\data >= 0
+                c.close(State\data)
+            if: State\keys >= 0
+                c.close(State\keys)
+            State\file := -1
+            State\data := -1
+            State\keys := -1
+            MixSodium\release\drop(State\key)
+            State\key := 0
+            c.free(State\head)
+            c.free(State\tip)
+            c.free(State\packet)
+            State\head := 0
+            State\tip := 0
+            State\packet := 0
+            State\total := 0
+            State\seen := 0
+            State\size := 0
+    log:
+        text :@char
+        return: int
+        append:
+            if: State\ready = 0 || State\seen != State\total || text = 0 || State\total >= 2147483647
+                return: 0
+            size :size_t c.strnlen(text 500001U)
+            if: size = 0U || size > 500000U
+                return: 0
+            State\ready := 0
+            packet :@byte State\packet
+            n :int (cast: (int) size)
+            encode\put(packet n)
+            if: MixSodium\field\seal(State\key (packet + 4) (cast: (@byte) text) size State\tip 52U (packet + 28) (size + 16U)) = 0
+                return: 0
+            # Do not commit an append to a journal detached from its name.
+            actual :c.CmdFsStat sys.c\zero(c.CmdFsStat)
+            named :c.CmdFsStat sys.c\zero(c.CmdFsStat)
+            if: c.fstat(State\file @actual) != 0 || c.fstatat(State\data "vault.log" @named c.AT_SYMLINK_NOFOLLOW) != 0
+                return: 0
+            if: actual\st_dev != named\st_dev || actual\st_ino != named\st_ino || actual\st_nlink != 1U
+                return: 0
+            if: c.lseek(State\file 0 c.SEEK_END) != State\size
+                return: 0
+            if: bytes\write(State\file packet (n + 44)) = 0
+                return: 0
+            if: c.fsync(State\file) != 0
+                return: 0
+            if: chain\advance(n) = 0 || marker\publish() = 0
+                return: 0
+            State\ready := 1
+            return: 1

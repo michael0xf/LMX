@@ -1,0 +1,40 @@
+include: "<stddef.h>"
+
+# package_dot_shadow.lm2 (opus, 25 December 2026). The author: a package is always written with the dot, so nothing can hide it. An input, a local and a
+# field that bear the name of the package `shade` stand nearest, and `shade.member\...` is the package all the same; the bare `shade` is the place.
+shade:
+    member:
+        number:
+            n :int
+            return: int
+            twice:
+                return: n * 2
+            # inside the package's own file, under an input of its name
+        within:
+            shade :int
+            return: int
+            both:
+                return: shade.member\number\twice(shade) + shade
+PackageDotShadow:
+    import: @layout
+    return: int
+    input:
+        shade :int
+        return: int
+        ask:
+            return: shade.member\number\twice(shade) + shade
+    ---
+    run:
+        # 3 * 2 + 3 by an input
+        if: PackageDotShadow\input\ask(3) != 9
+            return: 1
+        # inside the package
+        if: shade.member\within\both(4) != 12
+            return: 2
+        # by a local
+        shade :int 5
+        if: shade.member\number\twice(shade) != 10
+            return: 3
+        if: shade != 5
+            return: 4
+        return: 0

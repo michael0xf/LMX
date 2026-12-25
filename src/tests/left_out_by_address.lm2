@@ -1,0 +1,34 @@
+include: "<stdlib.h>"
+
+# left_out_by_address.lm2 (opus, 25 December 2026; from mac's refused_left_out). A method leaves an input out of a call, so it reads the input's place of
+# the program's graph, and it is handed over by its address. Until kernel 215 that was refused (15), for no address could be given the pointer to the
+# graph; since the entries (mac-opus) the address is that of the entry, which asks the running Thread. So the question is the value: C calls the method
+# by its address, and the input left out is what the graph holds at the time, 1 and after the write -1.
+LeftOutByAddress:
+    import: @layout
+    scaled:
+        by :int
+        sign :int 1
+        return: int
+        times:
+            return: by * sign
+    pair:
+        a :@
+        b :@
+        return: int
+        order:
+            left :@int (cast: (@int) a)
+            right :@int (cast: (@int) b)
+            return: scaled\times(left@ - right@)
+    return: int
+    run:
+        x :[4]int [3 1 4 2]
+        c.qsort(@x[0] 4U sizeof(int) (cast: (@) @(pair\order)))
+        if: x[0] != 1 || x[1] != 2 || x[2] != 3 || x[3] != 4
+            return: 1
+        \scaled\sign := 0 - 1
+        c.qsort(@x[0] 4U sizeof(int) (cast: (@) @(pair\order)))
+        if: x[0] != 4 || x[1] != 3 || x[2] != 2 || x[3] != 1
+            return: 2
+        return: 0
+end: LeftOutByAddress

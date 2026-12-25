@@ -1,0 +1,36 @@
+include: "<stddef.h>"
+
+# moveField, case 15: within one parent into an occupied cell. Box holds Item in cell 0 and Other in cell 1 (both have Box as parent);
+# moveField(item box 1) puts Item into cell 1, Other is put out and keeps its parent Box, and cell 0 is emptied. 0 where all are right; 1..4 name the failed check.
+MF15:
+    import: @layout
+    Item:
+        value :int 1
+    Other:
+        value :int 2
+    Box:
+        first :@ 0
+        second :@ 0
+    return: int
+    run:
+        item :lmx @Item
+        other :lmx @Other
+        box :lmx @Box
+        sys.changeParent(item box)
+        sys.changeParent(other box)
+        itemp :@KernelLmx (cast: (@KernelLmx) @Item)
+        otherp :@KernelLmx (cast: (@KernelLmx) @Other)
+        boxp :@KernelLmx (cast: (@KernelLmx) @Box)
+        bcells :@@ (cast: (@@) boxp\storage)
+        bcells[0] := (cast: (@) @Item)
+        bcells[1] := (cast: (@) @Other)
+        moveField(item box 1)
+        if: bcells[1] != (cast: (@) @Item)
+            return: 1
+        if: bcells[0] != 0
+            return: 2
+        if: otherp\parent != boxp
+            return: 3
+        if: itemp\parent != boxp
+            return: 4
+        return: 0

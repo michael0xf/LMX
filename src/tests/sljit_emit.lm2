@@ -167,7 +167,8 @@ SljitEmit:
                     return: 8
                 return: 3
             indirect :int SljitEmit\kind\held((cast: (@KernelLmx) (fields\target)@))
-            if: indirect = 0 || indirect = 7
+            # a pointee this module does not describe is void: the pointer is a word, and every load through it asks the pointee's kind
+            if: indirect = 7
                 return: 0
             return: 3
         # the kind a value of that TYPE has in a register: an integer narrower than an int is an int there
@@ -255,9 +256,20 @@ SljitEmit:
                     return: Literal\arena_spelled\system(arena "float")
                 if: Printer\arena_name_word\equals(arena name "double") != 0
                     return: Literal\arena_spelled\system(arena "double")
-                if: Walk\lmx_text_to_int\among(name "char schar uchar short ushort uint ulong longlong ulonglong size_t ptrdiff_t intptr_t uintptr_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t") != 0
+                if: Walk\lmx_text_to_int\among(name "char schar uchar byte ubyte short ushort uint ulong longlong ulonglong size_t ptrdiff_t intptr_t uintptr_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t") != 0
                     return: Literal\arena_spelled\system(arena Tool\word\text(name))
-                return: 0
+                # `@`, `@@`: pointers to nothing named
+                stars :@char (cast: (@char) name\storage)
+                many :size_t 0U
+                while: many < length(name) && stars[many] = '@'
+                    many := many + 1U
+                if: many = 0U || many != length(name)
+                    return: 0
+                pointed :@KernelLmx Literal\arena_spelled\system(arena "void")
+                while: pointed != 0 && many > 0U
+                    pointed := Types\arena_item\pointer(arena pointed)
+                    many := many - 1U
+                return: pointed
             if: Printer\arena_place\field(arena slot) != Printer\field\frame
                 return: 0
             signs :@char (cast: (@char) name\storage)
@@ -267,15 +279,20 @@ SljitEmit:
             if: count = 0U || count != length(name)
                 return: 0
             @@: under := 0, spare := 0
-            if: SljitEmit\node_cells\carried((cast: (@KernelLmx) slot@) @under @spare) != 1U
+            cells_under :size_t SljitEmit\node_cells\carried((cast: (@KernelLmx) slot@) @under @spare)
+            if: cells_under > 1U
                 return: 0
-            made :@KernelLmx SljitEmit\written_type\read(under)
-            if: made = 0 && Printer\arena_place\field(arena under) = Printer\field\atom
-                word :@KernelLmx Names\arena_slot\lookup(arena under)
-                made := SljitSignatures\reference\read(arena (cast: (@KernelLmx) slot@) word)
-            # a pointer to an element of 1 or 2 bytes is a later slice (pointer TYPEs)
-            if: made != 0 && SljitEmit\kind\held(made) >= 9
-                return: 0
+            made :@KernelLmx 0
+            if: cells_under = 1U
+                made := SljitEmit\written_type\read(under)
+                if: made = 0 && Printer\arena_place\field(arena under) = Printer\field\atom
+                    word :@KernelLmx Names\arena_slot\lookup(arena under)
+                    made := SljitSignatures\reference\read(arena (cast: (@KernelLmx) slot@) word)
+                    # a record of C, or another pointee this module does not describe
+                    if: made = 0
+                        made := Literal\arena_spelled\system(arena "void")
+            else:
+                made := Literal\arena_spelled\system(arena "void")
             while: made != 0 && count > 0U
                 made := Types\arena_item\pointer(arena made)
                 count := count - 1U
@@ -296,7 +313,7 @@ SljitEmit:
             if: held = 0 || wanted = 0 || held = 6 || held = 7 || wanted = 6 || wanted = 7
                 return: 15
             if: wanted = 3 || wanted = 8
-                if: from = to
+                if: from = to || held = 3
                     return: 0
                 if: held != 1 || SljitEmit\zero_cell\literal(slot) = 0
                     return: 15
@@ -433,7 +450,7 @@ SljitEmit:
             under :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
             sized :int SljitEmit\kind\held(under)
             # Graph objects are not packed native elements.
-            if: sized = 0 || sized >= 6
+            if: sized = 0 || (sized >= 6 && sized <= 8)
                 return: 15
             element@ := under
             indexed :@KernelLmx 0
@@ -444,10 +461,15 @@ SljitEmit:
             if: number != 1 && number != 2
                 return: 15
             if: number = 1
-                c.sljit_emit_op1(s[0], c.SLJIT_MOV_S32, c.SLJIT_R0, 0, c.SLJIT_R0, 0)
+                c.sljit_emit_op1(s[0], SljitEmit\extend\of(indexed), c.SLJIT_R0, 0, c.SLJIT_R0, 0)
+            # the element's size as a shift: 1, 2, 4 or 8 bytes
             shift :long 2
             if: sized = 2 || sized = 5 || (sized = 3 && sizeof(@KernelLmx) = 8U)
                 shift := 3
+            if: sized = 9 || sized = 10
+                shift := 0
+            if: sized = 11 || sized = 12
+                shift := 1
             c.sljit_emit_op2(s[0], c.SLJIT_SHL, c.SLJIT_R0, 0, c.SLJIT_R0, 0, c.SLJIT_IMM, shift)
             if: base < 0
                 c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R1, 0, c.SLJIT_MEM1(c.SLJIT_SP), kept)
@@ -989,7 +1011,7 @@ SljitEmit:
                 # Dense numeric arrays and pointer subscripts both leave
                 # an address in R0. A structure needs its whole-value path.
                 loadKind :int SljitEmit\kind\held(element)
-                if: loadKind = 0 || loadKind >= 6
+                if: loadKind = 0 || (loadKind >= 6 && loadKind <= 8)
                     return: 15
                 typed@ := element
                 c.sljit_emit_op1(s[0], SljitEmit\move\of(loadKind), c.SLJIT_R0, 0, c.SLJIT_MEM1(c.SLJIT_R0), 0)
@@ -1034,7 +1056,7 @@ SljitEmit:
                 if: SljitEmit\node_cells\carried((cast: (@KernelLmx) left@) @written_type @extra) != 1U
                     return: 15
                 wanted :@KernelLmx SljitEmit\written_type\read(written_type)
-                if: SljitEmit\admitted\kind(n wanted) = 0 || SljitEmit\kind\held(wanted) = 3
+                if: SljitEmit\admitted\kind(n wanted) = 0
                     return: 15
                 input_type :@KernelLmx 0
                 status :int SljitEmit\expression\written(s n right (depth + 1) @input_type)
@@ -1209,8 +1231,6 @@ SljitEmit:
                     return: SljitEmit\offset\emit(s n code left_type other_type kept typed)
                 # Comparisons accept equal pointer TYPEs or a pointer and literal 0.
                 if: compare < 0
-                    return: 15
-                if: held = 3 && waiting = 3 && left_type != other_type
                     return: 15
                 if: held != 3 && (held != 1 || SljitEmit\zero_cell\literal(left) = 0)
                     return: 15
@@ -1627,7 +1647,7 @@ SljitEmit:
         bytes:
             fields :@KernelTypeFields (cast: (@KernelTypeFields) pointer\storage)
             element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
-            if: SljitEmit\kind\held(element) = 0 || SljitEmit\kind\held(element) >= 6
+            if: SljitEmit\kind\held(element) = 0 || (SljitEmit\kind\held(element) >= 6 && SljitEmit\kind\held(element) <= 8)
                 return: 0
             if: SljitEmit\kind\held(element) = 3
                 return: (cast: (long) sizeof(@KernelLmx))
@@ -1819,8 +1839,18 @@ SljitEmit:
             at :size_t 0U
             count@ := 0U
             while: at < length(group)
+                # a formal is a record, or a declaration of a sign and a TYPE with no value (the L1 writes `x :@KernelLmx` so): the C function takes each
+                formal :@KernelLmx 0
+                stated :int 0
                 if: Printer\arena_place\field(arena cells + at) = Printer\field\record
-                    formal :@KernelLmx WalkText\arena_slot_to_lmx\recorded(arena cells + at)
+                    stated := 1
+                    formal := WalkText\arena_slot_to_lmx\recorded(arena cells + at)
+                if: Printer\arena_place\field(arena cells + at) = Printer\field\declaration
+                    node :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                    if: node != 0 && length(node) = 2U
+                        stated := 1
+                        formal := SljitEmit\written_type\read((cast: (@@) node\storage) + 1U)
+                if: stated != 0
                     if: count@ >= 4U || SljitEmit\admitted\kind(n formal) = 0
                         return: 0
                     types[count@] := (cast: (@) formal)
@@ -3335,13 +3365,6 @@ SljitUnit:
                 return: 15
             groups :@@ (cast: (@@) unit[5])
             group :@KernelLmx (cast: (@KernelLmx) groups[to])
-            # a formal the plain entry does not take (a declaration without a record) would shift the actuals
-            cells :@@ (cast: (@@) group\storage)
-            at :size_t 0U
-            while: at < length(group)
-                if: Printer\arena_place\field(arena cells + at) = Printer\field\declaration
-                    return: 15
-                at := at + 1U
             types :[4]@
             names :[4]@
             count :size_t 0U
@@ -3352,7 +3375,7 @@ SljitUnit:
             node :@KernelLmx (cast: (@KernelLmx) slot@)
             actuals :@@ (cast: (@@) node\storage)
             given :int 0
-            at := 0U
+            at :size_t 0U
             while: at < length(node)
                 actual :@@ (actuals + at)
                 at := at + 1U

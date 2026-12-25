@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# moveField, case 10: an index past the length. Box has two cells (length 2); moveField(item box 2) is refused by words before anything is
+# written (exit 16). The line after it is not reached.
+MF10:
+    import: @layout
+    Item:
+        value :int 1
+    Box:
+        first :@ 0
+        second :@ 0
+    return: int
+    run:
+        item :lmx @Item
+        box :lmx @Box
+        moveField(item box 2)
+        return: 1

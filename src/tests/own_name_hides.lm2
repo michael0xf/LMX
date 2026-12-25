@@ -1,0 +1,31 @@
+include: "<stdlib.h>"
+# the input `left` of the comparer bears the name of a group whose method needs a place of the owner: inside `pair` the name is the input (LMX_semantics 17.2), so the comparer needs nothing of the owner
+# and its address may be given to C; it was refused as the address of a method with hidden inputs
+OwnNameHides:
+    import: @layout
+    calls :int 5
+    left:
+        by :int
+        return: int
+        moved:
+            calls := calls + by
+            return: calls
+    pair:
+        left :@
+        right :@
+        return: int
+        order:
+            a :@int (cast: (@int) left)
+            b :@int (cast: (@int) right)
+            return: a@ - b@
+    return: int
+    run:
+        x :[3]int [3 1 2]
+        c.qsort(@x[0] 3U sizeof(int) (cast: (@) @(pair\order)))
+        if: x[0] != 1 || x[1] != 2 || x[2] != 3
+            return: 1
+        # the group of that name is reached as before, and its method has the owner's active place
+        if: left\moved(2) != 7
+            return: 2
+        return: calls - 7
+end: OwnNameHides

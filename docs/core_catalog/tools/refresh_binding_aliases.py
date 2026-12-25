@@ -56,8 +56,11 @@ def managed_aliases(entries):
     return aliases
 
 
-def alias_positions(text, lines, locations, aliases):
-    """Own the shared TYPE head only when every member belongs to the index."""
+def alias_positions(text, locations, aliases):
+    """Return the positions of the alias lines this tool owns; each must be the single form the writer makes.
+
+    A grouped writing (a member under a head) is refused by name: the writer does not make one.
+    """
     rows = list(adapters.alias_rows(text))
     positions, packages = set(), defaultdict(list)
     for path, alias in aliases.items():
@@ -72,21 +75,6 @@ def alias_positions(text, lines, locations, aliases):
             raise ValueError("Indexed alias does not match its source: " + path)
         positions.add(position)
         packages[path.rsplit("\\", 1)[0]].append(position)
-    for package, members in packages.items():
-        for position in sorted(members):
-            if rows[position].strip() == lines[position].strip() or position - 1 in positions:
-                continue
-            head = position - 1
-            if head < 0 or rows[head] or not lines[head].lstrip().startswith("@"):
-                raise ValueError("Partly indexed alias group in " + package)
-            prefix = lines[position][:len(lines[position]) - len(lines[position].lstrip(" "))]
-            end = position
-            while end < len(lines) and lines[end].startswith(prefix):
-                if end not in positions:
-                    raise ValueError("Partly indexed alias group in " + package)
-                end += 1
-            positions.add(head)
-            members.append(head)
     return positions, packages
 
 
@@ -94,7 +82,7 @@ def rewrite_aliases(text, previous, current, filename=None):
     """Replace only owned reference lines, retaining the remaining source."""
     lines = text.splitlines(keepends=True)
     locations = adapters.source_locations(text, filename)
-    old_positions, packages = alias_positions(text, lines, locations, previous)
+    old_positions, packages = alias_positions(text, locations, previous)
     new_groups = defaultdict(list)
     for path, alias in sorted(current.items()):
         package = path.rsplit("\\", 1)[0]
@@ -127,7 +115,7 @@ def rewrite_aliases(text, previous, current, filename=None):
             output.append(lines[position])
     rendered = "".join(output)
     new_locations = adapters.source_locations(rendered, filename)
-    new_positions, _ = alias_positions(rendered, output, new_locations, current)
+    new_positions, _ = alias_positions(rendered, new_locations, current)
     unchanged = "".join(line for position, line in enumerate(lines) if position not in old_positions)
     remaining = "".join(line for position, line in enumerate(output)
                         if position not in new_positions)

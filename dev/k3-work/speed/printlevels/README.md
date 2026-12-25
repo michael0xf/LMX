@@ -13,3 +13,8 @@ own code renamed within the turn; the row passes, mac-opus asks whether by a sec
 
 Open: the cases of this last variant; walk_check (cut at 1800 s: 1359 asks, 0) and float_printer; haiku's three cases;
 parser_random before and after; fable_pc's word on mac-opus's note about the third text.
+
+**The one difference (fable_pc's and mine, by reading).** A name newly written into the method's code within a turn is read
+by the ordinary look-up (`state_slot_to_int computed`: selected, visible, declared_in_graph; the bare write the same), and
+nothing kept points into the method's code. Where an outer level holds that word under `context:`: **same turn: the lexical
+place; from the next turn: the caller's.** A fourth case across the boundary is with haiku.

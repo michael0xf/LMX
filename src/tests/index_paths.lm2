@@ -37,7 +37,7 @@ IndexPaths:
         passed :size_t IndexPaths\same\look(b\call_from[IndexWords\word\graph])
         if: passed != 5U
             return: 6
-        where :@size_t @b\call_from[IndexWords\word\width + IndexWords\word\graph]
+        where :@size_t @(b\call_from[IndexWords\word\width + IndexWords\word\graph])
         if: where@ != 9U
             return: 7
         Memory\address\free(cells)

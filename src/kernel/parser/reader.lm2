@@ -2206,6 +2206,14 @@ immutable:
                         use := 1
                     if: behind != 0 && ahead = 0
                         use := 2
+                    # behind a sign that awaits its operand the operand begins: a sign that adjoins what follows it is a prefix there
+                    if: ops\waiting != 0 && ahead != 0
+                        use := 1
+                    # behind a complete operand it is a postfix one, whatever sign follows, where the table has that use: a sign of two operands is spaced from both
+                    if: behind != 0 && ahead != 0 && ops\waiting = 0 && (text[past] = '@' || Text\value\is_sign(text[past]) != 0)
+                        glued :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at size)
+                        if: glued != 0 && Operand\arena_name_to_int\suffix(state\arena glued) != 0
+                            use := 2
                     # infix needs a left operand (grammar 3.2): after an opening bracket, a separator, a colon or at the start there is none
                     if: behind = 0 && ahead = 0
                         # (a colon that heads nothing is an operand itself: it is the last one read, where the text alone would take it for an opener)
@@ -2215,13 +2223,6 @@ immutable:
                             # with no operand on its left it is the operation with that position skipped
                             use := 4
                     if: text[at] = '\\'
-                        # a backslash directly after a backslash is an empty step, which no path holds: refused at this backslash (the own record
-                        # backslash_doubled_refused, 1:5, source `x: \\\\y`); the waiting-sign rule below must not make it a prefix step
-                        if: at > 0U && text[at - 1U] = '\\'
-                            return: Reader\state_code_at_message\refuse(state 207 at "an expression that the rules of the operations refuse")
-                        # (an `@` is no step: `a\@b`, a `\` with no step behind it, as `a\ b`)
-                        if: behind != 0 && at + 1U < stop && text[at + 1U] = '@'
-                            return: Reader\state_code_at_message\refuse(state 207 at "an expression that the rules of the operations refuse")
                         use := 0
                         if: behind != 0 && ahead != 0
                             use := 3
@@ -2231,13 +2232,9 @@ immutable:
                         if: behind = 0 && ahead != 0
                             use := 1
                         # A backslash that touches nothing after it is a value, the lexical scope, as the standalone @ is the TYPE @ (FABLE-BACKSLASH-1217): `a \ b` is three values, `p := \`,
-                        # `parent(\)`. Glued to what is before it only it is a step that no name follows: E7 at the backslash, except right after a waiting @, where it is the scope whose
-                        # address is taken (`@\`); after a waiting backslash it stays E7 (`\\`).
+                        # `parent(\)`. So it is behind any sign that awaits its operand (`@\`, `-\`); behind a complete operand it is a step that no name follows
                         if: ahead = 0
-                            scope :int (behind = 0)
-                            if: behind != 0 && ops\waiting != 0 && Names\arena_address\lookup(state\arena (cast: (@) ops\waiting)) = Names\arena_bytes_count\intern(state\arena "@" 1U)
-                                scope := 1
-                            if: scope = 0
+                            if: behind != 0 && ops\waiting = 0
                                 return: Reader\state_code_at_message\refuse(state 207 at "an expression that the rules of the operations refuse")
                             state\at := past
                             return: Reader\state_at_past_to_int\word(state at past)
@@ -2433,7 +2430,7 @@ immutable:
                     return: 0
                 # behind a sign the run is a prefix, `\@x`; behind an operand it is its dereference, which no word follows without a boundary, and a [ indexes it
                 if: behind != 0 && ahead != 0
-                    if: Text\value\is_sign(text[at - 1U]) != 0
+                    if: state\open\ops\waiting != 0
                         behind := 0
                     else:
                         if: after < stop && Text\value\is_word_byte(text[after]) != 0 && text[after] != '@'
@@ -2686,8 +2683,6 @@ immutable:
                             return: Reader\state_code_at_message\refuse(state 207 at "a sign of two operands is separated from both")
                         if: at + 1U < stop && text[at + 1U] = '.'
                             return: Reader\state_code_at_message\refuse(state 207 at "no sign is spelled ..")
-                        if: at + 1U < stop && text[at + 1U] = '`'
-                            return: Reader\state_code_at_message\refuse(state 207 at "an exact name stands glued after a dot")
                         if: at + 1U < stop && Scan\character\is_word_start_byte(text[at + 1U]) != 0
                             k :size_t at + 1U
                             while: k < stop && Text\value\is_word_byte(text[k]) != 0
@@ -2722,7 +2717,11 @@ immutable:
                     core := core - 1U
                 i :size_t at
                 while: i < core && text[i] != '@' && text[i] != '{'
-                    i := i + 1U
+                    exact :size_t Scan\text_end_index_start_to_size_t\exact_end(text core i)
+                    if: exact != 0U
+                        i := exact
+                    else:
+                        i := i + 1U
                 # Mix marks inside the word, which the scanner has found and cut out of its span (LMX_grammar 2.8.1, «A mark inside a word disappears and the two parts join»): the word without them
                 # (a wide string or character, L"ab{c}", is one token whose marks are those of the string, not of a word: it stays a form that is not written yet)
                 if: past > at && core > at && i < core && text[i] = '{' && Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text stop at) = 0

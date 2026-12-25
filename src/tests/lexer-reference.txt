@@ -161,7 +161,7 @@ dae4651a 7435ddeb tests/parser/current/depth_joined_left_space_refused.lmx
 ec179ec5 ba1bd7df tests/parser/current/depth_joined_lib_path_refused.lmx
 a74612d2 1728ea29 tests/parser/current/depth_joined_name_refused.lmx
 28aa8194 3409bd76 tests/parser/current/depth_joined_number_tail_refused.lmx
-5ab24aff 4714e5d4 tests/parser/current/depth_joined_operator_refused.lmx
+5ab24aff 660fad90 tests/parser/current/depth_joined_operator_refused.lmx
 0a35588f bcd8993c tests/parser/current/depth_joined_path_refused.lmx
 16ad39c2 85acf95b tests/parser/current/depth_kept_c_surface_chain.lmx
 a0834a10 d05554bc tests/parser/current/depth_kept_c_surface_head.lmx

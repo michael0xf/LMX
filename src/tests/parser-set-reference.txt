@@ -819,7 +819,7 @@ tests/parser/imported/02-lingvamyxa/tests/l1/p0_mix_string_boundary.lmxstructure
       atom "survives"
   frame head="end" body=structure fields=1
     atom "root"
-== 128 48 3605 0 0 0 0 0 0
+== 128 48 3584 0 0 0 0 0 0
 tests/parser/imported/01-old-worked/tests/t0.lmxstructure fields=6
   MIX structure fields=1
     frame head="style" body=structure fields=1
@@ -890,9 +890,8 @@ tests/parser/imported/01-old-worked/tests/t0.lmxstructure fields=6
           frame head="Text" body=structure fields=1
             atom "crop"
         structure fields=1
-          frame head="tons" body=structure fields=2
-            atom ":"
-            atom "real"
+          frame head="real" body=structure fields=1
+            atom "tons"
         structure fields=1
           frame head="decimal" body=structure fields=1
             atom "moisture"
@@ -925,7 +924,7 @@ tests/parser/imported/01-old-worked/tests/t0.lmxstructure fields=6
   MIX structure fields=1
     frame head="end" body=structure fields=1
       atom "system"
-== 129 51 3466 0 0 0 0 0 0
+== 129 51 3445 0 0 0 0 0 0
 tests/parser/imported/01-old-worked/tests/test4.lmxstructure fields=6
   MIX structure fields=1
     frame head="style" body=structure fields=1
@@ -988,9 +987,8 @@ tests/parser/imported/01-old-worked/tests/test4.lmxstructure fields=6
           frame head="Text" body=structure fields=1
             atom "crop"
         structure fields=1
-          frame head="tons" body=structure fields=2
-            atom ":"
-            atom "real"
+          frame head="real" body=structure fields=1
+            atom "tons"
         structure fields=1
           frame head="decimal" body=structure fields=1
             atom "moisture"
@@ -3013,8 +3011,10 @@ tests/parser/current/depth_joined_name_refused.lmxstructure fields=1
 tests/parser/current/depth_joined_path_refused.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom "a.b.c"
-== 352 54 15 0 0 0 0 0 0
-tests/parser/current/depth_joined_operator_refused.lmxREFUSED 18 1:6
+== 352 54 78 0 0 0 0 0 0
+tests/parser/current/depth_joined_operator_refused.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom "a.`op`"
 == 353 58 16 0 0 0 0 0 0
 tests/parser/current/depth_joined_double_colon_refused.lmxREFUSED 207 1:5
 == 354 51 16 0 0 0 0 0 0
@@ -5771,8 +5771,12 @@ tests/parser/current/spacing5_at_5.lmxstructure fields=1
 tests/parser/current/spacing5_at_6.lmxstructure fields=1
   frame head="@[]int" body=structure fields=1
     atom "a"
-== 768 38 16 0 0 0 0 0 0
-tests/parser/current/spacing5_at_7.lmxREFUSED 207 1:2
+== 768 38 131 0 0 0 0 0 0
+tests/parser/current/spacing5_at_7.lmxstructure fields=1
+  frame head="\" body=structure fields=2
+    atom "a"
+    frame head="@" body=structure fields=1
+      atom "b"
 == 769 38 121 0 0 0 0 0 7
 tests/parser/current/spacing5_sq_1.lmxstructure fields=1
   frame head="x" body=structure fields=1
@@ -6801,7 +6805,7 @@ tests/parser/imported/01-old-worked/tests/test2_strict.lmxstructure fields=1
           atom "rice"
           atom "21.30"
           atom "0.22"
-== 917 61 836 0 0 0 0 0 0
+== 917 61 813 0 0 0 0 0 0
 tests/parser/imported/01-old-worked/tests/whitespace_tabs.lmxstructure fields=2
   frame head="dataset" body=structure fields=2
     atom "harvest"
@@ -6817,9 +6821,8 @@ tests/parser/imported/01-old-worked/tests/whitespace_tabs.lmxstructure fields=2
             frame head="Text" body=structure fields=1
               atom "region"
           structure fields=1
-            frame head="tons" body=structure fields=2
-              atom ":"
-              atom "real"
+            frame head="real" body=structure fields=1
+              atom "tons"
         frame head="row" body=structure fields=3
           atom "1"
           atom "`north field`"

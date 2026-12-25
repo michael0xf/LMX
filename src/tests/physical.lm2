@@ -18,7 +18,7 @@ PhysicalCheck:
                 return: 11
             if: Types\item\bytes(size_type) != sizeof(size_t) || Types\item\bytes(pointer_type) != sizeof(@)
                 return: 12
-            if: Types\item\bytes(Types\arena_to_ref_lmx\integer(arena)) != sizeof(int) || Types\item\bytes(Types\arena_to_ref_lmx\real(arena)) != sizeof(double)
+            if: Types\item\bytes(Types\arena_to_ref_lmx\integer(arena)) != sizeof(int) || Types\item\bytes(Types\arena_to_ref_lmx\double_type(arena)) != sizeof(double)
                 return: 13
             @KernelLmx:
                 unsigned_type := Types\arena_to_ref_lmx\unsigned_integer(arena)
@@ -64,7 +64,7 @@ PhysicalCheck:
         value_records:
             @KernelLmx:
                 int_type := Types\arena_to_ref_lmx\integer(arena)
-                double_type := Types\arena_to_ref_lmx\real(arena)
+                double_type := Types\arena_to_ref_lmx\double_type(arena)
                 pointer_type := Types\arena_to_ref_lmx\pointer(arena)
                 int_pointer := Types\arena_item\pointer(arena int_type)
                 other_pointer := Types\arena_item\pointer(arena double_type)
@@ -213,7 +213,7 @@ PhysicalCheck:
         growth:
             @KernelLmx:
                 int_type := Types\arena_to_ref_lmx\integer(arena)
-                real_type := Types\arena_to_ref_lmx\real(arena)
+                real_type := Types\arena_to_ref_lmx\double_type(arena)
                 pointer_type := Types\arena_item\pointer(arena int_type)
             initial :int -701
             fraction :double 3.5
@@ -426,11 +426,11 @@ PhysicalCheck:
                 type :@KernelLmx Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\written_decimal(arena) Types\arena_to_ref_lmx\integer(arena))
                 return: Records\arena_description_source\write(arena type @integer)
         ---
-        real:
+        floating:
             real :double
             return: @byte
             literal:
-                type :@KernelLmx Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\written_decimal(arena) Types\arena_to_ref_lmx\real(arena))
+                type :@KernelLmx Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\written_decimal(arena) Types\arena_to_ref_lmx\double_type(arena))
                 return: Records\arena_description_source\write(arena type @real)
         ---
         word_record_negate:
@@ -462,10 +462,10 @@ PhysicalCheck:
             if: truth = 0 || (cast: (int) (cast: (@char) truth)@) != 1 || whole = 0 || (cast: (@double) whole)@ != 1.0
                 return: 102
             @byte:
-                tenth := real\literal(0.1)
-                half := real\literal(1.5)
-                even := real\literal(2.0)
-                huge := real\literal(1.0e39)
+                tenth := floating\literal(0.1)
+                half := floating\literal(1.5)
+                even := floating\literal(2.0)
+                huge := floating\literal(1.0e39)
                 rounded := word_record_negate\admitted("float" tenth 0)
             if: rounded = 0 || (cast: (@float) rounded)@ != (cast: (float) 0.1) || word_record_negate\admitted("double" tenth 0) = 0 || word_record_negate\admitted("float" half 0) = 0 || word_record_negate\admitted("float" huge 0) != 0
                 return: 103

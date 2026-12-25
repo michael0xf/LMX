@@ -1128,7 +1128,7 @@ Pair:
                 return: "uint"
             if: type = Types\arena_to_ref_lmx\long_integer(arena)
                 return: "long"
-            if: type = Types\arena_to_ref_lmx\real(arena)
+            if: type = Types\arena_to_ref_lmx\double_type(arena)
                 return: "real"
             if: type = Types\arena_to_ref_lmx\written_decimal(arena)
                 return: "decimal"

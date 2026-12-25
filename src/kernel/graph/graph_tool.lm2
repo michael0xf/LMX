@@ -107,6 +107,9 @@ immutable:
                         # the 35th, `bigint`, has 65 (64 is `lmx`)
                         if: i = 34U
                             return: 65
+                        # the 36th, `real`, has 67
+                        if: i = 35U
+                            return: 67
                         return: (cast: (int) i)
                     i := i + 1U
                 if: item = roots\meta
@@ -169,6 +172,8 @@ immutable:
                     return: 63
                 if: item = roots\bigint_class
                     return: 66
+                if: item = roots\real_class
+                    return: 68
                 return: -1
             ---
         arena_item_type:

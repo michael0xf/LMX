@@ -643,9 +643,13 @@ REFUSED 207 1:5 an expression that the rules of the operations refuse
 == backslash_end_of_line_refused 4 70 0
 a\\
 REFUSED 207 1:2 an expression that the rules of the operations refuse
-== backslash_doubled_refused 9 70 0
+== backslash_behind_a_backslash_begins_a_path 9 165 0
 x: \\\\y
-REFUSED 207 1:5 an expression that the rules of the operations refuse
+structure fields=1
+  frame head="x" body=structure fields=1
+    frame head="\" body=structure fields=1
+      frame head="\" body=structure fields=1
+        atom "y"
 == bracket_with_a_word_glued_after_it 5 85 0
 (1)x
 structure fields=1
@@ -2365,9 +2369,61 @@ structure fields=1
 == word_glued_behind_a_postfix_is_refused 7 33 0
 x: x@y
 REFUSED 18 1:6 missing separator
-== backslash_with_an_at_for_a_step_is_refused 6 70 0
+== step_that_is_an_address 6 131 0
 a\\@b
-REFUSED 207 1:2 an expression that the rules of the operations refuse
+structure fields=1
+  frame head="\" body=structure fields=2
+    atom "a"
+    frame head="@" body=structure fields=1
+      atom "b"
+== step_that_is_a_negation 6 131 0
+p\\-f
+structure fields=1
+  frame head="\" body=structure fields=2
+    atom "p"
+    frame head="-" body=structure fields=1
+      atom "f"
+== step_with_the_address_of_its_name_and_a_further_step 9 144 0
+p\\@a\\b
+structure fields=1
+  frame head="\" body=structure fields=3
+    atom "p"
+    frame head="@" body=structure fields=1
+      atom "a"
+    atom "b"
+== dereference_behind_an_increment 8 172 0
+x: f++@
+structure fields=1
+  frame head="x" body=structure fields=1
+    frame head="var@" body=structure fields=1
+      frame head="var++" body=structure fields=1
+        atom "f"
+== step_behind_an_increment 10 184 0
+x: p++\\f
+structure fields=1
+  frame head="x" body=structure fields=1
+    frame head="\" body=structure fields=2
+      frame head="var++" body=structure fields=1
+        atom "p"
+      atom "f"
+== scope_behind_a_minus 7 118 0
+x: -\\
+structure fields=1
+  frame head="x" body=structure fields=1
+    frame head="-" body=structure fields=1
+      atom "\"
+== exact_name_is_a_first_member 10 78 0
+x: a.`op`
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom "a.`op`"
+== exact_first_member_with_an_at_and_a_brace 13 138 0
+x: a.`@{`\\f
+structure fields=1
+  frame head="x" body=structure fields=1
+    frame head="\" body=structure fields=2
+      atom "a.`@{`"
+      atom "f"
 == depth_takes_the_next_item_after_a_space 21 242 0
 1 + .(2) myFunc(a b)
 structure fields=1

@@ -1,4 +1,5 @@
 include: "<stddef.h>"
+include: "<stdio.h>"
 
 # sys\toLmx: the text of a graph in the base grammar, which sys\fromLmx reads into the same graph. The walk (kernel/graph_walk.lm2) says which cell comes next and
 # writes nothing; this file is the writer of a form: lines, brackets, commas, the short form. A bracket stands exactly where the graph holds a group and nowhere else.
@@ -140,15 +141,28 @@ immutable:
             refusal:
                 text@ := 0
                 place@ := 0
+                # `sys.toLmx(@S)` prints S's graph (LMX_semantics :3006): its TYPEs and names are read by the arena the graph belongs to, the given arena takes the text alone. A graph of the
+                # running program stands in the Thread's arena
+                read :@KernelArena arena
+                if: structure != 0 && Arena\arena_address\held_value(arena (cast: (@byte) structure)) = 0
+                    current :@KernelLmx Thread\ref_lmx\current()
+                    if: current != 0
+                        of_thread :@KernelArena Thread\item_to_ref_KernelArena\arena(current)
+                        if: of_thread != 0 && Arena\arena_address\held_value(of_thread (cast: (@byte) structure)) != 0
+                            read := of_thread
+                    # a graph that neither holds would be read by a wrong arena: no text is made, said by words
+                    if: read = arena
+                        c.fputs("sys.toLmx: the graph stands in neither the given arena nor the Thread's; no text is made\n" c.stderr)
+                        return: Writer\failure\memory
                 signs_count :size_t 0U
-                signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signs_count)
+                signs :@ExpressionSign Operations\arena_to_ref_sign\table(read @signs_count)
                 if: signs = 0
                     return: Writer\failure\memory
-                list :@OperationList Operations\arena_signs_count_to_ref_list\open(arena signs signs_count)
+                list :@OperationList Operations\arena_signs_count_to_ref_list\open(read signs signs_count)
                 if: list = 0
                     Memory\address\free(signs)
                     return: Writer\failure\memory
-                failed :int Writer\arena_list\write(arena structure list text place saved)
+                failed :int Writer\arena_list\write(read arena structure list text place saved)
                 Operations\list_to_int\release(list)
                 # the list holds the table until it is released
                 Memory\address\free(signs)
@@ -156,6 +170,7 @@ immutable:
         ---
         arena_list:
             arena :@KernelArena
+            into :@KernelArena
             structure :@KernelLmx
             list :@OperationList
             text :@@KernelLmx
@@ -194,7 +209,7 @@ immutable:
                     if: state\page\failed != 0
                         failed := state\page\failed
                     else:
-                        text@ := (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena state\page\out state\page\used))
+                        text@ := (cast: (@KernelLmx) Literal\arena_bytes_count\text(into state\page\out state\page\used))
                         if: text@ = 0
                             failed := Writer\failure\memory
                 if: failed != 0 && state\walk != 0
@@ -1140,12 +1155,22 @@ immutable:
                     form\outer := parent\node
                     form\stopped := 1
                     return
-                if: use = Writer\use\prefix || (use = Writer\use\two && at = 1U) || (use = Writer\use\conditional && at != 0U)
+                if: use = Writer\use\prefix || (use = Writer\use\two && at = 1U) || (use = Writer\use\path && at != 0U) || (use = Writer\use\conditional && at != 0U)
                     # an operand that waits
                     form\outer := parent\node
                     form\stopped := 0
                     if: use = Writer\use\conditional && at = 1U
                         form\stopped := 1
+                    # a step with another step behind it: the \ of that one climbs from inside this one, and has to stop above it
+                    further :int 0
+                    if: use = Writer\use\path && own != 0 && at + 1U < length(parent\node)
+                        further := Writer\arena_node_use_row_to_int\gives(arena state\signs state\walk\place use Writer\arena_node_list_to_ref_sign\row(arena state\signs parent\node)) = 0
+                    if: further != 0
+                        Printer\state_word\write(state\page "(")
+                        form\flags := Writer\flag\bracket
+                        form\outer := 0
+                        form\stopped := 0
+                        return
                     # an operation with nothing on its left is read as the operand that waits, whatever its sign: a bracket would make a group of it
                     if: own = Writer\use\prefix || Writer\arena_slot_list_to_int_side\test(arena state\walk\slot state\signs 0U) != 0
                         return
@@ -1262,7 +1287,7 @@ immutable:
                 top[0] := (cast: (@) one)
                 text :@KernelLmx 0
                 place :@KernelLmx 0
-                failed :int Writer\arena_list\write(state\page\arena root state\signs @text @place 0)
+                failed :int Writer\arena_list\write(state\page\arena state\page\arena root state\signs @text @place 0)
                 if: failed != 0 || text = 0
                     state\page\failed := failed
                     return: 1
@@ -1557,6 +1582,9 @@ immutable:
                     return: 0
                 i :size_t 1U
                 while: i < count
+                    # the first member of a name may be an exact name, which ends it
+                    if: bytes[i] = '.' && Scan\text_end_index_start_to_size_t\exact_end(bytes count i + 1U) = count
+                        return: 1
                     # `K.*` at the end of the name, as the Reader reads it (kernel/scan.lm2)
                     if: i + 2U = count && bytes[i] = '.' && bytes[i + 1U] = '*'
                         return: 1

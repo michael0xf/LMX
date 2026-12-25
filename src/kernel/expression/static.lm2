@@ -191,7 +191,7 @@ immutable:
             wide:
                 if: type = 0 || type = Types\arena_to_ref_lmx\integer(arena) || type = Types\arena_to_ref_lmx\unsigned_integer(arena)
                     return: 0
-                if: type = Types\arena_to_ref_lmx\long_integer(arena) || type = Types\arena_to_ref_lmx\real(arena) || type = Types\arena_to_ref_lmx\size(arena)
+                if: type = Types\arena_to_ref_lmx\long_integer(arena) || type = Types\arena_to_ref_lmx\double_type(arena) || type = Types\arena_to_ref_lmx\size(arena)
                     return: 0
                 if: Types\item\bytes(type) > sizeof(int)
                     return: 0
@@ -201,7 +201,7 @@ immutable:
             rank:
                 if: type = Types\arena_to_ref_lmx\integer(arena) || type = Types\arena_to_ref_lmx\unsigned_integer(arena)
                     return: 1
-                if: type = Types\arena_to_ref_lmx\long_integer(arena) || type = Types\arena_to_ref_lmx\real(arena)
+                if: type = Types\arena_to_ref_lmx\long_integer(arena) || type = Types\arena_to_ref_lmx\double_type(arena)
                     return: 2
                 if: type = Literal\arena_spelled\system(arena "double")
                     return: 2
@@ -1137,7 +1137,7 @@ immutable:
                         result\negative := 1 - left\negative
                 else:
                     Static\value_to_int\base_ten(right)
-                    Static\code_left_right_result_to_int\real(code left right result)
+                    Static\code_left_right_result_to_int\floating(code left right result)
                 if: result\state != Static\states\known
                     return: Static\outcomes\open
                 return: Static\outcomes\known
@@ -1193,7 +1193,7 @@ immutable:
             # the value of an operation of two floating numbers, exactly: each is a sign, a coefficient and a decimal exponent (an integer was made one by Fold value_to_int decimal). result is a floating number for + - * /,
             # an open integer, 0 or 1, for a comparison and for && ||. Its state is none where the operation stays (a division by zero, a quotient that is no finite decimal, a coefficient beyond 64 bits, an operation that is
             # no operation of numbers: % << >> & ^ | ~), known where it has a value
-            real:
+            floating:
                 result\state := Static\states\none
                 result\negative := 0
                 result\magnitude := 0ULL

@@ -1,0 +1,29 @@
+include: "<stddef.h>"
+
+# AN INTERPRETER RUN INSIDE A RUN, OVER A TEXT OF ITS OWN (24 December 2026): what the inner run reads into the graph is no system, so its method reaches the kernel's names as in a running
+# program, also where an outer interpreter runs this case and holds the boundary of the system. 0: the inner run answers the length it measures, 7; else the number of the step that fails
+InterpreterOverText:
+    import: @layout
+    return: int
+    run:
+        text :@char "main:\n    return: int\n    run:\n        return: (cast: (int) Memory\\text\\measure(\"abcdefg\"))\n"
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        refused :@P0Document 0
+        graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+        if: graph = 0
+            return: 1
+        cells :@@ (cast: (@@) graph\storage)
+        group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+        method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+        graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+        if: value = 0
+            return: 2
+        rule :@char 0
+        flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+        answer :int 3
+        if: flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = 7ULL
+            answer := 0
+        Memory\address\free(value)
+        return: answer
+end: InterpreterOverText

@@ -356,12 +356,12 @@ immutable:
                 roots\quoted := Types\arena_bytes_alignment\primary(arena 0U 1U)
                 if: roots\name = 0 || roots\written_decimal = 0 || roots\hex = 0 || roots\octal = 0 || roots\quoted = 0
                     return: 1
-                roots\types := RuntimeRecords\arena_parent_count\create_shape(arena arena\root 35U)
+                roots\types := RuntimeRecords\arena_parent_count\create_shape(arena arena\root 36U)
                 if: roots\types = 0
                     return: 1
                 slots :@@ (cast: (@@) roots\types\storage)
                 i :size_t 0U
-                while: i < 35U
+                while: i < 36U
                     spelled :@char spelling_at\of(i)
                     # The namespace keeps one named reference value per spelling. Aliases share the descriptor.
                     slots[i] := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
@@ -403,9 +403,11 @@ immutable:
                 spelled_description\put("lmx" roots\lmx_pointer)
                 spelled_bytes_alignment\own("decimal" 16U 8U)
                 spelled_bytes_alignment\own("bigint" sizeof(@) sys.alignof(@))
+                # `real` (opus and fable_pc, 24 December): 16 bytes, IEEE binary128, opaque to the kernel; the library's wrapper lmx_real.c holds the profile and makes the value
+                spelled_bytes_alignment\own("real" 16U 8U)
                 # every name of the set holds its description
                 i := 0U
-                while: i < 35U
+                while: i < 36U
                     description :@KernelLmx Types\system_types_offset\description(roots\types i)
                     if: Records\value\type_of((cast: (@byte) description)) != roots\meta
                         return: 1
@@ -420,7 +422,8 @@ immutable:
                 roots\opaque_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
                 roots\decimal_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
                 roots\bigint_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
-                if: roots\bigint_class = 0
+                roots\real_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
+                if: roots\bigint_class = 0 || roots\real_class = 0
                     return: 1
                 if: roots\signed_class = 0 || roots\unsigned_class = 0 || roots\logical_class = 0 || roots\floating_class = 0 || roots\opaque_class = 0 || roots\decimal_class = 0
                     return: 1
@@ -453,6 +456,7 @@ immutable:
                 spelled_numeric\mark("bool" roots\logical_class 1)
                 spelled_numeric\mark("decimal" roots\decimal_class 0)
                 spelled_numeric\mark("bigint" roots\bigint_class 0)
+                spelled_numeric\mark("real" roots\real_class 0)
                 char_class :@KernelLmx roots\unsigned_class
                 if: (cast: (int) (cast: (char) -1)) < 0
                     char_class := roots\signed_class
@@ -470,6 +474,7 @@ immutable:
                     return: 1
                 # the roots named the system TYPEs above; no source was read yet
                 roots\decimal_written := 0
+                roots\real_written := 0
                 return: 0
             # The spellings of the closed set of system TYPEs, in canonical offset order.
             spelling_at:
@@ -546,6 +551,8 @@ immutable:
                         return: "decimal"
                     if: index = 34U
                         return: "bigint"
+                    if: index = 35U
+                        return: "real"
                     return: 0
             ---
             spelled_numeric:
@@ -1042,6 +1049,11 @@ immutable:
                 if: type = 0
                     return: 0
                 return: (cast: (int) (Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\decimal_class(arena)))
+            # whether the TYPE is the system TYPE `real`, by its numeric class: no sign of C is for it
+            real_cell:
+                if: type = 0
+                    return: 0
+                return: (cast: (int) (Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\real_class(arena)))
             # whether the TYPE is the system TYPE `bigint`: of the family pointer, and no pointer for the language
             bigint_cell:
                 if: type = 0
@@ -1464,7 +1476,7 @@ immutable:
             long_integer:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 return: roots\long_integer
-            real:
+            double_type:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 return: roots\real
             characters:
@@ -1538,6 +1550,9 @@ immutable:
             bigint_class:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 return: roots\bigint_class
+            real_class:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                return: roots\real_class
             ---
         # the numeric class of a description: signed, unsigned, logical or floating, or 0
         item_to_ref_lmx:

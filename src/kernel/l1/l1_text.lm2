@@ -171,6 +171,8 @@ immutable:
                     return: "Lmx"
                 if: L1Text\words\equals\text(name count "decimal") != 0
                     return: "LmxDecimal"
+                if: L1Text\words\equals\text(name count "real") != 0
+                    return: "LmxReal"
                 # a `bigint` value in code is the reference to its immutable Array of limbs
                 if: L1Text\words\equals\text(name count "bigint") != 0
                     return: "KernelLmx *"

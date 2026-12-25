@@ -67,6 +67,20 @@ immutable:
                 if: quoted_end > start + 2U
                     return: quoted_end
                 return: start + 1U
+            # past the closing backquote of the exact name that opens at start; 0 where none opens there or it does not close before end_index. A doubled backquote belongs to the name
+            exact_end:
+                if: start >= end_index || text[start] != '`'
+                    return: 0U
+                i :size_t start + 1U
+                while: i < end_index
+                    if: text[i] != '`'
+                        i := i + 1U
+                        continue
+                    if: i + 1U < end_index && text[i + 1U] = '`'
+                        i := i + 2U
+                        continue
+                    return: i + 1U
+                return: 0U
             # one compact token: a run such as @Model or p\field is split into such pieces
             scan_compact_atom_piece:
                 if: start >= end_index
@@ -76,6 +90,12 @@ immutable:
                 if: Scan\character\is_word_start_byte(text[start])
                     i :size_t (start + 1U)
                     while: i < end_index
+                        # the first member may be an exact name, which ends the word (LMX_grammar, Exact names: a name, whole token)
+                        if: text[i] = '.'
+                            member :size_t Scan\text_end_index_start_to_size_t\exact_end(text end_index i + 1U)
+                            if: member != 0U
+                                i := member
+                                break
                         if: Text\value\is_word_byte(text[i]) != 0 || Scan\text_end_index_start_to_int\inner_dot(text end_index i) != 0
                             i := i + 1U
                             continue

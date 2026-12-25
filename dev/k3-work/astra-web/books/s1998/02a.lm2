@@ -1,0 +1,12 @@
+Half:
+    right :@int
+    return: @int
+    half:
+        return: @(right@ / 2)
+Probe:
+    return: int
+    run:
+        n :int 8
+        p :@int Half\half(@n)
+        p@ := 7
+        return: n

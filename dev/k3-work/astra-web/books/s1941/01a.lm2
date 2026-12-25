@@ -1,0 +1,8 @@
+Entry:
+    x :int 1
+Probe:
+    return: int
+    run:
+        n :int 1
+        values :[]lmx [@Entry]
+        return: length(values)

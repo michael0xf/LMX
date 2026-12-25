@@ -1,2 +1,4 @@
 array_dynamic_fits	array_dynamic_fits.lm2	ArrayDynamicFits\run	7	a dynamic Array of matching length into a fixed place; one warning
-array_dynamic_refused	array_dynamic_refused.lm2	ArrayDynamicRefused\run	abort	the same with another length; 42 by the catch once task 1 is laid
+array_dynamic_refused	array_dynamic_refused.lm2	ArrayDynamicRefused\run	42	the same with another length: the catch of the method takes `interpreter`
+required_caught	required_caught.lm2	RequiredCaught\run	42	`required:` not supplied, under the catch of the method
+array_callee_refused	array_callee_refused.lm2	ArrayCalleeRefused\run	known:134	below a caller's catch: 0 by the book; part (b) is the leap across calls

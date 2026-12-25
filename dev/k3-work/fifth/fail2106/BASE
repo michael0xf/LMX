@@ -1,1 +1,2 @@
-main 9685b27632 (217) + start2 (the doubt by a read, in 218); kernel/walk.lm2 = those + the warning of task 2. Rows: tests/, ACCEPTANCE-ROWS.tsv.
+main 9685b27632 (217) + start2 (the doubt by a read, in 218) + task 2 (b48bfb5518, being laid into 218).
+Task 1 part (a), for 219: kernel/walk.lm2, kernel/arrays.lm2, tests/*, ACCEPTANCE-ROWS.tsv, README.md (= lmx-dev/kernel-3/README.md with one section).

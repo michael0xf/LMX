@@ -2380,14 +2380,54 @@ immutable:
                         return: held_part
                     if: LowerOut\text_word_to_int\add(text " = 0\n") != 0
                         return: 2
-                    LowerOut\text_count_to_int\spaces(text indent + 4U)
-                    if: LowerOut\text_word_to_int\add(text "c.fputs(\"interpreter: an Array copied through a null pointer\\n\" c.stderr)\n") != 0
-                        return: 2
-                    LowerOut\text_count_to_int\spaces(text indent + 4U)
-                    if: LowerOut\text_word_to_int\add(text "c.exit(16)\n") != 0
-                        return: 2
+                    through :@KernelLmx Walk\state_covering_to_ref_lmx\taker(state)
+                    if: through != 0
+                        if: Walk\state_taker_indent_text_to_int\jumped(state through indent + 4U text) != 0
+                            return: 2
+                    else:
+                        LowerOut\text_count_to_int\spaces(text indent + 4U)
+                        if: LowerOut\text_word_to_int\add(text "c.fputs(\"interpreter: an Array copied through a null pointer\\n\" c.stderr)\n") != 0
+                            return: 2
+                        LowerOut\text_count_to_int\spaces(text indent + 4U)
+                        if: LowerOut\text_word_to_int\add(text "c.exit(16)\n") != 0
+                            return: 2
                 if: instances = 0 && admitted = 0 && Walk\state_array_lengths_to_int\written(state into from) != 0
                     return: Walk\state_array_block_to_int\copied(state into cell cell + 1U indent text)
+                covering :@KernelLmx 0
+                if: admitted = 2
+                    covering := Walk\state_covering_to_ref_lmx\taker(state)
+                if: covering != 0
+                    asked :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "refused_destination_source_to_int")
+                    checked_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "elements_destination_source_to_int")
+                    if: asked = 0 || checked_call = 0
+                        return: Walk\state_form_to_int\note(state "array_library_array" "Copying or building this Array needs an Array routine that the translator does not yet write for this shape.")
+                    state\array_serial := state\array_serial + 1U
+                    held_serial :size_t state\array_serial
+                    LowerOut\text_count_to_int\spaces(text indent)
+                    if: LowerOut\text_word_to_int\add(text "lm_from") != 0 || LowerOut\text_number_to_int\write(text held_serial) != 0 || LowerOut\text_word_to_int\add(text " :@KernelLmx ") != 0
+                        return: 2
+                    source_part :int Walk\state_slot_indent_text_to_int\expression(state right indent text)
+                    if: source_part != 0
+                        return: source_part
+                    if: LowerOut\text_char_to_int\put(text '\n') != 0 || LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "lm_into") != 0 || LowerOut\text_number_to_int\write(text held_serial) != 0 || LowerOut\text_word_to_int\add(text " :@KernelLmx ") != 0
+                        return: 2
+                    target_part :int Walk\state_slot_indent_text_to_int\expression(state cell indent text)
+                    if: target_part != 0
+                        return: target_part
+                    if: LowerOut\text_char_to_int\put(text '\n') != 0 || LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "if: ") != 0
+                        return: 2
+                    state\callee := asked
+                    if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_word_to_int\add(text "(lm_into") != 0 || LowerOut\text_number_to_int\write(text held_serial) != 0 || LowerOut\text_word_to_int\add(text ", lm_from") != 0 || LowerOut\text_number_to_int\write(text held_serial) != 0 || LowerOut\text_word_to_int\add(text ") = 2\n") != 0
+                        return: 2
+                    state\callee := 0
+                    if: Walk\state_taker_indent_text_to_int\jumped(state covering indent + 4U text) != 0
+                        return: 2
+                    LowerOut\text_count_to_int\spaces(text indent)
+                    state\callee := checked_call
+                    if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_word_to_int\add(text "(lm_into") != 0 || LowerOut\text_number_to_int\write(text held_serial) != 0 || LowerOut\text_word_to_int\add(text ", lm_from") != 0 || LowerOut\text_number_to_int\write(text held_serial) != 0 || LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) instances)) != 0 || LowerOut\text_word_to_int\add(text "U != 0U)\n") != 0
+                        return: 2
+                    state\callee := 0
+                    return: 0
                 copy_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "elements_destination_source_to_int")
                 if: copy_call = 0
                     return: Walk\state_form_to_int\note(state "array_library_array" "Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).")
@@ -3071,10 +3111,15 @@ immutable:
                     if: LowerOut\text_word_to_int\add(text ")\n") != 0
                         return: 2
                     if: asked != 0
+                        taking_over :@KernelLmx Walk\state_covering_to_ref_lmx\taker(state)
                         check :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "admitted_destination_source_to_int")
+                        if: taking_over != 0
+                            check := Walk\state_text_text_to_ref_lmx\library(state "Arrays" "refused_destination_source_to_int")
                         if: check = 0
                             return: Walk\state_form_to_int\note(state "group_place_type" "A group assignment whose place TYPE cannot be read is not written yet.")
                         LowerOut\text_count_to_int\spaces(text indent)
+                        if: taking_over != 0 && LowerOut\text_word_to_int\add(text "if: ") != 0
+                            return: 2
                         state\callee := check
                         if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                             return: 2
@@ -3082,7 +3127,13 @@ immutable:
                         of_place :int Walk\state_slot_indent_text_to_int\expression(state place indent text)
                         if: of_place != 0
                             return: of_place
-                        if: LowerOut\text_word_to_int\add(text ", lm_g") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text ")\n") != 0
+                        if: LowerOut\text_word_to_int\add(text ", lm_g") != 0 || LowerOut\text_number_to_int\write(text serial) != 0 || LowerOut\text_word_to_int\add(text ")") != 0
+                            return: 2
+                        if: taking_over != 0 && LowerOut\text_word_to_int\add(text " = 2") != 0
+                            return: 2
+                        if: LowerOut\text_char_to_int\put(text '\n') != 0
+                            return: 2
+                        if: taking_over != 0 && Walk\state_taker_indent_text_to_int\jumped(state taking_over indent + 4U text) != 0
                             return: 2
                     if: converted != 0
                         return: 5
@@ -4053,12 +4104,18 @@ immutable:
                                 LowerOut\text_count_to_int\spaces(text indent)
                                 if: LowerOut\text_word_to_int\add(text "if: ((lm_absent >> ") != 0 || LowerOut\text_number_to_int\write(text index) != 0 || LowerOut\text_word_to_int\add(text "U) & 1U) != 0U && ((lm_absent >> ") != 0 || LowerOut\text_number_to_int\write(text needy) != 0 || LowerOut\text_word_to_int\add(text "U) & 1U) != 0U\n") != 0
                                     return: 2
-                                LowerOut\text_count_to_int\spaces(text indent + 4U)
-                                if: LowerOut\text_word_to_int\add(text "c.fputs(\"a declared value is named before it is computed at the call: ") != 0 || LowerOut\text_name_to_int\add(text needy_name) != 0 || LowerOut\text_word_to_int\add(text "\\n\" c.stderr)\n") != 0
-                                    return: 2
-                                LowerOut\text_count_to_int\spaces(text indent + 4U)
-                                if: LowerOut\text_word_to_int\add(text "c.exit(16)\n") != 0
-                                    return: 2
+                                # a `catch` of the method that covers the statement takes it (semantics :1818)
+                                covered1 :@KernelLmx Walk\state_covering_to_ref_lmx\taker(state)
+                                if: covered1 != 0
+                                    if: Walk\state_taker_indent_text_to_int\jumped(state covered1 indent + 4U text) != 0
+                                        return: 2
+                                else:
+                                    LowerOut\text_count_to_int\spaces(text indent + 4U)
+                                    if: LowerOut\text_word_to_int\add(text "c.fputs(\"a declared value is named before it is computed at the call: ") != 0 || LowerOut\text_name_to_int\add(text needy_name) != 0 || LowerOut\text_word_to_int\add(text "\\n\" c.stderr)\n") != 0
+                                        return: 2
+                                    LowerOut\text_count_to_int\spaces(text indent + 4U)
+                                    if: LowerOut\text_word_to_int\add(text "c.exit(16)\n") != 0
+                                        return: 2
                             needy := needy + 1U
                         LowerOut\text_count_to_int\spaces(text indent)
                         if: LowerOut\text_word_to_int\add(text "if: ((lm_absent >> ") != 0 || LowerOut\text_number_to_int\write(text index) != 0 || LowerOut\text_word_to_int\add(text "U) & 1U) != 0U\n") != 0
@@ -7945,12 +8002,18 @@ immutable:
                         LowerOut\text_count_to_int\spaces(text indent)
                         if: LowerOut\text_word_to_int\add(text "if: ((lm_absent >> ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) which)) != 0 || LowerOut\text_word_to_int\add(text "U) & 1U) != 0U\n") != 0
                             return: 2
-                        LowerOut\text_count_to_int\spaces(text indent + 4U)
-                        if: LowerOut\text_word_to_int\add(text "c.fputs(\"required: no actual supplied the input ") != 0 || LowerOut\text_name_to_int\add(text asked_name) != 0 || LowerOut\text_word_to_int\add(text "\\n\" c.stderr)\n") != 0
-                            return: 2
-                        LowerOut\text_count_to_int\spaces(text indent + 4U)
-                        if: LowerOut\text_word_to_int\add(text "c.exit(16)\n") != 0
-                            return: 2
+                        # a `catch` of the method that covers the statement takes it (semantics :1818)
+                        covered2 :@KernelLmx Walk\state_covering_to_ref_lmx\taker(state)
+                        if: covered2 != 0
+                            if: Walk\state_taker_indent_text_to_int\jumped(state covered2 indent + 4U text) != 0
+                                return: 2
+                        else:
+                            LowerOut\text_count_to_int\spaces(text indent + 4U)
+                            if: LowerOut\text_word_to_int\add(text "c.fputs(\"required: no actual supplied the input ") != 0 || LowerOut\text_name_to_int\add(text asked_name) != 0 || LowerOut\text_word_to_int\add(text "\\n\" c.stderr)\n") != 0
+                                return: 2
+                            LowerOut\text_count_to_int\spaces(text indent + 4U)
+                            if: LowerOut\text_word_to_int\add(text "c.exit(16)\n") != 0
+                                return: 2
                         asked_at := asked_at + 1U
                     return: 0
                 if: Walk\lmx_text_to_int\among(word "throw") != 0
@@ -11105,10 +11168,16 @@ immutable:
             check:
                 if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "if: lm_cx_") != 0 || LowerOut\text_lmx_to_int\add(text name) != 0 || LowerOut\text_word_to_int\add(text " = 0\n") != 0
                     return: 2
-                if: LowerOut\text_count_to_int\spaces(text indent + 4U) != 0 || LowerOut\text_word_to_int\add(text "c.fputs(\"a read of a place that holds no value: ") != 0 || LowerOut\text_name_to_int\add(text name) != 0 || LowerOut\text_word_to_int\add(text "\\n\" c.stderr)\n") != 0
-                    return: 2
-                if: LowerOut\text_count_to_int\spaces(text indent + 4U) != 0 || LowerOut\text_word_to_int\add(text "c.exit(16)\n") != 0
-                    return: 2
+                # a `catch` of the method that covers the statement takes it (semantics :1818)
+                covered3 :@KernelLmx Walk\state_covering_to_ref_lmx\taker(state)
+                if: covered3 != 0
+                    if: Walk\state_taker_indent_text_to_int\jumped(state covered3 indent + 4U text) != 0
+                        return: 2
+                else:
+                    if: LowerOut\text_count_to_int\spaces(text indent + 4U) != 0 || LowerOut\text_word_to_int\add(text "c.fputs(\"a read of a place that holds no value: ") != 0 || LowerOut\text_name_to_int\add(text name) != 0 || LowerOut\text_word_to_int\add(text "\\n\" c.stderr)\n") != 0
+                        return: 2
+                    if: LowerOut\text_count_to_int\spaces(text indent + 4U) != 0 || LowerOut\text_word_to_int\add(text "c.exit(16)\n") != 0
+                        return: 2
                 return: 0
         ---
         # whether the statement at cell names name; the last Structure of an `if`, `while`, `for`, … is its suite, whose statements are asked for themselves
@@ -23174,6 +23243,30 @@ immutable:
                                         return: Walk\state_form_to_int\note(state "throws list" 0)
                             i := i + 1U
                     at := at + 1U
+                return: 0
+        ---
+        # THE IMPLICIT FAILURE `interpreter` OF A STATEMENT (semantics :1810-:1818): the handler of the running method that covers it, by the resolution explicit failures use;
+        # 0 where none does, and then the statement ends as before. jumped: the line `l1_jump(lm_catch_N)` to it, at indent; 0, or 2 where memory is short
+        state_covering_to_ref_lmx:
+            state :@WalkState
+            return: @KernelLmx
+            taker:
+                if: state\method = 0 || state\method = state\code_root
+                    return: 0
+                name :@KernelLmx Names\arena_bytes_count\intern(state\arena "interpreter" 11U)
+                return: Walk\state_name_list_to_ref_lmx\handler(state name state\list)
+        ---
+        state_taker_indent_text_to_int:
+            state :@WalkState
+            taker :@KernelLmx
+            indent :size_t
+            text :@LowerText
+            return: int
+            jumped:
+                ordinal :size_t 0U
+                Walk\state_list_target_count_to_int\met(state state\method taker @ordinal)
+                if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "l1_jump(lm_catch_") != 0 || LowerOut\text_number_to_int\write(text ordinal) != 0 || LowerOut\text_word_to_int\add(text ")\n") != 0
+                    return: 2
                 return: 0
         ---
         state_name_list_to_ref_lmx:

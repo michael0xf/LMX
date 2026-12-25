@@ -1,0 +1,15 @@
+# `required:` whose input no actual supplies, under a `catch: interpreter` of the method: the catch takes it (42). Without the catch: required_missing, 16
+G:
+    a :int 5
+    return: int
+    g:
+        required: a
+        return: a
+        catch:
+            interpreter:
+                return: 42
+RequiredCaught:
+    import: @layout
+    return: int
+    run:
+        return: G\g()

@@ -16,6 +16,6 @@ for leaf, chain in zip(samples, stacks):
     for f in set(frames): under[f] += 1
     if len(frames) > 2: pair[(frames[0], frames[1] + " < " + frames[2])] += 1
 n = len(samples); print("samples", n, "deepest", max((len(c) for c in stacks), default=0))
-print("-- own"); [print("%5.1f%% %s" % (100 * c / n, f)) for f, c in own.most_common(10)]
+print("-- own"); [print("%5.1f%% %s" % (100 * c / n, f)) for f, c in own.most_common(25)]
 print("-- own with askers"); [print("%5.1f%% %s < %s" % (100 * c / n, f, a)) for (f, a), c in pair.most_common(8)]
 print("-- under"); [print("%5.1f%% %s" % (100 * c / n, f)) for f, c in under.most_common(30)]

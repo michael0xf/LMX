@@ -1,0 +1,2 @@
+I=/mnt/c/Nyasha_Planet/LMX/dev/k3-work/speed/interp; M=/tmp/k3-speed-turn/nwe; T=/home/mtk/.local/opt/lmx-tcc-jammy/root; CC="$T/usr/bin/tcc -B$T/usr/lib/x86_64-linux-gnu/tcc -D_GNU_SOURCE -pthread"; A=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0; ulimit -s 524288
+for n in 10 1010; do D=$M/base-$n/o; python3 -I $I/place.py $D/lmx.c $D/p.c && $CC -o $D/p $D/p.c $A -lm >$D/pcc 2>&1 && cp $D/lmx.lmx $D/p.lmx && (cd $M/tree && $D/p >/dev/null 2>$D/perr); echo "$n $(grep ^place $D/perr)"; done

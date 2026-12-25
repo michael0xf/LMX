@@ -5,7 +5,10 @@ Usage:
   python3 -B relink.py REPORT.json N [--write] [--gitlab-map REPORT2.json]
                        [--prev-map RECEIVED.json] [--old-repo PATH] [--new-repo PATH]
                        [--old-main SHA] [--report-tsv PATH] [--accept-pins-without-paths]
-                       [--allow-dirty]
+                       [--allow-dirty] [--extra-map PATH] [--gitlab-repo PATH]
+                       [--scan-rev REV [--scan-repo PATH] | --scan-dir DIR]
+                       [--count-plain] [--go-list FILE] [--preview FILE] [--preview-prefix PREFIX]
+                       [--progress FILE]
 
 REPORT.json  the report of rewrite.py; its key "commits" maps old commit -> new commit (full SHA).
 N            the new main commit (full SHA).
@@ -13,6 +16,9 @@ N            the new main commit (full SHA).
 --prev-map   received-report.json of the cleaning of 11 December 2026: "commits" old -> 11-Dec SHA (rule 3).
 --old-repo   a repository that still holds the old main commit: the byte check of rule 1 reads its trees.
 --new-repo   the repository of the new main (default: the current checkout).
+--scan-rev   read the files from this commit's tree (git ls-tree, git cat-file): no checkout, no extraction.
+             --scan-repo names the repository that holds it (default: --new-repo). Dry runs and timing.
+--scan-dir   read the files from a folder holding N's content (the older way; the list comes from N's tree).
 
 Without --write the script only counts and prints; --report-tsv writes every decision to a file.
 With --write it changes the files: only the matched link text (and the pinned SHA), atomically, and it
@@ -33,10 +39,17 @@ Rules (the order of mac-opus, 25 December 2026):
     <full SHA on the GitLab branch>/<same path and anchor>. GitLab links always carry full SHAs.
  5. Found nowhere (no map entry and not in the repositories): kept and listed.
 
-Never changed: plain-text SHAs (not links and not pinned places), and links in skipped files: BASE,
-RECEIPT-*, dev/history_rewrite/mapping-* and paused-*, LMX_blog/, dev/archive/, and
-dev/k3-work/*/COMMIT-LINKS*.tsv (the finder's table is rebuilt, not edited). Links in skipped files are
-counted only.
+Never changed: plain-text SHAs (not links and not pinned places; they are counted only with --count-plain),
+and links in skipped files: BASE, RECEIPT-*, dev/history_rewrite/mapping-* and paused-*, LMX_blog/, dev/archive/,
+and dev/k3-work/*/COMMIT-LINKS*.tsv (the finder's table is rebuilt, not edited). Links in skipped files are
+counted only, except the lines named in --go-list ('file:line', one per line): those change like any other link.
+
+Speed: only the files that can hold a link are searched: a text file that contains michael0xf/LMX (case ignored)
+or is a pinned file. The other text files are read whole only for the binary test and are not searched.
+
+--preview FILE writes, for every link in the files under --preview-prefix (default LMX_blog/), the line before and
+after the change that --write would make (the --go-list lines counted as allowed). --progress FILE writes a line
+every 1000 links with the elapsed seconds.
 """
 import argparse
 import bisect
@@ -47,6 +60,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.parse
 from pathlib import Path
 
@@ -71,6 +85,9 @@ PINS = {
     "tests/viewer/source_links.test.mjs": JS_PIN,
 }
 PIN_PATH_LITERAL = re.compile(rb'"([^"\n]{3,300})"')
+# URL_RE can match only where this text is (whatever the case of its letters): a file without it has no link
+CANDIDATE = b"michael0xf/lmx"
+BINARY_HEAD = 8000  # git's own rule: a NUL in the first 8000 bytes makes a file binary
 
 
 def die(message, code=2):
@@ -92,6 +109,8 @@ def skip_reason(rel):
         return "archive"
     if fnmatch.fnmatch(rel, "dev/k3-work/*/COMMIT-LINKS*.tsv"):
         return "finder's table (rebuilt, not edited)"
+    if fnmatch.fnmatch(rel, "dev/k3-work/*/LMX-BLOG-LINK-FORMS*"):
+        return "finder's census of the journal's link forms (a record, not edited)"
     return None
 
 
@@ -113,6 +132,22 @@ def load_commits(path):
             if not FULL_SHA.fullmatch(new):
                 die(f"{path}: value for {old[:12]} is not a full SHA")
         out[old] = new
+    return out
+
+
+def read_go_list(path):
+    """The lines the author allows inside skipped files: one 'file:line' per line; blank and '#' lines are ignored."""
+    if not path:
+        return set()
+    out = set()
+    for raw in Path(path).read_text(encoding="utf-8").splitlines():
+        text = raw.strip()
+        if not text or text.startswith("#"):
+            continue
+        name, _, number = text.rpartition(":")
+        if not name or not number.isdigit():
+            die(f"{path}: not a 'file:line' entry: {text}")
+        out.add((name, int(number)))
     return out
 
 
@@ -183,9 +218,37 @@ class Repo:
         return self.shorts[key]
 
 
+class Blobs:
+    """Contents of blobs, read in one long-lived `git cat-file --batch` process (--scan-rev)."""
+
+    def __init__(self, path):
+        self.proc = subprocess.Popen(["git", "-C", str(path), "cat-file", "--batch"], stdin=subprocess.PIPE,
+                                     stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                     env=dict(os.environ, GIT_NO_LAZY_FETCH="1"))
+
+    def read(self, sha):
+        self.proc.stdin.write(sha.encode() + b"\n")
+        self.proc.stdin.flush()
+        header = self.proc.stdout.readline().split()
+        if len(header) != 3 or header[1] != b"blob":
+            answer = b" ".join(header).decode("utf-8", "replace") or "no answer"
+            die(f"cannot read blob {sha}: {answer}")
+        size = int(header[2])
+        data = self.proc.stdout.read(size)
+        if len(data) != size or self.proc.stdout.read(1) != b"\n":
+            die(f"short answer for blob {sha}")
+        return data
+
+    def close(self):
+        if self.proc.poll() is None:
+            self.proc.stdin.close()
+            self.proc.wait()
+
+
 class Relinker:
     def __init__(self, args):
         self.args = args
+        self.t0 = time.time()
         self.report = load_commits(args.report)
         self.doc = json.loads(Path(args.report).read_text(encoding="utf-8"))
         self.gitlab = load_commits(args.gitlab_map) if args.gitlab_map else {}
@@ -223,6 +286,24 @@ class Relinker:
         self.binary = 0
         self.plain = collections.Counter()
         self.warnings = 0
+        # the options added for speed and for the review of a dry run; the defaults apply to older callers' namespaces
+        self.count_plain = bool(getattr(args, "count_plain", False))
+        self.go = read_go_list(getattr(args, "go_list", None))
+        self.previews = []
+        self.preview_prefix = getattr(args, "preview_prefix", "LMX_blog/") if getattr(args, "preview", None) else None
+        self.candidates = 0
+        self.progress = open(args.progress, "w", encoding="utf-8") if getattr(args, "progress", None) else None
+        self.scan_commit = None
+        self.scan_path = None
+        if getattr(args, "scan_rev", None):
+            if getattr(args, "scan_dir", None):
+                die("give --scan-rev or --scan-dir, not both")
+            self.scan_path = str(getattr(args, "scan_repo", None) or self.new.path)
+            found = subprocess.run(["git", "-C", self.scan_path, "rev-parse", "--verify", "-q",
+                                    args.scan_rev + "^{commit}"], capture_output=True, text=True)
+            if found.returncode != 0 or not FULL_SHA.fullmatch(found.stdout.strip()):
+                die(f"--scan-rev {args.scan_rev} is not a commit of {self.scan_path}")
+            self.scan_commit = found.stdout.strip()
 
     # --- SHA resolution -------------------------------------------------------------------
 
@@ -328,12 +409,20 @@ class Relinker:
 
     # --- scanning -------------------------------------------------------------------------
 
+    def add_row(self, row):
+        self.rows.append(row)
+        if self.progress is not None and len(self.rows) % 1000 == 0:
+            self.progress.write(f"{len(self.rows)} links, {time.time() - self.t0:.1f} s, at {row['file']}:{row['line']}\n")
+            self.progress.flush()
+
     def scan_links(self, rel, data, skip, spans):
         line_at, line_pos = 1, 0  # line numbers are counted forward from the last match, not from the start each time
         for m in URL_RE.finditer(data):
             line_at += data.count(b"\n", line_pos, m.start())
             line_pos = m.start()
             spans.append((m.start("sha"), m.end("sha")))
+            # a line the author allowed (--go-list) changes even in a skipped file
+            link_skip = None if (skip and (rel, line_at) in self.go) else skip
             token = m.group("sha").decode().lower()
             head = m.group("head")
             gkind = (m.group("gkind") or b"raw").decode().lower()
@@ -347,7 +436,7 @@ class Relinker:
             full, status = self.resolve(token)
             if status != "ok":
                 row.update(rule="5", action="keep", reason=status)
-                self.rows.append(row)
+                self.add_row(row)
                 continue
             row["full"] = full
             rule, target, note = self.decide(full)
@@ -378,8 +467,8 @@ class Relinker:
                 else:
                     new_bytes = head + self.short_text(target, token).encode() + core + tail
                 row["target"] = target
-                if skip:
-                    row["action"] = f"skip: {skip}"
+                if link_skip:
+                    row["action"] = f"skip: {link_skip}"
                 elif not allowed:
                     row["action"] = "blocked"
                 elif new_bytes == data[m.start():m.end()]:
@@ -387,10 +476,17 @@ class Relinker:
                 else:
                     row["action"] = "change"
                     self.edits[rel].append((m.start(), m.end(), new_bytes))
+                if self.preview_prefix is not None and rel.startswith(self.preview_prefix):
+                    line_start = data.rfind(b"\n", 0, m.start()) + 1
+                    line_end = data.find(b"\n", m.end())
+                    line_end = len(data) if line_end < 0 else line_end
+                    self.previews.append((rel, line_at, data[line_start:line_end], m.start() - line_start,
+                                          m.end() - line_start, new_bytes, allowed, row["action"], rule, target,
+                                          row["check"]))
             elif rule in ("0", "5"):
-                if skip:
-                    row["action"] = f"skip: {skip}"
-            self.rows.append(row)
+                if link_skip:
+                    row["action"] = f"skip: {link_skip}"
+            self.add_row(row)
 
     def scan_pins(self, rel, data, spans):
         pattern = PINS.get(rel)
@@ -414,7 +510,7 @@ class Relinker:
                     row["action"] = "blocked" if verdict == "blocked" else "keep"
             else:
                 row.update(rule="0" if sha == self.N else "5", action="keep", reason="pin at another SHA")
-            self.rows.append(row)
+            self.add_row(row)
 
     def pin_verdict(self, data):
         if self.old is None:
@@ -444,12 +540,31 @@ class Relinker:
             return "blocked", f"{len(bad)} of {len(candidates)} paths differ: " + "; ".join(bad[:3])
         return "changed", f"{len(candidates)} paths the same"
 
-    def scan_all(self):
-        if self.args.scan_dir:
-            # the files of N, read from a folder holding N's content (e.g. git archive N extracted there)
+    def listed_contents(self):
+        """(path, bytes) for every regular file of the scan; bytes is None for a binary file. The files come from a
+        commit's tree (--scan-rev), from a folder holding N's content (--scan-dir), or from the checkout."""
+        if self.scan_commit:
+            listing = subprocess.run(["git", "-C", self.scan_path, "ls-tree", "-r", "-z", self.scan_commit],
+                                     capture_output=True, check=True).stdout
+            blobs = Blobs(self.scan_path)
+            try:
+                for entry in listing.split(b"\0"):
+                    if not entry:
+                        continue
+                    meta, _, raw = entry.partition(b"\t")
+                    mode, kind, sha = meta.decode().split()
+                    if kind != "blob" or mode == "120000":  # submodules and symbolic links are not files
+                        continue
+                    data = blobs.read(sha)
+                    yield raw.decode("utf-8", "surrogateescape"), (None if b"\0" in data[:BINARY_HEAD] else data)
+            finally:
+                blobs.close()
+            return
+        scan_dir = getattr(self.args, "scan_dir", None)
+        if scan_dir:
             listing = subprocess.run(["git", "-C", self.new.path, "ls-tree", "-r", "--name-only", "-z", self.N],
                                      capture_output=True, check=True).stdout
-            base = Path(self.args.scan_dir)
+            base = Path(scan_dir)
         else:
             listing = subprocess.run(["git", "-C", self.new.path, "ls-files", "-z"], capture_output=True, check=True).stdout
             base = Path(self.new.path)
@@ -460,20 +575,30 @@ class Relinker:
             path = base / rel
             if path.is_symlink() or not path.is_file():
                 continue
-            self.files_seen += 1
             with path.open("rb") as stream:
-                head = stream.read(8000)  # binary files are recognised by their first bytes, not read whole
+                head = stream.read(BINARY_HEAD)  # binary files are recognised by their first bytes
                 if b"\0" in head:
-                    self.binary += 1
+                    yield rel, None
                     continue
                 data = head + stream.read()
+            yield rel, data
+
+    def scan_all(self):
+        for rel, data in self.listed_contents():
+            self.files_seen += 1
+            if data is None:
+                self.binary += 1
+                continue
             skip = skip_reason(rel)
             if skip:
                 self.skipped[skip] += 1
             spans = []
-            self.scan_links(rel, data, skip, spans)
-            if not skip:
-                self.scan_pins(rel, data, spans)
+            if rel in PINS or CANDIDATE in data.lower():
+                self.candidates += 1
+                self.scan_links(rel, data, skip, spans)
+                if not skip:
+                    self.scan_pins(rel, data, spans)
+            if self.count_plain and not skip:
                 starts = {start for start, _ in spans}
                 plain = sum(1 for m in PLAIN_SHA_RE.finditer(data) if m.start() not in starts)
                 if plain:
@@ -490,8 +615,12 @@ class Relinker:
         print(f"old main {self.old_main}: old repo {old_state}; new repo {a.new_repo}")
         print(f"maps: report {len(self.report)}, GitLab {len(self.gitlab)}, 11-Dec "
               f"{'not given' if self.prev is None else len(self.prev)}")
+        scanned_from = f"commit {self.scan_commit[:12]} of {self.scan_path}" if self.scan_commit else (
+            "folder" if getattr(a, "scan_dir", None) else "checkout")
         print(f"files: {self.files_seen} tracked, binary {self.binary}; skipped: "
-              + (", ".join(f"{k} {v}" for k, v in self.skipped.most_common()) or "none"))
+              + (", ".join(f"{k} {v}" for k, v in self.skipped.most_common()) or "none")
+              + f"; read from {scanned_from}")
+        print(f"text files searched for links: {self.candidates} (containing michael0xf/LMX, or a pinned file)")
         links = [r for r in self.rows if r["kind"] != "pin"]
         pins = [r for r in self.rows if r["kind"] == "pin"]
         kinds = collections.Counter(r["kind"] for r in links)
@@ -521,10 +650,13 @@ class Relinker:
         print(f"files to change: {len(self.edits)}; links and pins to change: {sum(files_changed.values())}")
         for rel, count in files_changed.most_common(12):
             print(f"  {count:>6}  {rel}")
-        plain_total = sum(self.plain.values())
-        print(f"plain-text SHAs kept (not links, not pins): {plain_total} in {len(self.plain)} files")
-        for rel, count in self.plain.most_common(8):
-            print(f"  {count:>6}  {rel}")
+        if self.count_plain:
+            plain_total = sum(self.plain.values())
+            print(f"plain-text SHAs kept (not links, not pins): {plain_total} in {len(self.plain)} files")
+            for rel, count in self.plain.most_common(8):
+                print(f"  {count:>6}  {rel}")
+        else:
+            print("plain-text SHAs: not counted (add --count-plain)")
         if self.warnings:
             print(f"warnings: {self.warnings} short SHA(s) could not be abbreviated in the new repository")
 
@@ -536,9 +668,36 @@ class Relinker:
                 out.write("\t".join(str(r.get(c, "")).replace("\t", " ") for c in columns) + "\n")
         print(f"decisions written: {path} ({len(self.rows)} rows)")
 
+    def write_preview(self, path):
+        """For each line that holds a link under the preview prefix: the line before, and the line after the change --write
+        would make (a change counts as allowed here whether or not the file is skipped, so the review sees it)."""
+        groups = collections.OrderedDict()
+        for rel, line_at, line, start, end, new_bytes, allowed, action, rule, target, check in self.previews:
+            groups.setdefault((rel, line_at), {"line": line, "links": []})["links"].append(
+                (start, end, new_bytes, allowed, action, rule, target, check))
+        with open(path, "w", encoding="utf-8") as out:
+            for (rel, line_at), group in groups.items():
+                line = group["line"]
+                links = sorted(group["links"], key=lambda item: item[0])
+                after = line
+                for start, end, new_bytes, allowed, action, rule, target, check in reversed(links):
+                    if allowed and new_bytes != line[start:end]:
+                        after = after[:start] + new_bytes + after[end:]
+                out.write(f"== {rel}:{line_at}  ({len(links)} link(s) on this line)\n")
+                out.write(f"before: {line.decode('utf-8', 'replace')}\n")
+                out.write(f"after:  {after.decode('utf-8', 'replace')}\n")
+                for start, end, new_bytes, allowed, action, rule, target, check in links:
+                    changes = allowed and new_bytes != line[start:end]
+                    shown = new_bytes if changes else line[start:end]
+                    out.write(f"  rule {rule}: {line[start:end].decode('utf-8', 'replace')} -> "
+                              f"{shown.decode('utf-8', 'replace')}  [{'changes' if changes else 'no change'}; "
+                              f"row action: {action}; check: {check or '-'}; target: {target[:12] if target else '-'}]\n")
+                out.write("\n")
+        print(f"preview written: {path} ({len(groups)} lines, {len(self.previews)} links)")
+
     def apply(self):
-        if self.args.scan_dir:
-            die("--write changes the checkout itself; drop --scan-dir (its files are not the checkout's)")
+        if self.scan_commit or getattr(self.args, "scan_dir", None):
+            die("--write changes the checkout itself; drop --scan-rev and --scan-dir (their files are not the checkout's)")
         if not self.edits:
             print("nothing to write")
             return
@@ -588,20 +747,36 @@ def main(argv=None):
     parser.add_argument("--allow-dirty", action="store_true", help="write even if a file has uncommitted changes")
     parser.add_argument("--scan-dir", type=Path,
                         help="read the content of N's files from this folder (list from N's tree); dry runs only")
+    parser.add_argument("--scan-rev", help="read the files from this commit's tree (no checkout, no extraction)")
+    parser.add_argument("--scan-repo", type=Path, help="repository that holds --scan-rev (default: --new-repo)")
     parser.add_argument("--extra-map", type=Path,
                         help="rule 6: old -> new GitLab SHA for the commits no map knows (resolve_unmapped.py)")
     parser.add_argument("--gitlab-repo", type=Path,
                         help="the GitLab full-history repository: the byte check of rule 6 reads its trees")
+    parser.add_argument("--count-plain", action="store_true",
+                        help="count the plain-text SHAs too (slower; without it the summary says so)")
+    parser.add_argument("--go-list", type=Path, help="'file:line' lines inside skipped files that may change")
+    parser.add_argument("--preview", type=Path, help="write the line before and after each link under --preview-prefix")
+    parser.add_argument("--preview-prefix", default="LMX_blog/",
+                        help="the files --preview covers (default: %(default)s)")
+    parser.add_argument("--progress", type=Path, help="write a line every 1000 links with the elapsed seconds")
     args = parser.parse_args(argv)
     relinker = Relinker(args)
     relinker.scan_all()
     relinker.summary()
     if args.report_tsv:
         relinker.write_tsv(args.report_tsv)
+    if args.preview:
+        relinker.write_preview(args.preview)
     if args.write:
         relinker.apply()
     else:
         print("dry run: nothing was written (add --write to change the files)")
+    elapsed = time.time() - relinker.t0
+    if relinker.progress is not None:
+        relinker.progress.write(f"done: {len(relinker.rows)} links in {elapsed:.1f} s\n")
+        relinker.progress.close()
+    print(f"elapsed {elapsed:.1f} s")
     for repo in (relinker.new, relinker.old, relinker.gl):
         if repo is not None:
             repo.close()

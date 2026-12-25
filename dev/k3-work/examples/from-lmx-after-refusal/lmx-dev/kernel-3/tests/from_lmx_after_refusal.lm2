@@ -1,0 +1,81 @@
+include: "<stddef.h>"
+
+# from_lmx_after_refusal (asked by opus for fable_pc; mac-haiku wrote the first form, examples this one, 25 December 2026). In one arena: a right text is read
+# (the reference), then a text that the Reader refuses (`fresh == 1`: no graph, as the neighbours of l1_graph read a refusal), then the right text again. The
+# names and signs of the second reading are asked: the two graphs are the same cell by cell, by name and field, and `fresh`, `:=` and `+` stand in it as often
+# as in the text; nothing of the refused reading shows. 0 where all agree; the number of the check otherwise. sys.translate tells no error for a name that is
+# declared nowhere (with or without a refused reading before), so the graph itself is asked, not its errors.
+FromLmxAfterRefusal:
+    import: @layout
+    read:
+        source :@char
+        return: @KernelLmx
+        text:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            said :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            return: sys.fromLmx(arena said)
+    ---
+    graphs:
+        left :@KernelLmx
+        right :@KernelLmx
+        return: int
+        # 1 where the two have the same cells: as many, each of the same name and field, and so below
+        same:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            if: length(left) != length(right)
+                return: 0
+            ours :@@ (cast: (@@) left\storage)
+            theirs :@@ (cast: (@@) right\storage)
+            at :size_t 0U
+            while: at < length(left)
+                field :int Printer\arena_place\field(arena ours + at)
+                if: field != Printer\arena_place\field(arena theirs + at) || Names\arena_slot\lookup(arena ours + at) != Names\arena_slot\lookup(arena theirs + at)
+                    return: 0
+                if: field = Printer\field\frame || field = Printer\field\group
+                    if: FromLmxAfterRefusal\graphs\same((cast: (@KernelLmx) ours[at]) (cast: (@KernelLmx) theirs[at])) = 0
+                        return: 0
+                    ---
+                at := at + 1U
+            return: 1
+    ---
+    named:
+        graph :@KernelLmx
+        word :@char
+        return: int
+        # how many cells of the graph, at every depth, bear the name
+        times:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) graph\storage)
+            found :int 0
+            at :size_t 0U
+            while: at < length(graph)
+                label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: label != 0 && Printer\arena_name_word\equals(arena label word) != 0
+                    found := found + 1
+                field :int Printer\arena_place\field(arena cells + at)
+                if: field = Printer\field\frame || field = Printer\field\group
+                    found := found + FromLmxAfterRefusal\named\times((cast: (@KernelLmx) cells[at]) word)
+                at := at + 1U
+            return: found
+    ---
+    return: int
+    run:
+        right :@char "Demo:\n    import: @layout\n    return: int\n    run:\n        fresh :int 1\n        fresh := fresh + 2\n        return: fresh - 3\n"
+        reference :@KernelLmx FromLmxAfterRefusal\read\text(right)
+        if: reference = 0
+            return: 1
+        refused :@KernelLmx FromLmxAfterRefusal\read\text("Demo:\n    import: @layout\n    return: int\n    run:\n        fresh :int 1\n        fresh := fresh + 2\n        return: fresh == 1\n")
+        if: refused != 0
+            return: 2
+        later :@KernelLmx FromLmxAfterRefusal\read\text(right)
+        if: later = 0
+            return: 3
+        if: FromLmxAfterRefusal\graphs\same(reference later) = 0
+            return: 4
+        if: FromLmxAfterRefusal\named\times(later "+") != 1
+            return: 5
+        if: FromLmxAfterRefusal\named\times(later ":=") != 1
+            return: 6
+        if: FromLmxAfterRefusal\named\times(later "fresh") != FromLmxAfterRefusal\named\times(reference "fresh") || FromLmxAfterRefusal\named\times(later "fresh") = 0
+            return: 7
+        return: 0

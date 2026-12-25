@@ -1,0 +1,97 @@
+row	module	group	method	verdict	kinds	hits_up_to_3_file:line:text	hits_total
+6	Admission	arena_type_literal_negate	pointer_string	REF	in-group,kernel	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2:882:# characters (Admission\arena_type_literal_negate\pointer_string); that copy is written as a C string literal; lmx-dev/kernel-3/kernel/admission.lm2:55:return: pointer_string()	2
+7	Admission	arena_type_literal_negate	array_string	REF	in-group	lmx-dev/kernel-3/kernel/admission.lm2:57:return: array_string()	1
+8	Admission	arena_value_name	step	NO-REF			0
+9	Arrays	offset_levels_axes_to_ref_lmx	computed	NO-REF			0
+10	Arrays	admitted_destination_source_to_int	asked	NO-REF			0
+11	Arrays	block_destination_source_to_int	copied	NO-REF			0
+12	Arrays	source_to_ref_lmx	copied	NO-REF			0
+13	Builder		arena_head_status_to_int	NO-REF			0
+14	Builder	text_char_used_to_size_t	put	NO-REF			0
+15	Builder		arena_head_status_template_to_ref_lmx	NO-REF			0
+16	Builder	arena_slot_to_ref_lmx	plain	NO-REF			0
+17	Builder		arena_square_to_int	NO-REF			0
+18	Callback	packet_to_ref_CallbackFields	fields	NO-REF			0
+19	Collection	arena_thread\state_thread\state_ask	handlers	NO-REF			0
+20	Collection	arena_thread\state_thread\state_arena	waiting	NO-REF			0
+21	Collection	arena_thread\state\state_head_to_int	named	NO-REF			0
+22	Collection	arena_thread\state\state_head_to_int	associations	NO-REF			0
+23	Collection	arena_thread\state\state_head_to_int	reserves	NO-REF			0
+24	Collection	arena_thread\state\state_head	owned	NO-REF			0
+25	Collection	state_value_ref_byte_to_int	shallow	REF	in-group	lmx-dev/kernel-3/kernel/collection.lm2:778:if: shallow() != 0	1
+26	Collection	state_value_ref_byte_to_int	scan	NO-REF			0
+27	ConversionIndex		head_to_size_t	NO-REF			0
+28	Deliver	postman_destination_to_ref_lmx	next	NO-REF			0
+29	Exchange	arena_to_ulong	nearest	NO-REF			0
+30	Executor	opener_chunk_size_turn_limit_close_limit\parent_arena_arena	allocation	NO-REF			0
+31	Executor	item_to_int\item_deadline	stages	NO-REF			0
+32	ExecutorMail	item_out_err_code\arena_graph_sender\arena_item	valid	NO-REF			0
+33	ExecutorMail	item_out_err_code\arena_graph_sender	exit	NO-REF			0
+34	GraphPut	put_name	null	NO-REF			0
+35	GraphPut	put_type_name	null	NO-REF			0
+36	GraphPut	put_type_target_offset_name	pointer	NO-REF			0
+37	GraphPut	put_type_target_storage_offset_name	pointer	NO-REF			0
+38	GraphPut	put_target_offset_name	pointer	NO-REF			0
+39	GraphPut	put_target_storage_offset_name	pointer	NO-REF			0
+40	GraphPut		put_number_index_address	NO-REF			0
+41	GraphPut		put_number_index_target_offset	NO-REF			0
+42	GraphPut		put_number_index_target_offset_storage	NO-REF			0
+43	GraphTransfer	scratch_source_destination_eternal_roots\scratch_view_eternal_roots	expand	NO-REF			0
+44	GraphTransfer	context_value\context_source_value_description_bytes	append	NO-REF			0
+45	Interpreter	state_slot_to_int	called_for_value	REF	in-group	lmx-dev/kernel-3/kernel/interpreter.lm2:4481:return: called_for_value(); lmx-dev/kernel-3/kernel/interpreter.lm2:4548:return: called_for_value()	2
+46	Interpreter	state_slot_to_int	zero_blocked	REF	in-group	lmx-dev/kernel-3/kernel/interpreter.lm2:4254:of_c :int zero_blocked()	1
+47	Interpreter	state_block_to_ref_lmx	untyped	REF	in-group	lmx-dev/kernel-3/kernel/interpreter.lm2:6560:if: untyped() != 0; lmx-dev/kernel-3/kernel/interpreter.lm2:6603:if: untyped() != 0	2
+48	Interpreter	state_slot_name_word_to_int	opaque	REF	in-group	lmx-dev/kernel-3/kernel/interpreter.lm2:8285:return: opaque()	1
+49	L1Text	sink\grow	ensure	NO-REF			0
+50	Literal	arena_type_text_count_negate	place	REF	in-group	lmx-dev/kernel-3/kernel/literal.lm2:410:return: place()	1
+51	Literal	arena_text_count\sign_fence	series	NO-REF			0
+52	LowerOut		text_text_start_bytes_indent_to_int	NO-REF			0
+53	Manager	item_schedule\item_owner	bind	NO-REF			0
+54	Manager	item_to_size_t	count	NO-REF			0
+55	Message	arena_graph_view_description_count	create	NO-REF			0
+56	Numbers		buffer_count_value_to_int	NO-REF			0
+57	Operand		arena_slot_to_lmx	NO-REF			0
+58	Operand		arena_data_name_to_int	NO-REF			0
+59	Operand		row_to_int	NO-REF			0
+60	Operand	left_right_allowed_to_int	usage	NO-REF			0
+61	Orphan	ledger_to_ref_OrphanFields	fields	NO-REF			0
+62	Ownership	destination_source_to_int\destination_source	append_chains	NO-REF			0
+63	Ownership	destination_source_to_int\destination_source	append_reserves	NO-REF			0
+64	ProcessDeadline	payload\returned	expire	NO-REF			0
+65	ProcessDeadline	payload	watch	NO-REF			0
+66	Reader	state_run_first_indent_stop_end_to_int	level_of	REF	in-group	lmx-dev/kernel-3/kernel/reader.lm2:1504:level := level_of()	1
+67	Reader	state_at_stop_to_int	another_value	REF	in-group	lmx-dev/kernel-3/kernel/reader.lm2:1771:while: another_value() != 0	1
+68	Records	place_source_bytes_to_ref	taken	NO-REF			0
+69	Records		arena_value_source	NO-REF			0
+70	Reparent	home_moved_view_proposed_external_prepare\scratch_moved_proposed_home_view_external	create	NO-REF			0
+71	Reparent	home_moved_view_proposed_external_prepare\env\context_subject\context_subject_todo_value_place\context_item_value	find	NO-REF			0
+72	Reparent	home_moved_view_proposed_external_prepare\env\context_subject\context_subject_todo_value_place	follow	NO-REF			0
+73	Reparent	home_moved_view_proposed_external_prepare\env\context_subject	scan	NO-REF			0
+74	Reparent	home_moved_view_proposed_external_prepare\env\context_arena_transfer	build	REF	in-file	lmx-dev/kernel-3/kernel/reparent.lm2:402:if: build() != status\ok	1
+75	Reparent	home_moved_view_proposed_external_prepare\env\context_arena_transfer	publish	NO-REF			0
+76	Retention	scratch_records_value_description_count	append	NO-REF			0
+77	Retention	arena_branch\arena_records	memory	NO-REF			0
+78	Scan	text_end_index_start_to_size_t\signs_sign	among	NO-REF			0
+79	Scan	text_start_end_index_count_to_int\sign	fence_line	NO-REF			0
+80	Service		service_index	NO-REF			0
+81	Service	service_address_to_size_t\left_right	order	NO-REF			0
+82	Service	arena_service_target_target_arena	place	REF	in-group	lmx-dev/kernel-3/kernel/service.lm2:197:return: place()	1
+83	Static		arena_type_result_to_int	NO-REF			0
+84	Static	arena_code_left_right_result_to_int	typed	REF	in-group	lmx-dev/kernel-3/kernel/static.lm2:773:return: typed()	1
+85	Static	arena_code_left_right_result_to_int	logical	REF	in-group	lmx-dev/kernel-3/kernel/static.lm2:764:return: logical(); lmx-dev/kernel-3/kernel/static.lm2:828:return: logical(); lmx-dev/kernel-3/kernel/static.lm2:921:return: logical()	3
+86	Static	code_left_right_result_to_int	ordered	REF	in-group	lmx-dev/kernel-3/kernel/static.lm2:1230:order :int ordered()	1
+87	Thread	item_to_ref_lmx	next	NO-REF			0
+88	Thread	arena_graph_limit_view\arena_item	scheduler_open	NO-REF			0
+89	Thread	item_now_deadline\item_deadline	publish	NO-REF			0
+90	Types	arena_to_int\arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type_expression_size\item_family_bytes_alignment_target	fill	NO-REF			0
+91	Types	arena_to_int\spelled_description	put	NO-REF			0
+92	Types	arena_type_negative_magnitude_to_ref_byte	stored	REF	in-group	lmx-dev/kernel-3/kernel/types.lm2:1173:return: stored(); lmx-dev/kernel-3/kernel/types.lm2:1185:return: stored()	2
+93	Types	arena_family_bytes_alignment_target_shape_requirements_template_rank\item_to_int	matches	NO-REF			0
+94	Types	arena_family_bytes_alignment_target_shape_requirements_template_rank\arena_source_parent	preserve	NO-REF			0
+95	Unit		state_root_to_int	NO-REF			0
+96	Unit	state_holder_key_to_int	modules	REF	in-file	lmx-dev/kernel-3/kernel/unit.lm2:415:modules :@@ Walk\arena_rooted_to_ref_ref\groups(arena root @module_count); lmx-dev/kernel-3/kernel/unit.lm2:416:if: modules = 0; lmx-dev/kernel-3/kernel/unit.lm2:419:module :@@ (cast: (@@) modules[at])	3
+97	UnitCheck		text_count_to_int	NO-REF			0
+98	UnitText		unit_start_to_int	NO-REF			0
+99	Walk	state_array_convert_to_int	source_text	REF	in-file,in-group	lmx-dev/kernel-3/kernel/walk.lm2:1632:second :int source_text(); lmx-dev/kernel-3/kernel/walk.lm2:1658:fifth :int source_text(); lmx-dev/kernel-3/kernel/walk.lm2:19832:source_text :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena held_value Printer\part\value 0U)	5
+100	Walk	state_route_to_int	routed	NO-REF			0
+101	Walk	state_handler_word_serial_indent_text_to_int	standing	REF	in-file,in-group	lmx-dev/kernel-3/kernel/walk.lm2:3359:standing :@KernelLmx 0; lmx-dev/kernel-3/kernel/walk.lm2:3361:while: standing = 0 && above != 0; lmx-dev/kernel-3/kernel/walk.lm2:3362:standing := Walk\state_holder_name_to_ref_lmx\level(state above label)	19

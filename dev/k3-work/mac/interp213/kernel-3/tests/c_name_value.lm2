@@ -122,6 +122,13 @@ CNameGuardPointer:
         p :@char (cast: (@char) c.getenv("PATH"))
         q :@char p + 1
         return: (cast: (int) (q != 0))
+# a name of C that is the operand of a cast has no row: a cast of a pointer of C into a number builds as the program itself does, and the interpreter refuses it
+CNameGuardCast:
+    import: @layout
+    return: int
+    run:
+        x :size_t (cast: (size_t) c.stdout)
+        return: (cast: (int) (x != 0U))
 CNameValue:
     import: @layout
     own_expected:
@@ -223,6 +230,8 @@ CNameValue:
             return: 15
         if: CNameGuardPointer\run() != 1
             return: 16
+        if: CNameGuardCast\run() != 1
+            return: 17
         if: CNameValue\own_expected\gives("CNameLocal" "run" 2147483647ULL) = 0
             return: 101
         if: CNameValue\own_expected\gives("CNameAssign" "run" 2147483647ULL) = 0
@@ -256,5 +265,7 @@ CNameValue:
             return: 202
         if: CNameValue\own_refused\gives("CNameGuardPointer" "run") = 0
             return: 203
+        if: CNameValue\own_refused\gives("CNameGuardCast" "run") = 0
+            return: 204
         return: 0
 end: CNameValue

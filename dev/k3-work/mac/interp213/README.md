@@ -1,6 +1,6 @@
-# The interpreter: rows of the second count, two programs of the book, the value of a name of C (mac, 25 December 2026, over 212)
+# The interpreter: rows of the second count, two programs of the book, the value of a name of C (mac, 25 December 2026, over 213)
 
-Files of `kernel-3/kernel` (interpreter, walk, native_rows, native_thunks) are whole files over `BASE`; they were merged with ../../texts/wide-operands, address-row, called-pointer and named-blocks, which are laid before this part. Tests: `kernel-3/tests/c_pointer_result.lm2`, `c_name_value.lm2` (mac-haiku), rows in `ACCEPTANCE-ROWS.tsv`.
+Files of `kernel-3/kernel` (interpreter, walk, native_rows, native_thunks) are whole files over `BASE`; 213 holds the parts of mac-opus that the earlier share needed. Tests: `kernel-3/tests/c_pointer_result.lm2`, `c_name_value.lm2` (mac-haiku), rows in `ACCEPTANCE-ROWS.tsv`.
 
 ## What the interpreter takes now
 
@@ -31,12 +31,14 @@ A row is one for a name, not for a place. Its thunk asks C for the width, the si
 
 A name that is only passed to a call of C needs no row: the thunk of the call writes the name itself.
 
-## Proof (macOS, 25 December, over 222390610 with ../../texts/wide-operands, address-row, called-pointer and named-blocks)
+Under a cast no probe is written: `(cast: (size_t) c.stdout)` builds as the program itself does and the interpreter refuses the name (`c_name_value`, the guard of the cast). The rule `(T)(N)` of fable_pc is not in this share.
 
-Generations equal; the C and text of main by main's own tool and by the new one the same; 152 neighbouring cases asked, 152 passed; `c_name_value` passed by the same tool.
+## Proof (macOS, 25 December, over 213, 6487dcdc4)
+
+Generations equal; the C and text of main by main's own tool and by the new one the same; 251 cases asked (the neighbours and the two new tests), 251 passed.
 
 By the second count (the table answer is 0): `cast_places`, `number_to_pointer`, `losses_return_local_array`, `losses_return_expression`, `returned_value` and the book's `e100` give it.
 
-NOT YET: `sljit_int` and `sljit_wide` stop on a call of a function of C inside `|` with a name of C among its arguments (`c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 1)`: "a call of a function of C that the program's own text does not call this way"); `e102` stops on "a call of what is not one method of the program is not interpreted yet". A write to a name of C is not interpreted.
+NOT YET: `sljit_int` and `sljit_wide` stop on a call of a function of C inside `|` (`c.SLJIT_ARG_VALUE(…)`: "a call of a function of C that the program's own text does not call this way"), for the translator writes no key of such a call; `e102` stops on "a call of what is not one method of the program is not interpreted yet" (the head `@[]@:` is not read as an Array of pointers). A write to a name of C is not interpreted.
 
-`c_name_value` is mac-haiku's test with two changes by mac: the case of `errno` changes the variable by calls of C (a write is not interpreted), and `c.fflush(c.stdout)` expects the value, not a refusal.
+`c_name_value` is mac-haiku's test with changes by mac: the case of `errno` changes the variable by calls of C (a write is not interpreted), `c.fflush(c.stdout)` expects the value, not a refusal, and the guard of the cast is new.

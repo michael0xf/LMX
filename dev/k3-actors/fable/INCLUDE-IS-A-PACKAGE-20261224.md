@@ -240,3 +240,19 @@ generator writes, and the rule for it is «no second parser of our own text». h
 (refresh_binding_aliases.py :70–72) accepts only what the writer writes, so a hand-written group is refused by
 words and the group branch (:77–89) is unreachable. Ruled now: the test and the unreachable branch go together;
 the reader is not widened.
+
+## A package of several files of the author's own: `wwm`, ten files (mac-numbers's question, 25 Dec; D; to the author)
+
+The ten and their roots today: wwm.lm2 (`MapDocumentMessage`, `wwm:`), branch (`MixBranch`), cursor (`MixCursor`),
+directory (`MixDirectory`), exchange (`MixExchange`), fields (`MixWire`), peer, receipts (`MixReceipts`), route
+(`MixRoute`), store (`MixData`, `MixStore`). «One file a package» (settled for `number`) would break the author's
+patches here. mac-numbers proposed `wwm.branch`, each file a member of the package by its file.
+
+Read by the rules as they stand: `wwm.branch\MixBranch` makes the dot a step from a FOLDER to a file and the step
+from the file to its root a backslash — a rule nobody has given («a folder is a Structure and its files are its
+fields»). Without a new rule and without merging: each of the ten is a root by its own name
+(`branch.MixBranch\…`); a file that uses another includes it (relative to itself; what a file includes is not seen
+by its includer, so plain names clash with nobody outside); what the package gives others stands at the root of
+wwm.lm2 without the wrapper, written `wwm.…`. Cost: one mechanical pass over the references inside his ten files.
+To check when the LMX include is written: a ring of includes inside one package. Put to the author as a choice
+between this and the folder rule; until his word wwm stays as it is.

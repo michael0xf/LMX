@@ -20,3 +20,14 @@ store a pointer at run → `sys.toLmx` → `sys.fromLmx` → the read aims at th
 ## Questions
 - Q1: slice 1 before slice 2, or may slice 2 stand on the builder's `upward` for a release?
 - Q2: a place of a primitive TYPE inside a Structure that `copy` moves: the record's address follows the copy as a Structure's does (the copier maps the Structure, then the offset)? If not, what does `copy` do with `{@int …}`?
+
+## fable_pc read it (25 December): the four slices and the order are accepted
+
+- Q1: slice 1 first; slice 2 does NOT stand on `upward`. The builder runs in every PRODUCT at its start: where it and the translator bind one path to two cells, the code reads one place and the record aims at another, in silence. **The one method is a module that both the walk and the product's builder link**: say in the page where it lives and that a product carries it at its start.
+- Q2: `copy` does nothing to the record (:2418, «`copy` preserves target-record addresses»): new slots hold the old addresses. `merge` and the Thread's copier: a place of a primitive TYPE is its own arena record (:330), mapped as any record; merge pulls the target in (:2580), the copier refuses a target outside the copied part by words. Only an element INLINE in an Array's storage has no record: the Array's map plus the position — the separate slice.
+- «Static» is a property of the PLACE (17.2, 7.6.2): an explicit path `\cell`, `A\b\c` names the graph's record — static; a BARE name of a primitive sibling in DATA (`p :@int @cell`) names the call's own place — not static, stays as written, filled in the frame; a bare name of a Structure is static (:2268). Slice 2 has one case of each: `@(\cell)` becomes a record; `@cell` stays and two calls get two addresses.
+- Slice 2: a target whose TYPE is not admitted: the declaration stays as written, the ordinary refusal at evaluation; no second place that refuses.
+- Slice 3: «before any code runs» is «before the builder hands the graph out» (also a `sys.fromLmx` in the middle of a run); a later name that matches two declarations is refused by words (the walk's `hits != 1`).
+- Slice 4: a case first; if `parent(A)\B` is not read and evaluated today, tell fable_pc what the Reader answers.
+- Proof: add copy_path_stored stays green, and one merge of a Structure that holds such a pointer.
+- Cost: slices 2 and 3 add work to every product's start: give speed's call count of a start before and after with each.

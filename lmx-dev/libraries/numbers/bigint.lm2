@@ -51,6 +51,15 @@ BigInt:
             words :@uint32_t 0
             count :size_t c.lmx_bigint_from_magnitude(0 value @words)
             return: BigInt\words_count_to_bigint\kept(words count)
+    # the Array of the words of a value. An element of an Array that was never given a value is a cell of zeros: no number is there, and the program ends by words
+    value_to_words:
+        value :bigint
+        return: @KernelLmx
+        held:
+            words :@KernelLmx (cast: (@KernelLmx) value)
+            if: words = 0
+                c.lmx_bigint_stop("a bigint that was never given a value is read")
+            return: words
     left_right_to_bigint:
         left :bigint
         right :bigint
@@ -72,8 +81,8 @@ BigInt:
         operation :int
         return: bigint
         applied:
-            first :@KernelLmx (cast: (@KernelLmx) left)
-            second :@KernelLmx (cast: (@KernelLmx) right)
+            first :@KernelLmx BigInt\value_to_words\held(left)
+            second :@KernelLmx BigInt\value_to_words\held(right)
             words :@uint32_t 0
             count :size_t c.lmx_bigint_apply(operation (cast: (@uint32_t) first\storage) length(first) (cast: (@uint32_t) second\storage) length(second) @words)
             return: BigInt\words_count_to_bigint\kept(words count)
@@ -82,7 +91,7 @@ BigInt:
         exponent :int
         return: bigint
         power:
-            first :@KernelLmx (cast: (@KernelLmx) left)
+            first :@KernelLmx BigInt\value_to_words\held(left)
             words :@uint32_t 0
             count :size_t c.lmx_bigint_power((cast: (@uint32_t) first\storage) length(first) exponent @words)
             return: BigInt\words_count_to_bigint\kept(words count)
@@ -108,14 +117,14 @@ BigInt:
         return: int
         # -1, 0 or 1
         compared:
-            first :@KernelLmx (cast: (@KernelLmx) left)
-            second :@KernelLmx (cast: (@KernelLmx) right)
+            first :@KernelLmx BigInt\value_to_words\held(left)
+            second :@KernelLmx BigInt\value_to_words\held(right)
             return: c.lmx_bigint_compare((cast: (@uint32_t) first\storage) length(first) (cast: (@uint32_t) second\storage) length(second))
     value_to_bigint:
         value :bigint
         return: bigint
         negate:
-            operand :@KernelLmx (cast: (@KernelLmx) value)
+            operand :@KernelLmx BigInt\value_to_words\held(value)
             words :@uint32_t 0
             count :size_t c.lmx_bigint_negate((cast: (@uint32_t) operand\storage) length(operand) @words)
             return: BigInt\words_count_to_bigint\kept(words count)

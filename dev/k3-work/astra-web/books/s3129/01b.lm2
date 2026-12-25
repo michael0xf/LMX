@@ -1,0 +1,11 @@
+Probe:
+    import: @layout
+    return: int
+    run:
+        pool :@KernelArena Message\chunk_size\open(4096U)
+        tMem :@KernelArena Message\canonical_chunk_size\open(pool 4096U)
+        t :@KernelLmx Thread\arena_graph_limit\create(tMem Graph\arena_parent_count\create(tMem 0 0U) 1000U)
+        flags :@ThreadFields Thread\item_to_ref_ThreadFields\fields(t)
+        Memory\flag_value\store(flags\success 0)
+        Turn\item_now_body_status\finish(t 3U 1)
+        return: Memory\flag\load(flags\success)

@@ -173,12 +173,25 @@ today (`sign_assign_glued_refused`, REFUSED 207).
 | R4 | `x: a?b:c`, `x: a ?b :c`, `f(a?b:c)` | a question mark needs its own colon, both spaced | «A **separate colon** divides the alternatives»; «The question mark has no partner, so the conditional expression is incomplete» (`G:779-781`) | 6 |
 | R5 | `y: f()g`, `a[1]b` | a word stands glued after the closing bracket of a call or of an index | between two fields stands a space, a comma, or a boundary «inside attached unary, call, type and path forms» (`G:1398-1404`, the EBNF's field_boundary); a word after `)` of a call or `]` of an index is none of those. **Corrected on 22 December:** `(1)x` is NOT of this kind: it is the occurrence form of a name, valid wherever a name is (`html/LMX_semantics.en.md` :849, «A frame reference, path step, call target or named actual uses `(i)name`»), one composite name of two parts | 1 |
 | R6 | `b: "abc` and the line ends | a quoted text does not close on its line | «An unescaped physical newline before the closing quote is an error» (`G:233`) | 3 |
-| R7 | `x: x@y`, `a\@b` | an @ touches a word on both sides | «Attached prefix `@x` takes an address; attached postfix `x@` dereferences» (`G:152`); to address a path, `@(S\field)` (`G:745`). **D** | 2 |
-| R8 | ``x: a.`op` `` | an exact name stands glued after a dot | «There are no historical dotted aliases» (`D:65`); the name rules give a dot inside a word, not before a quoted one. **D** | 1 |
+| R7 | `x: x@y` (**`a\@b` taken out on 24 December, see below the table**) | a word stands glued after a postfix `@`, as in R5 | «Attached prefix `@x` takes an address; attached postfix `x@` dereferences» (`G:152`); to address a path, `@(S\field)` (`G:745`). **D** | 2 |
+| R8 | ``x: a.`op` `` (**withdrawn on 24 December, see below the table: it is a reading**) | an exact name stands glued after a dot | «There are no historical dotted aliases» (`D:65`); the name rules give a dot inside a word, not before a quoted one. **D** | 1 |
 | R9 | an exact name that never closes | an exact name is not closed | «The closing backtick is required» (`G:186`) | — |
 
 `x: a ?b :c` is refused today as «not written yet» by the accepted record `colon_04b_spacing5`; that record moves to
 R4's words.
+
+**Corrected on 24 December by the author's word on `p\@field`** («Там должны быть просто приоритеты, причем здесь \@ ?»,
+`LMX_blog/2026-12-24-path-and-address-by-priorities.md`). A spelling that the order of signs reads gets no refusal of
+its own.
+- **R7, `a\@b`: no refusal.** «Prefix `@` binds before postfix `@`, which binds before path `\`» (`G:745`): it is
+  `a\(@b)`, a computed step, the same graph as the spelling with the brackets. `x@y` stays an error, and by adjacency
+  alone: a word glued after a postfix sign, the fault of R5 (`f()g`), with no rule about `@` on two sides.
+- **R8, ``a.`op` ``: no refusal (D).** «One dot between an initial identifier and its first member is accepted for
+  any identifier root» (`G:1091`), and an exact name is a name, whole token (`G:166`, `G:175`). So it is the root `a`
+  and its first member `` `op` ``. The sentence I cited («no historical dotted aliases») is about `a .+ b`, not this.
+- **R3 stays:** the dot is no sign of the order (`G:745` names calls, indices, the two `@` and `\`); the book gives
+  it one place, after an initial identifier, and `.(`; a step after a call or an index is written `\`.
+- **R5 stays:** adjacency.
 
 ## 4. Messages with no record in this run
 

@@ -166,3 +166,30 @@ places finder counts (the grammar's paragraph, examples). The journal's entry of
 shown to him) and the three consequences (the name before the dot is the root Structure the file declares, not the
 file's name; without the dot a connected name is not found; `include: "<x.h>"` unchanged, `c.name`). Relayed to
 Opus, who orders the work. Point 2 of «The decision» of 24 December is replaced by this section.
+
+## 25 December, later: the FILE names the root (the author; replaces consequence 1 above)
+
+His words in my chat, word for word: «Сейчас получается что корневые примитивы подключаемого файла выпадают -- к
+ним не обратиться так как они не структуры. […] И изначально в языке у нас именно файл задавал название корневой
+структуры, это постепенно потеряли так как я не обращал внимание и уже сделали bindings корневых структур.
+Наверное это нельзя пускать на самотек потому что уже превратилось в баг архитектуры. […] предложение opus про
+файл по-моему лучше (поправь если не так)»; «то есть в bindings где зачем то повторяется math внутри math нужно
+убрать вложенную структуру -- достаточно одного math»; «добавь в задание переделку всех bindings под это правило».
+
+So consequence 1 of the section above (the name before the dot is the root Structure the file DECLARES) is
+replaced: **an included file IS a Structure named by the file** (no folders, no extension); what is written at
+its root — Structures, variables, a `const` block — is its field: `parts.Parser\read`, `parts.limit`,
+`parts.const\size`. My consequence 1 had followed the grammar's present sentence («When that file declares a
+kernel package…»), which is the drift he names. Consequences 2 and 3 stand. The spelling of package paths in
+programs does not change; the package FILES lose the wrapper root (26 of the 27 files of
+docs/core_catalog/bindings open with a root named as the file).
+
+The task for Astra (documents, drafts, all bindings): TASK-ASTRA-FILE-IS-THE-ROOT-20261225.md, written at his
+order; Opus added a section and committed it. The kernel is ours.
+
+**(c) decided with Opus: one file a package.** `number.lm2` holds `decimal:`, `bigint:`, `real:`, `power:`. No
+form of the language makes a field's content another file: an `include` opens access with the dot and puts
+nothing into the graph, so `decimal: include: "decimal.lm2"` would need two dots; `import` would give the names
+through the frame and leave two spellings for one library; the tool laying files under one root is a graph no
+text shows. The author's catalogue has one file a package already. Two connected files of one name: refused by
+the general rule. Not opened: the kernel's own tree, laid by the tool from many files, included by nobody.

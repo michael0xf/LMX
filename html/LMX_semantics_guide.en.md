@@ -666,6 +666,8 @@ Shared:
 
 `Shared\update()` returns **1**. The call `read(8)` passes 8 into the input of `read`. The `x` of `update` remains 1. If `update` writes `x := 5` and calls `read()`, then `read` receives 5 from the active frame. In both cases assigning to a declared input updates only that call’s place.
 
+A reader who knows classes will recognise the work with instances here: every call gets places of its own, as an instance gets fields of its own. The difference is that LMX has no separate class. The description is itself an object in the graph, a `prototype`, the object that others are made after: the written Structure `Shared` exists and keeps its `x :int 1`. A call makes a temporary frame after it, and the prototype itself changes only through an explicit path into the graph, such as `Shared\x := 5`.
+
 Move `change` into a separate branch with no input `x`.
 
 ```lmx

@@ -1770,3 +1770,22 @@ an active frame. Cases: `` `acceleration`8 `` 4; `` 8`acceleration` `` 16; `` 8 
 Open before the two-sided form: a user operation has the highest precedence (`200 Percent\addPercent 5 * 2` is
 420), so the grouping by the table must know the registered forms first; where that grouping is done today is
 asked of examples.
+
+**Section 49, a second question of examples (25 Dec): what a read of an input with no value does.** 9.1.4: reading
+a place that has no value yet is checked by compiled L3 at compile and by the interpreter when the read is
+reached; it is not in the list of what an operation checks while running. :1237: `required` is the program's own
+requirement and the translator refuses a direct call that does not meet it, native L2 included. Ruled: (a) the
+second fact «has no value» beside `lm_absent` only for a method whose own text compares an input with nil; (b) no
+check at each read in native L2 (it would need the fact handed to every method for every non-required input — not
+a cheap check at the operation) and no refusal of a call that hands `nil` to a method that never compares with
+nil (the language's way is `required`). Native L2 reads the zero-filled place, as for an omitted input today; the
+interpreter refuses at the read. A method that compares with nil and is called through a reference: its address
+refused, 15, like `method_ref_hidden`, until the signature can carry the fact.
+
+## 50. Packages in a product's own text (25 Dec; fifth)
+
+fifth: every product carries package cells or may, so the doubt «a package means whole» left no product own; the
+translator keeps packages in the own text, counted from kernel_end like the program's cells — what the judge's cut
+did (464 alike). Agreed: a package is what the program connected; the doubt is struck from the rule. The 49 not
+built for package flags are judged by the acceptance. Coming by the author's rule of today: a package is one file
+and one root cell named by the file — the numbering changes by count only.

@@ -58,9 +58,12 @@ The eleven rows whose label heads several lines are removed by the name of their
 - `kernel-216-over-215.patch`: the same 46 removals over kernel 215 (fd4d6a9c3), 729 lines; `patch -p1 --dry-run`
   on a clean 215 copy: ok. Generations of the 215 copy: GENERATIONS EQUAL on the first run, no refusal; generated C
   5 198 412 bytes before and after, only the stamp line differs.
-- Windows and macOS branches: no removed name is called inside an `os: win` or `os: mac` branch of any .lm2 of
-  kernel 215 (41 distinct names, scanned by indentation). The Linux generations do not walk those branches; the
-  translation for the Windows row itself was not run here (the target is the host's, see tools/lmx_dev/target_row.sh).
+- Windows and macOS: the C is one for every platform; its branches (`_WIN32`, `__APPLE__`) are in the C itself
+  (seed/linux/lmx.c). The Windows link check, `sh tools/lmx_dev/win32_check.sh <log> kernel=<C>`, compiled and linked
+  the generated C of the 215 copy with the 46 removals: `win32: 1 programs compiled and linked, not a word`; the untouched
+  215 gives the same line. The generated C holds 39 `_WIN32` and 7 `__APPLE__` lines. No cross compiler for macOS here:
+  mac's translation of the 215 copy is the macOS proof (asked on 25 December). Also, no removed name is called inside an
+  `os: win` or `os: mac` branch of any .lm2 of kernel 215 (41 distinct names, scanned by indentation).
 - `MANIFEST.tsv`: the 96 rows.
 
 ## Not done

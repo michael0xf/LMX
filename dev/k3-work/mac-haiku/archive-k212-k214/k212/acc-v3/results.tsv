@@ -1,0 +1,20 @@
+CONTROL_FOREST	PASS
+INTERP	FAIL exit 10, expected 0
+MF01	FAIL exit 4, expected 0
+MF01-TWIN	FAIL exit 4, expected 1
+MF02	PASS
+MF03	FAIL exit 3, expected 0
+MF04	FAIL exit 3, expected 0
+MF05	PASS
+MF06	PASS
+MF07	PASS
+MF08	PASS
+MF09	PASS
+MF10	PASS
+MF11	PASS
+MF12	PASS
+MF13	PASS
+MF14	REFUSED the tool's exit 11: moveField takes three arguments: the Structure, its new Parent and the index Box
+MF15	PASS
+MF16	FAIL exit 139, expected 0
+MF17	FAIL exit 139, expected 0

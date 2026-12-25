@@ -1,0 +1,4 @@
+PL1	TCC /Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/k213/acc-probe-mf/PL1/product/lmx.c:96707: error: cannot convert 'void *' to 'struct KernelLmx'
+PL2	REFUSED the tool's exit 15: a form is not written yet: an operation whose operands only a conversion joins =
+PN1	REFUSED the tool's exit 15: a form is not written yet: name Box
+PP1	PASS

@@ -1,0 +1,5 @@
+moveField takes three arguments: the Structure, its new Parent and the index Box
+in MF14\run
+the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice
+at the name cast
+tool: exit 11

@@ -1,0 +1,54 @@
+CONTROL_FOREST	PASS
+INTERP	FAIL exit 7, expected 0
+MF01	REFUSED the tool's exit 15: a form is not written yet: name Former
+MF01-TWIN	REFUSED the tool's exit 15: a form is not written yet: name Former
+MF02	REFUSED the tool's exit 15: a form is not written yet: name Former
+MF03	REFUSED the tool's exit 15: a form is not written yet: name Box
+MF04	REFUSED the tool's exit 15: a form is not written yet: name Former
+MF05	REFUSED the tool's exit 15: a form is not written yet: name Box
+MF06	REFUSED the tool's exit 15: a form is not written yet: name Box
+MF07	REFUSED the tool's exit 15: a form is not written yet: name Former
+MF08	PASS
+MF09	PASS
+MF10	PASS
+MF11	PASS
+MF12	PASS
+MF13	PASS
+MF14	REFUSED the tool's exit 11: moveField takes three arguments: the Structure, its new Parent and the index Box
+MF15	REFUSED the tool's exit 15: a form is not written yet: name Box
+MF16	REFUSED the tool's exit 15: a form is not written yet: name Box
+MF17	REFUSED the tool's exit 15: a form is not written yet: name Box
+array_block_copy	PASS
+array_links_copy	PASS
+array_listed_structures	PASS
+arrays_family	PASS
+bigint_unary_place	PASS
+branch_copy	PASS
+c_type_place	PASS
+change_parent_written	PASS
+context_middle	PASS
+copy_address	PASS
+copy_merge_frame	PASS
+copy_path_block	PASS
+copy_path_inside	PASS
+copy_path_outside	PASS
+copy_path_stored	PASS
+decimal_case_array	PASS
+decimal_local	PASS
+element_copy	PASS
+graph_copy_bytes	PASS
+immutable_frame_copy	PASS
+interpreter_copy	PASS
+interpreter_forest	PASS
+interpreter_parent	PASS
+post_graphs	PASS
+post_made_inside	PASS
+post_values	PASS
+real_places	PASS
+ring_of_one_book	PASS
+root_field_copy	PASS
+sqlite_backup_busy	PASS
+sys_thread	PASS
+thread_names	PASS
+throws_copy_operator	PASS
+two_threads	PASS

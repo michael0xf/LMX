@@ -128,16 +128,51 @@ class Repo:
         self.path = str(path)
         self.cache = {}
         self.shorts = {}
+        self.batch = None  # one long-lived `git cat-file --batch-check` answers every name looked up here
+        # a missing object is missing: a partial clone must not fetch it from its remote (it is not there either)
+        self.env = dict(os.environ, GIT_NO_LAZY_FETCH="1")
 
     def run(self, *args):
-        return subprocess.run(["git", "-C", self.path, *args], capture_output=True, text=True)
+        return subprocess.run(["git", "-C", self.path, *args], capture_output=True, text=True, env=self.env)
 
     def rev(self, spec):
+        """Object id of a name (commit^{commit}, commit:path, ...), or None when it is missing or ambiguous."""
         if spec not in self.cache:
-            r = self.run("rev-parse", "-q", "--verify", spec)
-            found = r.stdout.strip() if r.returncode == 0 else ""
-            self.cache[spec] = found or None
+            name = spec.split(":", 1)[1] if ":" in spec else ""
+            parts = name.split("/")
+            # a relative path is not a path of the repository; git refuses it and would end the batch process
+            if "\n" in spec or any(part in (".", "..") for part in parts):
+                self.cache[spec] = None
+            else:
+                self.cache[spec] = self._ask(spec)
         return self.cache[spec]
+
+    def _ask(self, spec):
+        for _attempt in (1, 2):
+            try:
+                if self.batch is None or self.batch.poll() is not None:
+                    self.batch = subprocess.Popen(["git", "-C", self.path, "cat-file", "--batch-check"],
+                                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                                  stderr=subprocess.DEVNULL, text=True, encoding="utf-8",
+                                                  errors="surrogateescape", env=self.env)
+                self.batch.stdin.write(spec + "\n")
+                self.batch.stdin.flush()
+                line = self.batch.stdout.readline()
+                if not line:
+                    raise OSError("the batch process ended")
+                line = line.rstrip("\n")
+                found = line.split(" ", 1)[0]
+                ok = not line.endswith((" missing", " ambiguous")) and FULL_SHA.fullmatch(found) is not None
+                return found if ok else None
+            except (BrokenPipeError, OSError, ValueError):
+                self.batch = None  # restart once; a second failure is a 'missing'
+        return None
+
+    def close(self):
+        if self.batch is not None and self.batch.poll() is None:
+            self.batch.stdin.close()
+            self.batch.wait()
+        self.batch = None
 
     def short(self, full, length):
         key = (full, length)
@@ -155,6 +190,8 @@ class Relinker:
         self.doc = json.loads(Path(args.report).read_text(encoding="utf-8"))
         self.gitlab = load_commits(args.gitlab_map) if args.gitlab_map else {}
         self.prev = load_commits(args.prev_map) if args.prev_map else None
+        self.extra = load_commits(args.extra_map) if args.extra_map else {}  # rule 6: resolve_unmapped.py's output
+        self.gl = Repo(args.gitlab_repo) if args.gitlab_repo else None
         report_n = str(self.doc.get("N") or "").lower()
         given = args.new_main.lower() if args.new_main else ""
         if given and report_n and given != report_n:
@@ -175,7 +212,8 @@ class Relinker:
         if self.new.rev(self.N + "^{commit}") is None:
             die(f"N is not a commit of {args.new_repo}")
         self.old_ok = bool(self.old and self.old.rev(self.old_main + "^{commit}"))
-        self.keys = sorted({*self.report, *self.gitlab, *(self.prev or {}), self.old_main, *self.dropped, *self.gone})
+        self.keys = sorted({*self.report, *self.gitlab, *(self.prev or {}), *self.extra, self.old_main,
+                            *self.dropped, *self.gone})
         self.new_values = {v for v in self.report.values() if v} | {self.N}
         self.rows = []
         self.edits = collections.defaultdict(list)
@@ -224,6 +262,8 @@ class Relinker:
             return "5", None, "11-Dec map: cut and not in GitLab map"
         if self.gitlab.get(full):
             return "4", self.gitlab[full], "cut: GitLab"
+        if self.extra.get(full):
+            return "6", self.extra[full], "unique match by author date, author, e-mail and message (rule 6)"
         if full in self.report and self.report[full] is None:
             return "5", None, "cut: the report gives it no new SHA"
         if full in self.dropped or full in self.gone:
@@ -249,6 +289,24 @@ class Relinker:
         if before is None:
             return "absent-at-old"
         after = self.new.rev(spec_new)
+        if after is None:
+            return "absent-at-new"
+        return "same" if before == after else "differs"
+
+    def pair_verdict(self, old_sha, new_sha, path):
+        """Rule 6's byte check: the file at the old commit and at its GitLab commit must be the same object."""
+        if self.old is None or self.gl is None:
+            return "no-repository"
+        if self.old.rev(old_sha + "^{commit}") is None:
+            return "old-commit-missing"
+        if self.gl.rev(new_sha + "^{commit}") is None:
+            return "new-commit-missing"
+        if path == "":
+            return "no-path"
+        before = self.old.rev(f"{old_sha}:{path}")
+        if before is None:
+            return "absent-at-old"
+        after = self.gl.rev(f"{new_sha}:{path}")
         if after is None:
             return "absent-at-new"
         return "same" if before == after else "differs"
@@ -301,16 +359,21 @@ class Relinker:
                 row.update(action="keep", target=full)
             elif rule == "5":
                 row.update(action="keep")
-            if rule in ("1", "2", "3", "4") and target:
+            if rule in ("1", "2", "3", "4", "6") and target:
                 if rule == "1":
                     # a bracket right after the link may belong to the path (the match stops before it): no check then
                     cut_risk = data[m.end():m.end() + 1] in (b"(", b"[")
                     row["check"] = "cut-path-risk" if cut_risk else self.path_verdict(kind, path_of(core))
                     row["reason"] = f"{note}; byte check {row['check']}"
                     allowed = row["check"] == "same"
+                elif rule == "6":
+                    cut_risk = data[m.end():m.end() + 1] in (b"(", b"[")
+                    row["check"] = "cut-path-risk" if cut_risk else self.pair_verdict(full, target, path_of(core))
+                    row["reason"] = f"{note}; byte check {row['check']}"
+                    allowed = row["check"] == "same"
                 else:
                     allowed = True
-                if rule == "4":
+                if rule in ("4", "6"):
                     new_bytes = self.gitlab_bytes(head, kind, target, core, tail)
                 else:
                     new_bytes = head + self.short_text(target, token).encode() + core + tail
@@ -398,10 +461,12 @@ class Relinker:
             if path.is_symlink() or not path.is_file():
                 continue
             self.files_seen += 1
-            data = path.read_bytes()
-            if b"\0" in data[:8000]:
-                self.binary += 1
-                continue
+            with path.open("rb") as stream:
+                head = stream.read(8000)  # binary files are recognised by their first bytes, not read whole
+                if b"\0" in head:
+                    self.binary += 1
+                    continue
+                data = head + stream.read()
             skip = skip_reason(rel)
             if skip:
                 self.skipped[skip] += 1
@@ -523,6 +588,10 @@ def main(argv=None):
     parser.add_argument("--allow-dirty", action="store_true", help="write even if a file has uncommitted changes")
     parser.add_argument("--scan-dir", type=Path,
                         help="read the content of N's files from this folder (list from N's tree); dry runs only")
+    parser.add_argument("--extra-map", type=Path,
+                        help="rule 6: old -> new GitLab SHA for the commits no map knows (resolve_unmapped.py)")
+    parser.add_argument("--gitlab-repo", type=Path,
+                        help="the GitLab full-history repository: the byte check of rule 6 reads its trees")
     args = parser.parse_args(argv)
     relinker = Relinker(args)
     relinker.scan_all()
@@ -533,6 +602,9 @@ def main(argv=None):
         relinker.apply()
     else:
         print("dry run: nothing was written (add --write to change the files)")
+    for repo in (relinker.new, relinker.old, relinker.gl):
+        if repo is not None:
+            repo.close()
     return 0
 
 

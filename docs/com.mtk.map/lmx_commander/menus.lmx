@@ -5,6 +5,7 @@ document:
     bookmark: "Закладка"
     bookmarkKey: "Alt+B"
     terminalsKey: "Alt+T"
+    toolsKey: "Alt+Y"
     terminalsTitle: "Терминалы и закладки"
     full: "F9 PICKFILES PICKCOMMANDS OPTIONS FONT THEME RIGHTS SYSTEM SERVICE STARTUP KEYS ABOUT F1 PROTECTED GRANTS REVOKE ACCESS COLORS POINTER RESET"
     item:
@@ -220,6 +221,34 @@ document:
                 key: "ABOUT"
                 caption: "О программе"
     item:
+        key: "TOOLS"
+        caption: "Tools"
+        payload:
+            item:
+                key: "APPS"
+                action: "menu"
+                caption: "Приложения"
+            item:
+                key: "CALC"
+                action: "calculate"
+                caption: "Калькулятор"
+            item:
+                key: "PLAYER"
+                action: "audio"
+                caption: "MP3-плеер"
+            item:
+                key: "NOTES"
+                action: "note"
+                caption: "Блокнот"
+            item:
+                key: "ARCHIVE"
+                action: "archive"
+                caption: "Архивы ZIP"
+            item:
+                key: "JOBS"
+                action: "menu"
+                caption: "Процессы"
+    item:
         key: "APPS"
         caption: "Приложения"
         payload:
@@ -239,14 +268,27 @@ document:
                 key: "ARCHIVE"
                 caption: "🗄  Архивы"
             item:
+                key: "JOBS"
+                caption: "🖥  Процессы"
+            item:
+                key: "F1"
+                caption: "❓  Справка"
+            item:
+                key: "DEVICE"
+                caption: "📱  Устройство"
+            item:
+                key: "DESKTOP"
+                caption: "Приложения компьютера"
+    item:
+        key: "DEVICE"
+        caption: "Устройство"
+        payload:
+            item:
                 key: "CONTACTS"
                 caption: "☎  Контакты"
             item:
                 key: "NOTIFY"
                 caption: "🔔  Уведомления"
-            item:
-                key: "JOBS"
-                caption: "▣  Процессы"
             item:
                 key: "SYSTEM"
                 caption: "⚙  Настройки приложений"
@@ -256,9 +298,19 @@ document:
             item:
                 key: "LOCATION"
                 caption: "⌖  Моё местоположение"
+    item:
+        key: "CALC_RESULT"
+        caption: "Результат"
+        payload:
             item:
-                key: "F1"
-                caption: "?  Справка"
+                key: "CONTINUE"
+                caption: "Продолжить с результатом"
+            item:
+                key: "CORRECT"
+                caption: "Изменить выражение"
+            item:
+                key: "CALC"
+                caption: "Новое выражение"
     item:
         key: "SHARE"
         caption: "Поделиться"
@@ -296,47 +348,11 @@ document:
         caption: "MP3-плеер"
         payload:
             item:
-                key: "LOAD"
-                caption: "Открыть мои файлы"
-            item:
                 key: "FOLDER"
-                caption: "Добавить папку"
+                caption: "Открыть каталог"
             item:
-                key: "PLAY"
-                caption: "▶  Воспроизвести"
-            item:
-                key: "PAUSE"
-                caption: "Ⅱ  Пауза"
-            item:
-                key: "STOP"
-                caption: "■  Стоп"
-            item:
-                key: "PREV"
-                caption: "◀  Предыдущий файл"
-            item:
-                key: "NEXT"
-                caption: "▶  Следующий файл"
-            item:
-                key: "PREVDIR"
-                caption: "Предыдущая папка"
-            item:
-                key: "NEXTDIR"
-                caption: "Следующая папка"
-            item:
-                key: "SEEK"
-                caption: "Назад на секунду"
-            item:
-                key: "AHEAD"
-                caption: "Вперёд на секунду"
-            item:
-                key: "LOOP"
-                caption: "Повтор"
-            item:
-                key: "RANDOM"
-                caption: "Случайный порядок"
-            item:
-                key: "QUEUE"
-                caption: "Список воспроизведения"
+                key: "LOAD"
+                caption: "Выбрать файлы"
     item:
         key: "JOBS"
         caption: "Процессы"
@@ -416,6 +432,9 @@ document:
             item:
                 key: "TERMINALS"
                 caption: "Terminals"
+            item:
+                key: "TOOLS"
+                caption: "Tools"
             item:
                 key: "OPTIONS"
                 caption: "Options"

@@ -136,12 +136,12 @@ def viewer(e, root):
 
 
 def window_check(e, root):
-    session = Session(e, root)
+    session = Session(e, root, example=True)
     state = session.update({})
     app, child = session.app, session.targets['0/0.2']
     assert app.page.items[0].payload['book']['chapter'] == '11'
     assert app.page.items[1].kind == 'buttons' and len(state['rows'][2]['buttons']) == 10
-    assert len(state['rows'][0]['buttons']) == 6
+    assert len(state['rows'][0]['buttons']) == 7
     assert [x['height'] for x in state['styles'].values()] == ['20', '16', '18']
     duplicate = doc.external(e, (doc.DRAFT / 'layout.lmx').read_bytes())
     assert duplicate.items[1].kind == 'workspace'
@@ -211,12 +211,12 @@ def source_view(e, root):
         for row in page.items:
             assert len(row.ink) == len(row.caption)
         assert page.items[0].ink == 'hhhhhp'
-        assert page.items[1].ink == '    hh pnnn mm ccccccccc'
+        assert page.items[1].ink == '    nn pnnn mm ccccccccc'
         assert page.items[2].ink == '    hhhhp sss cccccc'
     status, ink = e.syntax('input:\n    value := call(42\n')
     assert status[0] and status[1] and 'ffffpmm' in ink
     status, ink = e.syntax('input:\n    ⛳ :int 5\n')
-    assert not status[0] and ink[11] == 'h'
+    assert not status[0] and ink[11] == 'n'
     status, ink = e.syntax('row:\n    a :: @Row\n    x := c.sqrt(4)\n')
     assert 'g oo onnn' in ink and 'ddddddpmp' in ink
     html = window().decode()
@@ -369,8 +369,88 @@ def relative_paths(e, root):
     print('selected ancestor, nested exclusions, equal names, retry, reverse order, prefix boundary OK')
 
 
-def screens(e, root):
+def tools(e, root):
+    import base64
+    from unittest.mock import patch
+    from desktop import applications
+
+    directory = root / 'applications'
+    icons = root / 'icons'
+    folder = icons / '32x32/apps'
+    directory.mkdir()
+    folder.mkdir(parents=True)
+    # Tiny test fixture. No installed applications are required.
+    sample = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII='
+    (folder / 'demo.png').write_bytes(base64.b64decode(sample))
+    text = '[Desktop Entry]\nType=Application\nName=App\nName[ru]=Пример\nIcon=demo\nExec=never-run\n'
+    (directory / 'demo.desktop').write_text(text)
+    (directory / 'hidden.desktop').write_text(text + 'Hidden=true\n')
+    (directory / 'escape.desktop').write_text(text.replace('Icon=demo', 'Icon=../../demo'))
+    (root / 'outside').write_text(text)
+    (directory / 'link.desktop').symlink_to(root / 'outside')
+    apps = applications(directory, icons)
+    assert len(apps) == 2 and apps[0].image == sample and not apps[1].image
+
     session = Session(e, root)
+    app = session.app
+    session.update({})
+    assert [p.folder.name for p in app.pages] == ['MIX', 'LMX']
+    assert app.upper == app.menus['F9'][1] and all(t.at == 0 for t in app.trails)
+    raw = (doc.DRAFT / 'menus.lmx').read_bytes()
+    try:
+        e.tools(raw.replace(b'action: "audio"', b'action: "unknown"'), app.menus['TOOLS'][1])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('unknown launch action')
+
+    def turn(key):
+        return session.update(dict(path='0', key=key))['rows'][1]['child']
+
+    def choose(key):
+        index = next(i for i, item in enumerate(app.page.items) if item.key == key)
+        return session.update(dict(path='0', index=index, open=True))['rows'][1]['child']
+
+    for side in (0, 1):
+        if app.side != side:
+            turn('TAB')
+        other = app.pages[1-side]
+        assert turn('F9')['full'] == 1
+        assert not choose('TOOLS')['full'] and app.side == side
+        with patch('manager.applications', return_value=apps):
+            panel = choose('APPS')['panels'][side]
+        assert any(item.get('icon') == sample for item in panel['rows'])
+        choose('desktop:demo.desktop')
+        assert app.page.title == 'Пример' and 'never-run' not in str(app.page.raw)
+        turn('ESC')
+        choose('CALC')
+        for char in '0.1+0.2':
+            turn(char)
+        turn('ENTER')
+        assert app.page.title == 'Результат' and app.page.current.caption == '0.3'
+        turn('ENTER')
+        assert app.console.text == '0.3'
+        choose('CONTINUE')
+        assert app.page.editor.text == '0.3'
+        turn('+')
+        turn('2')
+        turn('ENTER')
+        assert app.page.current.caption == '2.3'
+        choose('CORRECT')
+        assert app.page.editor.text == '0.3+2'
+        app.visit(0)
+        turn('TOOLS')
+        assert choose('PLAYER')['panels'][side]['media'] == 'FOLDER'
+        session.update(dict(path='0', tracks=['1.mp3', '2.MP3'], folder='Папка'))
+        assert app.page.current.payload == 'TRACK-0'
+        assert turn('DOWN')['panels'][side]['media'] == 'TRACK-1'
+        assert app.pages[1-side] is other
+        app.visit(0)
+    print('Tools, two sides, launcher icons, calculator continuation and audio directory OK')
+
+
+def screens(e, root):
+    session = Session(e, root, example=True)
     app = session.app
     def state(w,h):
         return session.update(dict(width=w, height=23, screenWidth=w, screenHeight=h))['rows']
@@ -385,7 +465,7 @@ def screens(e, root):
     for w,h in [(900,500), (500,900), (500,500)]:
         rows = state(w,h)
         ws = rows[1]['child']
-        assert len(rows[0]['buttons']) == 6 and len(rows[2]['buttons']) == 10
+        assert len(rows[0]['buttons']) == 7 and len(rows[2]['buttons']) == 10
         assert rows[2]['leading'] == int(h > w) and rows[0]['leading'] == 0
         assert rows[2]['columns'] == (5 if h > w else 10)
         assert ws['stacked'] == (h>w) and [p['side'] for p in ws['panels']] == [0,1]
@@ -400,7 +480,7 @@ def screens(e, root):
         assert ws['active'] == side and not ws['full']
         assert {row['detail'] for row in ws['panels'][side]['rows']} >= {'CALC','PLAYER'}
         ws = turn('PLAYER')
-        assert ws['panels'][side]['media'] == 'LOAD'
+        assert ws['panels'][side]['media'] == 'FOLDER'
         trails = [(t.at, t.entries[t.at]) for t in app.trails]
         ws = turn('OPTIONS')
         assert ws['full'] == 1 and len(ws['panels']) == 1
@@ -424,7 +504,7 @@ def screens(e, root):
 
 def terminals(e, root):
     import time
-    session = Session(e, root)
+    session = Session(e, root, example=True)
     app = session.app
     def turn(**event):
         return session.update(dict(path='0', **event))
@@ -475,7 +555,7 @@ def terminals(e, root):
     assert app.side == 0 and app.page.folder == root/'MIX'
     portrait = session.update(dict(width=680, height=36, screenWidth=700, screenHeight=1100))
     assert portrait['rows'][2]['columns'] == 5 and len(portrait['rows'][2]['buttons']) == 10
-    assert [t for k,t in portrait['rows'][0]['buttons']][::5] == ['Top', 'Bottom']
+    assert [t for k,t in portrait['rows'][0]['buttons'] if k in ('LEFTMENU','RIGHTMENU')] == ['Top', 'Bottom']
     app.press('TERMINALS')
     assert [r.caption for r in app.page.items[:2]] == ['Top', 'Bottom']
     app.press('ESC')
@@ -561,6 +641,6 @@ if __name__ == '__main__':
         with tempfile.TemporaryDirectory() as tmp:
             window_check(engine, Path(tmp))
         vt_screen(engine)
-        for test in (source_view, collections, relative_paths, screens, terminals):
+        for test in (source_view, collections, relative_paths, tools, screens, terminals):
             with tempfile.TemporaryDirectory() as tmp:
                 test(engine, Path(tmp))

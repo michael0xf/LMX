@@ -1,0 +1,332 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+# The build reads service.lmx in its own directory. Only validated tokens and
+# decimal constants can enter the generated source. No user text is a format.
+ServiceWriter:
+    import: @layout
+    import: service.*
+    model:
+        spec :@ServiceModel
+        declarations:
+            c.puts("# Generated from service.lmx by the service package.")
+            c.puts("include: \"<stdio.h>\"")
+            c.puts("include: \"<string.h>\"")
+            c.puts("")
+            c.printf("%s:\n" spec\record)
+            i :int 0
+            while: i < spec\count
+                f :@ServiceField service.field\at(spec i)
+                if: f\code
+                    c.printf("    %s :@char 0\n" f\name)
+                else:
+                    c.printf("    %s :int 0\n" f\name)
+                i := i + 1
+            c.puts("")
+            c.printf("%sStore:\n" spec\record)
+            c.puts("    import: @layout")
+            c.puts("    import: @db.sqlite")
+            c.puts("    sql:")
+            c.puts("        return: @char")
+            c.puts("        schema:")
+            c.printf("            return: \"CREATE TABLE IF NOT EXISTS %s(" spec\table)
+            i := 0
+            while: i < spec\count
+                f :@ServiceField service.field\at(spec i)
+                if: i != 0
+                    c.printf(", ")
+                c.printf("%s " f\name)
+                if: f\code
+                    c.printf("TEXT")
+                    if: i = spec\keyIndex
+                        c.printf(" PRIMARY KEY")
+                    c.printf(" NOT NULL")
+                else:
+                    c.printf("INTEGER NOT NULL CHECK(%s BETWEEN %d AND %d)" f\name f\min f\max)
+                i := i + 1
+            c.puts(")\"")
+            c.puts("        insert:")
+            c.printf("            return: \"INSERT INTO %s(" spec\table)
+            ServiceWriter\model\columns(spec)
+            c.printf(") VALUES(")
+            i := 0
+            while: i < spec\count
+                if: i != 0
+                    c.printf(",")
+                c.printf("?%d" (i + 1))
+                i := i + 1
+            c.printf(") ON CONFLICT(%s) DO NOTHING\"\n" spec\key)
+            c.puts("        find:")
+            c.printf("            return: \"SELECT ")
+            ServiceWriter\model\columns(spec)
+            c.printf(" FROM %s WHERE %s=?1\"\n" spec\table spec\key)
+            c.puts("        probe:")
+            c.printf("            return: \"SELECT ")
+            ServiceWriter\model\columns(spec)
+            c.printf(" FROM %s LIMIT 1\"\n" spec\table)
+        columns:
+            i :int 0
+            while: i < spec\count
+                f :@ServiceField service.field\at(spec i)
+                if: i != 0
+                    c.printf(",")
+                c.printf("%s" f\name)
+                i := i + 1
+        # The same order fixes method parameters, placeholders and columns.
+        bindings:
+            c.puts("    fields:")
+            c.puts("        stmt :@")
+            i :int 0
+            while: i < spec\count
+                f :@ServiceField service.field\at(spec i)
+                if: f\code
+                    c.printf("        %s :@char\n" f\name)
+                else:
+                    c.printf("        %s :int\n" f\name)
+                i := i + 1
+            c.puts("        return: int")
+            c.puts("        bind:")
+            i := 0
+            while: i < spec\count
+                f :@ServiceField service.field\at(spec i)
+                if: f\code
+                    c.printf("            if: db.sqlite\\statement_place_text_to_int\\bind(stmt %d %s) != 0\n" (i + 1) f\name)
+                else:
+                    c.printf("            if: db.sqlite\\statement_place_int_to_int\\bind(stmt %d %s) != 0\n" (i + 1) f\name)
+                c.puts("                return: -1")
+                i := i + 1
+            c.puts("            return: 0")
+            c.puts("    row:")
+            c.puts("        database :@")
+            c.printf("        item :@%s\n" spec\record)
+            c.puts("        return: int")
+            c.puts("        insert:")
+            c.printf("            stmt :@ db.sqlite\\db_text_to_ref\\prepare(database %sStore\\sql\\insert())\n" spec\record)
+            c.puts("            if: stmt = 0")
+            c.puts("                return: -1")
+            c.puts("            result :int -1")
+            c.printf("            if: %sStore\\fields\\bind(stmt" spec\record)
+            i := 0
+            while: i < spec\count
+                f :@ServiceField service.field\at(spec i)
+                c.printf(" item\\%s" f\name)
+                i := i + 1
+            c.puts(") = 0")
+            c.puts("                if: db.sqlite\\statement_to_int\\step(stmt) = db.sqlite\\code\\done()")
+            c.puts("                    result := db.sqlite\\db_to_int\\changes(database)")
+            c.puts("            db.sqlite\\statement_to_int\\finalize(stmt)")
+            c.puts("            return: result")
+            c.puts("        find:")
+            c.printf("            stmt :@ db.sqlite\\db_text_to_ref\\prepare(database %sStore\\sql\\find())\n" spec\record)
+            c.puts("            if: stmt = 0")
+            c.puts("                return: -1")
+            c.puts("            result :int -1")
+            c.printf("            if: db.sqlite\\statement_place_text_to_int\\bind(stmt 1 item\\%s) = 0\n" spec\key)
+            c.puts("                status :int db.sqlite\\statement_to_int\\step(stmt)")
+            c.puts("                if: status = db.sqlite\\code\\done()")
+            c.puts("                    result := 0")
+            c.puts("                if: status = db.sqlite\\code\\row()")
+            c.printf("                    result := %sStore\\read\\copy(stmt item)\n" spec\record)
+            c.puts("            db.sqlite\\statement_to_int\\finalize(stmt)")
+            c.puts("            return: result")
+            c.puts("    read:")
+            c.puts("        stmt :@")
+            c.printf("        item :@%s\n" spec\record)
+            c.puts("        return: int")
+            c.puts("        copy:")
+            i := 0
+            while: i < spec\count
+                f :@ServiceField service.field\at(spec i)
+                if: f\code
+                    c.printf("            if: service.characters\\copy(stmt %d item\\%s \"%s\" %d %d) = 0\n" i f\name spec\alphabet f\min f\max)
+                else:
+                    c.printf("            item\\%s := service.column\\integer(stmt %d %d %d)\n" f\name i f\min f\max)
+                    c.printf("            if: item\\%s < 0\n" f\name)
+                c.puts("                return: -1")
+                i := i + 1
+            c.puts("            return: 1")
+        handler:
+            label :[33]char
+            c.strcpy(@label[0] spec\record)
+            if: label[0] >= 'A' && label[0] <= 'Z'
+                label[0] := (cast: (char) (label[0] + 32))
+            c.puts("")
+            c.printf("%sSite:\n" spec\record)
+            c.puts("    import: @layout")
+            c.puts("    import: http.*")
+            c.puts("    import: @db.sqlite")
+            c.puts("    raw :@")
+            c.puts("    return: int")
+            c.puts("    handle:")
+            c.puts("        req :@Request http.request\\read(raw)")
+            c.printf("        if: http.route\\get(req \"%s\")\n" spec\readiness)
+            c.printf("            if: db.sqlite\\db_text_to_int\\exec(req\\userData %sStore\\sql\\probe()) != 0\n" spec\record)
+            c.puts("                return: http.reply\\text(req 503 \"database unavailable\")")
+            c.puts("            return: http.reply\\text(req 200 \"ok\")")
+            c.puts("        if: http.route\\post(req \"/finish\")")
+            c.puts("            http.control\\drain(req)")
+            c.puts("            return: http.reply\\text(req 200 \"finished\")")
+            c.printf("        item :@%s @(%s)\n" spec\record spec\record)
+            i :int 0
+            while: i < spec\count
+                f :@ServiceField service.field\at(spec i)
+                if: f\code
+                    c.printf("        buffer%d :[%d]char\n" i (f\max + 1))
+                    c.printf("        item\\%s := @buffer%d[0]\n" f\name i)
+                i := i + 1
+            c.printf("        result :int %sSite\\request\\dispatch(req item)\n" spec\record)
+            i := 0
+            while: i < spec\count
+                f :@ServiceField service.field\at(spec i)
+                c.printf("        item\\%s := 0\n" f\name)
+                i := i + 1
+            c.puts("        return: result")
+            c.puts("    ---")
+            c.puts("    request:")
+            c.puts("        req :@Request")
+            c.printf("        item :@%s\n" spec\record)
+            c.puts("        return: int")
+            c.puts("        dispatch:")
+            c.printf("            if: http.route\\post(req \"%s\")\n" spec\insertPath)
+            c.puts("                form :int 0")
+            i := 0
+            while: i < spec\count
+                f :@ServiceField service.field\at(spec i)
+                if: f\code
+                    c.printf("                form := http.form\\get(req \"%s\" item\\%s %dU)\n" f\name f\name (f\max + 1))
+                else:
+                    width :int 2
+                    n :int f\max
+                    while: n >= 10
+                        n := n / 10
+                        width := width + 1
+                    c.printf("                value%d :[%d]char\n" i width)
+                    c.printf("                form := http.form\\get(req \"%s\" @value%d[0] %dU)\n" f\name i width)
+                if: i = 0
+                    c.puts("                if: form = -3")
+                    c.puts("                    return: http.reply\\text(req 415 \"form expected\")")
+                c.puts("                if: form != 1")
+                ServiceWriter\model\missing(spec)
+                if: f\code
+                    c.printf("                if: service.text\\valid(item\\%s \"%s\" %d %d) = 0\n" f\name spec\alphabet f\min f\max)
+                else:
+                    c.printf("                item\\%s := service.decimal\\read(@value%d[0] %d %d)\n" f\name i f\min f\max)
+                    c.printf("                if: item\\%s < 0\n" f\name)
+                c.printf("                    return: http.reply\\text(req 400 \"invalid %s\")\n" @label[0])
+                i := i + 1
+            c.printf("                saved :int %sStore\\row\\insert(req\\userData item)\n" spec\record)
+            c.puts("                if: saved < 0")
+            c.puts("                    return: http.reply\\text(req 503 \"database unavailable\")")
+            c.puts("                if: saved = 0")
+            c.printf("                    return: http.reply\\text(req 409 \"duplicate %s\")\n" @label[0])
+            c.printf("                return: %sSite\\response\\send(req 201 item)\n" spec\record)
+            key :@ServiceField service.field\at(spec spec\keyIndex)
+            c.printf("            key :@char http.route\\getUnder(req \"%s\")\n" spec\findPrefix)
+            c.puts("            if: key != 0")
+            c.printf("                if: service.text\\valid(key \"%s\" %d %d) = 0\n" spec\alphabet key\min key\max)
+            c.printf("                    return: http.reply\\text(req 400 \"invalid %s\")\n" spec\key)
+            c.printf("                c.strcpy(item\\%s key)\n" spec\key)
+            c.printf("                found :int %sStore\\row\\find(req\\userData item)\n" spec\record)
+            c.puts("                if: found < 0")
+            c.puts("                    return: http.reply\\text(req 503 \"database unavailable\")")
+            c.puts("                if: found = 0")
+            c.printf("                    return: http.reply\\text(req 404 \"unknown %s\")\n" @label[0])
+            c.printf("                return: %sSite\\response\\send(req 200 item)\n" spec\record)
+            c.puts("            return: 0")
+        missing:
+            c.printf("                    return: http.reply\\text(req 400 \"expected ")
+            i :int 0
+            while: i < spec\count
+                f :@ServiceField service.field\at(spec i)
+                if: i != 0
+                    c.printf(", ")
+                c.printf("%s" f\name)
+                i := i + 1
+            c.puts("\")")
+        response:
+            # Field names and code alphabets are safe unescaped JSON fragments.
+            c.puts("    ---")
+            c.puts("    response:")
+            c.puts("        req :@Request")
+            c.puts("        status :int")
+            c.printf("        item :@%s\n" spec\record)
+            c.puts("        return: int")
+            c.puts("        send:")
+            room :int 3
+            i :int 0
+            while: i < spec\count
+                f :@ServiceField service.field\at(spec i)
+                room := room + (cast: (int) c.strlen(f\name)) + 4
+                if: f\code
+                    room := room + f\max + 2
+                else:
+                    room := room + 9
+                i := i + 1
+            c.printf("            body :[%d]char\n" room)
+            c.printf("            n :int c.snprintf(@body[0] %dU \"{" room)
+            i := 0
+            while: i < spec\count
+                f :@ServiceField service.field\at(spec i)
+                if: i != 0
+                    c.printf(",")
+                c.printf("\\\"%s\\\":" f\name)
+                if: f\code
+                    c.printf("\\\"%%s\\\"")
+                else:
+                    c.printf("%%d")
+                i := i + 1
+            c.printf("}\"")
+            i := 0
+            while: i < spec\count
+                f :@ServiceField service.field\at(spec i)
+                c.printf(" item\\%s" f\name)
+                i := i + 1
+            c.puts(")")
+            c.printf("            if: n < 0 || n >= %d\n" room)
+            c.puts("                return: http.reply\\text(req 500 \"encoding failed\")")
+            c.puts("            if: status = 201")
+            key :@ServiceField service.field\at(spec spec\keyIndex)
+            space :int (cast: (int) c.strlen(spec\findPrefix))
+            space := space + key\max + 1
+            c.printf("                resource :[%d]char\n" space)
+            c.printf("                c.snprintf(@resource[0] %dU \"%s%%s\" item\\%s)\n" space spec\findPrefix spec\key)
+            c.puts("                http.response\\header(req \"Location\" @resource[0])")
+            c.puts("            return: http.reply\\json(req status @body[0])")
+        application:
+            c.puts("")
+            c.printf("%sApp:\n" spec\record)
+            c.puts("    import: @layout")
+            c.puts("    start:")
+            c.puts("        return: int")
+            c.puts("        run:")
+            c.printf("            database :@ service.connection\\open(\"%s\" %sStore\\sql\\schema() %sStore\\sql\\insert() %sStore\\sql\\find())\n" spec\file spec\record spec\record spec\record)
+            c.puts("            if: database = 0")
+            c.puts("                return: 1")
+            c.printf("            port :int http.application\\listen(%d @(%sSite\\handle) database)\n" spec\port spec\record)
+            c.puts("            return: service.listener\\run(port database)")
+
+ServiceMain:
+    import: @layout
+    import: service.*
+    main:
+        return: int
+        run:
+            spec :@ServiceModel @(service\ServiceModel)
+            if: service.source\read("service.lmx" spec) != 0
+                service.model\close(spec)
+                return: 1
+            ServiceWriter\model\declarations(spec)
+            ServiceWriter\model\bindings(spec)
+            ServiceWriter\model\handler(spec)
+            ServiceWriter\model\response(spec)
+            ServiceWriter\model\application(spec)
+            program :@ c.fopen("program.lm2" "wb")
+            if: program = 0
+                service.model\close(spec)
+                return: 2
+            written :int c.fprintf(program "%sApp.start\\run()\n" spec\record)
+            closed :int c.fclose(program)
+            service.model\close(spec)
+            if: written <= 0 || closed != 0 || c.fflush(c.stdout) != 0 || c.ferror(c.stdout) != 0
+                return: 3
+            return: 0

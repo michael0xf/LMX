@@ -72,6 +72,9 @@ document:
                 key: "TERMINALS"
                 caption: "Terminals"
             item:
+                key: "TOOLS"
+                caption: "Tools"
+            item:
                 key: "OPTIONS"
                 caption: "Options"
             item:
@@ -84,12 +87,8 @@ document:
         payload:
             left:
                 source: "left"
-                menu: "F2"
-                select: "SAMPLE"
             right:
                 source: "right"
-                initial: "address.lm2"
-                find: "MixPath"
             terminal:
                 line: ""
     item:

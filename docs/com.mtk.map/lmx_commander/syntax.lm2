@@ -25,7 +25,11 @@ MixaSyntax:
                 if: text[next] = ':'
                     if: next + 1U < lengthOfText && text[next + 1U] = ':'
                         return: 'g'
-                    if: next + 1U >= lengthOfText || text[next + 1U] != '='
+                    # In a declaration, "name :Type" puts the colon on
+                    # the type. Only "name:" and "name : value" are heads.
+                    if: next + 1U >= lengthOfText
+                        return: 'h'
+                    if: text[next + 1U] != '=' && (next = stop || Text\value\is_field_space(text[next + 1U]))
                         return: 'h'
             return: 'n'
     ---

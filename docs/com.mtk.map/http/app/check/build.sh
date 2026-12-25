@@ -12,9 +12,12 @@ mkdir -p "$2/src/modules" "$2/product" || exit 2
 OUT=$(cd "$2" && pwd)
 ROOT=$(cd "$(dirname "$0")/../../../../.." && pwd)
 APP=$ROOT/docs/com.mtk.map/http/app
+# An application generated outside the checkout may supply a private source root.
+sources=${APPLICATION_ROOT:-$ROOT}
+unset APPLICATION_ROOT
 cp "$APP/http.lm2" "$OUT/src/modules/" || exit 2
 for module in ${MODULES:-docs/com.mtk.map/http/app/check/site.lm2}; do
-    cp "$ROOT/$module" "$OUT/src/modules/" || exit 2
+    cp "$sources/$module" "$OUT/src/modules/" || exit 2
 done
 for package in ${EXTRA_PACKAGES:-}; do
     cp "$ROOT/lmx-dev/libraries/$package/"*.lm2 "$OUT/src/modules/" || exit 2
@@ -23,7 +26,7 @@ for package in ${EXTRA_PACKAGES:-}; do
     fi
 done
 recipe=$APP/check/recipe.lm2
-program=$ROOT/${PROGRAM:-docs/com.mtk.map/http/app/check/program.lm2}
+program=$sources/${PROGRAM:-docs/com.mtk.map/http/app/check/program.lm2}
 if [ "${BUILD_CATALOGUE:-0}" = 1 ]; then
     cp "$program" "$OUT/src/program.lm2" || exit 2
     awk '{print} /^    product:/ {print "    catalogue: \"lmx.rows\""}' "$recipe" > "$OUT/src/recipe.lm2" || exit 2

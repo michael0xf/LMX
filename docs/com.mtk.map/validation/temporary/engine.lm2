@@ -3,6 +3,37 @@ include: "<stdio.h>"
 include: "<stdlib.h>"
 MixExercise:
     import: @layout
+    tools:
+        path :@char
+        return: int
+        # Temporary transport of the action vector. The Reader builds the
+        # same document used to display the menu, preserving row order.
+        load:
+            count :size_t 0U
+            text :@char Platform\path_out_count\read(path @count)
+            if: text = 0
+                return: 1
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            result :int 2
+            if: arena != 0 && Types\arena_to_int\start(arena) = 0
+                doc :@P0Document Reader\arena_source_count\read(arena text count)
+                if: doc != 0
+                    if: doc\code = 0 && Builder\arena_root\graph(arena doc\root) = 0
+                        page :@KernelLmx MixaData\lookup\get(arena doc\root "document" 0U)
+                        tools :@KernelLmx MixaTools\tools\entries(arena page)
+                        i :size_t 0U
+                        while: 1
+                            row :@KernelLmx MixaData\lookup\get(arena tools "item" i)
+                            if: row = 0
+                                break
+                            c.printf("%d " MixaTools\item\action(arena row))
+                            i := i + 1U
+                        result := 0
+                    Document\document\close(doc)
+            if: arena != 0
+                Arena\arena\release(arena)
+            Memory\address\free(text)
+            return: result
     start:
         return: int
         run:
@@ -24,6 +55,14 @@ MixExercise:
             w :int 0
             k :int 0
             while: c.scanf("%d" @cmd) = 1
+                if: cmd = 30
+                    if: c.scanf("%8192s" a) != 1
+                        return: 23
+                    if: MixExercise\tools\load(a) != 0
+                        c.printf("0")
+                    c.puts("")
+                    c.fflush(c.stdout)
+                    continue
                 if: cmd = 29
                     if: c.scanf("%8192s" a) != 1
                         return: 19

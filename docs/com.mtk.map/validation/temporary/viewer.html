@@ -40,10 +40,15 @@ b{color:#ffe26c;font-weight:normal}
 @container (max-width:240px){.find-bar{flex-wrap:wrap}.find-bar input{flex-basis:50%}}
 .list{flex:1 1 auto;overflow:auto;scrollbar-color:#36a6bf #072044;min-height:calc(var(--rows)*var(--ch))}
 .line{display:flex;white-space:pre;min-height:var(--ch);align-items:baseline}
+.line img.app-icon{width:2ch;height:1em;margin-right:2ch;object-fit:contain;vertical-align:middle}
 .line:hover{background:#0b4376}
 .number{flex:none;color:#78b3dc;text-align:right;padding:0 6px;user-select:none}
 .caption{flex:auto;cursor:pointer}
 .detail{color:#a7d8ec;padding:0 8px}
+.detail:empty{display:none}
+.line:not(.source)>.caption{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.marked>span{color:#ffe26c}
+.panel.light .marked>span{color:#753300}
 .selected{background:#164886}
 .active>.list>.selected{background:#47d1dd;color:#02143b}
 .active>.list>.selected>span{color:inherit}
@@ -78,10 +83,15 @@ mark{background:#ffda66;color:#101521}
 .panel.light .detail,.panel.light .number,.panel.light .info{color:#0a4161}
 .panel.pointer .selected>.number::before{content:"▶ "}
 .info button,.track{color:#ffe26c}
-.player{padding:4px;display:grid;gap:3px}
-.player audio{width:100%;height:32px}
-.queue{display:grid;max-height:7em;overflow:auto}
-.queue button{text-align:left}
+.player{display:grid;grid-template-columns:auto minmax(0,max-content) minmax(6ch,1fr) auto;align-items:center;
+  padding:4px 7px;gap:.7ch;background:#051839;border-bottom:1px solid #236092;color:#d2fbff}
+.play-toggle{min-width:2.8ch;padding:1px 3px;background:#164886;color:#86ffff;font-size:.9em}
+.player .track{max-width:38cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .seek{width:100%;min-width:0;margin:0;color-scheme:dark;accent-color:#47d1dd}
+.player .duration{white-space:nowrap}
+@container (max-width:440px){
+.player{font-size:clamp(11px,4cqw,1em);gap:.5ch;padding-inline:4px}
+}
 </style>
 <template><!--form--></template>
 <main></main>
@@ -152,11 +162,15 @@ function resize(){
   if(!current)return;
   const wrapped=Array.from(main.children).filter(el=>el.classList.contains('bar'))
     .reduce((n,bar)=>n+Math.max(0,bar.offsetHeight-26),0);
-  const width=main.clientWidth-20, height=Math.max(5,Math.floor((innerHeight-207-wrapped)/current.fonts[current.font].ch));
+  // The player is a single line above the files in its panel.
+  const decks=Array.from(main.querySelectorAll(':scope > .workspace > .pair > .panel > .player'),el=>el.offsetHeight);
+  const media=innerHeight>innerWidth?decks.reduce((n,h)=>n+h,0):Math.max(0,...decks);
+  const width=main.clientWidth-20, height=Math.max(4,Math.floor((innerHeight-207-wrapped-media)/current.fonts[current.font].ch));
   const size=[width,height,innerWidth,innerHeight].join(',');
   if(size!==lastSize){lastSize=size;send({width,height,screenWidth:innerWidth,screenHeight:innerHeight})}
 }
 addEventListener('resize',resize);
+new ResizeObserver(resize).observe(main);
 function row(r,where){
   if(r.child) return workspace(r.child);
   if(r.buttons){
@@ -175,55 +189,99 @@ function row(r,where){
       if(/^F\d+$/.test(key)) b.append(node('b','',key.slice(1)+' '));
       b.append(label);
       if(key==='TERMINALS')b.title=r.switchKey;
+      if(key==='TOOLS')b.title=r.toolsKey;
       bar.append(b);
     }
     return bar;
   }
   return node('div','line',r.caption);
 }
-// Temporary, local File objects only. No scan outside the explicit selection.
+// Temporary device. A user grants access to a directory in this tab. The
+// viewer receives only its label and track names, never paths or MP3 bytes.
 const players=new Map();
 function player(a,p){
   const id=a.path+'#'+p.slot;
-  if(players.has(id)) return players.get(id);
-  const audio=node('audio',''), title=node('span','track','Нет файлов'), list=node('div','queue');
+  if(players.has(id))return players.get(id);
+  const audio=node('audio',''), title=node('span','track','Выберите каталог');
+  const seek=node('input','seek'), time=node('span','duration','0:00 / 0:00');
+  const toggle=button('▶',()=>command(audio.paused?'PLAY':'PAUSE'),'play-toggle');
   const bar=node('div','player');
-  audio.controls=true;
-  bar.append(title,audio,list);
-  let files=[], at=-1, random=false, loop=false, url=null, revision=0;
-  function start(i,play=true){
-    if(!files.length)return;
+  audio.hidden=true;
+  seek.type='range';
+  seek.setAttribute('aria-label','Позиция в файле');
+  seek.min=0;
+  seek.step=.01;
+  bar.append(toggle,title,seek,time,audio);
+  let files=[], at=-1, url=null, revision=0, loop=false, random=false;
+  const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  function status(){
+    const duration=Number.isFinite(audio.duration)?audio.duration:0;
+    toggle.textContent=audio.paused?'▶':'❚❚';
+    toggle.title=audio.paused?'Воспроизвести':'Пауза';
+    toggle.disabled=!files.length;
+    seek.disabled=!duration;
+    seek.max=duration;
+    seek.value=audio.currentTime;
+    time.textContent=clock(audio.currentTime)+' / '+clock(duration);
+  }
+  for(const event of ['durationchange','timeupdate','pause','play','seeked'])
+    audio.addEventListener(event,status);
+  seek.oninput=()=>{audio.currentTime=Number(seek.value);status()};
+  // A range control normally uses its step (10 ms) for the arrow keys.
+  // Keep the same one-second LMX command even after dragging the slider.
+  seek.onkeydown=e=>{
+    if(e.altKey || e.ctrlKey || e.metaKey)return;
+    const k=({ArrowLeft:'SEEK',ArrowRight:'AHEAD',' ':'TOGGLE'})[e.key];
+    if(k){e.preventDefault();e.stopPropagation();command(k)}
+  };
+  status();
+  function start(i){
+    if(!files[i])return;
     ++revision;
     audio.pause();
-    at=(i+files.length)%files.length;
-    if(url) URL.revokeObjectURL(url);
+    at=i;
+    if(url)URL.revokeObjectURL(url);
     url=URL.createObjectURL(files[at]);
     audio.src=url;
-    title.textContent=(at+1)+' / '+files.length+'  '+files[at].name;
-    if(play) command('PLAY');
+    title.textContent=title.title=files[at].name;
+    command('PLAY');
   }
-  const folder=file=>(file.webkitRelativePath||'').split('/').slice(0,-1).join('/');
-  async function command(k){
+  async function command(k,side){
     if(k==='LOAD'||k==='FOLDER'){
       const input=node('input','');
       input.type='file';input.accept='.mp3,audio/mpeg';input.multiple=true;
       if(k==='FOLDER')input.webkitdirectory=true;
       input.onchange=()=>{
-        const picked=Array.from(input.files).filter(f=>/\.mp3$/i.test(f.name));
-        if(!picked.length)return;
-        files=k==='LOAD'?picked:files.concat(picked);
-        replace(list);
-        start(0,false);
+        // ClearShell plays the selected directory, not unrelated descendants.
+        const picked=Array.from(input.files).filter(f=>/\.mp3$/i.test(f.name)
+          && (f.webkitRelativePath||'').split('/').length<=2);
+        if(!picked.length){if(!files.length)title.textContent='Нет файлов MP3';return}
+        picked.sort((x,y)=>x.name.localeCompare(y.name,'ru',{numeric:true}));
+        const names=picked.map(f=>f.name), folder=picked[0].webkitRelativePath.split('/')[0]||p.title;
+        const data={path:a.path,side,tracks:names,folder};
+        if(names.length>1024||new Blob([JSON.stringify(data)]).size>=100000){
+          title.textContent='Выберите меньше файлов';
+          return;
+        }
+        files=picked;
+        send(data);
+        start(0);
       };
       input.click();
       return;
     }
     if(!files.length)return;
-    if(k==='PLAY') audio.play().catch(()=>title.textContent='Не удалось открыть '+files[at].name);
-    if(k==='PAUSE'||k==='STOP') audio.pause();
-    if(k==='STOP')++revision;
-    if(k==='LOOP') loop=!loop;
-    if(k==='RANDOM') random=!random;
+    if(k.startsWith('TRACK-'))return start(Number(k.slice(6)));
+    if(k==='TOGGLE')k=audio.paused?'PLAY':'PAUSE';
+    if(k==='PLAY'){
+      const turn=revision;
+      audio.play().catch(error=>{
+        if(turn===revision && error.name!=='AbortError')title.textContent='Не удалось открыть '+files[at].name;
+      });
+    }
+    if(k==='PAUSE'){++revision;audio.pause()}
+    if(k==='LOOP')loop=!loop;
+    if(k==='RANDOM')random=!random;
     if(k==='LOOP'||k==='RANDOM')title.textContent=files[at].name+(loop?' · повтор':'')+(random?' · случайно':'');
     if(['PREV','NEXT','SEEK','AHEAD'].includes(k)){
       const turn=++revision, dir=(k==='PREV'||k==='SEEK')?-1:1;
@@ -235,15 +293,6 @@ function player(a,p){
       }
       const next=await post({playlist:[20,files.length,at,dir,+loop,+random]});
       if(turn===revision && next>=0)start(next);
-    }
-    if(k==='PREVDIR'||k==='NEXTDIR'){
-      const groups=Array.from(new Set(files.map(folder))), d=groups.indexOf(folder(files[at]));
-      const next=groups[(d+(k==='NEXTDIR'?1:-1)+groups.length)%groups.length];
-      start(files.findIndex(f=>folder(f)===next));
-    }
-    if(k==='QUEUE'){
-      if(list.childNodes.length)replace(list);
-      else files.forEach((f,i)=>list.append(button((i+1)+'  '+f.name,()=>start(i))));
     }
   }
   audio.onended=()=>command('NEXT');
@@ -313,17 +362,23 @@ function panel(p,a,side){
       list.append(inside);
       continue;
     }
-    const line=node('div','line'+(p.focus===r.i?' selected':''));
+    const line=node('div','line'+(p.focus===r.i?' selected':'')+(r.marked?' marked':''));
     const number=String(r.i+1).padStart(String(p.count).length);
     line.append(node('span','number',number+(r.marked?'*':' ')));
     if(r.ink)line.classList.add('source');
     const text=caption(r);
+    if(r.icon){
+      const image=node('img','app-icon');
+      image.alt='';
+      image.src='data:image/png;base64,'+r.icon;
+      text.prepend(image);
+    }
     // The DOM is rebuilt after a turn. Detect double clicks by logical row.
     line.onclick=()=>{
       const id=[a.path,side,p.at,r.i].join(':'), now=performance.now();
       const open=last.id===id && now-last.time<480;
       last={id:open?'':id,time:now};
-      if(r.media && open)player(a,p).command(r.media);
+      if(r.media && open)player(a,p).command(r.media,side);
       turn({index:r.i,open,identity:r.identity});
     };
     line.append(text,node('span','detail',r.detail));
@@ -383,7 +438,7 @@ function workspace(a){
 addEventListener('keydown',e=>{
   if(!active || e.metaKey || e.isComposing)return;
   if(e.altKey){
-    const key=({KeyB:'BOOKMARK',KeyT:'TERMINALS'})[e.code];
+    const key=({KeyB:'BOOKMARK',KeyT:'TERMINALS',KeyY:'TOOLS'})[e.code];
     if(key && !e.ctrlKey && (key==='TERMINALS'||active.shown)){
       e.preventDefault();
       send({path:active.path,key});
@@ -404,7 +459,11 @@ addEventListener('keydown',e=>{
   if(!key)return;
   e.preventDefault();
   const p=active.panels.find(p=>p.side===active.active);
-  if(key==='ENTER' && active.shown && p?.media){player(active,p).command(p.media);return;}
+  if(active.shown && p?.media){
+    const media=key==='ENTER'?p.media:({' ':'TOGGLE',',':'PREV','.':'NEXT',LEFT:'SEEK',RIGHT:'AHEAD',
+      l:'LOOP',r:'RANDOM'})[key];
+    if(media){player(active,p).command(media,p.side);return}
+  }
   if(key==='FIND')main.querySelector('[data-find="'+active.path+'#'+active.active+'"]')?.focus();
   else send({path:active.path,key});
 });

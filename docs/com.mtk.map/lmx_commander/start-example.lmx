@@ -1,0 +1,7 @@
+document:
+    left:
+        menu: "F2"
+        select: "SAMPLE"
+    right:
+        initial: "address.lm2"
+        find: "MixPath"

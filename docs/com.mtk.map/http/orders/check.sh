@@ -6,49 +6,14 @@ bin=$(cd "$1/product" && pwd)/lmx
 [ -x "$bin" ] || exit 2
 if [ -f "$1/build.sqlite" ] && command -v sqlite3 >/dev/null 2>&1; then
     mapped=$(sqlite3 -batch -readonly -init /dev/null "$1/build.sqlite" <"$(dirname "$0")/mapping.sql")
-    insert=$(sed -n 's/.*"\(INSERT INTO orders[^"]*\)".*/\1/p' "$1/src/modules/orders.lm2")
+    insert=$(sed -n 's/.*"\(INSERT INTO orders[^"]*\)".*/\1/p' "$1/src/modules/generated.lm2")
     if [ -z "$mapped" ] || [ "$mapped" != "$insert" ]; then
         echo "OrderStore: catalogue signature and INSERT disagree" >&2
         exit 1
     fi
     echo "PASS: catalogue matches INSERT"
 fi
-work=$(mktemp -d)
-pid=
-cleanup() {
-    if [ -n "$pid" ]; then
-        kill "$pid" 2>/dev/null || :
-        wait "$pid" 2>/dev/null || :
-    fi
-    rm -rf "$work"
-}
-trap cleanup EXIT
-trap 'exit 1' INT TERM HUP
-cd "$work"
-start() {
-    : >port
-    "$bin" >port &
-    pid=$!
-    n=0
-    while [ ! -s port ]; do
-        kill -0 "$pid" && [ "$n" -lt 100 ] || { echo "no listener" >&2; exit 1; }
-        sleep 0.1
-        n=$((n + 1))
-    done
-    base="http://127.0.0.1:$(head -1 port | tr -d '\r')"
-}
-request() {
-    code=$1 path=$2
-    shift 2
-    status=$(curl -sS --noproxy '*' --max-time 10 -w '%{http_code}' -D headers -o response "$@" "$base$path")
-    printf '%s %s %s\n' "$status" "$path" "$(cat response)"
-    [ "$status" = "$code" ] || exit 1
-}
-stop() {
-    request 200 /finish -X POST
-    wait "$pid"
-    pid=
-}
+. "$(dirname "$0")/../../../../lmx-dev/libraries/service/tests/http.sh"
 expected='{"id":"A17","sku":"BOOK","qty":2}'
 start
 request 200 /health

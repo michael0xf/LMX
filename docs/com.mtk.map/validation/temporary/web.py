@@ -8,7 +8,7 @@ import sys
 import tempfile
 from engine import Engine, ROOT
 from manager import Manager, paragraphs, cells
-from document import DRAFT
+from document import DRAFT, decode
 
 def choose_font(engine, samples, faces, target):
     best = None
@@ -44,15 +44,16 @@ def window():
 
 
 class Session:
-    def __init__(self, engine, root):
+    def __init__(self, engine, root, example=False):
         left, right = root / 'MIX', root / 'LMX'
         left.mkdir()
         right.mkdir()
-        for file in ('example.lmx', 'layout.lmx', 'list.lm2', 'font.lm2', 'shell.lm2', 'viewer.lm2'):
-            (left / file).write_bytes((DRAFT / file).read_bytes())
-        for file in ('address.lm2', 'request.lmx', 'reply.lmx', 'owner.lmx'):
-            (right / file).write_bytes((DRAFT.parent / 'http' / file).read_bytes())
-        self.doc = Manager.load(engine, left, right, root)
+        for source, target in ((DRAFT, left), (DRAFT.parent / 'http', right)):
+            for file in source.iterdir():
+                if file.is_file() and file.suffix in ('.lmx', '.lm2'):
+                    (target / file.name).write_bytes(file.read_bytes())
+        startup = decode(engine, (DRAFT / 'start-example.lmx').read_bytes()) if example else None
+        self.doc = Manager.load(engine, left, right, root, startup=startup)
         self.apps = {row.key: row.payload for row in self.doc.items if row.kind == 'workspace'}
         self.app = next(iter(self.apps.values()))
         self.styles, self.fonts = {}, {}
@@ -98,6 +99,8 @@ class Session:
                                marked=item.marked, kind=item.kind)
                     if item.ink:
                         row['ink'] = item.ink[p.offset:]
+                    if item.action == 'desktop' and item.payload.image:
+                        row['icon'] = item.payload.image
                     if item.action == 'switch':
                         row['identity'] = item.key
                     if item.action == 'key' and self.stacked:
@@ -165,7 +168,9 @@ class Session:
             if app.shown and not app.full and side in (0, 1):
                 app.side = side
             try:
-                if 'at' in event:
+                if 'tracks' in event:
+                    app.tracks(event['folder'], event['tracks'])
+                elif 'at' in event:
                     app.visit(event['at'])
                 elif 'step' in event:
                     app.scroll(event['step'])
@@ -204,7 +209,8 @@ class Session:
                     app = self.apps[row.target]
                     cols, leading = app.engine.run(22, self.stacked, row.key == 'keys', len(row.payload))
                     rows.append(dict(buttons=app.oriented(row.payload), path=target, columns=cols, leading=leading,
-                                     functions=row.key == 'keys', switchKey=app.hotkeys['terminalsKey']))
+                                     functions=row.key == 'keys', switchKey=app.hotkeys['terminalsKey'],
+                                     toolsKey=app.hotkeys['toolsKey']))
             else:
                 rows.append(dict(caption=row.caption))
         if self.focus not in self.targets:
@@ -224,7 +230,7 @@ class Window(BaseHTTPRequestHandler):
         self.send_header('Content-Length', str(len(content)))
         self.send_header('Cache-Control', 'no-store')
         self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'unsafe-inline'; "
-                         "style-src 'unsafe-inline'; media-src blob:; frame-ancestors 'none'; form-action 'none'")
+                         "style-src 'unsafe-inline'; img-src data:; media-src blob:; frame-ancestors 'none'; form-action 'none'")
         self.end_headers()
         self.wfile.write(content)
 
@@ -253,7 +259,7 @@ if __name__ == '__main__':
     with tempfile.TemporaryDirectory() as tmp, Engine(sys.argv[1]) as lm:
         with HTTPServer(('127.0.0.1', 0), Window) as server:
             server.host = f'127.0.0.1:{server.server_port}'
-            server.session = Session(lm, Path(tmp))
+            server.session = Session(lm, Path(tmp), example='--example' in sys.argv[2:])
             print('http://' + server.host + '/', flush=True)
             try:
                 server.serve_forever()

@@ -1,0 +1,49 @@
+# A tool is an ordinary row in the trusted local Tools menu. Other menus
+# refer to it by key. Never read a launcher from an external document.
+MixaTools:
+    import: @layout
+    list:
+        arena :@KernelArena
+        page :@KernelLmx
+        key :@char
+        return: @KernelLmx
+        # A duplicate key is ambiguous even when the two captions match.
+        find:
+            index :size_t 0U
+            match :@KernelLmx 0
+            while: 1
+                item :@KernelLmx MixaData\lookup\get(arena page "item" index)
+                if: item = 0
+                    return: match
+                name :@KernelLmx MixaData\string\get(arena item "key")
+                if: MixaData\word\same(name key)
+                    if: match != 0
+                        return: 0
+                    match := item
+                index := index + 1U
+    tools:
+        arena :@KernelArena
+        page :@KernelLmx
+        return: @KernelLmx
+        entries:
+            item :@KernelLmx MixaTools\list\find(arena page "TOOLS")
+            return: MixaData\lookup\get(arena item "payload" 0U)
+    item:
+        arena :@KernelArena
+        row :@KernelLmx
+        return: int
+        # Numeric values belong to the local driver interface, never to a
+        # particular line number. The same command can be in F2 or in APPS.
+        action:
+            op :@KernelLmx MixaData\string\get(arena row "action")
+            if: MixaData\word\same(op "menu")
+                return: 1
+            if: MixaData\word\same(op "calculate")
+                return: 2
+            if: MixaData\word\same(op "audio")
+                return: 3
+            if: MixaData\word\same(op "note")
+                return: 4
+            if: MixaData\word\same(op "archive")
+                return: 5
+            return: 0

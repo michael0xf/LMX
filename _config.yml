@@ -79,7 +79,7 @@ include:
   - '[t]ag_cases.json'
   - '[v]iewer.html'
   - '[l]mx-commander.png'
-  - '[l]mx-commander-vertical.png'
+  - '[l]mx-commander-*.png'
   # HTTP examples used by Commander and the microservice guide.
   - '[h]ttp'
   - '[o]rders'

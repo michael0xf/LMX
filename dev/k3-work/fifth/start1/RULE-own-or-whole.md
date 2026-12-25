@@ -38,3 +38,9 @@ method writes a member of a kernel record; and a program that ends a turn (the w
 WHOLE: the kernel's graph asked BY NUMBER; or a HOLDER of the root value reached (finder 1a, 1b, 1c); or DOUBT: a program method writes a member of a
 pointer or function TYPE of a kernel record (9 of 524; a number or a flag is not doubt). Else OWN. On 715 products: own 515, alike 456, the 10 own but
 not alike all by number, so the judge is 0. 49 are unjudged (packages).
+
+## Realisation (fable_pc agreed)
+The property of a kernel method is found when the KERNEL is walked and written beside `graph` in its splice mark (`free` = asks nothing of the kernel's
+graph); it travels with the C that walk made. No `free` in the mark of a held method means WHOLE; a tool whose C carries no such column walks the kernel.
+`Stub\again\turn` reads the Door's graph only when a door is set and `main` of an own product passes 0: LEANS ON THE NARROW DOUBT (a program that sets
+a door writes a pointer member of a kernel record and is whole) — do not loosen that doubt without seeing this.

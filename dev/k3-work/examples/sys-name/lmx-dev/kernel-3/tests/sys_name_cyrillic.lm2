@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# sys_name_cyrillic: three Cyrillic letters are six bytes (s2370/05b)
+SYS_NAME_CYRILLIC:
+    import: @layout
+    return: int
+    run:
+        name :[]char sys.name(кот)
+        return: (cast: (int) length(name))

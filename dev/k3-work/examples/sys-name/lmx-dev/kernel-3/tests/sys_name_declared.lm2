@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# sys_name_declared: a declared word gives its own bytes, not its value: 5 (length 5)
+SYS_NAME_DECLARED:
+    import: @layout
+    return: int
+    run:
+        count :int 7
+        name :[]char sys.name(count)
+        return: (cast: (int) length(name))

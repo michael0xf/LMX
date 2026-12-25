@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# sys_name_written: an undeclared word gives its bytes: 3 (s2370/05a)
+SYS_NAME_WRITTEN:
+    import: @layout
+    return: int
+    run:
+        name :[]char sys.name(cat)
+        return: (cast: (int) length(name))

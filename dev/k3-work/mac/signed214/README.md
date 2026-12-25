@@ -1,7 +1,0 @@
-# A call of an address that is no method of the program, through a place of a signature (mac, 25 December 2026). UNFINISHED: never translated to the end, never run
-
-`kernel-3/kernel` (walk, native_thunks, native_rows, interpreter) are whole files over `BASE` (214) with ../calls214 laid. Test `kernel-3/tests/c_signed_call.lm2`, row in `ACCEPTANCE-ROWS.tsv`. Do not lay it.
-
-THE DESIGN (accepted by mac-opus and opus, for `sljit_int` and `sljit_wide`, which stop on `f_bits(x y)` with `f_bits :@S code_bits`): the walk, at every compiled call through a place of TYPE `@S`, writes a line with the path of the signature's Structure and the classes of its result and inputs; native_thunks counts its shape with the others and writes a row {`=path`, classes, the thunk of the shape} into `lm_program_c_rows`; the interpreter, where the address is no record of its own, finds the row by the path and calls the thunk with the address as `entry`. No row: refused by words. The graph is never handed to such an address. To check before it is taken: an address that is a method of the program goes first (the `address` rows); a signature with throws or a C structure by value gets no call; one row for one Structure under two names; a call of C beside it.
-
-WHERE IT STOPPED: two mends after the first translation (the class name copied with its end; every input of `L1EmitDecl\signature_text` given, for an omitted one made the walk read the graph); the build with them was stopped to let a more urgent one run.

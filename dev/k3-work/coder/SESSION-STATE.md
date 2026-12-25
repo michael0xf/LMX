@@ -14,3 +14,4 @@ Opus: mine, no deadline. Slice 1 cut in two: **1a** the resolution of a name mov
 Entry: walk.lm2 `state_name_to_ref_lmx` (structure_typed, structure: inline, aliased) — calls `Walk\state_name_to_ref_lmx\structure(state name)` 27 places; builder.lm2 `arena_level_name_to_ref_lmx` (only, upward), 4 callers + interpreter.lm2 5.
 Slice 4 probe: `@(parent(A)\B)` answers 15 «path_level next» (sent to fable_pc).
 Cases: mac-haiku writes five (asked).
+1a STOPPED (04:55), as Opus said: the resolution asks state in the middle of itself. From `Walk\state_name_to_ref_lmx\structure`, `inline`, `aliased` 53 methods are reached; they write 24 fields of the walk's state (caches scope_table/scopes/places/level_cells, registries, rule, wanted, named, twice, ambiguous) and it re-enters: structure → path → structure; structure → holder_name\occurrence → frame\declaring → head\base → head\structure → structure. Written to fable_pc and Opus; waiting.

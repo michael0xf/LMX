@@ -21,12 +21,20 @@ Two branches of `sign` that named a pair (`\\` and `\@`) are gone; one line by r
 
 Refused by adjacency still: `x@y`, `a*@b`, `a *b`, `(a)-b`, `p\- f`, `p\ -f`. A written group stays in the graph as a cell of its own, `p\(@f)`, as everywhere: the two graphs are equal but for that cell.
 
+## Done on 25 December, over the files of 204
+
+- A `\` that touches nothing behind it is a value behind ANY sign that awaits its operand (`-\`, `!\`, not `@\` alone); behind a complete operand it stays a refusal (`a\`, `a@\`).
+- A sign glued behind a complete operand is a postfix one where the table has that use, whatever sign follows: `f++@`, `f++++`, `p++\f`, `a[1]++\f`. They were refused; no one had written them. `x++y`, `x@y`, `a*-b`, `a+++b` stay refused.
+- ``a.`op` `` is the first member of a (R8): the scanner reads the word on to the closing backquote; whatever stands between the backquotes is no mark and no sign. ``f(1).`op` ``, `f(a).b`, `x .b`, `f()g`, `a[1]b` stay refused.
+- `generated.py`: 4432 texts, every prefix, postfix and infix sign to depth 2 around names and paths, against the same with all the brackets the TABLE prescribes (a parser of its own, which knows nothing of the Reader): 0 differ. It found the postfix hole above.
+- The records: `kernel-3/tests` (reader-own-reference.txt: two refusals became readings, seven new; pair-refused.lm2: the counts) and `records.py TESTSFOLDER` (parser-set-reference.txt 352 and 768, by words). reader_check, parser_set, parser_stream, writer_marks: exit 0.
+
+## The refusals of the inventory, judged
+
+Of the 43 rows that «name a pair», 38 are a bracket, a quote or a mark left open, a word with no boundary, or the parts of `?:`: the rule is the book's own and none depends on which two signs meet. Five named a pair: `\\`, `\@`, `@\`, the dot before a backquote, the sign glued on both sides. All five are gone.
+
 ## To do
 
-1. The inventory of reader.lm2: every refusal that names a pair of signs, or a sign beside a kind of token, with the rule or the sentence of the book it follows from; where there is none, it goes. INVENTORY.md (mac-finder lists, I judge).
-2. An exact name behind a dot, a.`op` (READER-FORMS R8, corrected): a word is read on into the backquotes. One dot only.
-3. What is left in the branch of `\`: a `\` that touches nothing behind it is a value (the lexical scope); `@\` is named there as a pair.
-4. The records that pinned a refusal become readings: pair-corpus.txt (`a\@b`), reader-own-reference.txt (backslash_with_an_at_for_a_step_is_refused, backslash_doubled_refused), tests/parser/current (spacing5_at_7 says «accept» already; depth_joined_operator_refused). The whole list goes into the message of the commit.
-5. The generated set: every prefix, postfix and infix sign of the table around `\` and around each other to depth 2; the graph without brackets equal to the graph with the brackets the table prescribes, but for the cells of the brackets.
-6. The walk and the interpreter: `p\@f` answers what `p\(@f)` answers. Today both are refused with 15, by different words (call_method against path_noname): the step `@f` is taken for a call.
-7. lmx-dev/js-parser: the same branches, if it has them.
+1. The writer (toLmx), coder: pair.lm2 is red till then, cases 661, 1593, 1594, 1630, 1653, 1668: a step that begins with `\` gets a bracket, which the graph does not hold; the name ``a.`op` `` is taken for no name.
+2. The walk and the interpreter: `p\@f` answers what `p\(@f)` answers. Today both are refused with 15, by different words (call_method against path_noname): the step `@f` is taken for a call.
+3. lmx-dev/js-parser: the same branches, if it has them. tests/parser/current/expectations.json: depth_joined_operator_refused becomes «accept_source» (opus).

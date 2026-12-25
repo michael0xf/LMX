@@ -19,6 +19,10 @@ NcWindow:
         formula :@char 0
         answer :@char 0
         pending :@char 0
+        lastRead :@char 0
+        lastRow :int 0
+        lastCol :int 0
+        lastTop :int 0
         choice :int 0
         revision :int 0
         backToTerms :int 0
@@ -56,6 +60,8 @@ NcWindow:
         active :int 0
         reader :@ 0
         ink :@char 0
+        query :@char 0
+        detached :int 0
         inkSize :int 0
         diagnostic :int 0
         problemLine :int 0
@@ -570,6 +576,8 @@ NcWindow:
             State\note := "Done"
             if: rc < 0
                 State\note := c.strerror(CmdMarks\drive\error())
+                if: CmdMarks\drive\error() = c.ESTALE
+                    State\note := "Stale plan. Refresh the selection."
             return: operation\refresh()
     grouped:
         k :int
@@ -693,6 +701,7 @@ NcWindow:
             r\oldTop := r\top
             r\mode := 3
             r\top := 0
+            history\restore(r)
             return: 1
     # Compute the width of a Unicode prefix with the same device as nc_put.
     prefix:
@@ -824,6 +833,93 @@ NcWindow:
                 x += count
                 start := end
             return: 1
+    history:
+        p :@Page
+        return: int
+        remember:
+            if: State\editable = 0
+                c.free(p\lastRead)
+                p\lastRead := c.strdup(State\filename)
+                p\lastRow := CmdText\view\line()
+                p\lastCol := CmdText\view\column()
+                p\lastTop := p\top
+            return: 1
+        restore:
+            State\detached := 0
+            c.strcpy(State\query "")
+            if: State\editable || p\lastRead = 0 || c.strcmp(p\lastRead State\filename) != 0
+                return: 0
+            if: CmdText\line\start(p\lastRow) < 0 || CmdText\line\start(p\lastTop) < 0
+                return: 0
+            CmdText\caret\place(p\lastRow p\lastCol CmdText\progress\size())
+            p\top := p\lastTop
+            State\detached := 1
+            return: 1
+    viewport:
+        p :@Page
+        key :int
+        return: int
+        # In F3 the wheel and page keys scroll the text without moving the
+        # cursor. Probe only the next screen, even for a multi-gigabyte file.
+        scroll:
+            h :int p\h - 2
+            if: h < 1
+                return: 1
+            total :int p\top + 2 * h + 3
+            if: CmdText\line\start(total) < 0
+                total := CmdText\State\rows
+                if: total > 0 && CmdText\line\start(total - 1) = CmdText\progress\size()
+                    total -= 1
+            if: key = 1203 || key = 1204
+                delta :int 3
+                if: key = 1203
+                    delta := -3
+                p\top += delta
+                if: p\top > total - h
+                    p\top := total - h
+                if: p\top < 0
+                    p\top := 0
+            else:
+                code :int 1
+                if: key = 21
+                    code := 2
+                if: key = 4
+                    code := 3
+                if: key = 1104
+                    code := 4
+                p\top := MixaViewer\scroll\shift(total h p\top code)
+            State\detached := 1
+            return: 1
+    locate:
+        direction :int
+        return: int
+        next:
+            fresh :int 0
+            if: c.strlen(State\line) > 0U
+                fresh := (c.strcmp(State\query State\line) != 0)
+                c.strcpy(State\query State\line)
+                c.strcpy(State\line "")
+            if: c.strlen(State\query) = 0U
+                State\inputMode := 3
+                return: 1
+            State\inputMode := 0
+            p :@Page (cast: (@Page) State\reader)
+            offset :longlong CmdText\State\offset
+            if: fresh || State\detached
+                CmdText\State\last := -1
+                row :int p\top
+                if: direction < 0
+                    row += p\h - 2
+                anchor :longlong CmdText\line\start(row)
+                if: anchor < 0
+                    anchor := CmdText\progress\size()
+                CmdText\State\offset := anchor
+            if: CmdText\search\ignoreCase(State\query direction) != 1
+                CmdText\State\offset := offset
+                State\note := "Text not found"
+            else:
+                State\detached := 0
+            return: 1
     reader:
         p :@Page
         return: int
@@ -839,10 +935,11 @@ NcWindow:
                     mode := "Edit *"
             c.snprintf(s 16384U "%s  %s" mode State\filename)
             c.nc_put(p\y p\x p\w 1 s)
-            if: row < p\top
-                p\top := row
-            if: row >= p\top + p\h - 2
-                p\top := row - p\h + 3
+            if: State\detached = 0
+                if: row < p\top
+                    p\top := row
+                if: row >= p\top + p\h - 2
+                    p\top := row - p\h + 3
             i :int 0
             State\caretY := -1
             while: i < p\h - 2
@@ -879,6 +976,7 @@ NcWindow:
             c.nc_put(p\y + p\h - 1 p\x p\w 6 s)
             return: 1
         close:
+            history\remember(p)
             coloring\clear()
             released :int CmdText\view\close()
             State\reader := 0
@@ -932,6 +1030,21 @@ NcWindow:
             if: k = 1003
                 State\full := 1 - State\full
                 return: 1
+            if: k = 1004 && State\editable = 0
+                if: CmdText\io\verify() < 0
+                    State\note := "File changed. Close and reopen it."
+                    return: 1
+                coloring\clear()
+                State\detached := 0
+                State\editable := 1
+                CmdText\State\editable := 1
+                return: 1
+            if: k = 14
+                return: locate\next(1)
+            if: k = 16
+                return: locate\next(-1)
+            if: State\editable = 0 && (k = 1203 || k = 1204 || k = 1103 || k = 1104 || k = 4 || k = 21)
+                return: viewport\scroll(p k)
             if: k = 7
                 State\inputMode := 3
                 return: 1
@@ -959,6 +1072,7 @@ NcWindow:
             if: k = 13 && State\editable
                 code := 9
             if: code != 0
+                State\detached := 0
                 result :int CmdText\control\key(code)
             return: 1
     operation:
@@ -1052,6 +1166,8 @@ NcWindow:
                 State\phase := 4
             if: rc < 0
                 State\note := c.strerror(CmdFiles\drive\error())
+                if: CmdFiles\drive\error() = c.ESTALE
+                    State\note := "Stale plan. Refresh the selection."
             return: refresh()
     consent:
         k :int
@@ -1497,7 +1613,7 @@ NcWindow:
                 c.nc_put(prompt 0 2 4 "? ")
                 c.nc_put(prompt + 1 0 w 4 "Destination name    Enter Review    Esc Cancel")
                 if: State\inputMode = 3
-                    c.nc_put(prompt + 1 0 w 4 "Find text   Enter Search    Esc Cancel")
+                    c.nc_put(prompt + 1 0 w 4 "Find text   Enter Next   Up Previous   Esc Cancel")
                 if: State\inputMode = 10
                     c.nc_put(prompt + 1 0 w 4 "Калькулятор   Enter Calculate    Esc Cancel")
             if: State\phase > 0
@@ -1711,6 +1827,11 @@ NcWindow:
                 return: consent\press(k)
             if: State\popup
                 return: overlay\press(k)
+            if: State\inputMode = 3
+                if: k = 7 || k = 1102 || k = 14
+                    return: locate\next(1)
+                if: k = 1101 || k = 16
+                    return: locate\next(-1)
             if: State\inputMode != 0
                 if: k = 27
                     State\inputMode := 0
@@ -1723,10 +1844,7 @@ NcWindow:
                     if: typed = 10
                         return: provider\result(owner)
                     if: typed = 3
-                        if: CmdText\search\find(State\line 1) != 1
-                            State\note := "Text not found"
-                        c.strcpy(State\line "")
-                        return: 1
+                        return: locate\next(1)
                     if: typed = 4
                         origin :@Page side\get(1 - State\side)
                         to :@char c.nc_path(origin\folder State\line)
@@ -1871,6 +1989,8 @@ NcWindow:
             line :[4096]char
             line[0] := 0
             State\line := @line[0]
+            query :[4096]char
+            State\query := @query[0]
             src :[8192]char
             dst :[8192]char
             filename :[8192]char
@@ -1944,11 +2064,13 @@ NcWindow:
             provider\close(l)
             c.free(l\formula)
             c.free(l\answer)
+            c.free(l\lastRead)
             c.nc_drop(l\folder)
             r :@Page (cast: (@Page) State\right)
             provider\close(r)
             c.free(r\formula)
             c.free(r\answer)
+            c.free(r\lastRead)
             c.nc_drop(r\folder)
             Arena\arena\release(a)
             return: status

@@ -1,0 +1,274 @@
+include: "<locale.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<wchar.h>"
+
+# Exercise the model without an HTML adapter. The terminal driver separately
+# tests event delivery, rendering and persistence of each workspace instance.
+WindowCheck:
+    import: @layout
+    heights:
+        outer :int 0
+        inner :int 0
+        console :int 0
+    ---
+    field:
+        arena :@KernelArena
+        node :@KernelLmx
+        key :@char
+        value :@char
+        return: int
+        same:
+            return: MixaData\word\same(MixaData\string\get(arena node key) value)
+    items:
+        arena :@KernelArena
+        node :@KernelLmx
+        return: int
+        count:
+            n :size_t 0U
+            while: MixaData\lookup\get(arena node "item" n) != 0
+                n += 1U
+            return: (cast: (int) n)
+    model:
+        arena :@KernelArena
+        page :@KernelLmx
+        return: int
+        layout:
+            if: items\count(arena page) != 3
+                return: 10
+            header :@KernelLmx MixaData\lookup\get(arena page "header" 0U)
+            find :@KernelLmx MixaTools\list\find(arena header "find-input")
+            down :@KernelLmx MixaTools\list\find(arena header "half-page-down")
+            if: field\same(arena find "kind" "input") = 0 || field\same(arena down "kind" "button") = 0
+                return: 11
+            menu :@KernelLmx MixaData\lookup\get(arena page "item" 0U)
+            frame :@KernelLmx MixaData\lookup\get(arena page "item" 1U)
+            keys :@KernelLmx MixaData\lookup\get(arena page "item" 2U)
+            if: field\same(arena frame "kind" "workspace") = 0 || field\same(arena frame "key" "root") = 0
+                return: 12
+            if: field\same(arena menu "target" "root") = 0 || field\same(arena keys "target" "root") = 0
+                return: 13
+            if: items\count(arena MixaData\lookup\get(arena menu "payload" 0U)) != 7 || items\count(arena MixaData\lookup\get(arena keys "payload" 0U)) != 10
+                return: 14
+            box :@KernelLmx MixaData\lookup\get(arena frame "payload" 0U)
+            left :@KernelLmx MixaData\lookup\get(arena box "left" 0U)
+            right :@KernelLmx MixaData\lookup\get(arena box "right" 0U)
+            if: field\same(arena left "source" "left") = 0 || field\same(arena right "source" "right") = 0
+                return: 15
+            term :@KernelLmx MixaData\lookup\get(arena box "terminal" 0U)
+            heights\outer := MixaData\style\height(arena page 0)
+            if: heights\outer != 20 || MixaData\style\height(arena box heights\outer) != 20 || field\same(arena term "line" "") = 0
+                return: 16
+            return: 0
+        sample:
+            if: items\count(arena page) != 4
+                return: 20
+            first :@KernelLmx MixaData\lookup\get(arena page "item" 0U)
+            payload :@KernelLmx MixaData\lookup\get(arena first "payload" 0U)
+            book :@KernelLmx MixaData\lookup\get(arena payload "book" 0U)
+            if: field\same(arena book "chapter" "11") = 0
+                return: 21
+            local :@KernelLmx MixaData\lookup\get(arena page "item" 1U)
+            if: field\same(arena local "kind" "buttons") = 0 || items\count(arena MixaData\lookup\get(arena local "payload" 0U)) != 3
+                return: 22
+            inner :@KernelLmx MixaData\lookup\get(arena page "item" 2U)
+            if: field\same(arena inner "kind" "workspace") = 0
+                return: 23
+            box :@KernelLmx MixaData\lookup\get(arena inner "payload" 0U)
+            left :@KernelLmx MixaData\lookup\get(arena box "left" 0U)
+            right :@KernelLmx MixaData\lookup\get(arena box "right" 0U)
+            term :@KernelLmx MixaData\lookup\get(arena box "terminal" 0U)
+            if: left = right || items\count(arena left) != 2 || items\count(arena right) != 2
+                return: 24
+            if: field\same(arena left "title" "Последние") = 0 || field\same(arena right "title" "Черновик") = 0
+                return: 25
+            if: field\same(arena term "line" "echo Микс") = 0
+                return: 26
+            outer :int MixaData\style\height(arena page heights\outer)
+            heights\inner := MixaData\style\height(arena box outer)
+            heights\console := MixaData\style\height(arena term heights\inner)
+            if: outer != 20 || heights\inner != 16 || heights\console != 18
+                return: 27
+            if: MixaData\style\height(arena left heights\inner) != 16 || MixaData\style\height(arena right heights\inner) != 16
+                return: 28
+            return: 0
+        startup:
+            left :@KernelLmx MixaData\lookup\get(arena page "left" 0U)
+            if: field\same(arena left "menu" "F2") = 0 || field\same(arena left "select" "SAMPLE") = 0
+                return: 30
+            return: 0
+        menu:
+            menu :@KernelLmx MixaTools\list\find(arena page "F2")
+            rows :@KernelLmx MixaData\lookup\get(arena menu "payload" 0U)
+            sample :@KernelLmx MixaTools\list\find(arena rows "SAMPLE")
+            if: sample = 0 || MixaData\lookup\get(arena rows "item" 1U) != sample
+                return: 31
+            v :@MixaList.View @(MixaList\View)
+            v\count := items\count(arena rows)
+            v\height := 8
+            v\focus := 1
+            if: MixaList\move\apply(v 1) = 0 || v\focus != 0
+                return: 32
+            item :@KernelLmx MixaData\lookup\get(arena rows "item" (cast: (size_t) v\focus))
+            if: field\same(arena item "caption" "Справка") = 0
+                return: 33
+            return: 0
+    source:
+        path :@char
+        which :int
+        return: int
+        test:
+            size :size_t 0U
+            text :@char Platform\path_out_count\read(path @size)
+            if: text = 0
+                return: 2
+            code :int 3
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena != 0 && Types\arena_to_int\start(arena) = 0
+                doc :@P0Document Reader\arena_source_count\read(arena text size)
+                if: doc != 0
+                    if: doc\code = 0 && Builder\arena_root\graph(arena doc\root) = 0
+                        page :@KernelLmx MixaData\lookup\get(arena doc\root "document" 0U)
+                        if: which = 1
+                            code := model\layout(arena page)
+                        if: which = 2
+                            code := model\sample(arena page)
+                        if: which = 3
+                            code := model\startup(arena page)
+                        if: which = 4
+                            code := model\menu(arena page)
+                    Document\document\close(doc)
+            if: arena != 0
+                Arena\arena\release(arena)
+            Memory\address\free(text)
+            if: code != 0
+                c.printf("%s: check %d\n" path code)
+            return: code
+    checks:
+        return: int
+        # Inspect the real form on the site. The native toolbar keys are
+        # checked independently in layout.lmx above.
+        form:
+            size :size_t 0U
+            source :@char Platform\path_out_count\read("html/reader.js" @size)
+            if: source = 0
+                return: 40
+            out :@char c.strndup(source size)
+            Memory\address\free(source)
+            if: out = 0
+                return: 41
+            code :int 42
+            form :@char c.strstr(out "<form class=\"find-bar\"")
+            if: form != 0
+                end :@char c.strstr(form "</form>")
+                if: end != 0
+                    end[0] := 0
+                    if: c.strstr(form "data-find-form") != 0 && c.strstr(form "data-half-page-down") != 0
+                        code := 0
+            c.free(out)
+            return: code
+        # Five metrics supplied by the font provider. The first proportional
+        # family fails, the next family's best size wins even over a later
+        # family with a closer height. Advances are in 1/64 pixel units.
+        fonts:
+            if: MixaFont\sample\fixed(8 4 9 2 8) != 0
+                return: 50
+            families :[]@char ["a" "b" "c"]
+            faces :[]int [1 1 1 2]
+            sizes :[]int [12 14 15 13]
+            advances :[]int [576 576 576 640]
+            lines :[]int [13 15 17 16]
+            best :int -1
+            previous :int 0
+            width :int 0
+            same :int 1
+            i :int 0
+            while: i < 4
+                advance :int advances[i]
+                if: MixaFont\sample\fixed(advance advance advance advance advance) = 0
+                    return: 51
+                pixels :int (advance + 63) / 64
+                if: best >= 0
+                    same := faces[best] = faces[i]
+                if: MixaFont\candidate\prefer(heights\inner pixels lines[i] previous same)
+                    best := i
+                    previous := lines[i]
+                    width := pixels
+                i += 1
+            if: best < 0 || c.strcmp(families[faces[best]] "b") != 0 || sizes[best] != 14
+                return: 52
+            if: MixaFont\extent\even(width) != 10 || MixaFont\extent\even(previous) != 16
+                return: 53
+            return: 0
+        command:
+            if: c.setlocale(c.LC_CTYPE "") = 0
+                return: 60
+            # One log row, then '> а界' fills all five cells. The cursor
+            # after б is physically in row 2, column 1 in either mode.
+            words :@c.wchar_t (cast: (@c.wchar_t) c.calloc(32U sizeof(c.wchar_t)))
+            if: words = 0
+                return: 61
+            n :size_t c.mbstowcs(words "> а界бвгд" 32U)
+            linear :int c.wcswidth(words 5U)
+            c.free(words)
+            if: n != 8U || linear != 6
+                return: 62
+            if: MixaShell\caret\physical(1 linear 5 10 1) != 2 || MixaShell\caret\physical(1 linear 5 10 0) != 2
+                return: 63
+            if: MixaShell\caret\painted(1 linear 5 10 1) != 0 || MixaShell\caret\painted(1 linear 5 10 0) != 2
+                return: 64
+            if: MixaShell\caret\column(1 linear 5 10 1) != 1 || MixaShell\caret\column(1 linear 5 10 0) != 1
+                return: 65
+            # Two log rows, cursor after the first non-ASCII character.
+            line :@char "echo Микс"
+            at :int (cast: (int) c.strlen("echo М"))
+            taken :int MixaTerminal\command\take((cast: (int) c.strlen(line)) at)
+            if: taken != 7 || c.strcmp(line + taken "икс") != 0
+                return: 66
+            if: MixaShell\caret\painted(2 8 80 12 1) != 0 || MixaShell\caret\painted(2 8 80 12 0) != 2
+                return: 67
+            if: MixaShell\caret\column(2 8 80 12 1) != MixaShell\caret\column(2 8 80 12 0)
+                return: 68
+            return: 0
+        navigation:
+            MixaShell\screen\Screen\side := 0
+            MixaShell\screen\Screen\shown := 1
+            if: MixaShell\screen\route(9) != 0 || MixaShell\screen\Screen\side != 1
+                return: 70
+            if: MixaShell\screen\route(15) != 0 || MixaShell\screen\Screen\shown != 0
+                return: 71
+            if: MixaShell\screen\route(13) != 2 || MixaTerminal\input\route(0 0 0) != 2
+                return: 72
+            if: MixaShell\screen\route(15) != 0 || MixaShell\screen\Screen\shown != 1
+                return: 73
+            if: MixaViewer\trail\choose(2 3 1 0 0) != 1 || MixaViewer\trail\choose(1 3 0 1 1) != 2
+                return: 74
+            if: MixaViewer\trail\choose(0 3 1 0 0) != 1 || MixaViewer\trail\choose(1 3 0 0 1) != -3
+                return: 75
+            if: MixaShell\window\target(0 0 2 0) != 2 || MixaShell\window\target(0 1 4 0) != 0
+                return: 76
+            if: MixaShell\window\target(0 0 0 0) != 0 || MixaShell\window\target(1 0 0 0) != 1
+                return: 77
+            return: 0
+    start:
+        return: int
+        run:
+            rc :int source\test("docs/com.mtk.map/lmx_commander/layout.lmx" 1)
+            if: rc = 0
+                rc := source\test("docs/com.mtk.map/lmx_commander/example.lmx" 2)
+            if: rc = 0
+                rc := source\test("docs/com.mtk.map/lmx_commander/start-example.lmx" 3)
+            if: rc = 0
+                rc := source\test("docs/com.mtk.map/lmx_commander/menus.lmx" 4)
+            if: rc = 0
+                rc := checks\form()
+            if: rc = 0
+                rc := checks\fonts()
+            if: rc = 0
+                rc := checks\command()
+            if: rc = 0
+                rc := checks\navigation()
+            if: rc = 0
+                c.puts("PASS: layout, nested workspace, find controls, fonts 20/16/18, metrics, command line and navigation")
+            return: rc

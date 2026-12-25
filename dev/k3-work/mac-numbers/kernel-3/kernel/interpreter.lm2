@@ -1674,23 +1674,28 @@ immutable:
                 if: right != 0 && right\floating = 1 && left\type != 0
                     on_floating := 1
                 if: on_floating = 0
-                    # the static folder makes an integer operand a decimal one where the other is: the operands are kept as they were written, for the computation in double below
-                    left_floating :int left\floating
-                    right_floating :int 0
-                    left_kept :[256]byte
-                    right_kept :[256]byte
-                    Memory\destination_source_count\copy(@left_kept[0] (cast: (@byte) left) sizeof(StaticValue))
-                    if: right != 0
-                        right_floating := right\floating
-                        Memory\destination_source_count\copy(@right_kept[0] (cast: (@byte) right) sizeof(StaticValue))
+                    # the static folder makes an integer operand a decimal one where the other is. Only a floating numeral is computed again in double where the folder has no exact value, so only
+                    # then are the operands kept as they were written; signs of integers keep nothing and take no memory
+                    kept :@StaticValue 0
+                    if: left\floating = 1 || (right != 0 && right\floating = 1)
+                        kept := (cast: (@StaticValue) Memory\count_size\allocate(2U sizeof(StaticValue)))
+                        if: kept = 0
+                            return: Interpreter\flows\memory
+                        Memory\destination_source_count\copy((cast: (@byte) kept) (cast: (@byte) left) sizeof(StaticValue))
+                        if: right != 0
+                            Memory\destination_source_count\copy((cast: (@byte) (kept + 1U)) (cast: (@byte) right) sizeof(StaticValue))
+                        ---
                     if: Static\arena_sign_left_right_result_to_int\applied(arena sign left right result) != Static\outcomes\known
                         # `1.0 / 3.0` has no exact decimal: the C of the translator computes it in double, and so does this
-                        if: left_floating = 1 || right_floating = 1
-                            Memory\destination_source_count\copy((cast: (@byte) left) @left_kept[0] sizeof(StaticValue))
-                            if: right != 0
-                                Memory\destination_source_count\copy((cast: (@byte) right) @right_kept[0] sizeof(StaticValue))
-                            return: computed_floating()
-                        return: Interpreter\state_rule_to_int\refuse(state "an operation with no value")
+                        if: kept = 0
+                            return: Interpreter\state_rule_to_int\refuse(state "an operation with no value")
+                        Memory\destination_source_count\copy((cast: (@byte) left) (cast: (@byte) kept) sizeof(StaticValue))
+                        if: right != 0
+                            Memory\destination_source_count\copy((cast: (@byte) right) (cast: (@byte) (kept + 1U)) sizeof(StaticValue))
+                        Memory\address\free(kept)
+                        return: computed_floating()
+                    if: kept != 0
+                        Memory\address\free(kept)
                     return: Interpreter\flows\next
                 return: computed_floating()
             computed_floating:
@@ -4872,13 +4877,15 @@ immutable:
                         way := Static\operators\add
                     stepping :int 0
                     if: stepped_module != 0
-                        sign_bytes :[64]byte
-                        step_sign :@ExpressionSign (cast: (@ExpressionSign) @sign_bytes[0])
+                        step_sign :@ExpressionSign (cast: (@ExpressionSign) Memory\count_size\allocate(1U sizeof(ExpressionSign)))
+                        if: step_sign = 0
+                            return: Interpreter\flows\memory
                         Memory\destination_value_count\fill(step_sign 0 sizeof(ExpressionSign))
                         step_sign\name := Names\arena_bytes_count\intern(arena "-" 1U)
                         if: way = Static\operators\add
                             step_sign\name := Names\arena_bytes_count\intern(arena "+" 1U)
                         stepping := Interpreter\state_sign_left_right_result_to_int\applied(state step_sign stands one state\answer)
+                        Memory\address\free(step_sign)
                     else:
                         stepping := Interpreter\state_code_left_right_to_int\moved(state way stands one)
                     if: stepping != Interpreter\flows\next

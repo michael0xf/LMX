@@ -100,12 +100,6 @@ immutable:
                 arena :@KernelArena state\arena
                 single :int (cast: (int) (taken = Literal\arena_spelled\system(arena "float")))
                 double_of :int (cast: (int) (taken = Literal\arena_spelled\system(arena "double")))
-                x_float :float (cast: (float) left\floated)
-                x_double :double (cast: (double) left\floated)
-                x_long :ldouble left\floated
-                e_float :float (cast: (float) right\floated)
-                e_double :double (cast: (double) right\floated)
-                e_long :ldouble right\floated
                 n :int (cast: (int) right\magnitude)
                 if: right\negative != 0
                     n := (cast: (int) (0ULL - right\magnitude))
@@ -114,36 +108,56 @@ immutable:
                     type_name := "float"
                 if: double_of != 0
                     type_name := "double"
-                group :[32]char
+                # what the method is handed stands outside the arena of the Thread: the base, the exponent, the result and the count, two addresses and the name of the group
+                # the name of the group: the TYPE's word with `case_` before it or `_real` after it, and its zero
+                named :size_t Memory\text\measure(type_name) + 6U
+                room :@byte (cast: (@byte) Memory\count_size\allocate(1U 4U * sizeof(ldouble) + 2U * sizeof(@) + named))
+                if: room = 0
+                    return: Interpreter\flows\memory
+                made :@byte room + 2U * sizeof(ldouble)
+                actuals :@@ (cast: (@@) (room + 4U * sizeof(ldouble)))
+                group :@char (cast: (@char) (room + 4U * sizeof(ldouble) + 2U * sizeof(@)))
+                if: single != 0
+                    x_float :@float (cast: (@float) room)
+                    e_float :@float (cast: (@float) (room + sizeof(ldouble)))
+                    x_float@ := (cast: (float) left\floated)
+                    e_float@ := (cast: (float) right\floated)
+                else:
+                    if: double_of != 0
+                        x_double :@double (cast: (@double) room)
+                        e_double :@double (cast: (@double) (room + sizeof(ldouble)))
+                        x_double@ := (cast: (double) left\floated)
+                        e_double@ := (cast: (double) right\floated)
+                    else:
+                        x_long :@ldouble (cast: (@ldouble) room)
+                        e_long :@ldouble (cast: (@ldouble) (room + sizeof(ldouble)))
+                        x_long@ := left\floated
+                        e_long@ := right\floated
+                    ---
                 @char: method := "run"
                 if: floating_exponent != 0
-                    c.snprintf(@group[0] 32U "%s_real" type_name)
+                    c.snprintf(group named "%s_real" type_name)
                 else:
-                    c.snprintf(@group[0] 32U "case_%s" type_name)
+                    c.snprintf(group named "case_%s" type_name)
                     method := "by"
-                actuals :[2]@
-                actuals[0] := (cast: (@) @x_long)
-                actuals[1] := (cast: (@) @e_long)
-                if: single != 0
-                    actuals[0] := (cast: (@) @x_float)
-                    actuals[1] := (cast: (@) @e_float)
-                if: double_of != 0
-                    actuals[0] := (cast: (@) @x_double)
-                    actuals[1] := (cast: (@) @e_double)
+                actuals[0] := (cast: (@) room)
+                actuals[1] := (cast: (@) (room + sizeof(ldouble)))
                 if: floating_exponent = 0
-                    actuals[1] := (cast: (@) @n)
-                made :[64]byte
-                flow :int InterpreterNumbers\state_module_group_method\called(state "Power" @group[0] method @actuals[0] (cast: (@) @made[0]))
+                    exponent :@int (cast: (@int) (room + 3U * sizeof(ldouble)))
+                    exponent@ := n
+                    actuals[1] := (cast: (@) exponent)
+                flow :int InterpreterNumbers\state_module_group_method\called(state "Power" group method actuals made)
                 if: flow != Interpreter\flows\next
+                    Memory\address\free(room)
                     return: flow
                 value :ldouble (cast: (ldouble) 0)
                 if: single != 0
-                    value := (cast: (ldouble) ((cast: (@float) @made[0]))@)
+                    value := (cast: (ldouble) ((cast: (@float) made))@)
                 else:
                     if: double_of != 0
-                        value := (cast: (ldouble) ((cast: (@double) @made[0]))@)
+                        value := (cast: (ldouble) ((cast: (@double) made))@)
                     else:
-                        value := ((cast: (@ldouble) @made[0]))@
+                        value := ((cast: (@ldouble) made))@
                 result\state := Static\states\known
                 result\negative := 0
                 result\exponent := 0
@@ -151,6 +165,7 @@ immutable:
                 result\floating := 2
                 result\type := taken
                 result\floated := value
+                Memory\address\free(room)
                 return: Interpreter\flows\next
         ---
         arena_value_words_words_to_ref_char:

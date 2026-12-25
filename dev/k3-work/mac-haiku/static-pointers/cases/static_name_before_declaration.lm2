@@ -1,0 +1,41 @@
+include: "<stddef.h>"
+
+# (в, прямой атом) THE NAME IS DECLARED BELOW ON THE SAME LEVEL; THE ATOM IS A DIRECT DATA ATOM (coder, 26 December 2026, the revised boundary): a direct
+# atom of a level sees only what was written earlier on its own level, so a declaration below is not made into a reference; with no upper Model the
+# place stays as written. Expectation (as written): the printed text keeps `p :@Model @Model` (exit 0). WAITING FOR AN ANSWER: docs/spec/LMX_semantics.ru.md:1522
+# says a forward reference atom is refused by resolution, which would make this a translator refusal (code 11) instead. Exit 1: the print failed.
+# Exit 2: the place is not there as written.
+StaticNameBeforeDeclaration:
+    import: @layout
+    return: int
+    Case:
+        Holder:
+            p :@Model @Model
+            Model:
+                v :int 3
+    as_written:
+        text :@KernelLmx
+        pattern :@char
+        return: int
+        find:
+            hay :@char (cast: (@char) text\storage)
+            n :size_t Memory\text\measure(pattern)
+            at :size_t 0U
+            while: at < length(text)
+                if: length(text) - at < n
+                    return: 0
+                if: Memory\left_right_count\compare(hay + at pattern n) = 0
+                    return: 1
+                at := at + 1U
+            return: 0
+    ---
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        first :@KernelLmx sys.toLmx(arena @Case)
+        if: first = 0
+            return: 1
+        pattern :@char "p :@Model @Model"
+        if: StaticNameBeforeDeclaration\as_written\find(first pattern) = 0
+            return: 2
+        return: 0
+    end: StaticNameBeforeDeclaration

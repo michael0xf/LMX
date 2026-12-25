@@ -1,0 +1,8 @@
+Box: 1
+Holder:
+    y :int
+Probe:
+    return: int
+    run:
+        Holder\y := @Box
+        return: 1

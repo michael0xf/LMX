@@ -1,0 +1,11 @@
+Box: 1
+Take:
+    required: v :int
+    return: int
+    m:
+        v := @Box
+        return: 1
+Probe:
+    return: int
+    run:
+        return: Take\m(1)

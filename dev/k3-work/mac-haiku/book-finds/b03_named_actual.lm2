@@ -1,0 +1,9 @@
+F:
+    required: x :int
+    return: int
+    calc:
+        return: x
+Probe:
+    return: int
+    run:
+        return: F\calc(x := 5)

@@ -18,4 +18,4 @@ The way for the day it is wanted: such a call, and no other, gets a second C fun
 
 THE TWO CALLS OF THE KERNEL that a first, coarser look refused are right, read by eye: L1Receivers\include_text never reads `unit`; L1Receivers\scalar_unit_text calls scalar_check\write, which has a `holder` of its own and is given it.
 
-PROOF (RP11): not begun when this was written; it waits for that of ../called-reads.
+PROOF (RP11, macOS, 25 December, over d68226d63 with own-initial and called-reads laid): generations equal, C 21ad099dd6a75487; the C of main by the two tools the same byte for byte; 149 cases asked, 149 passed.

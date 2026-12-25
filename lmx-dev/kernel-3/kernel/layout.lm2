@@ -49,7 +49,7 @@ immutable:
             integer :@KernelLmx
             unsigned_integer :@KernelLmx
             long_integer :@KernelLmx
-            real :@KernelLmx
+            double_description :@KernelLmx
             characters :@KernelLmx
             absent_size :@KernelLmx
             # the marker of an axis whose extent is computed when the declaration runs: [n] stores it
@@ -94,6 +94,9 @@ immutable:
             type_index :@@
             # the marks of the roots that were prepared (OperatorRegistry): the cell of the newest KernelRootMark, 0 while no root was prepared; dropped as the indexes are
             root_marks :@@
+            # the derived table of the signs, the cell of its rows (the count before them), 0 until Operations arena_to_ref_sign makes it from the language's rows and
+            # this arena's spellings; it never answers what making it anew would not; made again after a revert, a collection or a join dropped it (Names forget)
+            signs_cache :@@
             # the numeric class of the system TYPE `decimal`: a number that no sign of C computes and that a conversion reaches only by a row of the table
             decimal_class :@KernelLmx
             # 0 until the name `decimal` is met, then decimal_class: a value of that TYPE cannot exist where the word was never written, so a walk asks about one only then
@@ -787,7 +790,7 @@ immutable:
             # integer has floating 0. The old path, which does not read them, leaves them as they are
             floating :int, exponent :int
             # floating 2 (the interpreter): a value of the floating TYPE `type`, in real, rounded to that TYPE
-            real :ldouble
+            floated :ldouble
             # floating 3 (the interpreter): a value of the TYPE `type` whose operations a library has, `decimal` (kernel/interpreter_numbers.lm2): its cell, 16 bytes in these two
             cell_low :ulonglong
             cell_high :ulonglong
@@ -1192,6 +1195,8 @@ immutable:
             own_mask :ulonglong
             writing :size_t, reached_number :size_t
             reads_graph :@char, reads_graph_room :size_t
+            # the inputs that a call leaves out and that are read from the graph: lines «number<TAB>the words»
+            left_out :@LowerText
             call_from :@size_t, call_to :@size_t, call_count :size_t, call_room :size_t
             # THE CHECKS OF THE BUILD (LMX_semantics :1428): where the asker wants them, each `test:` met in the DATA of a method that is written is listed instead of refused,
             # once, in the order met: a Structure of the check, its group, its method and its arguments

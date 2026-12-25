@@ -128,7 +128,7 @@ immutable:
                     return: 39
                 if: item = roots\long_integer
                     return: 40
-                if: item = roots\real
+                if: item = roots\double_description
                     return: 41
                 if: item = roots\characters
                     return: 42
@@ -942,23 +942,23 @@ immutable:
                     return: 1
                 text :@LowerText state\body
                 digits :@char 0
-                real :@char 0
+                real_name :@char 0
                 if: count = 4U
                     digits := "b0_b1_b2_b3"
-                    real := "real4"
+                    real_name := "real4"
                 if: count = 8U
                     digits := "b0_b1_b2_b3_b4_b5_b6_b7"
-                    real := "real8"
+                    real_name := "real8"
                 if: count = 16U
                     digits := "b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15"
-                    real := "real16"
+                    real_name := "real16"
                 if: GraphTool\state_apart\taken(state -2) != 0
                     return: 1
                 if: LowerOut\text_word_to_int\add(text "            GraphPut\\put_type_") != 0
                     return: 1
                 if: LowerOut\text_word_to_int\add(text digits) != 0 || LowerOut\text_word_to_int\add(text "_name\\") != 0
                     return: 1
-                if: LowerOut\text_word_to_int\add(text real) != 0 || LowerOut\text_word_to_int\add(text "(put ") != 0
+                if: LowerOut\text_word_to_int\add(text real_name) != 0 || LowerOut\text_word_to_int\add(text "(put ") != 0
                     return: 1
                 if: LowerOut\text_number_to_int\write(text (cast: (size_t) index)) != 0
                     return: 1

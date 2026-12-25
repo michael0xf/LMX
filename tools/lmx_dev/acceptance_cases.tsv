@@ -170,7 +170,7 @@ terra_arena_page_index	terra_arena_page_index.lm2	TerraArenaPageIndexCheck\run	0
 returned_local	returned_local.lm2	ReturnedLocalCheck\check\run	0	a local returned by address, by alias, an input and through a call keeps its value
 losses_return_local	losses_return_local.lm2	LossesReturnLocal\run	0	a returned address of a local place has its cell
 losses_return_input	losses_return_input.lm2	LossesReturnInput\run	0	a returned address of an input has its cell
-refused_test_of_requirement	refused_test_of_requirement.lm2	TestOfRequirement\run	refused:16	a check of a requirement that returns 0 stops the build and is named
+refused_test_of_requirement	refused_test_of_requirement.lm2	TestOfRequirement\run	refused:16 the check of the build positive returned 0: the build stops	a check of a requirement that returns 0 stops the build and is named
 stack_left	stack_left.lm2	StackLeftCheck\check\run	0	the stack of the current thread left, less where the call stands deeper
 returned_value	returned_value.lm2	ReturnedValueCheck\check\run	0	return: @(E) keeps the value of E in a cell of the result TYPE
 losses_return_expression	losses_return_expression.lm2	LossesReturnExpression\run	0	a returned address of an expression has its cell
@@ -311,13 +311,13 @@ group_arrays	group_arrays.lm2	GroupArrays\run	0	Arrays in the assignment of a gr
 group_arrays_mixed	group_arrays_mixed.lm2	GroupArraysMixed\run	0	Arrays and numbers in one assignment of a group
 throws_chain	throws_chain.lm2	ThrowsChain\run	0	a failure and its value through 80 methods that only declare it
 test_in_code	test_in_code.lm2	CheckInCode\run	3	a check among the statements is run by the build and passes
-refused_test_in_code	refused_test_in_code.lm2	CheckInCodeZero\run	refused:16	a check among the statements that returns 0 stops the build
+refused_test_in_code	refused_test_in_code.lm2	CheckInCodeZero\run	refused:16 the check of the build positive returned 0: the build stops	a check among the statements that returns 0 stops the build
 refused_test_throws	refused_test_throws.lm2	CheckThrows\run	refused:16 the check of the build positive threw Halt: the build stops	a check that throws stops the build
 test_unknown_candidate	test_unknown_candidate.lm2	CheckUnknown\run	3	a check of a value the build does not have is not run, and said
 refused_test_returns_two	refused_test_returns_two.lm2	CheckTwo\run	refused:16 the check of the build positive returned 2: the build stops	a check that returns 2 stops the build
 refused_test_returns_minus	refused_test_returns_minus.lm2	CheckMinus\run	refused:16 the check of the build positive returned -1: the build stops	a check that returns -1 stops the build
-refused_test_requirement_two	refused_test_requirement_two.lm2	RequirementTwo\run	refused:16	a check of a requirement that returns 2 stops the build
-refused_test_requirement_minus	refused_test_requirement_minus.lm2	RequirementMinus\run	refused:16	a check of a requirement that returns -1 stops the build
+refused_test_requirement_two	refused_test_requirement_two.lm2	RequirementTwo\run	refused:16 the check of the build positive returned 2: the build stops	a check of a requirement that returns 2 stops the build
+refused_test_requirement_minus	refused_test_requirement_minus.lm2	RequirementMinus\run	refused:16 the check of the build positive returned -1: the build stops	a check of a requirement that returns -1 stops the build
 refused_test_second	refused_test_second.lm2	CheckSecond\run	refused:16 the check of the build second returned 2: the build stops	the second of two checks fails and stops the build
 array_resized	array_resized.lm2	ArrayResized\run	0	a receiver with no written extent takes the length of the source, longer or shorter
 array_flat_six	array_flat_six.lm2	ArrayFlatSix\run	0	a written [2][3] takes a flat Array of six
@@ -491,8 +491,8 @@ group_return_not_written	group_return_not_written.lm2	GroupReturnNotWritten\run	
 nil_not_written	nil_not_written.lm2	NilNotWritten\run	refused:15 a form is not written yet: name nil in operators\acceleration	nil in an operator, from e074: a form not written yet (refused 11 on d91c2a732: the name is not declared nil)
 catalogue_calls_start	catalogue_calls_start.lm2	CatalogueCallsStart\run	0	the program behind the calls of the catalogue is translated and starts
 rows_interpreted	rows_interpreted.lm2	RowsInterpreted\run	0	the interpreter calls kernel methods by their rows
-kw_dot	../programs/kw_dot.lm2	KwDot\run	refused:11	by the dot
-kw_dot_compound	../programs/kw_dot_compound.lm2	KwDotCompound\run	refused:11	a compound write by the dot
+kw_dot	../programs/kw_dot.lm2	KwDot\run	refused:11 the place is immutable: nothing writes it in KwDot\run	by the dot
+kw_dot_compound	../programs/kw_dot_compound.lm2	KwDotCompound\run	refused:11 the place is immutable: nothing writes it in KwDotCompound\run	a compound write by the dot
 kw_bare	../programs/kw_bare.lm2	KwBare\run	refused:15	by the backslash path; the bare path is not a form of a program today (15), after slice 4 the name is not found
 kw_bare_compound	../programs/kw_bare_compound.lm2	KwBareCompound\run	refused:15	a compound write by the backslash path; the bare path is not a form of a program today (15), after slice 4 the name is not found
 at_group_input	at_group_input.lm2	AtGroupInput\run	0	`@: x` alone in a group is an input
@@ -557,7 +557,7 @@ layout_import	../programs/layout_import.lm2	LayoutImport\run	0	import: @layout a
 root_until_forms	root_until_forms.lm2	RootUntil\run	0	until: at least once, break, continue, nested, at the root
 root_for_forms	root_for_forms.lm2	RootFor\run	0	for: the step after continue, no pass, break, nested, two beside each other with an i of their own
 root_until_none	root_until_none.lm2	RootNone\run	refused:11 until closes no block in RootNone\run	until closes no block
-root_until_call	root_until_call.lm2	RootCall\run	refused:11	a call is not taken as a loop body
+root_until_call	root_until_call.lm2	RootCall\run	refused:11 until closes no block bump in RootCall\run	a call is not taken as a loop body
 bare_thread_path	../programs/bare_thread_path.lm2	BareThreadPath\run	refused:15	Thread is a TYPE of the language: the bare path to the kernel group is refused
 power_fold	power_fold.lm2	PowerFold\run	0	packages: number; ** of written numbers folded, the fold and the run agree; **= of a place once
 power_fold_constants	power_fold_constants.lm2	PowerFoldConstants\run	0	** of written numbers needs no library
@@ -595,7 +595,7 @@ array_pointer_null	../programs/array_pointer_null.lm2	ArrayPointerNull\run	16	an
 sizeof_pointed	sizeof_pointed.lm2	SizeofPointed\run	8	sizeof of a pointer to an Array is the size of the pointer the place holds
 decimal_fold_quantum	decimal_fold_quantum.lm2	FoldQuantum\run	0	packages: number; a folded subexpression of written numbers keeps the quantum decimal arithmetic gives; other TYPEs see no difference
 decimal_field_minus	decimal_field_minus.lm2	DecimalField\run	0	packages: number; negative numerals at decimal fields: the bytes decNumber makes of the spelling
-root_block_length	root_block_length.lm2	RootBlockLength\run	refused:15	length of a declaring block is not written yet
+root_block_length	root_block_length.lm2	RootBlockLength\run	refused:15 a form is not written yet: a block of a TYPE as a value int in RootBlockLength\run	length of a declaring block is not written yet
 interpreter_inputs	interpreter_inputs.lm2	InterpreterInputs\run	0	strings given as a pointer end with a zero at any length, an empty one has an address; inputs under const: and in @: a b are counted, named and filled
 iterate_named	iterate_named.lm2	IterBookNamed\run	0	the book's named form `iteration := (item :int ...), body := (...)`: the same two arguments
 post_native_made	post_native_made.lm2	PostNativeMade\turn	0	a letter to a made Thread: native where the method takes no graph
@@ -622,7 +622,7 @@ type_written	type_written.lm2	TypeWritten\run	0	a TYPE written as a value is the
 sqlite_methods	../programs/sqlite_methods.lm2	SqliteMethods\run	0	packages: sqlite; one case for each method of the package on ":memory:"
 bigint_print	bigint_print.lm2	BigintPrintCheck\run	0	bigint fields of any length printed as their digits, read back the same
 bigint_method_local	bigint_method_local.lm2	BigintMethodLocal\run	0	packages: number sljit; a method declares x :bigint 5 (step 3)
-bigint_into_int	bigint_into_int.lm2	BigintIntoInt\run	refused:11	a data field of type bigint read into an int place: the conversion table has no route
+bigint_into_int	bigint_into_int.lm2	BigintIntoInt\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE n in BigintIntoInt\run	a data field of type bigint read into an int place: the conversion table has no route
 bigint_into_pointer	bigint_into_pointer.lm2	BigintIntoPointer\run	refused:15	a data field of type bigint read into a pointer place of uint32_t Arrays (p :@[]uint32_t Amounts\big): refused; no row of the conversion table for these TYPEs
 type_block_of_structure	type_block_of_structure.lm2	TypeBlockOfStructure\run	0	T bound to pointers to a Structure in a block declaration: fields read by the target, C holds records
 root_cast_forms	root_cast_forms.lm2	RootCast\run	0	one cast in three writings
@@ -682,7 +682,7 @@ interpreter_standing	interpreter_standing.lm2	InterpreterStanding\run	0	the aren
 interpreter_turns_hold	interpreter_turns_hold.lm2	TurnsHold\run	0	a Thread whose interpreted algorithm ends each turn by sys.endturn() holds after 40 turns what it held after 2
 interpreter_bigint	../programs/interpreter_bigint.lm2	-	0	packages: number; bigint in the interpreter: locals, an input, a result, the signs, a made Thread
 square_forms	square_forms.lm2	SquareForms\run	0	an anonymous Array value changes nothing; a group @[]@: a := @x, b := @y declares both and a[0] := b[0] moves an address between two Structures (LMX_semantics, the forms of Array and pointer declarations)
-include_file	include_file.lm2	IncFile\run	refused:15	an include of a file is not written yet
+include_file	include_file.lm2	IncFile\run	refused:15 an include of a file is not written yet in include	an include of a file is not written yet
 interpreter_number	interpreter_number.lm2	InterpreterNumber\run	0	the address of a method as a number and beside a bare @, in the interpreter: its machine code, or a refusal
 bigint_integers	bigint_integers.lm2	BigintIntegers\run	0	packages: number; a machine integer of any TYPE into bigint exactly, the edges of long long and unsigned long long
 path_written_head	path_written_head.lm2	PathWrittenHead\run	0	a graph path follows the written head: (n)int counts single declarations and groups under int, the name after it is read and written there (LMX_semantics, «A graph path follows the written head»)
@@ -728,7 +728,6 @@ real_suffix_refused	real_suffix_refused.lm2	RealSuffix\run	refused:11 a real tak
 real_no_package	real_places.lm2	RealPlaces\run	refused:11 the library of this method is not among the components of the build (packages: number): number.real 0.1 in RealPlaces\run	a real without its library
 to_lmx_fresh	to_lmx_fresh.lm2	SharedRef1\run	0	sys.toLmx(@S) into a fresh arena: the same text as with the arena of the Thread (was exit 139)
 interpreter_over_text	interpreter_over_text.lm2	InterpreterOverText\run	0	a method runs the interpreter over a text of its own: what the inner run reads is no system, its method reaches the names of the kernel
-mcp_message	../programs/mcp_message.lm2	McpMessage\run	0	packages: door mcp; one good message reaches the handler with its id, method and tool arguments, and the method answers the handler code (7); the dump of the permitted node reads back into an equal one; a repeated method is no method (the handler gets none and answers 9); a repeated id, two expressions and a text cut in the middle give 0 and call nothing
 interpreter_alias_chain	interpreter_alias_chain.lm2	InterpreterAliasChain\run	0	the alias chain of seventeen (lawful, resolved) and the cycle of two (refused by name, the words of the interpreter)
 c_call_platforms	c_call_platforms.lm2	CForeignCheck\run	0	mac: the rows of the calls of C stand under the os: of their methods (win, mac, default), the rows after them are found
 point_numerals	point_numerals.lm2	PointNumerals\run	0	numbers written with a leading or a trailing point, C99
@@ -901,3 +900,14 @@ sljit_widths	sljit_widths.lm2	SljitWidths\run	0	packages: sljit; SLJIT: every in
 interpreter_loops_in_row	interpreter_loops_in_row.lm2	InterpreterLoopsInRow\run	0	loops one after another: the first with no pass, with one, left by break, one name declared by both
 named_blocks_read	named_blocks_read.lm2	NamedBlocksRead\run	0	named blocks that read places and call: each occurrence computed, a value read only through a block computed at the call
 interpreter_named_blocks_read	interpreter_named_blocks_read.lm2	InterpreterNamedBlocksRead\run	0	the same question in the interpreter
+real_signs	real_signs.lm2	RealSigns\run	0	packages: number; the signs of real: + - * /, comparisons with NaN, op=, ++ --, unary
+real_decimal_refused	real_decimal_refused.lm2	RealDecimal\run	refused:11 there is no common TYPE for these two: decimal and real in RealDecimal\run	packages: number; no common TYPE of a decimal and a real
+interpreter_power	../programs/interpreter_power.lm2	-	0	packages: number; ** and **= of a decimal and a bigint in the interpreter
+sljit_calls	sljit_calls.lm2	SljitCalls\run	0	packages: sljit; SLJIT: calls inside a unit (chains, recursion, narrow and four actuals), C, interpreter and SLJIT
+c_call_one_actual	c_call_one_actual.lm2	CDoorProbe\run	7	a call of C with one actual, c.labs, its result received by a place
+stale_computed	stale_computed.lm2	StaleComputed\run	refused:15 a declared value that names another input, to be computed in the method's frame n in StaleComputed\run	owed: a declared value computed from a place that a store changes; when it is written the answer is 11
+refused_left_out	refused_left_out.lm2	RefusedLeftOut\run	refused:15 the address of a method that reads the program graph is taken: it cannot be handed the pointer to the graph; it reads the graph for the input letter that a call of count\change leaves out in RefusedLeftOut\handle\change	mac: the refusal of the address of a method that reads the graph names the input that a call leaves out
+big_numeral_without_place	../programs/big_numeral_without_place.lm2	BigNumeral\run	refused:11 a whole number past the widest machine TYPE has a TYPE only as a bigint, in a program that writes `bigint`: write it into a bigint place in BigNumeral\run	a whole number past 2^64 with no typed place: the words of the refusal
+c_pointer_result	c_pointer_result.lm2	CPointerResult\run	0	mac: the interpreter takes the pointer that a call of C returns, of a TYPE the registry does not hold, and passes it back to C
+c_name_value	c_name_value.lm2	CNameValue\run	0	the value of a C name in the interpreter: macros (INT_MAX, LONG_MAX, UINT_MAX, DBL_EPSILON, CHAR_BIT), the errno variable, four places and five operations; guards (c.stdout, a C pointer plus 1) compile and the interpreter refuses them with words
+mcp_message	../programs/mcp_message.lm2	McpMessage\run	0	packages: door mcp; one good message reaches the handler with its id, method and tool arguments, and the method answers the handler code (7); the dump of the permitted node reads back into an equal one; a repeated method is no method (the handler gets none and answers 9); a repeated id, two expressions and a text cut in the middle give 0 and call nothing

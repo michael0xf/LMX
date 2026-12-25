@@ -145,4 +145,83 @@ static int lmx_real_to_text(const void *cell, char *out)
     bf_context_end(&context);
     return (int)length;
 }
+/* THE SIGNS. A sum, a difference and a product are made exact and rounded once into the format; a quotient is read past the format toward zero, what it lost said by a bit far below (rounding to
+ * odd), and rounded once, as a numeral is: a half of a subnormal goes to even. Division by zero and overflow give the infinities, an invalid operation NaN, as `double`: there are no traps */
+enum { LMX_REAL_ADD, LMX_REAL_SUBTRACT, LMX_REAL_MULTIPLY, LMX_REAL_DIVIDE };
+
+static void lmx_real_apply(int sign, void *result, const void *left, const void *right)
+{
+    bf_context_t context;
+    bf_t a, b, r, sticky;
+    lmx_real_words x, y, out;
+    int status = 0;
+    memcpy(&x, left, sizeof x);
+    memcpy(&y, right, sizeof y);
+    bf_context_init(&context, lmx_real_alloc, 0);
+    bf_init(&context, &a);
+    bf_init(&context, &b);
+    bf_init(&context, &r);
+    lmx_real_unpack(&a, x);
+    lmx_real_unpack(&b, y);
+    if (sign == LMX_REAL_ADD) status = bf_add(&r, &a, &b, BF_PREC_INF, BF_RNDN);
+    else if (sign == LMX_REAL_SUBTRACT) status = bf_sub(&r, &a, &b, BF_PREC_INF, BF_RNDN);
+    else if (sign == LMX_REAL_MULTIPLY) status = bf_mul(&r, &a, &b, BF_PREC_INF, BF_RNDN);
+    else {
+        status = bf_div(&r, &a, &b, LMX_REAL_PRECISION + 17, (bf_flags_t)BF_RNDZ | BF_FLAG_EXT_EXP);
+        if ((status & BF_ST_INEXACT) && bf_is_finite(&r) && !bf_is_zero(&r)) {
+            bf_init(&context, &sticky);
+            bf_set_si(&sticky, 1);
+            bf_mul_2exp(&sticky, r.expn - (LMX_REAL_PRECISION + 20), BF_PREC_INF, BF_RNDZ);
+            sticky.sign = r.sign;
+            bf_add(&r, &r, &sticky, BF_PREC_INF, BF_RNDZ);
+            bf_delete(&sticky);
+        }
+    }
+    if (status & BF_ST_MEM_ERROR) lmx_real_stop("no memory");
+    /* an exact sum of two opposite numbers is +0 in the rounding to nearest, as C: LibBF gives it so */
+    bf_round(&r, LMX_REAL_PRECISION, LMX_REAL_FLAGS);
+    out = lmx_real_pack(&r);
+    memcpy(result, &out, sizeof out);
+    bf_delete(&a);
+    bf_delete(&b);
+    bf_delete(&r);
+    bf_context_end(&context);
+}
+
+/* -1, 0 or 1 as left is below, equal to or above right; 2 where one of them is no number (C answers false to every comparison then, but `!=`) */
+static int lmx_real_order(const void *left, const void *right)
+{
+    bf_context_t context;
+    bf_t a, b;
+    lmx_real_words x, y;
+    int order = 2;
+    memcpy(&x, left, sizeof x);
+    memcpy(&y, right, sizeof y);
+    bf_context_init(&context, lmx_real_alloc, 0);
+    bf_init(&context, &a);
+    bf_init(&context, &b);
+    lmx_real_unpack(&a, x);
+    lmx_real_unpack(&b, y);
+    if (!bf_is_nan(&a) && !bf_is_nan(&b)) order = bf_cmp_lt(&a, &b) ? -1 : bf_cmp_eq(&a, &b) ? 0 : 1;
+    bf_delete(&a);
+    bf_delete(&b);
+    bf_context_end(&context);
+    return order;
+}
+
+/* the sign bit alone, as C: of a zero, an infinity and a NaN too */
+static void lmx_real_negate(void *result, const void *value)
+{
+    lmx_real_words words;
+    memcpy(&words, value, sizeof words);
+    words.high ^= (uint64_t)1 << 63;
+    memcpy(result, &words, sizeof words);
+}
+
+/* 1, for `++` and `--` */
+static void lmx_real_one(void *result)
+{
+    lmx_real_words one = { 0, (uint64_t)LMX_REAL_BIAS << LMX_REAL_HIGH_FRACTION };
+    memcpy(result, &one, sizeof one);
+}
 #endif

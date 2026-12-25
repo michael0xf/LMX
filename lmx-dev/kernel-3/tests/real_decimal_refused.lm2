@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+RealDecimal:
+    return: int
+    run:
+        a :real 1
+        b :decimal 1
+        c :real a + b
+        return: 0
+end: RealDecimal

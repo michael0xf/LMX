@@ -513,11 +513,78 @@ immutable:
                 base :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena result + stars length_of))
                 if: base != 0 && stars != 0U
                     base := Builder\arena_type_count\pointers(arena base stars 0)
+                # a pointer to a TYPE of C that the registry does not hold (`@c.sljit_compiler`): all the interpreter keeps of it is that it is a pointer, the TYPE `@`, which
+                # every pointer place takes (passes)
+                if: base = 0 && stars != 0U
+                    base := Types\arena_to_ref_lmx\pointer(arena)
                 if: base = 0
                     return: Interpreter\state_rule_to_int\refuse(state "a value of this TYPE from a call of C is not interpreted yet")
                 return: Interpreter\state_type_record_value_to_int\loaded(state base (cast: (@byte) tail) state\answer)
         ---
         # the size of the C TYPE `word` (`c.T`), from the row the program wrote for it (walk.lm2 state_sized_to_int); 0 where it wrote none
+        state_word_value_to_int:
+            state :@InterpreterState
+            word :@char
+            value :@StaticValue
+            return: int
+            # THE VALUE OF THE NAME OF C `word` now, by its row `word value` (walk.lm2 state_valued_to_int): 0 and value holds it, in the system TYPE of the kind and width that C
+            # gives the name; 1 where the program has no such row
+            c_valued:
+                arena :@KernelArena state\arena
+                rows :@KernelCRow (cast: (@KernelCRow) c.lm_program_c_rows)
+                at :size_t 0U
+                while: rows[at]\name != 0
+                    if: c.strcmp(rows[at]\name word) = 0 && c.strcmp(rows[at]\key "value") = 0
+                        break
+                    at := at + 1U
+                if: rows[at]\name = 0
+                    return: 1
+                thunks :@@ (cast: (@@) Memory\count_size\allocate(1U sizeof(@)))
+                shaped :@KernelNativeRow (cast: (@KernelNativeRow) Memory\count_size\allocate(1U sizeof(KernelNativeRow)))
+                answered :@byte (cast: (@byte) Memory\count_size\allocate(64U 1U))
+                failed :@byte (cast: (@byte) Memory\count_size\allocate(64U 1U))
+                read :int 1
+                if: thunks != 0 && shaped != 0 && answered != 0 && failed != 0
+                    thunks[0] := rows[at]\thunk
+                    if: Calls\row_thunks_count_actuals_result_failure_graph\call(shaped thunks 1U 0 (cast: (@) answered) (cast: (@) failed) 0) = 0
+                        head :@size_t (cast: (@size_t) answered)
+                        kind :size_t head[0]
+                        width :size_t head[1]
+                        Memory\destination_value_count\fill(value 0 sizeof(StaticValue))
+                        value\state := Static\states\known
+                        if: kind = 2U
+                            wide_told :@ldouble (cast: (@ldouble) (answered + 16U))
+                            value\floating := 2
+                            value\floated := wide_told@
+                            value\type := Literal\arena_spelled\system(arena "ldouble")
+                            if: width = sizeof(double)
+                                value\type := Literal\arena_spelled\system(arena "double")
+                            if: width = sizeof(float)
+                                value\type := Literal\arena_spelled\system(arena "float")
+                        else:
+                            if: kind = 0U
+                                told :@longlong (cast: (@longlong) (answered + 16U))
+                                value\type := Literal\arena_spelled\system(arena "longlong")
+                                if: width = sizeof(int)
+                                    value\type := Literal\arena_spelled\system(arena "int")
+                                if: told@ < 0LL
+                                    value\negative := 1
+                                    value\magnitude := (cast: (ulonglong) (0LL - told@))
+                                else:
+                                    value\magnitude := (cast: (ulonglong) told@)
+                            else:
+                                unsigned_told :@ulonglong (cast: (@ulonglong) (answered + 16U))
+                                value\type := Literal\arena_spelled\system(arena "ulonglong")
+                                if: width = sizeof(int)
+                                    value\type := Literal\arena_spelled\system(arena "uint")
+                                value\magnitude := unsigned_told@
+                        read := 0
+                Memory\address\free(thunks)
+                Memory\address\free(shaped)
+                Memory\address\free(answered)
+                Memory\address\free(failed)
+                return: read
+        ---
         state_word_to_size_t:
             state :@InterpreterState
             word :@char

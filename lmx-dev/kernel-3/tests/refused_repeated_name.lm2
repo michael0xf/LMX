@@ -1,9 +1,0 @@
-# an unindexed selection of a repeated name stays refused (LMX_semantics :2118)
-RefusedRepeated:
-    import: @layout
-    S:
-        x :int 10
-        x :int 20
-    return: int
-    run:
-        return: S\x

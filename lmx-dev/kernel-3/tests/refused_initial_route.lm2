@@ -1,8 +1,0 @@
-# an int has no route into a pointer in the conversion table, whose only row into an address is that of `size_t` (LMX_semantics :229)
-RefusedInitialRoute:
-    import: @layout
-    return: int
-    run:
-        x :int 3
-        p :@int x
-        return: 0

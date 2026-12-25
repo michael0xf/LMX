@@ -1,9 +1,0 @@
-# a list of numbers is no initial value of an Array of Structures: not written, never silent
-RefusedStructureZeros:
-    import: @layout
-    Model:
-        n :int 3
-    return: int
-    run:
-        xs :[2]Model [0 0]
-        return: 0

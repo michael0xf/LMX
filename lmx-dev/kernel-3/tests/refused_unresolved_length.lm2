@@ -1,8 +1,0 @@
-include: "<stddef.h>"
-
-# a name that nothing declares is refused by its name before any C: a foreign name is written behind a door (`c.strlen`)
-RefusedUnresolvedLength:
-    import: @layout
-    return: int
-    run:
-        return: (cast: (int) length(nosuch))

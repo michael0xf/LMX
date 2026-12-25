@@ -32,7 +32,7 @@ PhysicalCheck:
             if: Types\arena_item\absent(arena unsigned_type) = 0 || Types\arena_item\absent(arena long_type) = 0
                 return: 26
             roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-            primary :[]@KernelLmx [roots\meta roots\size roots\pointer roots\structure roots\character roots\integer roots\unsigned_integer roots\long_integer roots\real roots\characters roots\absent_size roots\message roots\thread_type]
+            primary :[]@KernelLmx [roots\meta roots\size roots\pointer roots\structure roots\character roots\integer roots\unsigned_integer roots\long_integer roots\double_description roots\characters roots\absent_size roots\message roots\thread_type]
             i :size_t 0U
             while: i < 13U
                 description :@KernelLmx primary[i]
@@ -104,11 +104,11 @@ PhysicalCheck:
             if: integer != chunk\bytes + before + sizeof(@) || Records\value\type_of(integer) != int_type
                 return: 40
             expected_real :double 9.25
-            real :@byte
-            real := Records\arena_description_source\write(arena double_type @expected_real)
-            if: real = 0 || Records\value\type_of(real) != double_type || arena\last != chunk
+            real_record :@byte
+            real_record := Records\arena_description_source\write(arena double_type @expected_real)
+            if: real_record = 0 || Records\value\type_of(real_record) != double_type || arena\last != chunk
                 return: 41
-            if: real + sizeof(double) != chunk\bytes + chunk\used
+            if: real_record + sizeof(double) != chunk\bytes + chunk\used
                 return: 42
             integer_address :@int (cast: (@int) integer)
             pointer :@byte Records\arena_description_source\write(arena int_pointer @integer_address)
@@ -117,16 +117,16 @@ PhysicalCheck:
             if: pointer + sizeof(@) != chunk\bytes + chunk\used
                 return: 44
             pointer_alignment :size_t sys.alignof(@)
-            if: ((cast: (uintptr_t) integer) % sys.alignof(int)) != 0U || ((cast: (uintptr_t) real) % sys.alignof(double)) != 0U || ((cast: (uintptr_t) pointer) % pointer_alignment) != 0U
+            if: ((cast: (uintptr_t) integer) % sys.alignof(int)) != 0U || ((cast: (uintptr_t) real_record) % sys.alignof(double)) != 0U || ((cast: (uintptr_t) pointer) % pointer_alignment) != 0U
                 return: 45
-            if: ((cast: (uintptr_t) (integer - sizeof(@))) % pointer_alignment) != 0U || ((cast: (uintptr_t) (real - sizeof(@))) % pointer_alignment) != 0U
+            if: ((cast: (uintptr_t) (integer - sizeof(@))) % pointer_alignment) != 0U || ((cast: (uintptr_t) (real_record - sizeof(@))) % pointer_alignment) != 0U
                 return: 46
             restored_int :int 0
             restored_real :double 0.0
             restored_pointer :@int 0
             if: Records\value_destination_capacity\read(integer @restored_int sizeof(int)) != 0 || restored_int != expected_int
                 return: 47
-            if: Records\value_destination_capacity\read(real @restored_real sizeof(double)) != 0 || restored_real != expected_real
+            if: Records\value_destination_capacity\read(real_record @restored_real sizeof(double)) != 0 || restored_real != expected_real
                 return: 48
             if: Records\value_destination_capacity\read(pointer @restored_pointer sizeof(@)) != 0 || restored_pointer != integer_address
                 return: 49
@@ -368,18 +368,18 @@ PhysicalCheck:
             graph :@KernelLmx Graph\arena_parent_count\create(child 0 3U)
             tenth :float 0.1
             five :int 5
-            real :@byte
-            real := Records\arena_description_source\write(child float_type @tenth)
+            real_record :@byte
+            real_record := Records\arena_description_source\write(child float_type @tenth)
             literal :@byte
             literal := Records\arena_description_source\write(child decimal_int @five)
             named :@byte
             named := Records\arena_description\fresh(child name_type)
-            if: graph = 0 || real = 0 || literal = 0 || named = 0 || Graph\arena_owner_index_value\put(child graph 0U real) != 0 || Graph\arena_owner_index_value\put(child graph 1U literal) != 0 || Graph\arena_owner_index_value\put(child graph 2U named) != 0
+            if: graph = 0 || real_record = 0 || literal = 0 || named = 0 || Graph\arena_owner_index_value\put(child graph 0U real_record) != 0 || Graph\arena_owner_index_value\put(child graph 1U literal) != 0 || Graph\arena_owner_index_value\put(child graph 2U named) != 0
                 return: 89
             token :@KernelLmx ExecutionRoots\arena_value\retain(child, (cast: (@byte) graph))
             if: token = 0 || Collection\arena_thread\collect(child 0) != 0
                 return: 78
-            if: Arena\arena_address\owns_value(child, real) = 0 || Arena\arena_address\owns_value(child, literal) = 0 || Arena\arena_address\owns_value(child, named) = 0 || (cast: (@int) literal)@ != 5
+            if: Arena\arena_address\owns_value(child, real_record) = 0 || Arena\arena_address\owns_value(child, literal) = 0 || Arena\arena_address\owns_value(child, named) = 0 || (cast: (@int) literal)@ != 5
                 return: 79
             if: ExecutionRoots\arena_token\release(child token) != 0
                 return: 79
@@ -427,11 +427,11 @@ PhysicalCheck:
                 return: Records\arena_description_source\write(arena type @integer)
         ---
         floating:
-            real :double
+            real_record :double
             return: @byte
             literal:
                 type :@KernelLmx Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\written_decimal(arena) Types\arena_to_ref_lmx\double_type(arena))
-                return: Records\arena_description_source\write(arena type @real)
+                return: Records\arena_description_source\write(arena type @real_record)
         ---
         word_record_negate:
             word :@char
@@ -550,7 +550,7 @@ PhysicalCheck:
                 Arena\arena\release(arena)
                 return: 91
             roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-            primary :[]@KernelLmx [roots\meta roots\size roots\pointer roots\structure roots\character roots\integer roots\unsigned_integer roots\long_integer roots\real roots\characters roots\absent_size roots\message roots\thread_type]
+            primary :[]@KernelLmx [roots\meta roots\size roots\pointer roots\structure roots\character roots\integer roots\unsigned_integer roots\long_integer roots\double_description roots\characters roots\absent_size roots\message roots\thread_type]
             @KernelLmx:
                 meta := Types\arena_to_ref_lmx\meta(arena)
                 int_type := Types\arena_to_ref_lmx\integer(arena)
@@ -585,7 +585,7 @@ PhysicalCheck:
                 Arena\arena\release(arena)
                 return: 97
             grown :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-            after :[]@KernelLmx [grown\meta grown\size grown\pointer grown\structure grown\character grown\integer grown\unsigned_integer grown\long_integer grown\real grown\characters grown\absent_size grown\message grown\thread_type]
+            after :[]@KernelLmx [grown\meta grown\size grown\pointer grown\structure grown\character grown\integer grown\unsigned_integer grown\long_integer grown\double_description grown\characters grown\absent_size grown\message grown\thread_type]
             again :size_t 0U
             while: again < 13U
                 if: after[again] != primary[again]

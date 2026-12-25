@@ -242,6 +242,9 @@ SljitWidths:
             said :@char 0
             flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method arguments result @said)
             if: flow != Interpreter\flows\returned
+                # a refusal is no value: it is said in its own words and the pair is not answered
+                if: said != 0
+                    c.printf("the interpreter: %s\n" said)
                 return: 0
             answer@ := (cast: (longlong) result\magnitude)
             if: result\negative != 0
@@ -335,7 +338,7 @@ SljitWidths:
                     got :int f_stored(x y)
                     other :longlong 0LL
                     if: SljitWidths\walked\asked(live_stored method_stored x y @other) = 0
-                        c.printf("stored(%d %d): the interpreter gives no value\n" x y)
+                        c.printf("stored(%d %d): not answered by the interpreter\n" x y)
                         seen_stored := 1
                     else:
                         if: got != expected || other != (cast: (longlong) expected)
@@ -368,7 +371,7 @@ SljitWidths:
                     got :int f_promoted(x y)
                     other :longlong 0LL
                     if: SljitWidths\walked\asked(live_promoted method_promoted x y @other) = 0
-                        c.printf("promoted(%d %d): the interpreter gives no value\n" x y)
+                        c.printf("promoted(%d %d): not answered by the interpreter\n" x y)
                         seen_promoted := 1
                     else:
                         if: got != expected || other != (cast: (longlong) expected)
@@ -401,7 +404,7 @@ SljitWidths:
                     got :int f_unary(x y)
                     other :longlong 0LL
                     if: SljitWidths\walked\asked(live_unary method_unary x y @other) = 0
-                        c.printf("unary(%d %d): the interpreter gives no value\n" x y)
+                        c.printf("unary(%d %d): not answered by the interpreter\n" x y)
                         seen_unary := 1
                     else:
                         if: got != expected || other != (cast: (longlong) expected)
@@ -434,7 +437,7 @@ SljitWidths:
                     got :int f_stepped(x y)
                     other :longlong 0LL
                     if: SljitWidths\walked\asked(live_stepped method_stepped x y @other) = 0
-                        c.printf("stepped(%d %d): the interpreter gives no value\n" x y)
+                        c.printf("stepped(%d %d): not answered by the interpreter\n" x y)
                         seen_stepped := 1
                     else:
                         if: got != expected || other != (cast: (longlong) expected)
@@ -467,7 +470,7 @@ SljitWidths:
                     got :int f_compared(x y)
                     other :longlong 0LL
                     if: SljitWidths\walked\asked(live_compared method_compared x y @other) = 0
-                        c.printf("compared(%d %d): the interpreter gives no value\n" x y)
+                        c.printf("compared(%d %d): not answered by the interpreter\n" x y)
                         seen_compared := 1
                     else:
                         if: got != expected || other != (cast: (longlong) expected)
@@ -500,7 +503,7 @@ SljitWidths:
                     got :int f_wrapped(x y)
                     other :longlong 0LL
                     if: SljitWidths\walked\asked(live_wrapped method_wrapped x y @other) = 0
-                        c.printf("wrapped(%d %d): the interpreter gives no value\n" x y)
+                        c.printf("wrapped(%d %d): not answered by the interpreter\n" x y)
                         seen_wrapped := 1
                     else:
                         if: got != expected || other != (cast: (longlong) expected)
@@ -533,7 +536,7 @@ SljitWidths:
                     got :int f_widened(x y)
                     other :longlong 0LL
                     if: SljitWidths\walked\asked(live_widened method_widened x y @other) = 0
-                        c.printf("widened(%d %d): the interpreter gives no value\n" x y)
+                        c.printf("widened(%d %d): not answered by the interpreter\n" x y)
                         seen_widened := 1
                     else:
                         if: got != expected || other != (cast: (longlong) expected)
@@ -566,7 +569,7 @@ SljitWidths:
                     got :int f_sized(x y)
                     other :longlong 0LL
                     if: SljitWidths\walked\asked(live_sized method_sized x y @other) = 0
-                        c.printf("sized(%d %d): the interpreter gives no value\n" x y)
+                        c.printf("sized(%d %d): not answered by the interpreter\n" x y)
                         seen_sized := 1
                     else:
                         if: got != expected || other != (cast: (longlong) expected)
@@ -599,7 +602,7 @@ SljitWidths:
                     got :int f_long_long(x y)
                     other :longlong 0LL
                     if: SljitWidths\walked\asked(live_long_long method_long_long x y @other) = 0
-                        c.printf("long_long(%d %d): the interpreter gives no value\n" x y)
+                        c.printf("long_long(%d %d): not answered by the interpreter\n" x y)
                         seen_long_long := 1
                     else:
                         if: got != expected || other != (cast: (longlong) expected)
@@ -632,7 +635,7 @@ SljitWidths:
                     got :int f_casted(x y)
                     other :longlong 0LL
                     if: SljitWidths\walked\asked(live_casted method_casted x y @other) = 0
-                        c.printf("casted(%d %d): the interpreter gives no value\n" x y)
+                        c.printf("casted(%d %d): not answered by the interpreter\n" x y)
                         seen_casted := 1
                     else:
                         if: got != expected || other != (cast: (longlong) expected)
@@ -665,7 +668,7 @@ SljitWidths:
                     got :int f_chosen(x y)
                     other :longlong 0LL
                     if: SljitWidths\walked\asked(live_chosen method_chosen x y @other) = 0
-                        c.printf("chosen(%d %d): the interpreter gives no value\n" x y)
+                        c.printf("chosen(%d %d): not answered by the interpreter\n" x y)
                         seen_chosen := 1
                     else:
                         if: got != expected || other != (cast: (longlong) expected)
@@ -698,7 +701,7 @@ SljitWidths:
                     got :int f_initial(x y)
                     other :longlong 0LL
                     if: SljitWidths\walked\asked(live_initial method_initial x y @other) = 0
-                        c.printf("initial(%d %d): the interpreter gives no value\n" x y)
+                        c.printf("initial(%d %d): not answered by the interpreter\n" x y)
                         seen_initial := 1
                     else:
                         if: got != expected || other != (cast: (longlong) expected)
@@ -731,7 +734,7 @@ SljitWidths:
                     got :int f_counted(x y)
                     other :longlong 0LL
                     if: SljitWidths\walked\asked(live_counted method_counted x y @other) = 0
-                        c.printf("counted(%d %d): the interpreter gives no value\n" x y)
+                        c.printf("counted(%d %d): not answered by the interpreter\n" x y)
                         seen_counted := 1
                     else:
                         if: got != expected || other != (cast: (longlong) expected)
@@ -764,7 +767,7 @@ SljitWidths:
                     got :int f_formals((cast: (schar) x) (cast: (uchar) y))
                     other :longlong 0LL
                     if: SljitWidths\walked\asked(live_formals method_formals x y @other) = 0
-                        c.printf("formals(%d %d): the interpreter gives no value\n" x y)
+                        c.printf("formals(%d %d): not answered by the interpreter\n" x y)
                         seen_formals := 1
                     else:
                         if: got != expected || other != (cast: (longlong) expected)
@@ -797,7 +800,7 @@ SljitWidths:
                     got :int f_narrow_result(x y)
                     other :longlong 0LL
                     if: SljitWidths\walked\asked(live_narrow_result method_narrow_result x y @other) = 0
-                        c.printf("narrow_result(%d %d): the interpreter gives no value\n" x y)
+                        c.printf("narrow_result(%d %d): not answered by the interpreter\n" x y)
                         seen_narrow_result := 1
                     else:
                         if: got != expected || other != (cast: (longlong) expected)
@@ -830,7 +833,7 @@ SljitWidths:
                     got :int f_wide_formals((cast: (uint) x) (cast: (uint) y))
                     other :longlong 0LL
                     if: SljitWidths\walked\asked(live_wide_formals method_wide_formals x y @other) = 0
-                        c.printf("wide_formals(%d %d): the interpreter gives no value\n" x y)
+                        c.printf("wide_formals(%d %d): not answered by the interpreter\n" x y)
                         seen_wide_formals := 1
                     else:
                         if: got != expected || other != (cast: (longlong) expected)

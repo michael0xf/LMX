@@ -19,7 +19,7 @@ immutable:
                     integer
                     unsigned_integer
                     long_integer
-                    real
+                    double_one
                     characters
                     absent_size
                     expression_size
@@ -43,7 +43,7 @@ immutable:
                         return: 0
                     if: item_family_bytes_alignment_target\fill(long_integer long_integer sizeof(ulong) sys.alignof(ulong) 0) != 0
                         return: 0
-                    if: item_family_bytes_alignment_target\fill(real real sizeof(double) sys.alignof(double) 0) != 0
+                    if: item_family_bytes_alignment_target\fill(double_one double_one sizeof(double) sys.alignof(double) 0) != 0
                         return: 0
                     if: item_family_bytes_alignment_target\fill(characters characters sizeof(KernelLmx) sys.alignof(KernelLmx) character) != 0
                         return: 0
@@ -80,8 +80,8 @@ immutable:
                     sys.changeParent(unsigned_integer root)
                     roots\long_integer := long_integer
                     sys.changeParent(long_integer root)
-                    roots\real := real
-                    sys.changeParent(real root)
+                    roots\double_description := double_one
+                    sys.changeParent(double_one root)
                     roots\characters := characters
                     sys.changeParent(characters root)
                     roots\absent_size := absent_size
@@ -115,6 +115,9 @@ immutable:
                     # the cell of the marks of the prepared roots, empty
                     roots\root_marks := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
                     if: roots\root_marks = 0
+                        return: 0
+                    roots\signs_cache := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
+                    if: roots\signs_cache = 0
                         return: 0
                     roots\native := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
                     if: roots\native = 0
@@ -186,7 +189,7 @@ immutable:
                         if: index = 7U
                             item := long_integer
                         if: index = 8U
-                            item := real
+                            item := double_one
                         if: index = 9U
                             item := characters
                         if: index = 10U
@@ -273,8 +276,8 @@ immutable:
                 long_integer :@KernelLmx (cast: (@KernelLmx) Records\arena_description_bytes_alignment_source\write(arena 0 sizeof(KernelLmx) sys.alignof(KernelLmx) 0))
                 if: long_integer = 0
                     return: 1
-                real :@KernelLmx (cast: (@KernelLmx) Records\arena_description_bytes_alignment_source\write(arena 0 sizeof(KernelLmx) sys.alignof(KernelLmx) 0))
-                if: real = 0
+                double_one :@KernelLmx (cast: (@KernelLmx) Records\arena_description_bytes_alignment_source\write(arena 0 sizeof(KernelLmx) sys.alignof(KernelLmx) 0))
+                if: double_one = 0
                     return: 1
                 characters :@KernelLmx (cast: (@KernelLmx) Records\arena_description_bytes_alignment_source\write(arena 0 sizeof(KernelLmx) sys.alignof(KernelLmx) 0))
                 if: characters = 0
@@ -291,7 +294,7 @@ immutable:
                 thread_type :@KernelLmx (cast: (@KernelLmx) Records\arena_description_bytes_alignment_source\write(arena 0 sizeof(KernelLmx) sys.alignof(KernelLmx) 0))
                 if: thread_type = 0
                     return: 1
-                root :@KernelLmx arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type_expression_size\build(arena meta size pointer structure character integer unsigned_integer long_integer real characters absent_size expression_size message thread_type)
+                root :@KernelLmx arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type_expression_size\build(arena meta size pointer structure character integer unsigned_integer long_integer double_one characters absent_size expression_size message thread_type)
                 if: root = 0
                     return: 1
                 arena\root := root
@@ -382,7 +385,7 @@ immutable:
                 spelled_bytes_alignment\own("longlong" sizeof(longlong) sys.alignof(longlong))
                 spelled_bytes_alignment\own("ulonglong" sizeof(ulonglong) sys.alignof(ulonglong))
                 spelled_bytes_alignment\own("float" sizeof(float) sys.alignof(float))
-                spelled_description\put("double" roots\real)
+                spelled_description\put("double" roots\double_description)
                 spelled_bytes_alignment\own("ldouble" sizeof(ldouble) sys.alignof(ldouble))
                 spelled_description\put("size_t" roots\size)
                 spelled_bytes_alignment\own("ptrdiff_t" sizeof(ptrdiff_t) sys.alignof(ptrdiff_t))
@@ -1405,6 +1408,9 @@ immutable:
                 into\root_marks := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
                 if: into\root_marks = 0
                     return: 1
+                into\signs_cache := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
+                if: into\signs_cache = 0
+                    return: 1
                 into\native := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
                 if: into\native = 0
                     return: 1
@@ -1478,7 +1484,7 @@ immutable:
                 return: roots\long_integer
             double_type:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                return: roots\real
+                return: roots\double_description
             characters:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 return: roots\characters

@@ -1,0 +1,5 @@
+S: int: x := 10, y := 20
+Probe:
+    return: int
+    run:
+        return: S\x

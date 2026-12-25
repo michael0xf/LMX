@@ -1,29 +1,20 @@
 #!/bin/sh
 # tools/k3_share.sh AGENT "message" : commits dev/k3-work/AGENT/ to main from the shared checkout and pushes it.
-# Only that folder is taken. The commit is made on origin/main through an index of its own, so the files and the index
-# of the others are not touched by it. Then the checkout takes what main changed since its HEAD, where the disk still
-# holds HEAD's version byte for byte (or has no file, where HEAD had none). A file that already holds main's version is
-# left alone. Anything else that differs from main stays as it is and is named, one line per file.
+# Only that folder is taken. The commit is made on origin/main through an index of its own, so the files and the index of the
+# others are not touched by it. Then the checkout takes what main changed (tools/k3_take.sh): where the disk still holds HEAD's
+# version byte for byte; a file that already holds main's version is left alone; anything else that differs from main stays as it
+# is and is named, one line per file.
+# The reset in k3_take also drops whatever is staged in the shared index; nobody stages (the shares go by exact paths), so it stays.
 set -u
 A=${1:-}; M=${2:-}; D=dev/k3-work/$A
 [ -n "$A" ] && [ -n "$M" ] || { echo "usage: tools/k3_share.sh AGENT \"message\""; exit 2; }
 cd "$(git rev-parse --show-toplevel)" || exit 2
 [ -d "$D" ] || { echo "no folder $D"; exit 2; }
+. tools/k3_take.sh || { echo "no tools/k3_take.sh"; exit 2; }
 G=$(git rev-parse --git-dir); L=$G/k3-share.lock; n=0
 until mkdir "$L" 2>/dev/null; do n=$((n+1)); [ $n -gt 60 ] && { echo "STOP: $L is held; remove it if nobody runs this"; exit 3; }; sleep 1; done
 T=$G/k3-share.$$; trap 'rm -f "$T" "$T".*; rmdir "$L" 2>/dev/null' EXIT
 trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM
-# git quotes a name with a non-ASCII letter (octal escapes inside quotes) unless core.quotePath is false
-g() { git -c gc.auto=0 -c maintenance.auto=false -c core.safecrlf=false -c core.quotePath=false "$@"; }
-# the same with the index of this commit; env, not a prefix of g: sh keeps a variable set before a function
-i() { env GIT_INDEX_FILE="$T" git -c gc.auto=0 -c core.safecrlf=false "$@"; }
-# a file here: its blob id ("norm": as git stores it; "raw": its bytes as they are), "absent", or "other" (a folder, a link)
-here() {
-  if [ -L "$1" ]; then echo other
-  elif [ -f "$1" ]; then if [ "$2" = raw ]; then g hash-object --no-filters "$1"; else g hash-object --path="$1" "$1"; fi
-  elif [ -e "$1" ]; then echo other
-  else echo absent; fi
-}
 C=; for n in 1 2 3 4 5; do
   g fetch -q origin main || exit 4
   O=$(git rev-parse origin/main)
@@ -47,21 +38,5 @@ C=; for n in 1 2 3 4 5; do
   sleep 1
 done
 [ -n "$C" ] || { echo "STOP: main moved five times, nothing is pushed"; exit 7; }
-# the checkout follows main: a file that main changed since HEAD is taken only where the disk still holds HEAD's version
-# byte for byte; a file that already holds main's version (as git stores it) is left alone; any other is left as it is
-H=$(git rev-parse HEAD)
-g diff --no-renames --name-only "$H" "$C" > "$T.changed"; : > "$T.take"
-while IFS= read -r f; do
-  case $f in '"'*) echo "left as it is, git quotes its name (control character): $f"; continue ;; esac
-  o=$(g rev-parse -q --verify "$H:$f" 2>/dev/null) || o=absent
-  c=$(g rev-parse -q --verify "$C:$f" 2>/dev/null) || c=absent
-  if [ "$(here "$f" norm)" = "$c" ]; then :
-  elif [ "$(here "$f" raw)" = "$o" ]; then printf '%s\n' "$f" >> "$T.take"
-  else echo "left as it is, changed or missing here: $f"; fi
-done < "$T.changed"
-g reset -q --mixed "$C"
-while IFS= read -r f; do
-  if g cat-file -e "$C:$f" 2>/dev/null; then printf '%s\n' "$f"; else rm -f -- "$f"; fi
-done < "$T.take" > "$T.out"
-[ -s "$T.out" ] && { g checkout-index -q -f -u --stdin < "$T.out" || echo "could not write some files of main, see above"; }
+k3_take "$(git rev-parse HEAD)" "$C" || exit 9
 echo "ON MAIN $(git rev-parse --short "$C")"

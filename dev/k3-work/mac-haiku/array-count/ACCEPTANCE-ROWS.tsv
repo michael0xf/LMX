@@ -6,4 +6,5 @@ ac_six_for_six	ac03_six_for_six.lm2	Probe\run	5	six elements fill [2][3]int: the
 ac_nested_written	ac04_nested_written.lm2	Probe\run	5	a nested written list of the written shape fills [2][3]int
 ac_assign_five	ac05_assign_five.lm2	Probe\run	refused:11	an assignment of five elements to a declared [2][3]int is refused
 ac_assign_six	ac06_assign_six.lm2	Probe\run	5	an assignment of six elements to a declared [2][3]int is right
+ac_open_three_five	ac07_open_three_five.lm2	Probe\run	refused:11	an open axis [][3]int with five elements: a remainder of 2, refused where the declaration is resolved (semantics :2064: "[][3]int: [1 2 3 4 5] cannot be repaired by padding or truncation")
 array_count_interpreter	kernel-3/tests/array_count_interpreter.lm2	ArrayCountInterpreter\run	0	the six cases of the interpreter: the refusal where the declaration or the assignment is resolved, not at run; the right ones give their values

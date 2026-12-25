@@ -1,0 +1,29 @@
+Count:
+    good :int 0
+    calc:
+        return: int
+        run:
+            x :float 4.0
+            if: x ** 2.0 > 0
+                return: 1
+            return: 0
+    got:
+        d :int
+        put:
+            if: d = 1
+                Count\good := Count\good + 1
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        post:
+            ask:
+                me\Count\calc\run()
+            answer:
+                Count\got\put
+        if: Counted\n < 400 && Count\good != 1
+            sys.endturn()
+        return: (cast: (int) (Count\good != 1))
+Counted\go()

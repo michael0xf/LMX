@@ -1,0 +1,536 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# A VALUE OF A TYPE THAT C DOES NOT HAVE, IN THE INTERPRETER (opus, 24 December; dev/k3-work/texts/numbers/README.md): `decimal` today, `bigint` the same way. Its operations are methods of a library, and the TYPE says which (LMX_blog/2026-12-23-operator-implementation-by-type.md);
+# their bodies are C behind the door, so the interpreter calls the C that stands ready in the program, by the row of the method's path, as the translator writes a call of the same method. No graph is asked, so a made Thread, whose graph is
+# a copy of one Structure, has them too. A program whose recipe does not name the package has no such row and is refused in the translator's words. A value is its cell, 16 bytes, in the value itself (StaticValue, floating 3)
+immutable:
+    InterpreterNumbers:
+        import: @layout
+        arena_type_to_ref_char:
+            arena :@KernelArena
+            type :@KernelLmx
+            return: @char
+            # the module of the library whose methods are the operations of the TYPE; 0 where they are C's
+            module:
+                if: type = 0
+                    return: 0
+                if: Types\arena_type_to_int\decimal_cell(arena type) != 0
+                    return: "number\\decimal"
+                if: Types\arena_type_to_int\bigint_cell(arena type) != 0
+                    return: "number\\bigint"
+                if: Types\arena_type_to_int\real_cell(arena type) != 0
+                    return: "number\\real"
+                return: 0
+        ---
+        state_rule_to_int:
+            state :@InterpreterState
+            rule :@char
+            return: int
+            # why the library did not do it: these words stand, whatever the place that asked says after them
+            refuse:
+                state\library_rule := rule
+                return: Interpreter\state_rule_to_int\refuse(state rule)
+        ---
+        path_to_ref_row:
+            path :@char
+            return: @KernelNativeRow
+            # the ready method of the path `Module\group\method`, among those of the kernel and its packages and those of the program; 0 where the program holds none
+            ready:
+                rows :@KernelNativeRow (cast: (@KernelNativeRow) c.lm_native_rows)
+                count :size_t ((cast: (@size_t) c.lm_native_row_count))@
+                at :size_t 0U
+                size :size_t Memory\text\measure(path) + 1U
+                while: at < count
+                    if: rows[at]\path != 0
+                        if: c.strncmp(rows[at]\path path size) = 0
+                            return: rows + at
+                    at := at + 1U
+                rows := (cast: (@KernelNativeRow) c.lm_program_rows)
+                count := ((cast: (@size_t) c.lm_program_row_count))@
+                at := 0U
+                while: at < count
+                    if: rows[at]\path != 0
+                        if: c.strncmp(rows[at]\path path size) = 0
+                            return: rows + at
+                    at := at + 1U
+                return: 0
+        ---
+        state_module_group_method:
+            state :@InterpreterState
+            @char: module group method
+            actuals :@@
+            result :@
+            return: int
+            # the library's method called by its C, each actual the address of a value; the result at result, a place of the size the result's TYPE has. A method that declares
+            # failures is not called by its row (row_thunks: bits of `takes`), so nothing is ever written to the place of a failure and none is given
+            called:
+                path :[128]char
+                c.snprintf(@path[0] 128U "%s_%s\\%s" module group method)
+                row :@KernelNativeRow InterpreterNumbers\path_to_ref_row\ready(@path[0])
+                if: row = 0
+                    if: (module + 7)@ = 'p'
+                        return: InterpreterNumbers\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: number): number.power")
+                    if: (module + 7)@ = 'r'
+                        return: InterpreterNumbers\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: number): number.real")
+                    if: (module + 7)@ = 'b'
+                        return: InterpreterNumbers\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: number): number.bigint")
+                    return: InterpreterNumbers\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: number): number.decimal")
+                thunks :@@ (cast: (@@) c.lm_native_thunks)
+                thunk_count :size_t ((cast: (@size_t) c.lm_native_thunk_count))@
+                own :@KernelNativeRow (cast: (@KernelNativeRow) c.lm_program_rows)
+                own_count :size_t ((cast: (@size_t) c.lm_program_row_count))@
+                if: row >= own && row < own + own_count
+                    thunks := (cast: (@@) c.lm_program_thunks)
+                    thunk_count := ((cast: (@size_t) c.lm_program_thunk_count))@
+                graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+                if: Calls\row_thunks_count_actuals_result_failure_graph\call(row thunks thunk_count actuals result (cast: (@) 0) (cast: (@) graph)) != 0
+                    return: InterpreterNumbers\state_rule_to_int\refuse(state "a method of a library of numbers could not be called")
+                return: Interpreter\flows\next
+        ---
+        state_type_floating_left_right_result_to_int:
+            state :@InterpreterState
+            taken :@KernelLmx
+            # whether the exponent is a floating one: C's pow (the groups `<T>_real` of Power); else the product of n factors (`case\<T>`)
+            floating_exponent :int
+            @StaticValue: left right result
+            return: int
+            # `**` of the floating TYPE taken: the method that the translator writes a call of; left (and a floating right) are converted to taken already
+            powered:
+                arena :@KernelArena state\arena
+                single :int (cast: (int) (taken = Literal\arena_spelled\system(arena "float")))
+                double_of :int (cast: (int) (taken = Literal\arena_spelled\system(arena "double")))
+                n :int (cast: (int) right\magnitude)
+                if: right\negative != 0
+                    n := (cast: (int) (0ULL - right\magnitude))
+                @char: type_name := "ldouble"
+                if: single != 0
+                    type_name := "float"
+                if: double_of != 0
+                    type_name := "double"
+                # what the method is handed stands outside the arena of the Thread: the base, the exponent, the result and the count, two addresses and the name of the group
+                # the name of the group: the TYPE's word with `case_` before it or `_real` after it, and its zero
+                named :size_t Memory\text\measure(type_name) + 6U
+                room :@byte (cast: (@byte) Memory\count_size\allocate(1U 4U * sizeof(ldouble) + 2U * sizeof(@) + named))
+                if: room = 0
+                    return: Interpreter\flows\memory
+                made :@byte room + 2U * sizeof(ldouble)
+                actuals :@@ (cast: (@@) (room + 4U * sizeof(ldouble)))
+                group :@char (cast: (@char) (room + 4U * sizeof(ldouble) + 2U * sizeof(@)))
+                if: single != 0
+                    x_float :@float (cast: (@float) room)
+                    e_float :@float (cast: (@float) (room + sizeof(ldouble)))
+                    x_float@ := (cast: (float) left\floated)
+                    e_float@ := (cast: (float) right\floated)
+                else:
+                    if: double_of != 0
+                        x_double :@double (cast: (@double) room)
+                        e_double :@double (cast: (@double) (room + sizeof(ldouble)))
+                        x_double@ := (cast: (double) left\floated)
+                        e_double@ := (cast: (double) right\floated)
+                    else:
+                        x_long :@ldouble (cast: (@ldouble) room)
+                        e_long :@ldouble (cast: (@ldouble) (room + sizeof(ldouble)))
+                        x_long@ := left\floated
+                        e_long@ := right\floated
+                    ---
+                @char: method := "run"
+                if: floating_exponent != 0
+                    c.snprintf(group named "%s_real" type_name)
+                else:
+                    c.snprintf(group named "case_%s" type_name)
+                    method := "by"
+                actuals[0] := (cast: (@) room)
+                actuals[1] := (cast: (@) (room + sizeof(ldouble)))
+                if: floating_exponent = 0
+                    exponent :@int (cast: (@int) (room + 3U * sizeof(ldouble)))
+                    exponent@ := n
+                    actuals[1] := (cast: (@) exponent)
+                flow :int InterpreterNumbers\state_module_group_method\called(state "number\\power" group method actuals made)
+                if: flow != Interpreter\flows\next
+                    Memory\address\free(room)
+                    return: flow
+                value :ldouble (cast: (ldouble) 0)
+                if: single != 0
+                    value := (cast: (ldouble) ((cast: (@float) made))@)
+                else:
+                    if: double_of != 0
+                        value := (cast: (ldouble) ((cast: (@double) made))@)
+                    else:
+                        value := ((cast: (@ldouble) made))@
+                result\state := Static\states\known
+                result\negative := 0
+                result\exponent := 0
+                result\magnitude := 0ULL
+                result\floating := 2
+                result\type := taken
+                result\floated := value
+                Memory\address\free(room)
+                return: Interpreter\flows\next
+        ---
+        arena_value_words_words_to_ref_char:
+            arena :@KernelArena
+            value :@StaticValue
+            @char: decimal_words bigint_words
+            return: @char
+            # a refusal's words, by the library TYPE of the value
+            chosen:
+                if: value\type != 0 && Types\arena_type_to_int\bigint_cell(arena value\type) != 0
+                    return: bigint_words
+                if: value\type != 0 && Types\arena_type_to_int\real_cell(arena value\type) != 0
+                    return: "no row for this sign and these TYPEs: real"
+                return: decimal_words
+        ---
+        state_slot_value_to_int:
+            state :@InterpreterState
+            slot :@@
+            value :@StaticValue
+            return: int
+            # where the cell is a written whole number, the bigint of its spelling into `value` and the flow; -1 where it is none
+            whole:
+                arena :@KernelArena state\arena
+                spelling :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: spelling = 0 || length(spelling) = 0U || Walk\text_count_whole_to_int\numeral((cast: (@char) spelling\storage) length(spelling)) = 0
+                    return: -1
+                copied :@char (cast: (@char) Memory\count_size\allocate(length(spelling) + 1U 1U))
+                if: copied = 0
+                    return: Interpreter\flows\memory
+                Memory\destination_source_count\copy(copied (cast: (@char) spelling\storage) length(spelling))
+                copied[length(spelling)] := '\0'
+                actuals :[1]@
+                actuals[0] := (cast: (@) @copied)
+                whole_type :@KernelLmx ((cast: (@KernelRootFields) arena\root\storage))\bigint_type
+                made :@byte (cast: (@byte) Memory\count_size\allocate(1U Types\item\bytes(whole_type)))
+                if: made = 0
+                    Memory\address\free(copied)
+                    return: Interpreter\flows\memory
+                flow :int InterpreterNumbers\state_module_group_method\called(state "number\\bigint" "text_to_bigint" "from" @actuals[0] (cast: (@) made))
+                Memory\address\free(copied)
+                if: flow = Interpreter\flows\next
+                    flow := InterpreterNumbers\type_cell_value_to_int\held(whole_type made value)
+                Memory\address\free(made)
+                return: flow
+        ---
+        state_type_value_to_int:
+            state :@InterpreterState
+            type :@KernelLmx
+            value :@StaticValue
+            return: int
+            # the value taken by a place of the library's TYPE: one of that TYPE as it is, an `int` and a number as written exactly, by the library's conversions (the table of common TYPEs); nothing else has a route
+            placed:
+                arena :@KernelArena state\arena
+                module :@char InterpreterNumbers\arena_type_to_ref_char\module(arena type)
+                if: value\floating = 3 && value\type = type
+                    return: Interpreter\flows\next
+                big :int Types\arena_type_to_int\bigint_cell(arena type)
+                actuals :[2]@
+                binary :int Types\arena_type_to_int\real_cell(arena type)
+                if: binary != 0 && (value\type != 0 || value\floating = 2)
+                    return: InterpreterNumbers\state_rule_to_int\refuse(state "no row of the conversion table for these TYPEs: real")
+                # an integer of any machine TYPE goes into bigint exactly: by its digits, as a written number does
+                whole_of_any :int (cast: (int) (big != 0 && value\floating = 0 && value\type != 0 && Walk\arena_type_to_int\integral(arena value\type) != 0))
+                if: value\type = 0 || whole_of_any != 0
+                    if: value\state != Static\states\known
+                        return: InterpreterNumbers\state_rule_to_int\refuse(state "a call that gives no value is used as a value")
+                    if: big != 0 && value\floating != 0
+                        return: InterpreterNumbers\state_rule_to_int\refuse(state "no row of the conversion table for these TYPEs: bigint")
+                    # the digits, as the exact value has them
+                    numeral :[64]char
+                    sign :@char ""
+                    if: value\negative != 0 && value\magnitude != 0ULL
+                        sign := "-"
+                    tens :int 0
+                    if: value\floating = 1
+                        tens := value\exponent
+                    c.snprintf(@numeral[0] 64U "%s%llue%d" sign value\magnitude tens)
+                    if: tens = 0
+                        c.snprintf(@numeral[0] 64U "%s%llu" sign value\magnitude)
+                    spelled :@char @numeral[0]
+                    actuals[0] := (cast: (@) @spelled)
+                    @char: reading := "text_to_decimal"
+                    if: big != 0
+                        reading := "text_to_bigint"
+                    if: binary != 0
+                        reading := "text_to_real"
+                    read_made :@byte (cast: (@byte) Memory\count_size\allocate(1U Types\item\bytes(type)))
+                    if: read_made = 0
+                        return: Interpreter\flows\memory
+                    flow :int InterpreterNumbers\state_module_group_method\called(state module reading "from" @actuals[0] (cast: (@) read_made))
+                    if: flow = Interpreter\flows\next
+                        flow := InterpreterNumbers\type_cell_value_to_int\held(type read_made value)
+                    Memory\address\free(read_made)
+                    return: flow
+                if: value\type != Types\arena_to_ref_lmx\integer(arena) || value\floating != 0
+                    if: big != 0
+                        return: InterpreterNumbers\state_rule_to_int\refuse(state "no row of the conversion table for these TYPEs: bigint")
+                    return: InterpreterNumbers\state_rule_to_int\refuse(state "no row of the conversion table for these TYPEs: decimal")
+                whole :int (cast: (int) value\magnitude)
+                if: value\negative != 0
+                    whole := (cast: (int) (0LL - (cast: (longlong) value\magnitude)))
+                actuals[0] := (cast: (@) @whole)
+                turned_made :@byte (cast: (@byte) Memory\count_size\allocate(1U Types\item\bytes(type)))
+                if: turned_made = 0
+                    return: Interpreter\flows\memory
+                turned :int InterpreterNumbers\state_module_group_method\called(state module "int_to_decimal" "from" @actuals[0] (cast: (@) turned_made))
+                if: turned = Interpreter\flows\next
+                    turned := InterpreterNumbers\type_cell_value_to_int\held(type turned_made value)
+                Memory\address\free(turned_made)
+                return: turned
+        ---
+        type_cell_value_to_int:
+            type :@KernelLmx
+            cell :@byte
+            value :@StaticValue
+            return: int
+            # the value that a cell of the TYPE holds, taken out of it: what is written into the place later does not reach it
+            held:
+                value\state := Static\states\known
+                value\negative := 0
+                value\magnitude := 0ULL
+                value\exponent := 0
+                value\floating := 3
+                value\type := type
+                value\cell_low := 0ULL
+                value\cell_high := 0ULL
+                Memory\destination_source_count\copy((cast: (@byte) @(value\cell_low)) cell Types\item\bytes(type))
+                return: Interpreter\flows\next
+        ---
+        state_type_record_value_to_int:
+            state :@InterpreterState
+            type :@KernelLmx
+            record :@byte
+            value :@StaticValue
+            return: int
+            # the value written into a place of the library's TYPE
+            stored:
+                flow :int InterpreterNumbers\state_type_value_to_int\placed(state type value)
+                if: flow != Interpreter\flows\next
+                    return: flow
+                Memory\destination_source_count\copy(record (cast: (@byte) @(value\cell_low)) Types\item\bytes(type))
+                return: Interpreter\flows\next
+        ---
+        state_sign_left_right_result_to_int:
+            state :@InterpreterState
+            sign :@ExpressionSign
+            @StaticValue: left right result
+            return: int
+            # A SIGN with an operand of the library's TYPE (the other one is taken to it): its method; the TYPE of the result is the method's own
+            applied:
+                arena :@KernelArena state\arena
+                type :@KernelLmx left\type
+                if: left\floating != 3
+                    type := right\type
+                module :@char InterpreterNumbers\arena_type_to_ref_char\module(arena type)
+                word :@KernelLmx sign\name
+                named :int 0
+                big :int Types\arena_type_to_int\bigint_cell(arena type)
+                @char: group := "left_right_to_decimal", method := 0, no_row := "no row for this sign and these TYPEs: decimal"
+                if: big != 0
+                    group := "left_right_to_bigint"
+                    no_row := "no row for this sign and these TYPEs: bigint"
+                binary :int Types\arena_type_to_int\real_cell(arena type)
+                if: binary != 0
+                    group := "left_right_to_real"
+                    no_row := "no row for this sign and these TYPEs: real"
+                if: right != 0 && left\floating = 3 && right\floating = 3 && Types\arena_type_to_int\real_cell(arena left\type) != Types\arena_type_to_int\real_cell(arena right\type)
+                    return: InterpreterNumbers\state_rule_to_int\refuse(state "no row of the conversion table for these TYPEs: real")
+                if: right = 0
+                    if: Printer\arena_name_word\equals(arena word "+") != 0
+                        Memory\destination_source_count\copy((cast: (@byte) result) (cast: (@byte) left) sizeof(StaticValue))
+                        return: Interpreter\flows\next
+                    if: Printer\arena_name_word\equals(arena word "-") != 0
+                        group := "value_to_decimal"
+                        if: big != 0
+                            group := "value_to_bigint"
+                        if: binary != 0
+                            group := "value_to_real"
+                        method := "negate"
+                else:
+                    if: Printer\arena_name_word\equals(arena word "+") != 0
+                        method := "add"
+                    if: Printer\arena_name_word\equals(arena word "-") != 0
+                        method := "subtract"
+                    if: Printer\arena_name_word\equals(arena word "*") != 0
+                        method := "multiply"
+                    if: Printer\arena_name_word\equals(arena word "/") != 0
+                        method := "divide"
+                    if: big != 0 && Printer\arena_name_word\equals(arena word "%") != 0
+                        method := "remainder"
+                    if: big != 0 && Printer\arena_name_word\equals(arena word "**") != 0
+                        group := "left_int_to_bigint"
+                        method := "power"
+                    if: big = 0 && binary = 0 && Printer\arena_name_word\equals(arena word "**") != 0
+                        module := "number\\power"
+                        group := "case_decimal"
+                        method := "by"
+                    if: method = 0
+                        group := "left_right_to_int"
+                        if: Printer\arena_name_word\equals(arena word "=") != 0
+                            method := "equal"
+                        if: Printer\arena_name_word\equals(arena word "!=") != 0
+                            method := "not_equal"
+                        if: Printer\arena_name_word\equals(arena word "<") != 0
+                            method := "less"
+                        if: Printer\arena_name_word\equals(arena word "<=") != 0
+                            method := "less_or_equal"
+                        if: Printer\arena_name_word\equals(arena word ">") != 0
+                            method := "greater"
+                        if: Printer\arena_name_word\equals(arena word ">=") != 0
+                            method := "greater_or_equal"
+                        named := 1
+                if: method = 0
+                    return: InterpreterNumbers\state_rule_to_int\refuse(state no_row)
+                flow :int InterpreterNumbers\state_type_value_to_int\placed(state type left)
+                powering :int (cast: (int) (Printer\arena_name_word\equals(arena word "**") != 0))
+                exponent_int :int 0
+                if: flow = Interpreter\flows\next && right != 0 && powering = 0
+                    flow := InterpreterNumbers\state_type_value_to_int\placed(state type right)
+                if: flow = Interpreter\flows\next && powering != 0
+                    if: right\floating != 0 || (right\type != 0 && right\type != Types\arena_to_ref_lmx\integer(arena))
+                        if: big = 0
+                            return: InterpreterNumbers\state_rule_to_int\refuse(state "a power of this TYPE with a floating exponent is not written")
+                        return: InterpreterNumbers\state_rule_to_int\refuse(state "the exponent of a bigint is an int")
+                    exponent_int := (cast: (int) right\magnitude)
+                    if: right\negative != 0
+                        exponent_int := (cast: (int) (0ULL - right\magnitude))
+                if: flow != Interpreter\flows\next
+                    return: flow
+                actuals :[3]@
+                actuals[0] := (cast: (@) @(left\cell_low))
+                if: right != 0
+                    actuals[1] := (cast: (@) @(right\cell_low))
+                if: powering != 0
+                    actuals[1] := (cast: (@) @exponent_int)
+                made_size :size_t sizeof(int)
+                if: named = 0
+                    made_size := Types\item\bytes(type)
+                made :@byte (cast: (@byte) Memory\count_size\allocate(1U made_size))
+                if: made = 0
+                    return: Interpreter\flows\memory
+                flow := InterpreterNumbers\state_module_group_method\called(state module group method @actuals[0] (cast: (@) made))
+                if: flow = Interpreter\flows\next && named = 0
+                    flow := InterpreterNumbers\type_cell_value_to_int\held(type made result)
+                truth :int 0
+                if: flow = Interpreter\flows\next && named != 0
+                    Memory\destination_source_count\copy((cast: (@byte) @truth) made sizeof(int))
+                Memory\address\free(made)
+                if: flow != Interpreter\flows\next || named = 0
+                    return: flow
+                result\state := Static\states\known
+                result\negative := 0
+                result\floating := 0
+                result\exponent := 0
+                result\type := Types\arena_to_ref_lmx\integer(arena)
+                result\magnitude := (cast: (ulonglong) truth)
+                return: Interpreter\flows\next
+        ---
+        # WHAT THE TRANSLATOR PUTS INTO A PROGRAM FOR THE INTERPRETER: the methods of a library of numbers, where the program writes its TYPE (the marks of the words met, layout.lm2, anywhere in its
+        # sources) and the package is there. One that writes none has nothing of them
+        arena_node_to_int:
+            arena :@KernelArena
+            node :@KernelLmx
+            return: int
+            # 1 where `**` or `**=` stands anywhere in the Structure, at any depth
+            raises:
+                cells :@@ (cast: (@@) node\storage)
+                at :size_t 0U
+                while: at < length(node)
+                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: label != 0 && (Printer\arena_name_word\equals(arena label "**") != 0 || Printer\arena_name_word\equals(arena label "**=") != 0)
+                        return: 1
+                    field :int Printer\arena_place\field(arena cells + at)
+                    if: field = Printer\field\frame || field = Printer\field\group || field = Printer\field\declaration
+                        inner :@KernelLmx (cast: (@KernelLmx) cells[at])
+                        if: inner\parent = node && raises(arena inner) != 0
+                            return: 1
+                    at := at + 1U
+                return: 0
+        ---
+        state_root_to_int:
+            state :@WalkState
+            root :@KernelLmx
+            return: int
+            # the methods reached; 0, or 1 where memory is short
+            reached:
+                arena :@KernelArena state\arena
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                # THE POWER OF A FLOATING TYPE has no mark of a word: a `**` anywhere in the program is a use of the methods of number.power, whether compiled code gets to it or
+                # not. It is looked for only where the program has that package
+                raised :int 0
+                kept_method :@KernelLmx state\method
+                state\method := root
+                powers :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "number\\power\\case" "double" "by")
+                state\method := kept_method
+                if: powers != 0
+                    cells :@@ (cast: (@@) root\storage)
+                    at :size_t arena\system_end
+                    while: raised = 0 && at < length(root)
+                        if: Printer\arena_place\field(arena cells + at) = Printer\field\frame
+                            raised := InterpreterNumbers\arena_node_to_int\raises(arena (cast: (@KernelLmx) cells[at]))
+                        at := at + 1U
+                    ---
+                if: roots\decimal_written = 0 && roots\bigint_written = 0 && roots\real_written = 0 && raised = 0
+                    return: 0
+                written :int 0
+                if: roots\decimal_written != 0
+                    written := 1
+                if: roots\bigint_written != 0
+                    written := written | 2
+                if: roots\real_written != 0
+                    written := written | 4
+                if: (written & 1) != 0
+                    pairs :[]@char ["left_right_to_decimal" "add" "left_right_to_decimal" "subtract" "left_right_to_decimal" "multiply" "left_right_to_decimal" "divide" "left_right_to_int" "less" "left_right_to_int" "equal" "left_right_to_int" "not_equal" "left_right_to_int" "less_or_equal" "left_right_to_int" "greater" "left_right_to_int" "greater_or_equal" "int_to_decimal" "from" "text_to_decimal" "from" "value_to_decimal" "negate"]
+                    if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\decimal" (cast: (@@) @pairs[0]) 26U) != 0
+                        return: 1
+                    # `**` of a decimal in the interpreter is the branch of number.power (no mark tells of the sign, so it comes with the TYPE)
+                    raised :[]@char ["decimal" "by"]
+                    if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\power\\case" (cast: (@@) @raised[0]) 2U) != 0
+                        return: 1
+                if: (written & 2) != 0
+                    wholes :[]@char ["left_right_to_bigint" "add" "left_right_to_bigint" "subtract" "left_right_to_bigint" "multiply" "left_right_to_bigint" "divide" "left_right_to_bigint" "remainder" "left_right_to_int" "less" "left_right_to_int" "equal" "left_right_to_int" "not_equal" "left_right_to_int" "less_or_equal" "left_right_to_int" "greater" "left_right_to_int" "greater_or_equal" "text_to_bigint" "from" "value_to_bigint" "negate" "left_int_to_bigint" "power"]
+                    if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\bigint" (cast: (@@) @wholes[0]) 28U) != 0
+                        return: 1
+                if: (written & 4) != 0
+                    reals :[]@char ["left_right_to_real" "add" "left_right_to_real" "subtract" "left_right_to_real" "multiply" "left_right_to_real" "divide" "left_right_to_int" "less" "left_right_to_int" "equal" "left_right_to_int" "not_equal" "left_right_to_int" "less_or_equal" "left_right_to_int" "greater" "left_right_to_int" "greater_or_equal" "text_to_real" "from" "value_to_real" "negate"]
+                    if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\real" (cast: (@@) @reals[0]) 24U) != 0
+                        return: 1
+                if: raised != 0
+                    branches :[]@char ["float" "by" "double" "by" "ldouble" "by"]
+                    if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\power\\case" (cast: (@@) @branches[0]) 6U) != 0
+                        return: 1
+                    exponents :[]@char ["float_real" "run" "double_real" "run" "ldouble_real" "run"]
+                    if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\power" (cast: (@@) @exponents[0]) 6U) != 0
+                        return: 1
+                return: 0
+        ---
+        state_root_module_pairs_count_to_int:
+            state :@WalkState
+            root :@KernelLmx
+            module :@char
+            pairs :@@
+            count :size_t
+            return: int
+            # the methods of one library, each a group and a method of `pairs`; 0, or 1 where memory is short
+            kept:
+                # the library is looked for from the method whose text is written, and none is yet: the root stands for it
+                kept_method :@KernelLmx state\method
+                state\method := root
+                there :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state module (cast: (@char) pairs[0]) (cast: (@char) pairs[1]))
+                state\method := kept_method
+                if: there = 0
+                    return: 0
+                kept_callee :@KernelLmx state\callee
+                state\method := root
+                pair :size_t 0U
+                while: pair < count
+                    method :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state module (cast: (@char) pairs[pair]) (cast: (@char) pairs[pair + 1U]))
+                    if: method != 0
+                        state\callee := method
+                        if: Walk\state_to_int\reached(state) != 0
+                            state\method := kept_method
+                            return: 1
+                    pair := pair + 2U
+                state\callee := kept_callee
+                state\method := kept_method
+                return: 0
+    end: InterpreterNumbers

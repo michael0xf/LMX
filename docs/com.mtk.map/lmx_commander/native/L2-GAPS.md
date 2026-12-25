@@ -1,0 +1,58 @@
+# Commander и формы L2
+
+Проверка с Tool 216 из seed и TinyCC 0.9.27 под Linux. Воспроизводить на отдельном модуле в `src/modules` с рецептом из [validation/native](../../validation/native/recipe.lm2). Выражение программы указано под каждым примером.
+
+## Имена записей из системных заголовков
+
+[External types and ABI](../../../spec/L2_spec_en.md#lowlevel-abi), строки 936–942. Имя типа C может находиться в пространстве тегов записей. В системном заголовке `stat` одновременно является именем функции и тегом записи.
+
+```lm2
+include: "<sys/stat.h>"
+Test:
+    start:
+        return: int
+        run:
+            s :c.stat sys.c\zero(c.stat)
+            return: c.stat("." @s)
+```
+
+Программа `Test.start\run()`. В С получается `stat s = (stat){0};`. TinyCC сообщает `identifier expected`. Требуется `struct stat`. Для порта [локального API](port_api.h) нужны имена четырёх записей — `stat`, `pollfd`, `sockaddr_un` и `ucred`. В заголовке остались их typedef. Цикл, проверка владельца, работа с каналами и сокетами перенесены в [api.lm2](api.lm2).
+
+## Группа методов с именем run
+
+[Шаги пути](../../../../html/LMX_semantics.en.md), строки 2230–2234.
+
+```lm2
+F:
+    run:
+        return: int
+        status:
+            return: 0
+```
+
+Программа `F.run\status()` при `LMX_FLAT_GROUPS=*` завершается с кодом 11. Tool сообщает `a method that the unit calls is not written in it`. В `kernel/unit.lm2` около строки 2311 исключается группа `run`. Переименование одной группы в `drive` устраняет отказ.
+
+## Поле с типизированным указателем C
+
+[Грамматика](../../../../html/LMX_grammar.en.md), строка 1113, и [семантика пути](../../../../html/LMX_semantics.en.md), строки 2230 и 3556.
+
+```lm2
+include: "<stdio.h>"
+F:
+    import: @layout
+    Data:
+        x :@c.FILE 0
+    ---
+    test:
+        return: int
+        status:
+            if: F\Data\x = 0
+                return: 0
+            return: 1
+```
+
+Программа `F.test\status()` даёт код 15 и `a form is not written yet: path_level x`. Локальная переменная `:@c.FILE` проходит. В состоянии хранится непрозрачный дескриптор.
+
+## Какие границы ещё проверять
+
+Устройство терминала и каталог предоставляют доступ к termios, ioctl, ширине знакомест и записям dirent. В порте сеансов остаются управление PTY и процессами, в файловом порте — операции с дескрипторами и записями stat, в текстовом — работа с временным файлом. Для ярлыков и MP3 порт обращается к dirent и miniaudio. Сам факт наличия C в этих местах не доказывает ограничение транслятора. Список выше содержит только воспроизведённые отказы.

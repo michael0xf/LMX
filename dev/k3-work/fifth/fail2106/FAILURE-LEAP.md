@@ -27,7 +27,12 @@ reached by address need nothing. `setjmp` spelled as the turn's landing (one way
 - interpreted → compiled (interpreter.lm2 :8385-8410, the call by thunks, which already sets its own point for endturn): the same place links an
   interpreter landing; a leap arrives there as the interpreter's `interpreter` failure and goes on by the interpreter's road.
 - compiled → interpreted: the interpreter returns its failure to the compiled caller as a code, which the caller's code raises.
-- a kernel method calling program code (a served call, a piece): the same call by thunks or by address — the border stands there as above.
+- THE CENTRE (fable_pc, go): a kernel method that calls program code (a served call, a piece) makes the call by thunk or by address, and that call
+  IS a landing. The leap ends THERE; the kernel caller receives a code, finishes its own work by its own road and passes the failure on by returns —
+  a kernel frame is never leapt over, whatever it holds (a letter in service, a reply owed). The Thread's turn landing is only the outermost such
+  border, not a second kind of thing. For the turn machinery serving a call: with that code the Thread stops by the turn's own path.
+- a kernel helper's code received by a KERNEL caller (a records.lm2 read asked by kernel code) is NOT an `interpreter` failure («violated kernel
+  invariants have their own diagnostics», :1823): today's words stay there. Only the code written for a program method raises.
 - a C library calling a method by its address (the entry, calls.lm2 `running`): NEVER a leap over foreign frames. The entry is the last landing;
   what it does is today's words and exit: **not written yet** for anything better.
 
@@ -43,4 +48,10 @@ A Thread stopped by an unhandled failure: in R0 the process ends with today's co
 ## Rows (each of the five kinds both interpreted and compiled, fable_pc 4)
 two handlers of `interpreter` at two levels of one method; a failure in the method's own code outside the region goes outward; caught two frames up;
 nested catchers, the inner takes; a local changed after entry and read in the handler, clang -O2 on the Mac (mac); a second Thread stopped alone
-while the first answers; a raise inside a method called by C: words and exit.
+while the first answers; a raise inside a method called by C: words and exit; a program method called by a served mail call fails unhandled — that
+Thread stops, the server's state is whole and the other Thread goes on; a handler whose own body holds a covered call that fails (a region inside a
+handler).
+
+## Proof
+Generations equal; the whole table with no row changing its answer but the new ones; the cost where nobody catches as a number — product 3's seconds
+beside the last tree's. Held cells and the running-context row: named here when read, or «none».

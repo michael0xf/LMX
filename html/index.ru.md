@@ -18,14 +18,6 @@
 2. [LMX Commander](read.html?doc=commander&lang=ru) — двухпанельный файловый менеджер, рабочая область которого сама является документом LMX.
 3. [API для агентов](read.html?doc=agents&lang=ru) — как подключить агента к приложению и поручить ему изменение.
 4. [Создание микросервиса](read.html?doc=microservice&lang=ru) — от структуры заказа до работающего HTTP-сервиса с базой данных.
-5. [Сравнительные примеры реализации на LMX шаблонов проектирования](patterns.html?lang=ru)
-6. [Грамматика](read.html?doc=grammar&lang=ru) — запись данных, выражений и разметки Mix.
-7. [Семантика](read.html?doc=semantics&lang=ru) — значения, типы, вызовы и исполнение.
-8. [Семантика на примерах](read.html?doc=guide&lang=ru) — от объявлений до изменения работающей программы.
-9. [Типы и реализации](read.html?doc=operators%2Ftypes.ru.md&lang=ru) — примитивные типы и код их реализации.
-10. [Примеры исходного кода](examples.html?lang=ru) — вызовы, связывание, массивы, выражения и обработка отказов.
-11. [Операторы языка](operators.html?lang=ru) — базовые операторы и справочник по группам.
-12. [Занимательное чтение](read.html?doc=html/reading/index.ru.md&lang=ru) — понятия и механизмы: от задачи к объяснениям, рисункам и источникам.
-13. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru)
-14. [Страница автора](https://michael0xf.github.io/lastcontact/michael0xf.html)
-15. [Репозиторий проекта](https://github.com/michael0xf/LMX)
+5. [Занимательное чтение](read.html?doc=html/reading/index.ru.md&lang=ru) — понятия и механизмы: от задачи к объяснениям, рисункам и источникам.
+6. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru)
+7. [Страница автора](https://michael0xf.github.io/lastcontact/michael0xf.html)

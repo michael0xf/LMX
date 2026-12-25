@@ -87,14 +87,15 @@ test("both editions render a stable project list and the language page links bac
     const index = render("index", lang);
     assert.match(index, /<p><span id="md-project-documents"><\/span><strong>[^<]+<\/strong><\/p>\s*<ol>/);
     const contents = links(index.split('id="md-project-documents"')[1]);
-    assert.equal(contents.length, 15);
+    assert.equal(contents.length, 7);
     assert.deepEqual(contents.slice(0, 4).map(route), ["language", "commander", "agents", "microservice"]);
     assert.equal(contents.filter(link => route(link) === "commander").length, 1);
     const language = links(render("language", lang).split("<ol>").at(-1));
-    assert.deepEqual(language.map(route), ["patterns.html", "grammar", "semantics", "guide",
-      "operators.html", "agents", "microservice", "index.html"]);
+    assert.deepEqual(language.map(route), ["grammar", "semantics", "guide",
+      `operators/types.${lang}.md`, "examples.html", "operators.html", "patterns.html", "LMX", "index.html"]);
     assert.equal(language.at(-1).hash, "#project-documents");
-    for (const link of [...contents.slice(0, 4), ...language]) assert.equal(link.searchParams.get("lang"), lang);
+    // the repository link (item 8) leads outside the site and carries no lang
+    for (const link of [...contents.slice(0, 4), ...language.filter(item => item.hostname !== "github.com")]) assert.equal(link.searchParams.get("lang"), lang);
   }
 });
 

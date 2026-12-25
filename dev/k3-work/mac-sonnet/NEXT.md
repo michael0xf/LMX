@@ -36,3 +36,7 @@ callbacks), they would fall alike; the entries of 215 (`address` in the native r
 **15:35, 25 December.** Shared before the stop: second-count-3 and iterate-native (READMEs say what is proven). After «go on»: prove both over
 216 (generations, refusals, the whole count). A trap: `build/texts/run208.sh` builds the SHORT way, the interpreter comes from the tool; to
 check an interpreter change without new generations set LMX_CASE_WAY=long (about 20 s a case).
+
+**After «go on», in this order:** (1) the checkout is mac-opus's to move to the new history; read their order first. (2) Prove second-count-3
+and iterate-native over 216: generations, refusals, the whole count. (3) `index-history/PLAN.md` (sent 15:35): find the writer of each of the
+seven `.json.gz`. (4) `xs[1] := @Model` beside cell-store. Left of the second count: `call_result_more` (`p :@T`), `c_type_result`.

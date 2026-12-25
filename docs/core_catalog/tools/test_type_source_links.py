@@ -129,7 +129,7 @@ class TypeSourceLinksTests(unittest.TestCase):
                 self.assertEqual(native.path, 'docs/core_catalog/bindings/typed/roots.h')
                 self.assertRegex(self.sources.lines(native.path)[native.line - 1],
                                  r'^LMX_DK_ADAPTER\(' + symbol + ', ' + scalar + ', ' + scalar + r' complex,')
-                self.assertEqual(evidence.adapter.path, 'docs/core_catalog/bindings/typed/polynomial.lm2')
+                self.assertEqual(evidence.adapter.path, 'docs/core_catalog/bindings/typed/audio.lm2')
                 self.assertEqual(self.sources.lines(evidence.adapter.path)[evidence.adapter.line - 1].strip(),
                                  'roots :@[]' + name)
 

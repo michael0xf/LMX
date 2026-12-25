@@ -1,12 +1,15 @@
 import unittest
+from unittest.mock import patch
 
+import package_notation
 from package_notation import package_code, package_path, package_type, published_text, source_path
 
 
 class PackageNotationTests(unittest.TestCase):
-    def test_included_package_source_keeps_structural_paths(self):
+    def test_included_file_is_the_root_so_its_first_step_takes_the_dot(self):
         code = 'include: "../math.lm2"\nreturn: math\\transform\\pffft\\pffft_transform_t\n'
-        self.assertEqual(package_code(code), code)
+        expected = 'include: "../math.lm2"\nreturn: math.transform\\pffft\\pffft_transform_t\n'
+        self.assertEqual(package_code(code), expected)
         caller = 'include: "../bindings/math.lm2"\nreturn: math\\fit\\mpfit()\n'
         self.assertEqual(package_code(caller), caller.replace("math\\fit", "math.fit"))
 
@@ -51,10 +54,12 @@ name :[]char "math\\cephes\\sqrt"
         code = "Standard\\assert(x != 0)\nStandard\\puts(\"ok\")\n"
         self.assertEqual(package_code(code), code)
 
-    def test_extension_native_root_uses_package_boundary_dot(self):
-        code = r"@GumboNative\Node:\nreturn: GumboNative\defaultOptions()\n"
-        expected = r"@GumboNative.Node:\nreturn: GumboNative.defaultOptions()\n"
-        self.assertEqual(package_code(code), expected)
+    def test_known_file_root_takes_the_package_boundary_dot(self):
+        # base_curl is a file's name, given to the function as a known root (the package roots).
+        code = r"@base_curl\Node:\nreturn: base_curl\defaultOptions()\n"
+        expected = r"@base_curl.Node:\nreturn: base_curl.defaultOptions()\n"
+        with patch.object(package_notation, "PACKAGE_ROOTS", package_notation.PACKAGE_ROOTS | {"base_curl"}):
+            self.assertEqual(package_code(code), expected)
 
     def test_local_math_root_does_not_undo_math_sdl_package_path(self):
         code = r"SDL_double_x :: math.sdl\case\double\x\nmath\T\n"
@@ -97,19 +102,24 @@ name :[]char "math\\cephes\\sqrt"
         )
         self.assertEqual(package_code(wrong), expected)
 
-    def test_restores_mistaken_result_dot_and_blocks_assignment(self):
+    def test_mistaken_result_dot_is_left_as_written_and_local_path_gets_no_dot(self):
+        # No silent repair: a mistaken dot stays as it was written; a local path is not given a dot.
         wrong = "result.kind := kind\nresult.attempts := job\\attempts\n"
-        right = "result\\kind := kind\nresult\\attempts := job\\attempts\n"
-        self.assertEqual(package_code(wrong), right)
+        self.assertEqual(package_code(wrong), wrong)
+        local = "result\\kind := kind\nresult\\attempts := job\\attempts\n"
+        self.assertEqual(package_code(local), local)
 
     def test_type_prefixes_and_imports(self):
         self.assertEqual(package_type(r"[]@audio\modem\quiet\quiet_encoder"),
                          r"[]@audio.modem\quiet\quiet_encoder")
-        for root in ("math", "sys", "crypto", "document", "control", "GumboNative"):
+        for root in ("math", "sys", "crypto", "document", "control"):
             with self.subTest(root=root):
                 self.assertEqual(package_code(f"import: {root}\\*"), f"import: {root}.*")
                 opened = f"import: {root}.*\ncall()\n"
                 self.assertEqual(package_code(opened), opened)
+        with patch.object(package_notation, "PACKAGE_ROOTS", package_notation.PACKAGE_ROOTS | {"base_curl"}):
+            self.assertEqual(package_code("import: base_curl\\*"), "import: base_curl.*")
+            self.assertEqual(package_code("import: base_curl.*\ncall()\n"), "import: base_curl.*\ncall()\n")
         self.assertEqual(package_code(r"import: Library\*"), r"import: Library\*")
         self.assertEqual(package_code("import: @cycles\n"), "import: @cycles\n")
         self.assertEqual(package_code(r"import: net\*", local_roots=("net",)), r"import: net\*")

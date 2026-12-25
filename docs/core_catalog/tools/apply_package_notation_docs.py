@@ -220,6 +220,8 @@ def migrate_file_roots(catalog: Path) -> None:
     names, files = {}, {}
     for path in [bindings / "standard.lm2", *sorted(extensions.glob("*.lm2"))]:
         text = path.read_text(encoding="utf-8")
+        # Reads OLD text only: this one-time step strips the old wrappers named XNative: (--file-roots).
+        # The Native suffix is not a rule for new roots; it is matched here and nowhere else.
         match = re.search(r"^(Standard|[A-Za-z0-9_]+Native):\n", text, re.M)
         if not match:
             continue

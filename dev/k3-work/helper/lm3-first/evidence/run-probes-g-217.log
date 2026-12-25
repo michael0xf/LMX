@@ -1,0 +1,74 @@
+===== probe N1.lm3 (case-lm3g) =====
+exit 1, stdout 46 bytes, stderr 0 bytes
+--- stdout:
+a return: of this form is not interpreted yet
+--- stderr:
+===== probe N2.path (case-lm3g) =====
+exit 1, stdout 29 bytes, stderr 0 bytes
+--- stdout:
+lm3: the file cannot be read
+--- stderr:
+===== probe N3.lm3 (case-lm3g) =====
+exit 0, stdout 2 bytes, stderr 0 bytes
+--- stdout:
+7
+--- stderr:
+===== probe P1.lm3 (case-lm3g) =====
+exit 0, stdout 8 bytes, stderr 0 bytes
+--- stdout:
+probe
+1
+--- stderr:
+===== probe P2.lm3 (case-lm3g) =====
+exit 0, stdout 4 bytes, stderr 0 bytes
+--- stdout:
+5
+1
+--- stderr:
+===== probe P3.lm3 (case-lm3g) =====
+exit 0, stdout 3 bytes, stderr 0 bytes
+--- stdout:
+26
+--- stderr:
+===== probe P4.lm3 (case-lm3g) =====
+exit 0, stdout 2 bytes, stderr 0 bytes
+--- stdout:
+1
+--- stderr:
+===== probe P5.lm3 (case-lm3g) =====
+exit 0, stdout 2 bytes, stderr 0 bytes
+--- stdout:
+1
+--- stderr:
+===== probe S1.lm2 (case-lm3g) =====
+exit 0, stdout 2 bytes, stderr 0 bytes
+--- stdout:
+1
+--- stderr:
+===== probe J1.lm2 (case-lm3g) =====
+exit 1, stdout 43 bytes, stderr 0 bytes
+--- stdout:
+a cast to this TYPE is not interpreted yet
+--- stderr:
+===== probe J2.lm2 (case-lm3g) =====
+exit 1, stdout 72 bytes, stderr 0 bytes
+--- stdout:
+a method whose group describes no integer result is not interpreted yet
+--- stderr:
+===== probe C0.lm2 (case-lm3g) =====
+exit 0, stdout 2 bytes, stderr 0 bytes
+--- stdout:
+1
+--- stderr:
+===== probe P1.lm2 (case-lm3g) =====
+exit 0, stdout 2 bytes, stderr 0 bytes
+--- stdout:
+7
+--- stderr:
+===== probe K1.lm3 (case-lm3g) =====
+exit 0, stdout 5 bytes, stderr 0 bytes
+--- stdout:
+k1
+1
+--- stderr:
+run-c done: case-lm3g N1.lm3 N2.path N3.lm3 P1.lm3 P2.lm3 P3.lm3 P4.lm3 P5.lm3 S1.lm2 J1.lm2 J2.lm2 C0.lm2 P1.lm2 K1.lm3

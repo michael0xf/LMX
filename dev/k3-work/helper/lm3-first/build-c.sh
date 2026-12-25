@@ -6,7 +6,7 @@
 S=${1:?the stamp}
 CASE_NAME=${2:-case-lm3c}
 RUNNER=${3:-lm3.lm2}
-T=/tmp/k3-helper-lm3-217-$S
+T=/tmp/k3-helper-lm3-${K:-217}-$S
 REPO=/mnt/c/Nyasha_Planet/LMX
 MINE=$REPO/dev/k3-work/helper/lm3-first
 TOOLS=$REPO/tools/lmx_dev

@@ -1,0 +1,549 @@
+case	start	asks	program functions that read the kernel	reached kernel functions that read it
+absent_places	own		0	0
+array_assign	own		0	0
+array_block_copy	own		0	0
+array_declared_from_array	own		0	0
+array_fill	own		0	0
+array_flat_six	own		0	0
+array_grown	own		0	0
+array_input	own		0	0
+array_links_copy	own		0	0
+array_list_self	own		0	0
+array_literal	own		0	0
+array_longlong_from_long	own		0	0
+array_of_model_pointers	own		0	0
+array_of_structures	own		0	0
+array_other_type	own		0	0
+array_pointer	own		0	0
+array_pointer_null	own		0	0
+array_resized	own		0	0
+array_result	own		0	0
+array_run_length_same	own		0	0
+array_run_length_short	own		0	0
+array_shape_parted	own		0	0
+arrays	own		0	0
+arrays_control	own		0	0
+arrays_family	own		0	0
+at_group_input	own		0	0
+at_limit_declared	own		0	0
+axes_63_declared	own		0	0
+b4_array_input_emitter	own		0	0
+base	own		0	0
+bell	own		0	0
+block_defaults	own		0	0
+book_e067	own		0	0
+book_e085	own		0	0
+book_e087	own		0	0
+book_e105	own		0	0
+book_example_103	own		0	0
+book_g023	own		0	0
+branch_copy	own		0	0
+builder_continue	whole	fromLmx/toLmx	0	0
+builder_pair	own		0	0
+c4_unit_reader_refused	own		0	0
+c_type_result	own		0	0
+c_words	own		0	0
+call_result	own		0	0
+call_result_more	own		0	0
+callback	whole	thread made	0	0
+cast_places	own		0	0
+catalogue_calls_start	whole	translate,fromLmx/toLmx	0	0
+catalogue_text	whole	translate,fromLmx/toLmx	0	0
+catch_after_call	own		0	0
+catch_after_call_control	own		0	0
+catch_before_call	own		0	0
+catch_before_call_control	own		0	0
+catch_break	own		0	0
+catch_break_control	own		0	0
+catch_nested_blocks	own		0	0
+catch_nested_blocks_control	own		0	0
+catch_rethrow	own		0	0
+catch_rethrow_control	own		0	0
+char_array_text	own		0	0
+child	whole	thread made	0	0
+choose_kept_type	own		0	0
+choose_operation	own		0	0
+choose_type	own		0	0
+choose_uint_or_ulong	own		0	0
+climbed_parent	own		0	0
+collect_current	whole	thread made	0	0
+collect_waits	whole	door	0	0
+collision_assertions	whole	fromLmx/toLmx,thread made	3	2
+common_table	own		0	0
+computed_default	own		0	0
+conditional	own		0	0
+const_table_call	whole	translate,fromLmx/toLmx,thread made	1	4
+const_table_refused	whole	translate,fromLmx/toLmx,thread made	1	4
+const_table_sum	whole	translate,fromLmx/toLmx,thread made	1	4
+context_input	own		0	0
+context_type	own		0	0
+context_type_block	own		0	0
+control_calls_c04	own		0	0
+control_calls_c20	own		0	0
+control_calls_c21	own		0	0
+control_calls_c23	own		0	0
+control_calls_c24	own		0	0
+control_calls_control	own		0	0
+control_calls_family	own		0	0
+conversion_memory	own		0	0
+conversion_rule	own		0	0
+conversions	own		0	0
+copy_address	whole	fromLmx/toLmx	0	0
+counted_calls	own		0	0
+data_rows	own		0	0
+deadline_expiry	own		0	0
+decimal_bare_operands	own		0	0
+decimal_beside_int	own		0	0
+decimal_case_array	own		0	0
+decimal_compare	own		0	0
+decimal_compare_signs	own		0	0
+decimal_field	own		0	0
+decimal_field_minus	own		0	0
+decimal_fold_quantum	own		0	0
+decimal_from_int	own		0	0
+decimal_int_sign	own		0	0
+decimal_ops	own		0	0
+decimal_places	own		0	0
+decimal_print	whole	fromLmx/toLmx	0	0
+decimal_signs	own		0	0
+decimal_text	own		0	0
+decimal_values	own		0	0
+deep_pointer	own		0	0
+default_of_sibling	own		0	0
+definition_collision_check	whole	fromLmx/toLmx,thread made	1	2
+deliver_letter	whole	thread made	0	0
+disabled_places	own		0	0
+dl_07_dyn_longer	own		0	0
+dl_08_dyn_shorter	own		0	0
+dl_09_dyn_empty	own		0	0
+dl_10_2d_open_six	own		0	0
+dl_12_2d_same	own		0	0
+dl_13_2d_flat_six	own		0	0
+dl_17_dyn_assign_two	own		0	0
+dl_18_dyn_assign_five	own		0	0
+doc_examples	own		0	0
+door_input	whole	door	0	0
+door_text	whole	door	0	0
+door_turns	whole	door	0	0
+dot_call	own		0	0
+dot_import	own		0	0
+dot_os_member	own		0	0
+dot_own_thread	own		0	0
+double_control	own		0	0
+double_family	own		0	0
+element_copy	own		0	0
+element_list	own		0	0
+end_without_value	own		0	0
+endturn_deep	own		0	0
+endturn_not_reached	own		0	0
+endturn_past_catch	own		0	0
+enter_array_probe	own		0	0
+enter_probe	own		0	0
+exchange	whole	translate,fromLmx/toLmx,thread made	0	0
+exchange_loop	whole	fromLmx/toLmx,thread made	0	0
+executor	whole	fromLmx/toLmx,thread made	0	0
+executor_close_deferred	whole	fromLmx/toLmx,thread made	0	0
+executor_mail	whole	fromLmx/toLmx,thread made	0	0
+extents	whole	fromLmx/toLmx	0	0
+family_types	own		0	0
+family_types_control	own		0	0
+float_midpoint	own		0	0
+float_printer	own		0	0
+fold	own		0	0
+fold_bases	own		0	0
+fold_quotient	own		0	0
+fold_random	whole	fromLmx/toLmx,thread made	0	0
+fold_random_gen	own		0	0
+folded_field	own		0	0
+forms	whole	translate,fromLmx/toLmx,thread made	1	4
+graph_copy_bytes	whole	translate,fromLmx/toLmx	0	0
+graph_tables	own		0	0
+graph_tool_types	whole	translate	0	0
+group_arrays	own		0	0
+group_arrays_mixed	own		0	0
+group_assign	own		0	0
+group_elements	own		0	0
+group_fill	own		0	0
+group_occurrence	own		0	0
+group_occurrence_written	own		0	0
+group_pointer	own		0	0
+group_pointer_takes_array	own		0	0
+group_run_length	own		0	0
+group_structure	own		0	0
+held_bytes	own		0	0
+hex_reader	own		0	0
+holder_field	own		0	0
+immutable_frame_copy	own		0	0
+immutable_read	own		0	0
+implicit_declaration	own		0	0
+in_07_2d_same	own		0	0
+in_08_2d_flat_six	own		0	0
+in_15_open_2d_from_six	own		0	0
+include_inside	own		0	0
+include_unreached	own		0	0
+index_paths	own		0	0
+int_control	own		0	0
+int_family	own		0	0
+int_pow	own		0	0
+interpreter_check	whole	interpreter	1	0
+interpreter_decimal	whole	thread made	0	0
+interpreter_decimal_no_package	own		0	0
+interpreter_decimal_refused	own		0	0
+interpreter_inputs	whole	fromLmx/toLmx,interpreter	0	0
+interpreter_pointers	whole	fromLmx/toLmx,interpreter	0	0
+interpreter_random_s1	whole	interpreter	1	0
+interpreter_random_s2	whole	interpreter	1	0
+interpreter_random_s3	whole	interpreter	1	0
+iterate_book	own		0	0
+iterate_named	own		0	0
+iterate_twice	own		0	0
+join_index	whole	fromLmx/toLmx	0	0
+keep_bare	own		0	0
+keep_count	own		0	0
+keep_outer	own		0	0
+kernel_lines	whole	fromLmx/toLmx	1	0
+l1_emit_decl	whole	fromLmx/toLmx,thread made	1	0
+l1_emit_expr	whole	fromLmx/toLmx,thread made	2	0
+l1_emit_fn	whole	fromLmx/toLmx,thread made	2	2
+l1_emit_header	whole	fromLmx/toLmx,thread made	2	1
+l1_emit_stmt	whole	fromLmx/toLmx,thread made	2	1
+l1_graph	whole	fromLmx/toLmx,thread made	0	0
+l1_platform	own		0	0
+l1_receivers	whole	fromLmx/toLmx,thread made	2	1
+l1_state	whole	fromLmx/toLmx,thread made	0	0
+l1_text	whole	fromLmx/toLmx,thread made	1	0
+l1_two_routes	whole	fromLmx/toLmx,thread made	0	0
+l1_unit	whole	translate,fromLmx/toLmx,thread made	1	4
+layout_alias	own		0	0
+layout_import	own		0	0
+layout_scalar	own		0	0
+layout_scalar_wrong	own		0	0
+left_out_from_frame	own		0	0
+left_out_unread	own		0	0
+lexer	own		0	0
+lexical_path	own		0	0
+linear_grouping	own		0	0
+linear_own	own		0	0
+literal_typed	own		0	0
+lmx_field	own		0	0
+lmx_places	own		0	0
+local_array_init	own		0	0
+local_decimal	own		0	0
+long_numerals	own		0	0
+losses	own		0	0
+losses_return_element	own		0	0
+losses_return_expression	own		0	0
+losses_return_input	own		0	0
+losses_return_local	own		0	0
+losses_return_local_array	own		0	0
+losses_type_groups	own		0	0
+made_reach	whole	thread made	0	0
+mail	whole	thread made	0	0
+mail_admit_ends	whole	thread made	0	0
+mail_admit_posts	whole	thread made	0	0
+mail_admit_skips	whole	thread made	0	0
+mail_admit_takes	whole	thread made	0	0
+mail_own_word	own		0	0
+mark_byte	own		0	0
+memory	own		0	0
+memory_returned	whole	translate	0	0
+model_input	whole	thread made	0	0
+modified_name	own		0	0
+modified_row_direct	own		0	0
+name_identity	own		0	0
+named_through	own		0	0
+names	own		0	0
+names_index	own		0	0
+native_row	own		0	0
+native_rows_call	whole		1	0
+native_rows_check	whole	fromLmx/toLmx	0	0
+nested_same_name	own		0	0
+nested_whole	own		0	0
+number_in_record	own		0	0
+number_to_pointer	own		0	0
+numbers_pairs	whole	fromLmx/toLmx,thread made	0	0
+occurrences	own		0	0
+omitted_under_shadow	own		0	0
+operator_branches	own		0	0
+orphan_carry	whole	fromLmx/toLmx,thread made	0	0
+orphan_print_after_adopt	whole	fromLmx/toLmx,thread made	0	0
+own_service	own		0	0
+own_thread	own		0	0
+ownership	whole	thread made	0	0
+p0_right_tail	whole	fromLmx/toLmx	0	0
+p0_square_terminal	whole	fromLmx/toLmx	1	0
+p6_address_dump	whole	fromLmx/toLmx	1	0
+pair	whole	translate,fromLmx/toLmx	1	0
+parser_parallel	whole	fromLmx/toLmx	1	0
+parser_random	whole	fromLmx/toLmx,thread made	2	0
+parser_service	whole	fromLmx/toLmx,thread made	0	0
+parser_set	whole	fromLmx/toLmx,thread made	3	0
+parser_stream	whole	fromLmx/toLmx	2	0
+path_group_address	whole		1	0
+path_into_literals	whole		1	0
+path_store	own		0	0
+path_through_root	own		0	0
+physical	whole		1	0
+piece_call	whole		3	0
+places	whole	translate	1	0
+places_context	whole		1	0
+places_graph	own		0	0
+platform_file	own		0	0
+platform_names	own		0	0
+platforms_asked	whole	translate,fromLmx/toLmx	1	5
+platforms_operation	own		0	0
+platforms_same	own		0	0
+pointer_control	own		0	0
+pointer_deref_field	own		0	0
+pointer_family	own		0	0
+pointer_field	own		0	0
+pointer_field_initial	own		0	0
+pointer_field_zero	own		0	0
+pointer_model	own		0	0
+pointer_part	own		0	0
+pointer_return	whole		1	0
+post_actual_fails	whole	thread made	1	0
+post_bare_number	own		0	0
+post_catch	whole	thread made	0	0
+post_catch_values	whole	thread made	0	0
+post_ends_native	whole	thread made	0	0
+post_ends_turn	whole	thread made	0	0
+post_form	whole	fromLmx/toLmx,thread made	0	0
+post_graphs	whole	thread made	0	0
+post_interpreted	whole	thread made	0	0
+post_made_inside	whole	thread made	0	0
+post_main	whole	thread made	0	0
+post_main_fails	whole	thread made	0	0
+post_named	whole	thread made	0	0
+post_native_made	whole	thread made	0	0
+post_nine	whole	thread made	0	0
+post_open_wait	whole	thread made	0	0
+post_result	whole	thread made	0	0
+post_several	whole	thread made	0	0
+post_timeout	whole	thread made	0	0
+post_undelivered	whole	thread made	0	0
+post_values	whole	thread made	0	0
+postfix_update	own		0	0
+power_check	own		0	0
+power_fold	own		0	0
+power_fold_constants	own		0	0
+power_real	own		0	0
+power_signs	own		0	0
+prefix_address_path	own		0	0
+printer	whole	translate,fromLmx/toLmx	1	0
+prototype_result	own		0	0
+reader_check	whole	fromLmx/toLmx	1	0
+recipe	whole	fromLmx/toLmx,thread made	0	0
+refused_rows_a	whole	translate,fromLmx/toLmx	1	5
+refused_rows_b	whole	translate,fromLmx/toLmx	1	5
+refused_rows_c	whole	translate,fromLmx/toLmx	1	5
+refused_rows_d	whole	translate,fromLmx/toLmx	1	5
+refused_rows_e	whole	translate,fromLmx/toLmx	1	5
+refused_rows_f	whole	translate,fromLmx/toLmx	1	5
+refused_rows_g	whole	translate,fromLmx/toLmx	1	5
+refused_test_in_code	own		0	0
+refused_test_no_input	own		0	0
+refused_test_of_requirement	own		0	0
+refused_test_override	own		0	0
+refused_test_requirement_minus	own		0	0
+refused_test_requirement_two	own		0	0
+refused_test_returns_minus	own		0	0
+refused_test_returns_two	own		0	0
+refused_test_second	own		0	0
+refused_test_throws	own		0	0
+refused_test_two_calls	own		0	0
+refused_test_zero	own		0	0
+repair_graph	own		0	0
+required_missing	own		0	0
+required_supplied	own		0	0
+return_of_address	whole		1	0
+returned_cell	own		0	0
+returned_local	own		0	0
+returned_value	own		0	0
+root_arrays	own		0	0
+root_book_e072	own		0	0
+root_call	own		0	0
+root_dot_seven	own		0	0
+root_for	own		0	0
+root_for_forms	own		0	0
+root_hidden	own		0	0
+root_int_block	own		0	0
+root_int_write	whole		1	0
+root_kernel_name	own		0	0
+root_lines	own		0	0
+root_locals	own		0	0
+root_loops	own		0	0
+root_once	own		0	0
+root_read	whole		1	0
+root_return	own		0	0
+root_service	own		0	0
+root_slot	own		0	0
+root_through	own		0	0
+root_through_own	own		0	0
+root_turns	own		0	0
+root_turns_three	own		0	0
+root_until	own		0	0
+root_until_fence	own		0	0
+root_until_forms	own		0	0
+root_until_method	own		0	0
+root_write	own		0	0
+routed_actuals	own		0	0
+routed_places	own		0	0
+rows_interpreted	whole	interpreter	0	0
+running	whole	thread made	0	0
+running_answer	own		0	0
+running_continue	own		0	0
+running_endless	own		0	0
+running_message	own		0	0
+running_nested	own		0	0
+running_operation	own		0	0
+service_text	whole	fromLmx/toLmx,thread made	0	0
+shape_input	own		0	0
+shared_ref_1	whole	fromLmx/toLmx	0	0
+shared_ref_2	whole	fromLmx/toLmx	0	0
+shared_ref_3	whole	fromLmx/toLmx	0	0
+shared_ref_4	whole	fromLmx/toLmx	0	0
+shared_ref_5	whole	fromLmx/toLmx	0	0
+signature_aliases	own		0	0
+signature_inline	own		0	0
+signature_literal	own		0	0
+signed_numbers	own		0	0
+signs_table	own		0	0
+sized_literals	own		0	0
+sizeof_array	own		0	0
+sizeof_pointed	own		0	0
+skip_read	whole	fromLmx/toLmx	0	0
+sljit_int	whole	translate,fromLmx/toLmx,interpreter	1	5
+sljit_wide	whole	translate,fromLmx/toLmx,interpreter	1	5
+splice_check	own		0	0
+squares	own		0	0
+stack_left	own		0	0
+start_by_path	own		0	0
+static_rules	own		0	0
+step_names_modifier	own		0	0
+stored_no_operand	own		0	0
+struct_occurrence	own		0	0
+success_local	own		0	0
+success_write	own		0	0
+sys_thread	whole	thread made	0	0
+sys_thread_two	whole	thread made	0	0
+target_branches	own		0	0
+terra_arena_page_index	own		0	0
+test_data_group	own		0	0
+test_in_code	own		0	0
+test_in_data	own		0	0
+test_of_requirement	own		0	0
+test_override_rev	own		0	0
+test_uncalled	own		0	0
+test_unknown_candidate	own		0	0
+thread	whole	thread made	0	0
+thread_leave	whole	thread made	0	0
+thread_methods	whole	thread made	0	0
+thread_names	whole	thread made	0	0
+thread_stack	own		0	0
+throws_chain	own		0	0
+throws_copy_operator	own		0	0
+throws_depth	own		0	0
+throws_depth_control	own		0	0
+throws_in_argument	whole		1	0
+throws_in_argument_control	whole		1	0
+throws_in_condition	whole		1	0
+throws_in_condition_control	whole		1	0
+throws_in_sum	whole		1	0
+throws_in_sum_control	whole		1	0
+throws_in_two	whole		1	0
+throws_in_two_control	whole		1	0
+throws_propagate	own		0	0
+throws_propagate_control	own		0	0
+throws_value	own		0	0
+throws_value_before_exit	own		0	0
+throws_value_before_exit_control	own		0	0
+throws_value_control	own		0	0
+throws_value_depth	own		0	0
+throws_value_depth_control	own		0	0
+throws_value_rethrow	own		0	0
+throws_value_rethrow_control	own		0	0
+throws_value_rethrow_control_nested	whole		1	0
+throws_value_rethrow_nested	whole		1	0
+throws_value_shared	own		0	0
+throws_value_shared_control	own		0	0
+throws_value_taken	own		0	0
+throws_value_taken_control	own		0	0
+throws_value_two	own		0	0
+throws_value_two_control	own		0	0
+throws_values	own		0	0
+translate_asked	whole	translate,fromLmx/toLmx	1	5
+turn_lent	whole	fromLmx/toLmx,thread made	0	0
+turn_lent_root	whole	thread made	0	0
+two_threads	whole	thread made	0	0
+type_array_element	own		0	0
+type_array_formal	own		0	0
+type_body_reads	own		0	0
+type_formal_argument	own		0	0
+type_formal_condition	own		0	0
+type_formal_local	own		0	0
+type_from_actual	own		0	0
+type_given_back	own		0	0
+type_of_array	own		0	0
+type_of_name	own		0	0
+type_of_primitive	whole		1	0
+type_of_value	whole		1	0
+type_return_and_named	own		0	0
+type_word_input	own		0	0
+type_word_names	own		0	0
+type_word_places	own		0	0
+types_arenas	whole	fromLmx/toLmx	1	0
+unread_default	own		0	0
+unset_locals_63	own		0	0
+unset_locals_64	own		0	0
+unset_locals_65	own		0	0
+unset_locals_96	own		0	0
+unset_shadowed	own		0	0
+unset_then_written	own		0	0
+unset_void_written	own		0	0
+valued_path_read	own		0	0
+view_slots	own		0	0
+walk_check	whole	translate,fromLmx/toLmx,door	0	0
+walk_random_c1	own		0	0
+walk_random_c1_branch_control	own		0	0
+walk_random_c1_negative_control	own		0	0
+walk_random_c2	own		0	0
+walk_random_c2_branch_control	own		0	0
+walk_random_c2_negative_control	own		0	0
+walk_random_c3	own		0	0
+walk_random_c3_branch_control	own		0	0
+walk_random_c3_negative_control	own		0	0
+walk_random_gen	whole	fromLmx/toLmx,thread made	0	0
+walk_random_gen3	own		0	0
+walk_random_s1	own		0	0
+walk_random_s1_branch_control	own		0	0
+walk_random_s1_negative_control	own		0	0
+walk_random_s2	own		0	0
+walk_random_s2_branch_control	own		0	0
+walk_random_s2_negative_control	own		0	0
+walk_random_s3	own		0	0
+walk_random_s3_branch_control	own		0	0
+walk_random_s3_negative_control	own		0	0
+walk_v3_hand9	whole		1	0
+walk_v3_hand9_negative_control	whole		1	0
+walk_v3_p1_decl_paren	own		0	0
+walk_v3_p1_decl_paren_negative_control	own		0	0
+walk_v3_p1_explicit	own		0	0
+walk_v3_p1_explicit_negative_control	own		0	0
+walk_v3_p5_slots	own		0	0
+walk_v3_p5_slots_negative_control	own		0	0
+walk_v3_refused_p2_pointer	own		0	0
+walk_v3_s1	whole		1	0
+walk_v3_s1_negative_control	whole		1	0
+walk_v3_s2	whole		1	0
+walk_v3_s2_negative_control	whole		1	0
+walk_v3_s3	whole		1	0
+walk_v3_s3_negative_control	whole		1	0
+watchdog_deferred	own		0	0
+watchdog_past	own		0	0
+writer_marks	whole	fromLmx/toLmx	1	0
+zero_first_declared	own		0	0
+zero_first_value	own		0	0
+zero_last_declared	own		0	0
+zero_last_value	own		0	0
+zeroed_object	own		0	0

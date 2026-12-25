@@ -82,7 +82,7 @@ MixRoster:
             target :@Ticket slot\current(subject)
             if: target = 0 || subject = 1 || user\rights(subject) = 0
                 return: 0
-            if: actor != 1 && actor != target\issuer
+            if: actor != 1 && (actor != target\issuer || (user\rights(actor) & 4) = 0)
                 return: 0
             target\revoked := 1
             # Walk the same chain used by admission. A fresh grant gets a
@@ -93,7 +93,7 @@ MixRoster:
                 if: ticket != 0 && user\rights(who) = 0
                     ticket\revoked := 1
                     name :[64]char
-                    c.snprintf(@name[0] 64U "%d_%d" who ticket\slot)
+                    c.snprintf(@name[0] 64U "%d_%d:" who ticket\slot)
                     h :@Handle MixData\State\handles
                     while: h != 0
                         if: h\peer != 0 && c.strcmp(h\peer @name[0]) = 0

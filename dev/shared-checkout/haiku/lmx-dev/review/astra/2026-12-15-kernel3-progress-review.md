@@ -192,25 +192,25 @@ MCP-маршрут с экспортом каталога.
 от него D, а также подключение потребителей (d). После всех трёх участков — совместная
 проверка и обновление соответствующих эталонов.
 
-[current-plan]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/work_plan.md#kernel-3-state-20261215
-[nested-test]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/tools/lmx_dev/tests/test_new_sources.py#L101
-[compiler-frames]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/bootstrap/compiler.py#L616
-[lower-call]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/kernel/lower_call.lm2#L279
-[lower-synth]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/kernel/lower_synth.lm2#L71
-[l1-unit]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/tests/l1_unit.lm2#L270
-[binding-declarations]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/kernel/binding.lm2#L1608
-[l1-graph-reader]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/kernel/l1_graph.lm2#L82
-[executor-wait]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/kernel/executor.lm2#L340
-[executor-comment]: https://github.com/michael0xf/LMX/commit/2b21117717277600a64f5455384644b54927b3a0
-[registry-install]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/kernel/binding.lm2#L2939
-[registry-reader]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/kernel/operator_registry.lm2#L21
-[migration-state]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/tests/MIGRATION-STATE.json
-[parser-recapture]: https://github.com/michael0xf/LMX/commit/d58eabe8a905cf356f70d0f1eb8a2d2ab1519391
-[parser-recapture-next]: https://github.com/michael0xf/LMX/commit/d0464a4fd6d6f8975f427511c1b0c26b7e542a4a
-[kernel-readme]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/README.md#L52
-[astra-status]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/redesign/astra/04-MIGRATION-STATUS.ru.md#current-execution-boundary
-[tools-restoration]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md#L103
-[service-readme]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/tools/lmx_dev/README.md#L50
-[array-export]: https://github.com/michael0xf/LMX/commit/b7a31de513bb238f18bde9fbbdb534c28b94562a
-[previous-docs-review]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/redesign/astra/DOCS-REVIEW-20261214.ru.md
-[sol-coordination]: https://github.com/michael0xf/LMX/blob/4138f73dc0564364103384fa5790a0d898c51255/from_sol.md#L5
+[current-plan]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/work_plan.md#kernel-3-state-20261215
+[nested-test]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/tools/lmx_dev/tests/test_new_sources.py#L101
+[compiler-frames]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/bootstrap/compiler.py#L616
+[lower-call]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/kernel/lower_call.lm2#L279
+[lower-synth]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/kernel/lower_synth.lm2#L71
+[l1-unit]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/tests/l1_unit.lm2#L270
+[binding-declarations]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/kernel/binding.lm2#L1608
+[l1-graph-reader]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/kernel/l1_graph.lm2#L82
+[executor-wait]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/kernel/executor.lm2#L340
+[executor-comment]: https://github.com/michael0xf/LMX/commit/0f08a229bffaaa27d947f744b142417ac96b54c7
+[registry-install]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/kernel/binding.lm2#L2939
+[registry-reader]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/kernel/operator_registry.lm2#L21
+[migration-state]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/tests/MIGRATION-STATE.json
+[parser-recapture]: https://github.com/michael0xf/LMX/commit/02e8c5b83c44238cafb03ad9d304389b804c78d2
+[parser-recapture-next]: https://github.com/michael0xf/LMX/commit/19485014d7aafdf42aa96d522b5844b3726badd7
+[kernel-readme]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/README.md#L52
+[astra-status]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/redesign/astra/04-MIGRATION-STATUS.ru.md#current-execution-boundary
+[tools-restoration]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md#L103
+[service-readme]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/tools/lmx_dev/README.md#L50
+[array-export]: https://gitlab.com/michael0xf/lmx/-/commit/343384f895ac79069c37b7d7f02947cfdf78a4c2
+[previous-docs-review]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/redesign/astra/DOCS-REVIEW-20261214.ru.md
+[sol-coordination]: https://github.com/michael0xf/LMX/blob/566652c2090aeffd2aef8da178c23d657ba3f774/from_sol.md#L5

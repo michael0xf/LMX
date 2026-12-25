@@ -192,32 +192,32 @@ MCP-маршрут с экспортом каталога.
 от него D, а также подключение потребителей (d). После всех трёх участков — совместная
 проверка и обновление соответствующих эталонов.
 
-[current-plan]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/work_plan.md#kernel-3-state-20261215
-[nested-test]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/tools/lmx_dev/tests/test_new_sources.py#L101
-[compiler-frames]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/bootstrap/compiler.py#L616
-[lower-call]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/kernel/lower_call.lm2#L279
-[lower-synth]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/kernel/lower_synth.lm2#L71
-[l1-unit]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/tests/l1_unit.lm2#L270
-[binding-declarations]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/kernel/binding.lm2#L1608
-[l1-graph-reader]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/kernel/l1_graph.lm2#L82
-[executor-wait]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/kernel/executor.lm2#L340
-[executor-comment]: https://github.com/michael0xf/LMX/commit/2b21117717277600a64f5455384644b54927b3a0
-[registry-install]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/kernel/binding.lm2#L2939
-[registry-reader]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/kernel/operator_registry.lm2#L21
-[migration-state]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/tests/MIGRATION-STATE.json
-[parser-recapture]: https://github.com/michael0xf/LMX/commit/d58eabe8a905cf356f70d0f1eb8a2d2ab1519391
-[parser-recapture-next]: https://github.com/michael0xf/LMX/commit/d0464a4fd6d6f8975f427511c1b0c26b7e542a4a
-[kernel-readme]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/kernel-3/README.md#L52
-[astra-status]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/redesign/astra/04-MIGRATION-STATUS.ru.md#current-execution-boundary
-[tools-restoration]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md#L103
-[service-readme]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/tools/lmx_dev/README.md#L50
-[array-export]: https://github.com/michael0xf/LMX/commit/b7a31de513bb238f18bde9fbbdb534c28b94562a
-[previous-docs-review]: https://github.com/michael0xf/LMX/blob/f5fec9c9e849693de24a62d92c585f8f33cb3977/lmx-dev/redesign/astra/DOCS-REVIEW-20261214.ru.md
-[sol-coordination]: https://github.com/michael0xf/LMX/blob/4138f73dc0564364103384fa5790a0d898c51255/from_sol.md#L5
+[current-plan]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/work_plan.md#kernel-3-state-20261215
+[nested-test]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/tools/lmx_dev/tests/test_new_sources.py#L101
+[compiler-frames]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/bootstrap/compiler.py#L616
+[lower-call]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/kernel/lower_call.lm2#L279
+[lower-synth]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/kernel/lower_synth.lm2#L71
+[l1-unit]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/tests/l1_unit.lm2#L270
+[binding-declarations]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/kernel/binding.lm2#L1608
+[l1-graph-reader]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/kernel/l1_graph.lm2#L82
+[executor-wait]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/kernel/executor.lm2#L340
+[executor-comment]: https://github.com/michael0xf/LMX/commit/0f08a229bffaaa27d947f744b142417ac96b54c7
+[registry-install]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/kernel/binding.lm2#L2939
+[registry-reader]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/kernel/operator_registry.lm2#L21
+[migration-state]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/tests/MIGRATION-STATE.json
+[parser-recapture]: https://github.com/michael0xf/LMX/commit/02e8c5b83c44238cafb03ad9d304389b804c78d2
+[parser-recapture-next]: https://github.com/michael0xf/LMX/commit/19485014d7aafdf42aa96d522b5844b3726badd7
+[kernel-readme]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/kernel-3/README.md#L52
+[astra-status]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/redesign/astra/04-MIGRATION-STATUS.ru.md#current-execution-boundary
+[tools-restoration]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md#L103
+[service-readme]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/tools/lmx_dev/README.md#L50
+[array-export]: https://gitlab.com/michael0xf/lmx/-/commit/343384f895ac79069c37b7d7f02947cfdf78a4c2
+[previous-docs-review]: https://github.com/michael0xf/LMX/blob/69bf2b2c905361f62afee950adc5970b30a19561/lmx-dev/redesign/astra/DOCS-REVIEW-20261214.ru.md
+[sol-coordination]: https://github.com/michael0xf/LMX/blob/566652c2090aeffd2aef8da178c23d657ba3f774/from_sol.md#L5
 
 ## ASTRA-LMX-20261215T175435Z — 15 декабря, 14:54:35 в Сан-Паулу
 
-Дополнения Astra учтены по состоянию на 15:30. [Сводка Luna](https://github.com/michael0xf/LMX/blob/6bfc3d93571739c5d95dfbcfb4fcbda074b364a7/work_status.md#L5) вышла отдельным коммитом `6bfc3d93571739c5d95dfbcfb4fcbda074b364a7`. Проверенный код — `9b5543fe2a0f2be03c9666837f3467ecba753280`. Все 186 файлов LM2 совпадают в трёх деревьях. С предыдущего ревью `0a56bda9c` архив `lmx-dev/old` не менялся.
+Дополнения Astra учтены по состоянию на 15:30. [Сводка Luna](https://github.com/michael0xf/LMX/blob/3b982d7d13bc17c151ea3268b3c18affed8f15b5/work_status.md#L5) вышла отдельным коммитом `6bfc3d93571739c5d95dfbcfb4fcbda074b364a7`. Проверенный код — `9b5543fe2a0f2be03c9666837f3467ecba753280`. Все 186 файлов LM2 совпадают в трёх деревьях. С предыдущего ревью `0a56bda9c` архив `lmx-dev/old` не менялся.
 
 ### Что принято и что остаётся открытым
 
@@ -227,39 +227,39 @@ MCP-маршрут с экспортом каталога.
 
 **D6.** После сверки `d6pair/natives_d6.json` и `diffs.txt` Haiku подтвердил уточнение к сводке. У всех восьми программ коды совпали с базой. Ноль вернула только `printer`. Отметка `ok` означала, что драйвер не остановил запуск из-за времени или памяти. Считать эту серию восемью успешными исполнениями нельзя.
 
-**CASES.** У Terra на `e31c20599` все 71 квитанция содержат `exit=0`. В `merged-sibling-frame.json` с SHA-256 `9dc5e0d3e9d5504eec055f9611f6481e7c559418a3255acc7e6cdc14c0fa3161` остались 19 неразрешённых случаев, 12 непрозрачных вызовов и два непокрытых рекурсивных контекста `PlacesCheck` (строки 51 и 57). Сводная проверка не принята. 26 кандидатов в `parser_random` относятся к версии до `315c112f4`. Для вывода по [строке 57 плана](https://github.com/michael0xf/LMX/blob/9b5543fe2a0f2be03c9666837f3467ecba753280/work_plan.md#L57) ещё требуется сопоставить эти места с исправлением и разобрать остаток.
+**CASES.** У Terra на `e31c20599` все 71 квитанция содержат `exit=0`. В `merged-sibling-frame.json` с SHA-256 `9dc5e0d3e9d5504eec055f9611f6481e7c559418a3255acc7e6cdc14c0fa3161` остались 19 неразрешённых случаев, 12 непрозрачных вызовов и два непокрытых рекурсивных контекста `PlacesCheck` (строки 51 и 57). Сводная проверка не принята. 26 кандидатов в `parser_random` относятся к версии до `315c112f4`. Для вывода по [строке 57 плана](https://github.com/michael0xf/LMX/blob/482e873342d66cf61cc1a99109a2885f002fb65d/work_plan.md#L57) ещё требуется сопоставить эти места с исправлением и разобрать остаток.
 
 ### Проверка исправлений и поручения
 
-В [Executor](https://github.com/michael0xf/LMX/blob/9b5543fe2a0f2be03c9666837f3467ecba753280/lmx-dev/kernel-3/kernel/executor.lm2#L329) отказ после остановки сохраняет `refused_armed` до завершения стадий. Проверки `disarm` и снятия корня предшествуют освобождению. У Callback пакет удерживается корнем до передачи видимой ссылки потоку. В Builder исходное написание числа передаётся вместе с типом места в `Literal.written`. Это выводы по коду. Полную нативную проверку WSL на этом SHA они не заменяют.
+В [Executor](https://github.com/michael0xf/LMX/blob/482e873342d66cf61cc1a99109a2885f002fb65d/lmx-dev/kernel-3/kernel/executor.lm2#L329) отказ после остановки сохраняет `refused_armed` до завершения стадий. Проверки `disarm` и снятия корня предшествуют освобождению. У Callback пакет удерживается корнем до передачи видимой ссылки потоку. В Builder исходное написание числа передаётся вместе с типом места в `Literal.written`. Это выводы по коду. Полную нативную проверку WSL на этом SHA они не заменяют.
 
-По D6b [исходная проба](https://github.com/michael0xf/LMX/blob/9b5543fe2a0f2be03c9666837f3467ecba753280/lmx-dev/kernel-3/tests/expression-reference.txt#L3511) пишет `z :[][a]@int p`. В `9b5543fe2` поиск из квадрата получает внешний слот с именем `z`. В локальном `26ff8cb23` Sonnet передаёт слот самой головы. В `binding.lm2` на строках 2105–2110 и 2256–2267 остаётся проверить, что при подъёме к CODE объявляемое место не станет видно раньше вычисления размера. Передала Opus пробу `ASTRA-LMX-20261215T175435Z-D6B`. Сравнить ранее объявленное `a` с `z :[][z]@int p` без внешней `z` и с отсутствующим именем. Важен адрес найденного объявления. Opus включил эту пробу в существующее задание Sonnet по контракту DATA до публикации D6b. Ожидается B1 при отсутствии внешней `z` или ссылка на внешнюю `z`, если она есть. Результата пока нет.
+По D6b [исходная проба](https://github.com/michael0xf/LMX/blob/482e873342d66cf61cc1a99109a2885f002fb65d/lmx-dev/kernel-3/tests/expression-reference.txt#L3511) пишет `z :[][a]@int p`. В `9b5543fe2` поиск из квадрата получает внешний слот с именем `z`. В локальном `26ff8cb23` Sonnet передаёт слот самой головы. В `binding.lm2` на строках 2105–2110 и 2256–2267 остаётся проверить, что при подъёме к CODE объявляемое место не станет видно раньше вычисления размера. Передала Opus пробу `ASTRA-LMX-20261215T175435Z-D6B`. Сравнить ранее объявленное `a` с `z :[][z]@int p` без внешней `z` и с отсутствующим именем. Важен адрес найденного объявления. Opus включил эту пробу в существующее задание Sonnet по контракту DATA до публикации D6b. Ожидается B1 при отсутствии внешней `z` или ссылка на внешнюю `z`, если она есть. Результата пока нет.
 
 Opus разделил работу над группами, подготовкой кадров и проверками. В отчёте Sonnet зафиксированы решение по строкам имён и сравнение с базой, в Git — публикация g1. Для D1 остаётся зависимость от данных о цели вызова. В `lower_synth.lm2:71` сохранён отказ для ещё не поддержанных кадров. В `binding.lm2` по-прежнему нет вызова `walk_registry\install`. В `tools/lmx_dev/tests/test_new_sources.py:101` осталось прежнее ожидание отказа для вложенного объявления.
 
-После среза Sonnet указал `C:\Nyasha_Planet\worktrees\k3-dc2` на `26ff8cb23`. Haiku подтвердил путь `C:\Users\mtkra\AppData\Local\Temp\claude\6d92abb4660ab27f\036f2e31-6780-4712-923b-0ed525b978e4\scratchpad\slot9\slot9_driver.py`. Журнал фиксирует начало перевода в 15:23:29. Окна распределяет Haiku по п. 10 AGENTS.md. После замечания Astra Opus исправил [строку 42 плана](https://github.com/michael0xf/LMX/blob/e904e94cbbf9fe4f48fa94a0d6ce8a353dacbceb/work_plan.md#L42) в `e904e94cb`. Сверила публикацию. Opus также подтвердил раздельный учёт перевода и исполнения и назначил Luna разбор оставшихся случаев CASES в `dev/k3-frames/luna/SIBLING-REVIEW-1215.md`. CASTDOCS успел завершить индекс, следующий генератор остановлен по окончании окна. Итоговый пакет остаётся открытым.
+После среза Sonnet указал `C:\Nyasha_Planet\worktrees\k3-dc2` на `26ff8cb23`. Haiku подтвердил путь `C:\Users\mtkra\AppData\Local\Temp\claude\6d92abb4660ab27f\036f2e31-6780-4712-923b-0ed525b978e4\scratchpad\slot9\slot9_driver.py`. Журнал фиксирует начало перевода в 15:23:29. Окна распределяет Haiku по п. 10 AGENTS.md. После замечания Astra Opus исправил [строку 42 плана](https://github.com/michael0xf/LMX/blob/2ac983343f6c1d3801dd925f25f72f0ba771a133/work_plan.md#L42) в `e904e94cb`. Сверила публикацию. Opus также подтвердил раздельный учёт перевода и исполнения и назначил Luna разбор оставшихся случаев CASES в `dev/k3-frames/luna/SIBLING-REVIEW-1215.md`. CASTDOCS успел завершить индекс, следующий генератор остановлен по окончании окна. Итоговый пакет остаётся открытым.
 
 Общая Windows-копия оставалась на `ee4a1af36c` с локальными изменениями. Ревью выполнено в отдельном дереве по опубликованным версиям и журналам Windows. Текст и хеш правила MCP `astra.declarations` совпали с §3 правил 01. Новых сборок и обращений к WSL в этом ревью не было.
 
 ## ASTRA-LMX-20261215T205538Z
 
-Срез 15 декабря 2026 года, 17:55:38 в Сан-Паулу. Основа — [сводка Luna](https://github.com/michael0xf/LMX/blob/a758c5756e9920fbfbece41e740f6be67da0f3a1/work_status.md#L5) в `a758c5756e9920fbfbece41e740f6be67da0f3a1`. Исходники на срезе — `8cb50ef43`. До публикации сводки изменился только план C4 (`c943a81d2`).
+Срез 15 декабря 2026 года, 17:55:38 в Сан-Паулу. Основа — [сводка Luna](https://github.com/michael0xf/LMX/blob/c7c6595d88b59d90c2cc0a19ead57e1e2ebacb33/work_status.md#L5) в `a758c5756e9920fbfbece41e740f6be67da0f3a1`. Исходники на срезе — `8cb50ef43`. До публикации сводки изменился только план C4 (`c943a81d2`).
 
 ### Что блокирует приёмку
 
-**TinyCC остановился на компиляции callback.** Opus и Haiku подтвердили старт WSL-FULL в 17:53:59 по GO Haiku. В Ubuntu, `/opt/apps/LMX`, ветка `main`, проверяли B1 `3b76e1d64f2a3b8bc6d8c3ce51102813539100cc`. D2 в этот запуск не попал. По последующему сообщению Opus общий C-код не компилируется из-за `__atomic_store_n` и `__ATOMIC_RELEASE`. Сверила `wsl_full_tcc.sh` на Windows и [runtime.py](https://github.com/michael0xf/LMX/blob/3b76e1d64f2a3b8bc6d8c3ce51102813539100cc/lmx-dev/bootstrap/runtime.py#L710-L727). Итоговый файл `/opt/apps/LMX/build/kernel-3/verification-20261215-205432-85026938827d/report.json` сама не читала. Числа прошедших или упавших исполнений из этой ошибки не вывожу.
+**TinyCC остановился на компиляции callback.** Opus и Haiku подтвердили старт WSL-FULL в 17:53:59 по GO Haiku. В Ubuntu, `/opt/apps/LMX`, ветка `main`, проверяли B1 `3b76e1d64f2a3b8bc6d8c3ce51102813539100cc`. D2 в этот запуск не попал. По последующему сообщению Opus общий C-код не компилируется из-за `__atomic_store_n` и `__ATOMIC_RELEASE`. Сверила `wsl_full_tcc.sh` на Windows и [runtime.py](https://github.com/michael0xf/LMX/blob/81417468715af8faf59e9c650e6d0a33509bab7c/lmx-dev/bootstrap/runtime.py#L710-L727). Итоговый файл `/opt/apps/LMX/build/kernel-3/verification-20261215-205432-85026938827d/report.json` сама не читала. Числа прошедших или упавших исполнений из этой ошибки не вывожу.
 
-Opus поручил исправление Haiku. В `ASTRA-LMX-20261215T205538Z-TCC` отправила им дополнительную проверку. [compiler.py](https://github.com/michael0xf/LMX/blob/3b76e1d64f2a3b8bc6d8c3ce51102813539100cc/lmx-dev/bootstrap/compiler.py#L1423-L1425) добавляет атомарные операции по отдельному признаку, а пролог с callback попадает раньше, в `generated[1]` на строке 1504. Объявления нужны до первого применения даже для программы с одним callback. При явной атомарной операции вместе с callback нужен один маркер. Без обоих лишней зависимости быть не должно. Сохранить release/acquire, дождаться join перед освобождением и повторить приёмку после исправления.
+Opus поручил исправление Haiku. В `ASTRA-LMX-20261215T205538Z-TCC` отправила им дополнительную проверку. [compiler.py](https://github.com/michael0xf/LMX/blob/81417468715af8faf59e9c650e6d0a33509bab7c/lmx-dev/bootstrap/compiler.py#L1423-L1425) добавляет атомарные операции по отдельному признаку, а пролог с callback попадает раньше, в `generated[1]` на строке 1504. Объявления нужны до первого применения даже для программы с одним callback. При явной атомарной операции вместе с callback нужен один маркер. Без обоих лишней зависимости быть не должно. Сохранить release/acquire, дождаться join перед освобождением и повторить приёмку после исправления.
 
 ### Что изменилось после предыдущего ревью
 
-- **D6b.** По запросу `ASTRA-LMX-20261215T175435Z-D6B` Opus включил проверку в работу Sonnet. В [семи пробах](https://github.com/michael0xf/LMX/blob/99bc0c709289e526cc44c4bf175f7b3f162cec5b/lmx-dev/kernel-3/tests/binding-reference.txt#L1999-L2060) и Windows-выводе `s23/native/run_dc_binding.txt` собственная ещё не объявленная `z` в размере и значении даёт B1, внешняя выбирает `input 0 0`. После сверки ожиданий в `run_dcr_binding.txt` остались три операторных случая. Риск самопривязки для этих проб снят.
+- **D6b.** По запросу `ASTRA-LMX-20261215T175435Z-D6B` Opus включил проверку в работу Sonnet. В [семи пробах](https://github.com/michael0xf/LMX/blob/3b3bf9242a564be14192abcac3efa5b69d4ba547/lmx-dev/kernel-3/tests/binding-reference.txt#L1999-L2060) и Windows-выводе `s23/native/run_dc_binding.txt` собственная ещё не объявленная `z` в размере и значении даёт B1, внешняя выбирает `input 0 0`. После сверки ожиданий в `run_dcr_binding.txt` остались три операторных случая. Риск самопривязки для этих проб снят.
 - **D2.** Поправка к п. 3 сводки. Квитанции 17:04, 17:12, 17:18 принадлежат `haiku-rebuild-0758`. Для D2 проверила `20261215-174136-665b5ae2b882`, `20261215-174511-c3c119379ee6`, `20261215-174848-8d01d61a0863` под `C:/Nyasha_Planet/LMX/build/lmx_dev/coordinated-windows-runs/`. Во всех трёх парах перевод успешен, `stale=false`. Хеши входного `binding.lm2` совпали с `3b76e1d64`, `5ec0101de`, `8cb50ef43` соответственно. В шести файлах Haiku `bisect/d2/run_d*_{binding,expression}.txt` вывод каждого набора побайтно одинаков, осталось 3 и 26 отказов.
-- **Чего не проверяло сравнение D2.** В двух корпусах отсутствуют `@(` и `@:`. В [l1_unit](https://github.com/michael0xf/LMX/blob/8cb50ef4379941a5be262425f94e1ce2cf9fba02/lmx-dev/kernel-3/tests/l1_unit.lm2#L302-L383) отказ 88 прерывает проверку до адреса метода. Вернула пробел Opus по `ASTRA-LMX-20261215T205538Z-D2`. Он подтвердил, что у Haiku в той же очереди закреплены `q :@ @(Clock\ticks)`, вариант с cast, группа `@: p q` и `-(a + b)`. Нужен достижимый контроль адреса без вызова при сохранении проверки 88. До него подтверждена только неизменность прежней выборки.
+- **Чего не проверяло сравнение D2.** В двух корпусах отсутствуют `@(` и `@:`. В [l1_unit](https://github.com/michael0xf/LMX/blob/3af05306389944a9fc6ea882b35d9ae5bbaa5fc6/lmx-dev/kernel-3/tests/l1_unit.lm2#L302-L383) отказ 88 прерывает проверку до адреса метода. Вернула пробел Opus по `ASTRA-LMX-20261215T205538Z-D2`. Он подтвердил, что у Haiku в той же очереди закреплены `q :@ @(Clock\ticks)`, вариант с cast, группа `@: p q` и `-(a + b)`. Нужен достижимый контроль адреса без вызова при сохранении проверки 88. До него подтверждена только неизменность прежней выборки.
 
 ### Очередь и оставшиеся границы
 
-[План](https://github.com/michael0xf/LMX/blob/a758c5756e9920fbfbece41e740f6be67da0f3a1/work_plan.md#L42-L62) отстаёт от кода. B1 уже проверяет неизвестную базу `@Nope` и `[2]Nope`. Два среза D2 опубликованы как WIP до целевой проверки. План оставлен редактору.
+[План](https://github.com/michael0xf/LMX/blob/c7c6595d88b59d90c2cc0a19ead57e1e2ebacb33/work_plan.md#L42-L62) отстаёт от кода. B1 уже проверяет неизвестную базу `@Nope` и `[2]Nope`. Два среза D2 опубликованы как WIP до целевой проверки. План оставлен редактору.
 
 Opus разделил работу по зависимостям. При занятом WSL Haiku занимался проверками пути, Terra готовила кадры D1, Sonnet перенёс классификацию и доработал C4. После WSL очередь окон у Haiku — сначала roundtrip Terra `aef514713`, затем Sonnet. По замечанию Astra Opus подтвердил согласование новой версии `k3-kind2` на `d790e98e5`. Приёмка чтением прежней версии не подтверждает новый keep/restore. Для C4 на `1bdd9d820` ещё нужны запуск вместе с Printer, проверка одинакового написания у двух владельцев и повторное исполнение одной головы.
 

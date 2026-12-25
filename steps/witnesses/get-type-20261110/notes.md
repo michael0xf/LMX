@@ -1,11 +1,11 @@
 # Ресивер `getType` в чистом графе (план M6, шаг 5) — 2026-11-10
 
-Исполнитель: fable. Норма — решение автора 2026-11-10 ([журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-10.md),
+Исполнитель: fable. Норма — решение автора 2026-11-10 ([журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-10.md),
 [книга](../../../docs/spec/LMX_semantics.ru.md#get-type)): `getType(arg)` возвращает код типа участка арены, в котором лежит
 адрес `arg`; аргумент — адрес или ссылка, значение без адреса — ошибка; ноль и адрес вне арены дают «нет типа»;
 ресивер одинаков в интерпретаторе и в `native`. Шаг — пятый в [разделе M6 плана](../../../work_plan.md#m6).
 Почему шаг сделан в чистом графе и как прочитаны ноль и `@u` —
-[ответы исполнителя А2–А4](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md).
+[ответы исполнителя А2–А4](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/q/fable-self-answers-20261110.md).
 
 ## Изменение
 

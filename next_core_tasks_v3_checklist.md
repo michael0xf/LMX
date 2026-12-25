@@ -246,38 +246,38 @@ flush() и frozen требования слотов при S[n] заменены
   строках вызова заменён указателем на запись; копия графа переносит имена; `merge` читает поле через цепочку
   ресиверов. [Свидетельство](steps/witnesses/m14-no-place-signs-20261117/notes.md).
 - [ ] Остальные скрытые данные чистого графа по описи sonnet: указатель `native` в заголовке узла — по норме его
-  нет (решения автора 2026-11-15 и 2026-11-18, [журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-18.md#no-native-field-in-node)), код его ещё
+  нет (решения автора 2026-11-15 и 2026-11-18, [журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-18.md#no-native-field-in-node)), код его ещё
   держит; указатели на нативные функции лежат в дескрипторе в таблицах `call`, у `fn`, `sub`, `catch` —
   обыкновенное поле Lmx со ссылкой на дескриптор; биты состояния в рабочих строках вызова
   (`row\loaded`), копирование строк мест интерпретатором чистого графа (`lmx_graph_copy_place_metadata_mapped`),
   список слов-ресиверов, набранный руками.
-- [ ] **Приказ автора 2026-11-17 ([журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-17.md#no-place-signs)), исходная запись.** Убрать из
-  чистого графа все признаки мест и прочие скрытые данные. Критерий автора ([журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-17.md#clean-graph-only-data)):
+- [ ] **Приказ автора 2026-11-17 ([журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-17.md#no-place-signs)), исходная запись.** Убрать из
+  чистого графа все признаки мест и прочие скрытые данные. Критерий автора ([журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-17.md#clean-graph-only-data)):
   все данные — в `void *` data Structure, `toLmx` отображает их элементарно, `length` и `parent` выводятся из
   сформированного им текста, и больше ничего нет. Таблицу имён `fromLmx` восстанавливает из текста; она и
   остальные таблицы ядра — данные самого ядра, написанного на L2 и L3, то есть Structure чистого графа
-  ([журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-17.md#kernel-tables-are-kernel-data)). `private:` — запись ресивера в графе (сегодня признак binding_private у места, срез408);
+  ([журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-17.md#kernel-tables-are-kernel-data)). `private:` — запись ресивера в графе (сегодня признак binding_private у места, срез408);
   обходчик исполняет ресивер из графа, транслятор берёт скрытые аргументы из того же графа. Признаки удаляются
   как класс вместе с обслуживанием, без замещающих проверок. В чистом графе признак `private` снят (пункт выше).
   В прежнем пути исполнения признаки не снимаются по одному: путь удаляется целиком
   ([план](work_plan.md#one-graph-plan)).
 - [ ] Таблицы ядра — данные на LMX в чистом графе, «а не как что-то левое» (автор 2026-11-17,
-  [журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-17.md#everything-is-lmx)). Сегодня таблица имён — машинный массив строк `{address, name}` с
+  [журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-17.md#everything-is-lmx)). Сегодня таблица имён — машинный массив строк `{address, name}` с
   индексом-кешем внутри структуры графа ядра, так же устроены остальные таблицы (implements, места вызова, служба
   арены): перевести их в Structure чистого графа самого ядра; исполняет ядро скомпилированный бинарник либо
   переносимый C-отпечаток. Отпечаток делает транслятор по пути L3/L2 → L1 → C; транслятор написан на L2 и L3,
-  вставки L1 в итоге убираются ([журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-17.md#c-print-by-translator)).
-- [ ] **Критерий работающей программы** (автор 2026-11-17, [журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-17.md#only-graph-and-native)): в ней
+  вставки L1 в итоге убираются ([журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-17.md#c-print-by-translator)).
+- [ ] **Критерий работающей программы** (автор 2026-11-17, [журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-17.md#only-graph-and-native)): в ней
   только чистый граф и нативные методы, «больше ничего вообще». Проверка в конце перевода: в выпущенной программе
   и в ядре нет ни одной структуры данных, кроме Structure чистого графа и значений вызова. Таблицы допустимы —
-  как Structure чистого графа на LMX ([журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-17.md#tables-are-lmx)).
-- [ ] **Граф один — второго графа нет** (приказ автора 2026-11-17, [журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-17.md#one-graph),
+  как Structure чистого графа на LMX ([журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-17.md#tables-are-lmx)).
+- [ ] **Граф один — второго графа нет** (приказ автора 2026-11-17, [журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-17.md#one-graph),
   [план](work_plan.md#one-graph-plan)). Транслятор выпускает C-функции, принимающие узел чистого графа;
   интерпретатор обходит чистый граф; при старте обхода namespace пуст. Прежний путь (граф, который строит
   выпущенный код, `lmx_walk*`, строки `LmxSourceName` с признаками) удаляется, а не чинится. Шаги: опись и замер
   полного набора на пути чистого графа; перевод строк группами; самосборка на чистом графе; удаление прежнего
   пути. До удаления прежний путь не развивается: шаги 2a/2b среза420, срез421 и снятие `private` в нём
-  остановлены. Удаляются все дублирования графа ([журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-17.md#all-graph-duplication)): опись
+  остановлены. Удаляются все дублирования графа ([журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-17.md#all-graph-duplication)): опись
   называет всё, что хранит устройство программы вне чистого графа (строки `LmxSourceName`, таблицы мест, понижение
   `rw` для обходчика, собственная модель программы внутри frontend, служебные таблицы ядра).
 - [x] Г1, шаг1: оператор `send` на чистом графе (sonnet, 2026-11-17) — одна функция для интерпретатора и эмиттера,
@@ -311,15 +311,15 @@ flush() и frozen требования слотов при S[n] заменены
   исполняет (программа отвечает 3); его исполняет шаг П2. С шагом — строка графового списка для такой
   программы: что `L2` — слово языка, сегодня показывает только проба.
 - [x] Правило «интерпретатор исполняет только L3» убрано из документации (приказ автора 2026-11-18,
-  [журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-18.md#interpreter-runs-l2)): книга, §1 и абзац о проверках индекса; L2, §1 и §18; план;
+  [журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-18.md#interpreter-runs-l2)): книга, §1 и абзац о проверках индекса; L2, §1 и §18; план;
   текущие инструкции. В трёх исторических записях сентября правило помечено снятым.
-- [x] Норма (уточнения автора 2026-11-18, [журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-18.md#marking-receivers-execute)):
+- [x] Норма (уточнения автора 2026-11-18, [журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-18.md#marking-receivers-execute)):
   `private`, `required`, `const`, `immutable` и `independent` при прямом проходе по `data` исполняются, их
   переменные — корневые; все пять принимают несколько аргументов; то же записано для `predef:` и `include:`.
   Книга, спецификация L2, заметки реализации, CORE.
 - [x] Норма о двух видах ресиверов и о выборе объявления по вызову (решения автора 2026-11-18,
-  [журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-18.md#two-kinds-of-receivers),
-  [журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-18.md#declaration-selection)): ресивер с аргументами как `code` повторяет поведение
+  [журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-18.md#two-kinds-of-receivers),
+  [журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-18.md#declaration-selection)): ресивер с аргументами как `code` повторяет поведение
   `fn` и `sub` — одноимённые неперекрывающиеся объявления, сначала выбор объявления по вызову, потом
   связывание аргументов, неоднозначность — ошибка; единственная Structure раскрывается, когда одноаргументное
   объявление не найдено, а многоаргументные найдены; `call` и `fncall` — аргументы как `code`, их формы
@@ -331,7 +331,7 @@ flush() и frozen требования слотов при S[n] заменены
   корневого метода R0; у арены один поток записей «код типа, значение». Шаги, добавленные проверкой: состояние
   ядра из глобальных якорей — в граф, указатель на граф — аргументом нативного входа; глобальные переменные
   драйвера не попадают в образ программы; ядро и рецепт сборки не держат своих разборов.
-- [x] Норма «один разбор» (решения автора 2026-11-18, [журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-18.md#one-parser)): выражения
+- [x] Норма «один разбор» (решения автора 2026-11-18, [журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-18.md#one-parser)): выражения
   разбирает тот же разбор; оператор — ресивер-голова с переменным числом аргументов; приоритет применяется при
   исполнении дерева выражения; приоритеты и ассоциативность — как в Си, у присваивания низший приоритет,
   значения вычисляются по требованию (`1 + v := 2 + 3` даёт 6 и присваивает 5; запись кода `v := 2 - 3`
@@ -397,12 +397,12 @@ flush() и frozen требования слотов при S[n] заменены
   C7 — вызовы `c.f(...)`.
 - [ ] П3: нативный код L2 компилируется без проверок интерпретатора; эмиттер компилирует содержимое записи `L2:`
   в нативный метод. Срез C8.
-- [ ] Конец плана (автор 2026-11-17, [журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-17.md#no-code-outside-l2-l3)): в проекте не остаётся кода
+- [ ] Конец плана (автор 2026-11-17, [журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-17.md#no-code-outside-l2-l3)): в проекте не остаётся кода
   вне L2 и L3; скрипты переписываются на L3 и интерпретируются. Сегодня в репозитории отслеживаются 569 файлов
   `.ps1`, 52 `.py`, 35 `.sh`, 5 `.bat` и по одному `.cmd` и `.js` (большей частью в steps/witnesses и dev/), 221 `.c`
   и 141 `.h`, вставки и исходники L1: составить опись того, что из этого действующее, и перевести на L3.
-- [ ] Типизированный `nil` и первое присваивание (решения автора 2026-11-17: [журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-17.md#typed-nil),
-  [присваивание](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-17.md#assignment-changes-type), Р46, [план](work_plan.md#typed-nil-plan)). Отсутствие значения
+- [ ] Типизированный `nil` и первое присваивание (решения автора 2026-11-17: [журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-17.md#typed-nil),
+  [присваивание](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-17.md#assignment-changes-type), Р46, [план](work_plan.md#typed-nil-plan)). Отсутствие значения
   примитива записывается `nil: T`, где возможно — `nil`; это значение уже существующего типа «T без инициализации».
   Переменную можно сравнить с `nil`; нулевой указатель — `0`, указатель без значения (`@: ptr`) записывается тем же
   `nil`. По действующей норме первое допустимое присваивание незаполненному `int: a` даёт запись `{int 5}` при значении `5`. У места остаётся объявленный тип `int`. Тип имени может изменить повторное объявление. [Присваивание](docs/spec/LMX_semantics.ru.md#receiver-replacement).
@@ -411,7 +411,7 @@ flush() и frozen требования слотов при S[n] заменены
   запуска над `D` — вывод `D` печатает `int: a 5`, `sys\typeof` места — `int`; `int: x nil` и `int: x` — одно место;
   значение вне объявления выводится `nil: int`; `@: p 0` и `@: p` различаются в выводе и в сравнении с `nil`.
   В прежнем прогоне после `a := 9` дамп печатал `int: a` (чистый граф, вид 3 и ссылки видов 8 и 9).
-- [ ] Решения автора 2026-11-16 ([журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-16.md#answers-20261116)): callable — просто Structure;
+- [ ] Решения автора 2026-11-16 ([журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-16.md#answers-20261116)): callable — просто Structure;
   `call(D s)` исполняет саму `s`, тело `s` над другими данными — `call(D s\code)`, обычный вызов остаётся
   `call(A s\data s\code)`. Снять выбор части поданной Structure в рабочем frontend, Walk, чистом графе и native;
   `call: held D` → `call(D held\code)` там, где `held` — callable. Норма в книге принята; реализация OPEN —
@@ -423,12 +423,12 @@ flush() и frozen требования слотов при S[n] заменены
   сняли отказ в запуске, статическом вызове, целом аргументе, обходчике и вызове Structure через место callable;
   остаток — шаг4 M10 (ниже): запуск Structure по имени (`S()`) из тела fn.
 - [ ] Ресивер `required`: пишется где угодно и в любом объявлении, как `private:`
-  ([ответы автора 2026-11-16](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-16.md#required-anywhere), Р29) — пометкой объявления
+  ([ответы автора 2026-11-16](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-16.md#required-anywhere), Р29) — пометкой объявления
   `required: int: a` и строкой `required: a`, в `data` и в `code`, сколько угодно раз на одну переменную.
   В `data` запуска проверяется при подаче аргументов (нет значения — ошибка до первой записи `code`), в `code` — на
   своей строке. Без отдельного входного прохода «все `required`»; видимости не меняет; носитель пометки —
-  запись ресивера в графе, как записана ([журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-17.md#graph-is-data)); «инициализировано» значит
-  «место не держит отсутствие значения» ([типизированный `nil`](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-17.md#typed-nil)). Один механизм во frontend, обходчике, чистом графе и native. Приёмка —
+  запись ресивера в графе, как записана ([журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-17.md#graph-is-data)); «инициализировано» значит
+  «место не держит отсутствие значения» ([типизированный `nil`](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-17.md#typed-nil)). Один механизм во frontend, обходчике, чистом графе и native. Приёмка —
   `fn: f (required: int: a) int`: `f(7)` возвращает 7, `f()` — ошибка до `code`, `required: int: a 5` с `f()`
   возвращает 5; `fn: g (int: a) int` с первой строкой `required: a`: `g(7)` возвращает 7, `g()` отказывает на этой
   строке; native/forced/root0/root1. Вид отказа уточняется при реализации. OPEN — [M10](work_plan.md#m10).
@@ -566,7 +566,7 @@ flush() и frozen требования слотов при S[n] заменены
 - [ ] Строки `machine` полного набора идут P0-путём; графовый машинный путь (`--graph --machine`) исполняется
   только при сборке runtime (lmx_schedule, lmx_clock, lmx_process_deadline) — отдельной строки-свидетеля у него
   нет, его держит сборка runtime в bootstrap.
-- [ ] Две записи `merge` (решение автора 2026-11-17, [журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-17.md#merge-two-forms); Р43). В коде
+- [ ] Две записи `merge` (решение автора 2026-11-17, [журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-17.md#merge-two-forms); Р43). В коде
   `merge` — ресивер, аргументы ведут себя как код, с присваиванием слева и без него; в данных запись с
   присваиванием не исполняется. В данных композицию объявляет названная форма `Имя: merge: операнды`, внутри
   неё вызовов нет — только объявления Structure, вложенные ресиверы объявлений не исполняются; в коде та же
@@ -600,7 +600,7 @@ flush() и frozen требования слотов при S[n] заменены
   то же правило у лексических и динамических связей. Повторное объявление сохраняет RHS и присваивание.
 - [ ] Вычисляемое место исполняет только вызов — чтением своего локала по голому имени; @x тоже вычисляет вход.
   Явный путь ничего не исполняет: `data\field` и `@(data\field)` для `int: field getValue()` дают запись объявления
-  (решение автора 2026-11-17, [журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-17.md#path-reads-no-execution), Р45); выражение из литералов
+  (решение автора 2026-11-17, [журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-17.md#path-reads-no-execution), Р45); выражение из литералов
   (`int: field 5 * 2`) — тоже запись, по пути возвращается Structure, а не 10. Снять исполнение по пути
   и адрес результата (native &l2_tN) в рабочем frontend, обходчике и чистом графе (шаг пути среза413); фикстуры
   обоих наборов, закреплявшие исполнение по пути, перевести.
@@ -1401,7 +1401,7 @@ M8 ещё не закрыт; его новое состояние — в сре�
 графе (литерал вне диапазона `int` построитель больше не обрезает — срез типизированных литералов 2026-11-18;
 ресиверы примитивов кроме `int` не исполняются); **шаг 5** — расхождения с
 нормой повтора объявления, найденные измерением после уточнения автора 2026-11-11
-([журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#repeat-is-check-and-assignment)): рабочий frontend молча читает первое вхождение при
+([журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-11.md#repeat-is-check-and-assignment)): рабочий frontend молча читает первое вхождение при
 повторе в явной `var` метода; чистый граф не записывает место при повторе в корне, выбирает первое вхождение по
 голому пути и не строит путь с индексом вхождения; примеры документов.
 
@@ -1436,7 +1436,7 @@ Q1–Q17), шаг 2 —
 атом-указатель без связывания и замены, прямые рёбра к поздним полям при последовательной видимости имён, вычисляемое начальное значение на своей
 строке: graph-check `CHECKS 130 lines, 0 failed` в трёх режимах, шесть мутантов убиты, `bootstrap quick` и полный
 набор без отказов. Новое решение автора того же дня: Structure в коде вызывается по имени — `struct()`,
-`struct(data)` ([журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#structure-call-by-name)); в план внесено (5г, 5е, шаг 8), в
+`struct(data)` ([журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-11.md#structure-call-by-name)); в план внесено (5г, 5е, шаг 8), в
 документы вносится. Первая часть подшага 5б (срез 356,
 [свидетельство](steps/witnesses/callable-data-launch-by-name-20261111/notes.md), правки помощника «opus2») — имена
 частей вызываемого из его кода, Structure данных запуска ссылкой через реестр, один связыватель форм с именованной
@@ -1461,7 +1461,7 @@ frontend с переводом фикстур и инструмента; ост�
 frontend и его фикстуры чтений по ролям не исполняют, принимают `var` и `body` и читают `call: code data` (шаг 8);
 чистый граф до 5г объявляет Structure при обходе корня и запись с головой — обычной Structure в коде не запускает.
 **Вопросов автору нет:** П1–П7 закрыты
-([закрытые](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/colon-declares-answered-20261111.md)).
+([закрытые](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/q/colon-declares-answered-20261111.md)).
 
 **M8 — P0 не раскрывает единственную Structure, короткая форма `head:` без аргументов (решение автора 2026-11-10),
 Codex:** норма реализована срезом 366, **ВЫПОЛНЕН**; штатные render и docs check прошли.
@@ -1509,7 +1509,7 @@ G1 = G2. **Отказ в рабочем frontend** (срез 350, [запись]
 место-Structure и место значения; `tests/native_closure_values.lm2` не транслирует ни одна команда; формы
 `MainLetter: m` и другие места под Structure в голове оставлены до ответа на П1; объявление в исполняемом теле и по
 пути в чистом графе — ответ 5. Групповое
-присваивание через `:=` автор подтвердил. Автору открыты пять вопросов ([П1–П5](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/colon-declares-answered-20261111.md)): формал с требованием
+присваивание через `:=` автор подтвердил. Автору открыты пять вопросов ([П1–П5](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/q/colon-declares-answered-20261111.md)): формал с требованием
 Structure, записи `Имя: (поля)`, остаётся ли `Struct2` полем корня, `R: merge(A; B)`, подача `f(a: 5)`.
 
 **M6 — дополнения 2026-11-10 (индекс Structure, групповое присваивание через `:=`, результат-Structure у `fn`
@@ -1677,7 +1677,7 @@ l1trans boot340 отказывал (`too many header types`), переводит
 включён; `lmx_settle`, `lmx_gc`, `lmx_scratch`, `lmx_orphan`, `lmx_gc_graph`, `lmx_ids` отказывают); `bootstrap full`
 с hosted F (ПОЗЖЕ).
 
-Уточнение автора от 2026-10-24: объявления арены и пулов генерировать на L3 как строки L1, без нового механизма в L2 ([дословный источник](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-10-24.md)). Прежний вопрос Codex о машинной C-раскладке снят. Генерация ещё не реализована этим изменением документов; отметки готовности не повышаются. Следующий результат — самосборка, не расширение системы или тестовой кампании. Срез185 (Verified185 `3a5c6919`, E20) её реализует: `lmx.h.lm1` целиком, `lmx_arena_blocks.h.lm1` и `lmx_arena.h.lm1` пишет код L3 сборки (`decls_write_all`), и короткий bootstrap прошёл с ними.
+Уточнение автора от 2026-10-24: объявления арены и пулов генерировать на L3 как строки L1, без нового механизма в L2 ([дословный источник](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-10-24.md)). Прежний вопрос Codex о машинной C-раскладке снят. Генерация ещё не реализована этим изменением документов; отметки готовности не повышаются. Следующий результат — самосборка, не расширение системы или тестовой кампании. Срез185 (Verified185 `3a5c6919`, E20) её реализует: `lmx.h.lm1` целиком, `lmx_arena_blocks.h.lm1` и `lmx_arena.h.lm1` пишет код L3 сборки (`decls_write_all`), и короткий bootstrap прошёл с ними.
 
 <a id="status-20261103"></a>
 ## Текущие строки по опубликованному 287
@@ -1963,7 +1963,7 @@ quick сокращает тесты, но всё равно строит G1/G2. 
 
 ### E1
 
-Исходники runner — [build.lm2](tools/l2/build.lm2), [lmxtool.lm2](tools/l2/lmxtool.lm2) и [suite.lm2](tools/l2/suite.lm2). Программа — [os_walk_values.lm2](https://github.com/michael0xf/LMX/blob/ea8222f07d593f62028288173ba1929ef480798c/tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values.lm2). В [сохранённом выводе gate-03](steps/witnesses/l2tools170-20261023/gate-03.out#L496) раздел `GATE step witness` показывает ожидаемый выход 7 и по два прохода `os_mix` и `os_twice` для forced на root 0 и 1. Копия опубликована с LF. Восстановление исходных CRLF и концевого пробела в строке `PASS ARG 2` даёт [зарегистрированный SHA-256](steps/witnesses/l2tools170-20261023/evidence-02.sha256#L21). Отдельные файлы `witness/record.txt`, `witness/native/run-prod-root0.log`, `witness/forced/run-obs-root0.log` и `witness/forced/run-obs-root1.log` этого запуска в доступном архиве не найдены. В общий результат `GATE 0 failures` вошли прежние ожидания отказов os. Этот вывод фиксирует ожидания этапа 170.
+Исходники runner — [build.lm2](tools/l2/build.lm2), [lmxtool.lm2](tools/l2/lmxtool.lm2) и [suite.lm2](tools/l2/suite.lm2). Программа — [os_walk_values.lm2](https://gitlab.com/michael0xf/lmx/-/blob/798d593cdeed1b34601cfca5b930d8854ae26c04/tests/l2/history/call_data_revision_2026-11-30/os/os_walk_values.lm2). В [сохранённом выводе gate-03](steps/witnesses/l2tools170-20261023/gate-03.out#L496) раздел `GATE step witness` показывает ожидаемый выход 7 и по два прохода `os_mix` и `os_twice` для forced на root 0 и 1. Копия опубликована с LF. Восстановление исходных CRLF и концевого пробела в строке `PASS ARG 2` даёт [зарегистрированный SHA-256](steps/witnesses/l2tools170-20261023/evidence-02.sha256#L21). Отдельные файлы `witness/record.txt`, `witness/native/run-prod-root0.log`, `witness/forced/run-obs-root0.log` и `witness/forced/run-obs-root1.log` этого запуска в доступном архиве не найдены. В общий результат `GATE 0 failures` вошли прежние ожидания отказов os. Этот вывод фиксирует ожидания этапа 170.
 
 ### E2
 
@@ -2009,19 +2009,19 @@ Verified173 (`505fb66b`): [пакет](steps/witnesses/range173-20261023/notes.m
 
 ### E9
 
-Verified174 (`9bb92419`): [пакет](steps/witnesses/lib174-20261023/notes.md) — дельты `l2trans.lm1` и `lmx_implements.lm1` против Verified173 и их replay (`u0-same.out`), исходники [build.lm2](tools/l2/build.lm2) и [suite.lm2](tools/l2/suite.lm2) (строки `links`), свидетель [tests/l2/lib/](https://github.com/michael0xf/LMX/blob/9bb924195245ef88efeaf892cbdca47106304d91/tests/l2/lib/lib_owner.lm2). Прогоны: `build2/opus_lib174/tool-01` (`rebuild tool`, [вывод](steps/witnesses/lib174-20261023/rebuild-tool-01.out)), `boot-quick-01` ([вывод](steps/witnesses/lib174-20261023/bootstrap-quick-01.out)), журналы свидетеля `witness-*.log` и контроль на ядре 173 `runs/control173-01` ([вывод](steps/witnesses/lib174-20261023/control173-root0.out)). Хеши 53 файлов этапа и прогонов — `evidence-174.sha256` там же.
+Verified174 (`9bb92419`): [пакет](steps/witnesses/lib174-20261023/notes.md) — дельты `l2trans.lm1` и `lmx_implements.lm1` против Verified173 и их replay (`u0-same.out`), исходники [build.lm2](tools/l2/build.lm2) и [suite.lm2](tools/l2/suite.lm2) (строки `links`), свидетель [tests/l2/lib/](https://gitlab.com/michael0xf/lmx/-/blob/15ab0ab30e2f4369b8d7a87c5b946c7564875ca9/tests/l2/lib/lib_owner.lm2). Прогоны: `build2/opus_lib174/tool-01` (`rebuild tool`, [вывод](steps/witnesses/lib174-20261023/rebuild-tool-01.out)), `boot-quick-01` ([вывод](steps/witnesses/lib174-20261023/bootstrap-quick-01.out)), журналы свидетеля `witness-*.log` и контроль на ядре 173 `runs/control173-01` ([вывод](steps/witnesses/lib174-20261023/control173-root0.out)). Хеши 53 файлов этапа и прогонов — `evidence-174.sha256` там же.
 
 ### E10
 
-Verified175 (`332f76fc`): [пакет](steps/witnesses/fix175-20261023/notes.md) — дельты `l2trans.lm1`, `l2_application.h.lm1`, `lmx_implements.lm1`, `lmx_implements.h.lm1` против Verified174 и их replay (`u0-same.out`), исходники [build.lm2](tools/l2/build.lm2) и [suite.lm2](tools/l2/suite.lm2), свидетель [lib_owner.lm2](https://github.com/michael0xf/LMX/blob/332f76fcff17494fad3b10029f90a04a36d2a2a8/tests/l2/lib/lib_owner.lm2) и [lib_c.lm2](https://github.com/michael0xf/LMX/blob/332f76fcff17494fad3b10029f90a04a36d2a2a8/tests/l2/lib/lib_c.lm2). Прогоны: `build2/opus_fix175/fe-02`, `rt-01`, `tool-01` (`rebuild`), `boot-quick-01` ([вывод](steps/witnesses/fix175-20261023/bootstrap-quick-01.out)); пробы `runs/probe-02` и контроль на 174 `runs/probe-174-02`, пробы раннера `runs/runner-01` (выводы в пакете). Хеши файлов этапа и прогонов — `evidence-175.sha256` там же.
+Verified175 (`332f76fc`): [пакет](steps/witnesses/fix175-20261023/notes.md) — дельты `l2trans.lm1`, `l2_application.h.lm1`, `lmx_implements.lm1`, `lmx_implements.h.lm1` против Verified174 и их replay (`u0-same.out`), исходники [build.lm2](tools/l2/build.lm2) и [suite.lm2](tools/l2/suite.lm2), свидетель [lib_owner.lm2](https://gitlab.com/michael0xf/lmx/-/blob/17b7ba4df52cabf1332690ce6f14aea5ad4f61a9/tests/l2/lib/lib_owner.lm2) и [lib_c.lm2](https://gitlab.com/michael0xf/lmx/-/blob/17b7ba4df52cabf1332690ce6f14aea5ad4f61a9/tests/l2/lib/lib_c.lm2). Прогоны: `build2/opus_fix175/fe-02`, `rt-01`, `tool-01` (`rebuild`), `boot-quick-01` ([вывод](steps/witnesses/fix175-20261023/bootstrap-quick-01.out)); пробы `runs/probe-02` и контроль на 174 `runs/probe-174-02`, пробы раннера `runs/runner-01` (выводы в пакете). Хеши файлов этапа и прогонов — `evidence-175.sha256` там же.
 
 ### E11
 
-Verified176 (`75000a3c`): [пакет](steps/witnesses/fix176-20261023/notes.md) — дельты `l2trans.lm1` и `lmx_implements.lm1` против Verified175 и их replay (`u0-same.out`), исходник [suite.lm2](tools/l2/suite.lm2), свидетель [lib_m.lm2](https://github.com/michael0xf/LMX/blob/75000a3cd6dada1195c7c1246930ac4b0e97b9d6/tests/l2/lib/lib_m.lm2) и [lib_owner.lm2](https://github.com/michael0xf/LMX/blob/75000a3cd6dada1195c7c1246930ac4b0e97b9d6/tests/l2/lib/lib_owner.lm2). Прогоны: `build2/opus_fix176/fe-02`, `rt-01` (`rebuild`), `tool-01` (`rebuild tool`, остановлен системой по памяти после закреплённых трансляции, компиляции, сборки и самопроверки) и его оставшийся шаг `tool01-smoke-01` ([вывод](steps/witnesses/fix176-20261023/tool01-smoke-01.out)); пробы `runs/p176-*-04`, обходы `runs/obs-05-*`, дамп записи `runs/dbg-03`, контроли `runs/ctl-*` (выводы в пакете). Хеши файлов этапа и прогонов — `evidence-176.sha256` там же. Короткий bootstrap 176 не запускался (OPEN, по памяти).
+Verified176 (`75000a3c`): [пакет](steps/witnesses/fix176-20261023/notes.md) — дельты `l2trans.lm1` и `lmx_implements.lm1` против Verified175 и их replay (`u0-same.out`), исходник [suite.lm2](tools/l2/suite.lm2), свидетель [lib_m.lm2](https://gitlab.com/michael0xf/lmx/-/blob/1fd13ee59f1a5471587d69bca113e7d42a7210c8/tests/l2/lib/lib_m.lm2) и [lib_owner.lm2](https://gitlab.com/michael0xf/lmx/-/blob/1fd13ee59f1a5471587d69bca113e7d42a7210c8/tests/l2/lib/lib_owner.lm2). Прогоны: `build2/opus_fix176/fe-02`, `rt-01` (`rebuild`), `tool-01` (`rebuild tool`, остановлен системой по памяти после закреплённых трансляции, компиляции, сборки и самопроверки) и его оставшийся шаг `tool01-smoke-01` ([вывод](steps/witnesses/fix176-20261023/tool01-smoke-01.out)); пробы `runs/p176-*-04`, обходы `runs/obs-05-*`, дамп записи `runs/dbg-03`, контроли `runs/ctl-*` (выводы в пакете). Хеши файлов этапа и прогонов — `evidence-176.sha256` там же. Короткий bootstrap 176 не запускался (OPEN, по памяти).
 
 ### E12
 
-Verified177 (`b1a1c2d5`): [пакет](steps/witnesses/fix177-20261023/notes.md) — дельты `l2trans.lm1`, `lmx_implements.lm1`, `lmx_walk.lm1` и `lmx_walk.h.lm1` против Verified176 и их replay (`u0-same.out`), свидетель [lib_m.lm2](https://github.com/michael0xf/LMX/blob/b1a1c2d581a84a183a54146563b95c86f254c982/tests/l2/lib/lib_m.lm2) и [lib_owner.lm2](https://github.com/michael0xf/LMX/blob/b1a1c2d581a84a183a54146563b95c86f254c982/tests/l2/lib/lib_owner.lm2). Прогоны: `build2/opus_fix177/rt-03`, `fe-05` (`rebuild`), прицельный replay `replay177-04` против `replay176-01` (список `replay-177.tsv`), контроли `control-c1`, `control-c3`, `control-c4`, мутанты `build2/opus_mut177` (`smoke-K2-fe05`, `smoke-W2-fe05`, `fe-mutT3`) и отказ трансляции `runs/callable-neg-01` (выводы в пакете). Хеши файлов этапа и прогонов — `evidence-177.sha256` там же. Короткий bootstrap 177 не запускался (OPEN, по памяти).
+Verified177 (`b1a1c2d5`): [пакет](steps/witnesses/fix177-20261023/notes.md) — дельты `l2trans.lm1`, `lmx_implements.lm1`, `lmx_walk.lm1` и `lmx_walk.h.lm1` против Verified176 и их replay (`u0-same.out`), свидетель [lib_m.lm2](https://gitlab.com/michael0xf/lmx/-/blob/5707f930bde18c1a09f00e7abfc231e11bf7e4ec/tests/l2/lib/lib_m.lm2) и [lib_owner.lm2](https://gitlab.com/michael0xf/lmx/-/blob/5707f930bde18c1a09f00e7abfc231e11bf7e4ec/tests/l2/lib/lib_owner.lm2). Прогоны: `build2/opus_fix177/rt-03`, `fe-05` (`rebuild`), прицельный replay `replay177-04` против `replay176-01` (список `replay-177.tsv`), контроли `control-c1`, `control-c3`, `control-c4`, мутанты `build2/opus_mut177` (`smoke-K2-fe05`, `smoke-W2-fe05`, `fe-mutT3`) и отказ трансляции `runs/callable-neg-01` (выводы в пакете). Хеши файлов этапа и прогонов — `evidence-177.sha256` там же. Короткий bootstrap 177 не запускался (OPEN, по памяти).
 
 ### E13
 
@@ -2589,7 +2589,7 @@ root-formal/forwarding, runtime-callable/Q49, immutable/native effects, sourcecl
 
 ### Граница интерфейса и test по уточнению автора
 
-[Уточнения2026-10-26](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-10-26.md): первая часть проверяет используемые поля и их интерфейсы,
+[Уточнения2026-10-26](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-10-26.md): первая часть проверяет используемые поля и их интерфейсы,
 не полное соответствие. Сужающий поиск не ограничивается глубиной; ошибка — только при гарантированно
 невыполнимом требовании, не из-за неизвестности. Весь дополнительный анализ остаётся на выбор программиста в `test`. Null result/exits в carrier227
 не вводят отдельного обязательного доказательства будущего результата или повторного CHECK.

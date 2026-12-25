@@ -1,8 +1,8 @@
 # Составная форма в рабочем frontend — срез 351, 2026-11-11
 
 Исполнитель: fable. Норма — решение автора 2026-11-10:
-[место объявляет только `ресивер: аргументы`](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-10.md#receiver-args-only),
-[суть ошибки составной формы](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-10.md#composed-form-breaks-structure); книга —
+[место объявляет только `ресивер: аргументы`](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-10.md#receiver-args-only),
+[суть ошибки составной формы](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-10.md#composed-form-breaks-structure); книга —
 [объявление места](../../../docs/spec/LMX_semantics.ru.md#receiver-args-only). План — раздел
 [M9](../../../work_plan.md#m9), шаги 1–3 для рабочего frontend (понижение L3 и обходчик) и первое
 измерение шага 4. В чистом графе шаг 3 сделан срезом 346.
@@ -43,7 +43,7 @@
 ## Перепись и перевод (шаги 1 и 2)
 
 Перепись сделана по тексту, отдельной ветви отчёта в трансляторе нет
-([ответы исполнителя](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md), Л1). После среза 349 в поддерживаемых
+([ответы исполнителя](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/q/fable-self-answers-20261110.md), Л1). После среза 349 в поддерживаемых
 исходниках оставалось 12 составных форм в 11 строках пяти фикстур `tests/dyn`:
 
 | Фикстура | Было | Стало |

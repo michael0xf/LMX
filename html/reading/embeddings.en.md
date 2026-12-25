@@ -9,7 +9,7 @@
 - [Wikipedia: Word embedding](https://en.wikipedia.org/wiki/Word_embedding)
 - [Repository: sqlite\_vec](https://github.com/asg017/sqlite-vec)
 - [Repository: sqlite\_vec: sqlite3\_vec\_numpy\_init](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10149)
-- [Repository: static\_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
+- [Repository: static\_embeddings](https://gitlab.com/michael0xf/lmx/-/tree/5f32ebd51bf804376e0c6f0a137a4fd37ad2e5ef/third_party/lmx_c99_compact/extensions/embeddings)
 
 </details>
 
@@ -239,7 +239,7 @@ Sources, translations and rights
 - [Wikipedia: Word embedding](https://en.wikipedia.org/wiki/Word_embedding)
 - [Repository: sqlite\_vec](https://github.com/asg017/sqlite-vec)
 - [Repository: sqlite\_vec: sqlite3\_vec\_numpy\_init](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10149)
-- [Repository: static\_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
+- [Repository: static\_embeddings](https://gitlab.com/michael0xf/lmx/-/tree/5f32ebd51bf804376e0c6f0a137a4fd37ad2e5ef/third_party/lmx_c99_compact/extensions/embeddings)
 
 </details>
 

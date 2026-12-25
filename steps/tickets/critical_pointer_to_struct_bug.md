@@ -13,7 +13,7 @@ writer's source and active gate; do not start a competing writer/build.
 The author identifies this as a pre-existing bug, independent of the later
 reference declaration/application proposal. Historical "reassignment"
 wording is superseded by the author's 2026-10-13 correction. The exact address clarification is in
-[the journal](https://github.com/michael0xf/LMX/blob/0a764078/LMX_blog/2026-10-02.md#structure-reference-address).
+[the journal](https://gitlab.com/michael0xf/lmx/-/blob/b5ba91964caae3f48d49cb65f5c9fad8e255e1f6/LMX_blog/2026-10-02.md#structure-reference-address).
 Norms: [L2 §18](../../docs/spec/L2_spec_en.md#lowlevel-address),
 [L3 §12](../../docs/spec/LMX_semantics.en.md#dynamic), and
 [L1 projection](../../docs/spec/L1_spec_en.md).
@@ -296,7 +296,7 @@ turn the arena cell into a C99 `VoidArray *` object. The native, walker and
 copy routes must share one exact physical-place contract for such generic
 cells and for genuine machine `T *` cells. Runtime success and C compilation
 do not establish C99 effective-type correctness for this remaining case.
-The author's 2026-10-13 answer ([verbatim record](https://github.com/michael0xf/LMX/blob/0a764078/LMX_blog/2026-10-13.md))
+The author's 2026-10-13 answer ([verbatim record](https://gitlab.com/michael0xf/lmx/-/blob/b5ba91964caae3f48d49cb65f5c9fad8e255e1f6/LMX_blog/2026-10-13.md))
 confirms the graph-slot `void *` choice; it does not license a `T **` cast
 over that slot. Keep raw C99 `T **` only when the addressed cell really has
 the machine `T *` type. The next repair must establish that fact at allocation

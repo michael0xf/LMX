@@ -21,5 +21,5 @@ echo "introduction.html: $code"
 code=$(curl -sL --max-time 60 -o /dev/null -w '%{http_code}' "$BASE/html/read.html?doc=search&q=OWNER&lang=en" 2>/dev/null)
 echo "search page (the reader's search, query OWNER): $code (its results are drawn by the page; check them in the browser)"
 echo "== (3) one source link opens on GitHub"
-code=$(curl -sL --max-time 60 -o /dev/null -w '%{http_code}' "https://github.com/michael0xf/LMX/commit/886b99ea1338345209dc5ad2df144b2599fab2a7" 2>/dev/null)
+code=$(curl -sL --max-time 60 -o /dev/null -w '%{http_code}' "https://github.com/michael0xf/LMX/commit/e932bfc41ce56c39eb61dccf574f5188b140d9e3" 2>/dev/null)
 echo "GitHub commit 886b99ea1: $code"

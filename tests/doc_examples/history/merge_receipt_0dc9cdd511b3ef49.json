@@ -13073,7 +13073,7 @@
       "revision": "2026-12-01:1c4f1a790d8101d4"
     }
   ],
-  "previous_receipt": "https://raw.githubusercontent.com/michael0xf/LMX/90bdeb70be6a706a92293225a4119bac6fd06497/tests/doc_examples/merge_receipt.json",
+  "previous_receipt": "https://gitlab.com/michael0xf/lmx/-/raw/1c75af6a9cd244e37ead1931ae7991675f7e711c/tests/doc_examples/merge_receipt.json",
   "summary": {
     "active_texts": 488,
     "active_places": 1087,

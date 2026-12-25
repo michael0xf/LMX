@@ -2903,7 +2903,7 @@
 | `plan_critical_graph_bug_critical_pointer_to_struct_bug_fix.md:239` | A | `l2_rw_stmt_content`; его прямые дети и trailer проходят общий | — | — |
 | `plan_critical_graph_bug_critical_pointer_to_struct_bug_fix.md:433` | A | Следующий bounded-срез оригинального namespace-trailer — GREEN15: | — | — |
 | `plan_critical_graph_bug_critical_pointer_to_struct_bug_fix.md:695` | AB~ | «…» уровень отступа закрывается автоматически; trailer закрывает требуемую вложенность в разрешённой позиции; внутр «…» | — | — |
-| `provenance/grammar-level-audit-20261006.md:41` | A | - [One-step cuts and scoped terminal return](https://github.com/michael0xf/LMX/blob/0a764078/LMX_blog/2026-10-02 «…» | — | — |
+| `provenance/grammar-level-audit-20261006.md:41` | A | - [One-step cuts and scoped terminal return](https://gitlab.com/michael0xf/lmx/-/blob/b5ba91964caae3f48d49cb65f5c9fad8e255e1f6/LMX_blog/2026-10-02 «…» | — | — |
 | `provenance/grammar-level-audit-20261006.md:50` | C | «…» the same tree; a first deeper column is one step. \| §15, first subsection; §14 \| | — | — |
 | `provenance/grammar-level-audit-20261006.md:52` | A~ | «…» Structure; a newline separator alone is not a trailer; an inline/vertical transition retains its Structure boun «…» | — | — |
 | `provenance/grammar-level-audit-20261006.md:54` | C~ | «…» larger decreases require an admitted tail cutter; names do not require explicit `end:`. \| §15, transition table «…» | — | — |
@@ -3588,16 +3588,16 @@
 | `steps/current.md:4337` | C~ | скобок: ошибка 13 при перескоке более чем на один уровень без отсекателя, распознавание `end:`, `---` и | — | — |
 | `steps/current.md:4338` | A | терминальных форм. Сначала проект (`steps/handoff/m11-p0-brackets-design-20261111.md`): вести многострочное | — | — |
 | `steps/current.md:4390` | D | «…» среза 356: вопросы автора о цели закрытия `end:`; правка парсера остановлена; открыт вопрос о скобках | — | — |
-| `steps/current.md:4406` | A | [все трейлеры закрывают и более чем один уровень; о парсере](https://github.com/michael0xf/LMX/blob/4a196d8c8b77 «…» | — | — |
+| `steps/current.md:4406` | A | [все трейлеры закрывают и более чем один уровень; о парсере](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd «…» | — | — |
 | `steps/current.md:4412` | C~ | «…» закрытия не требует; закрытие нужно при перескоке более чем на один уровень](https://github.com/michael0xf/LMX/ «…» | — | — |
 | `steps/current.md:4428` | AC | отсекатель (`end: имя`, `---`, терминальная форма) нужен только при перескоке более чем на один уровень; один | — | — |
 | `steps/current.md:4429` | A | трейлер закрывает и несколько уровней — вносится в [READ.ME](../READ.ME), инструкцию по коду, грамматику (§15), «…» | — | — |
 | `steps/current.md:4433` | D | **Что выяснено.** Находку помощника «`end: Other` закрывает блок `Point`» исполнитель перепроверил своими пробам «…» | — | — |
-| `steps/current.md:4438` | A | ([ответы](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md)). Закры «…» | — | — |
+| `steps/current.md:4438` | A | ([ответы](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/q/fable-self-answers-20261110.md)). Закры «…» | — | — |
 | `steps/current.md:4443` | D | «…» положительные фикстуры. Правка P0, после которой `end:` и `---` закрывали бы | — | — |
 | `steps/current.md:4448` | C~ | «…» нужно (ответ автора — в журнале). Пробы на перескок в | — | — |
 | `steps/current.md:4450` | C~ | с `end: имя` или `---` — принято), внутри скобок перескок принимается без отсекателя, а написанный отсекатель не | — | — |
-| `steps/current.md:4452` | C | [перескок более чем на один уровень внутри скобок](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/ «…» | — | — |
+| `steps/current.md:4452` | C | [перескок более чем на один уровень внутри скобок](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/ «…» | — | — |
 | `steps/current.md:5208` | A~ | «…» Empty`) построитель не строит: P0 не ставит trailer пустому телу, построитель делает | — | — |
 | `steps/current.md:6166` | C | fix02 — tail cutter, fix03 — приём по указуемому, fix04 — outer_ptr), один rebuild tool, два `build-runtime`, «…» | — | — |
 | `steps/current.md:6526` | C~ | `os_paths.lm2:162:13: tail-cutter target is not valid for this receiver (P0 13)`. Изолированные фикстуры | — | — |
@@ -3711,7 +3711,7 @@
 | `steps/defects.md:12399` | C | «source level decrease must be one step unless a tail cutter is used»); пустой `Имя:` со строкой `end: Имя` даёт | — | — |
 | `steps/defects.md:12418` | AD~ | Построитель чистого графа не сверяет цель трейлера `end:` с блоком, который тот закрывает, и не отвергает лишнюю | — | — |
 | `steps/defects.md:12423` | D~ | как она написана, — это не дефект парсера. `end: Other` на уровне самого `Other` при открытом внутри `Point` | — | — |
-| `steps/defects.md:12425` | A | [все трейлеры закрывают и более чем один уровень](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2 «…» | — | — |
+| `steps/defects.md:12425` | A | [все трейлеры закрывают и более чем один уровень](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2 «…» | — | — |
 | `steps/defects.md:12430` | D | [свидетельство](witnesses/node-closers-construction-refusal-20261111/notes.md)).** Построитель сверяет цель `end «…» | — | — |
 | `steps/defects.md:12431` | A~ | и отказывает записи с головой `end` или `until`, которую парсер не сделал трейлером (`lm_graph_frame_admitted`), | — | — |
 | `steps/docs-edits-log.md:35` | I | Проверка MCP для редакции `1b5e9d5de`. Из рабочего клиента `lmx_dev` вернул разделы `names.visibility` и `graph. «…» | — | — |
@@ -4087,8 +4087,8 @@
 | `steps/witnesses/m8-preserved-groups-20261113/notes.md:85` | AB | Пропуск return-трейлера построителем чистого графа остаётся задачей M11: новая | — | — |
 | `steps/witnesses/m8-received-values-20261114/notes.md:105` | C | Runtime01 остановился на L2 parse13/tail-cutter у final return value_contract; | — | — |
 | `steps/witnesses/m8-whole-fields-20261113/notes.md:33` | AB | Определение fn/sub с одним return-трейлером получает обычные части вызываемого. | — | — |
-| `steps/witnesses/node-closers-construction-refusal-20261111/notes.md:7` | A | [все трейлеры закрывают и более чем один уровень](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2 «…» | — | — |
-| `steps/witnesses/node-closers-construction-refusal-20261111/notes.md:8` | C~ | [один уровень не требует закрытия](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#on «…» | — | — |
+| `steps/witnesses/node-closers-construction-refusal-20261111/notes.md:7` | A | [все трейлеры закрывают и более чем один уровень](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2 «…» | — | — |
+| `steps/witnesses/node-closers-construction-refusal-20261111/notes.md:8` | C~ | [один уровень не требует закрытия](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-11.md#on «…» | — | — |
 | `steps/witnesses/node-closers-construction-refusal-20261111/notes.md:31` | D | `GRAPH-END-TARGET-UNCHECKED`). Цель `end:` — ровно один атом, допустимый для закрываемой записи: у `fn`, `sub`, | — | — |
 | `steps/witnesses/node-closers-construction-refusal-20261111/notes.md:33` | A~ | `until`, которую парсер не сделал трейлером, — «лишний трейлер», отказ построения. Закрытие нескольких уровней | — | — |
 | `steps/witnesses/node-closers-construction-refusal-20261111/notes.md:34` | A | одним трейлером принимается. | — | — |

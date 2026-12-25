@@ -7,7 +7,7 @@
 - [Википедия: Vector database (англ.)](https://en.wikipedia.org/wiki/Vector_database)
 - [Репозиторий: sqlite\_vec](https://github.com/asg017/sqlite-vec)
 - [Репозиторий: sqlite\_vec: sqlite3\_vec\_numpy\_init](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10149)
-- [Репозиторий: static\_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
+- [Репозиторий: static\_embeddings](https://gitlab.com/michael0xf/lmx/-/tree/5f32ebd51bf804376e0c6f0a137a4fd37ad2e5ef/third_party/lmx_c99_compact/extensions/embeddings)
 - [Википедия: База данных](https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B7%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85)
 - [Википедия: Векторное представление слов](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D0%BB%D0%BE%D0%B2)
 
@@ -237,7 +237,7 @@ math.linear\linmath\vec3_scale(step direction 2.0)
 - [Википедия: Vector database (англ.)](https://en.wikipedia.org/wiki/Vector_database)
 - [Репозиторий: sqlite\_vec](https://github.com/asg017/sqlite-vec)
 - [Репозиторий: sqlite\_vec: sqlite3\_vec\_numpy\_init](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10149)
-- [Репозиторий: static\_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
+- [Репозиторий: static\_embeddings](https://gitlab.com/michael0xf/lmx/-/tree/5f32ebd51bf804376e0c6f0a137a4fd37ad2e5ef/third_party/lmx_c99_compact/extensions/embeddings)
 - [Википедия: База данных](https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B7%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85)
 - [Википедия: Векторное представление слов](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D0%BB%D0%BE%D0%B2)
 

@@ -4754,14 +4754,14 @@
           "source": "SOURCES.json: original LMX implementation"
         },
         "kind": "repository",
-        "url": "https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings",
+        "url": "https://gitlab.com/michael0xf/lmx/-/tree/5f32ebd51bf804376e0c6f0a137a4fd37ad2e5ef/third_party/lmx_c99_compact/extensions/embeddings",
         "verification": {
           "checked_at": "2026-12-08T05:47:03+00:00",
           "prefix_bytes": 8192,
           "prefix_sha256": "e5606d41395c37ff2007a196093ea5323e1e520dd486eb2787b9697e1f7907a7",
-          "resolved_url": "https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings",
+          "resolved_url": "https://gitlab.com/michael0xf/lmx/-/tree/5f32ebd51bf804376e0c6f0a137a4fd37ad2e5ef/third_party/lmx_c99_compact/extensions/embeddings",
           "status": 200,
-          "url": "https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings"
+          "url": "https://gitlab.com/michael0xf/lmx/-/tree/5f32ebd51bf804376e0c6f0a137a4fd37ad2e5ef/third_party/lmx_c99_compact/extensions/embeddings"
         }
       },
       "rules": [

@@ -1,0 +1,340 @@
+include: "<port_linux.h>"
+include: "<stdint.h>"
+include: "<locale.h>"
+include: "<string.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<wchar.h>"
+include: "<unistd.h>"
+include: "<errno.h>"
+
+# Linux terminal device. The decoder returns events. It never performs a
+# Commander command or interprets the bytes of a file as terminal input.
+NcConsole:
+    import: @layout
+    Screen:
+        rows :int 24
+        cols :int 80
+        px :int 0
+        py :int 0
+        mouseX :int 0
+        mouseY :int 0
+        keys :@char 0
+    ---
+    asset:
+        index :int
+        return: @char
+        data:
+            if: index
+                return: (cast: (@char) c.nc_menus_doc)
+            return: (cast: (@char) c.nc_layout_doc)
+    device:
+        return: int
+        enter:
+            if: c.isatty(1) = 0
+                return: 0
+            t :c.NcLineSettings sys.c\zero(c.NcLineSettings)
+            original :c.NcLineSettings sys.c\zero(c.NcLineSettings)
+            if: c.tcgetattr(0 @original) != 0
+                return: 0
+            if: c.setlocale(c.LC_CTYPE "") = 0 || c.MB_CUR_MAX < 4U
+                c.setlocale(c.LC_CTYPE "C.UTF-8")
+            c.memcpy(@t @original sizeof(c.NcLineSettings))
+            t\c_lflag := t\c_lflag & ~(c.ECHO | c.ICANON | c.IEXTEN | c.ISIG)
+            t\c_iflag := t\c_iflag & ~(c.IXON | c.ICRNL | c.INLCR | c.IGNCR | c.ISTRIP)
+            cc :@byte (cast: (@byte) t\c_cc)
+            minimum :int c.VMIN
+            waitKey :int c.VTIME
+            cc[minimum] := (cast: (byte) 1)
+            cc[waitKey] := (cast: (byte) 0)
+            keys :@char (cast: (@char) c.calloc(8U 1U))
+            if: keys = 0
+                return: 0
+            if: c.tcsetattr(0 c.TCSANOW @t) != 0
+                c.free(keys)
+                return: 0
+            c.nc_capture(@original)
+            Screen\keys := keys
+            NcConsole\device\geometry()
+            c.fputs("\033[?1049h\033[?7l\033[?1000h\033[?1006h" c.stdout)
+            return: 1
+        leave:
+            c.nc_restore()
+            c.free(Screen\keys)
+            Screen\keys := 0
+            return: 0
+        geometry:
+            z :c.NcWindowSize sys.c\zero(c.NcWindowSize)
+            if: c.ioctl(0 c.TIOCGWINSZ @z) < 0 || z\ws_col = 0 || z\ws_row = 0
+                return: 0
+            if: Screen\cols = z\ws_col && Screen\rows = z\ws_row && Screen\px = z\ws_xpixel && Screen\py = z\ws_ypixel
+                return: 0
+            Screen\cols := z\ws_col
+            Screen\rows := z\ws_row
+            Screen\px := z\ws_xpixel
+            Screen\py := z\ws_ypixel
+            return: 1
+        # Terminals often report only text geometry. In the absence of
+        # both pixel dimensions assume a cell twice as tall as it is wide.
+        pixelsX:
+            if: Screen\px != 0 && Screen\py != 0
+                return: Screen\px
+            return: Screen\cols
+        pixelsY:
+            if: Screen\px != 0 && Screen\py != 0
+                return: Screen\py
+            return: 2 * Screen\rows
+        height:
+            return: Screen\rows
+        width:
+            return: Screen\cols
+        mouseX:
+            return: Screen\mouseX
+        mouseY:
+            return: Screen\mouseY
+    text:
+        return: @char
+        key:
+            return: Screen\keys
+    frame:
+        begin:
+            c.fputs("\033[?25l\033[37;44m\033[H\033[2J" c.stdout)
+    cursor:
+        row :int
+        col :int
+        finish:
+            if: row >= 0 && row < Screen\rows && col >= 0 && col < Screen\cols
+                c.printf("\033[%d;%dH\033[?25h" row + 1 col + 1)
+            c.fflush(c.stdout)
+    glyphs:
+        text :@char
+        width :int
+        draw :int
+        return: int
+        cells:
+            state :c.mbstate_t sys.c\zero(c.mbstate_t)
+            letter :c.wchar_t sys.c\zero(c.wchar_t)
+            used :int 0
+            while: text != 0 && text[0] != 0 && used < width
+                n :size_t c.mbrtowc(@letter text 4U @state)
+                w :int -1
+                if: n = 0U || n > 4U || letter > 1114111
+                    c.memset(@state 0 sizeof(c.mbstate_t))
+                    n := 1U
+                else:
+                    w := c.wcwidth(letter)
+                if: w < 0
+                    # No raw controls or malformed input escape to the TTY.
+                    if: draw
+                        c.putchar('?')
+                    used += 1
+                else:
+                    if: used + w > width
+                        break
+                    if: draw
+                        c.fwrite(text 1U n c.stdout)
+                    used += w
+                text += n
+            return: used
+    measure:
+        text :@char
+        return: int
+        length:
+            return: NcConsole\glyphs\cells(text 65535 0)
+    style:
+        color :int
+        return: @char
+        code:
+            # Source roles follow html/viewer.css in the terminal RGB palette.
+            if: color = 10
+                return: "38;2;85;255;255;44"
+            if: color = 12
+                return: "38;2;255;255;85;44"
+            if: color = 13
+                return: "38;2;255;255;255;44"
+            if: color = 15
+                return: "38;2;255;85;85;44"
+            if: color = 16
+                return: "38;2;170;170;170;44"
+            if: color = 17
+                return: "38;2;85;255;85;44"
+            if: color = 19
+                return: "38;2;255;85;255;44"
+            if: color = 22
+                return: "38;2;255;170;0;44"
+            if: color = 29
+                return: "38;2;170;85;255;44"
+            if: color = 1
+                return: "30;46"
+            if: color = 2
+                return: "93;44"
+            if: color = 3
+                return: "97;40"
+            if: color = 4
+                return: "30;43"
+            if: color = 5
+                return: "97;41"
+            if: color = 6
+                return: "90;44"
+            if: color = 7
+                return: "92;44"
+            if: color = 8
+                return: "97;46"
+            if: color = 9
+                return: "95;44"
+            return: "96;44"
+    line:
+        row :int
+        col :int
+        width :int
+        color :int
+        text :@char
+        put:
+            if: row < 0 || row >= Screen\rows || col < 0 || col >= Screen\cols || width <= 0
+                return
+            if: width > Screen\cols - col
+                width := Screen\cols - col
+            c.printf("\033[%d;%dH\033[%sm" row + 1 col + 1 NcConsole\style\code(color))
+            n :int NcConsole\glyphs\cells(text width 1)
+            while: n < width
+                c.putchar(' ')
+                n += 1
+    poll:
+        wait :int
+        return: int
+        next:
+            pending :c.NcInputPoll sys.c\zero(c.NcInputPoll)
+            pending\fd := 0
+            pending\events := c.POLLIN
+            if: c.poll(@pending 1U wait) <= 0
+                return: -1
+            ch :byte 0
+            if: c.read(0 @ch 1U) = 1
+                return: (cast: (int) ch)
+            return: -2
+    # SGR mouse report. Only button presses and wheel events are used.
+    mouse:
+        sequence :@char
+        return: int
+        decode:
+            b :int 0
+            x :int 0
+            y :int 0
+            if: c.sscanf(sequence + 2 "%d;%d;%d" @b @x @y) != 3
+                return: 0
+            if: x < 1 || x > Screen\cols || y < 1 || y > Screen\rows
+                return: 0
+            Screen\mouseX := x - 1
+            Screen\mouseY := y - 1
+            if: (b & 64) != 0
+                return: 1203 + (b & 1)
+            return: 1202
+    escape:
+        prefix :int
+        return: int
+        decode:
+            seq :[64]char
+            seq[0] := (cast: (char) prefix)
+            n :int 1
+            k :int 0
+            while: n < 62
+                k := NcConsole\poll\next(35)
+                if: k < 0
+                    return: 0
+                seq[n] := (cast: (char) k)
+                n += 1
+                if: k >= 64 && k <= 126 && (n != 2 || k != '[')
+                    break
+            seq[n] := 0
+            if: n > 3 && seq[1] = '<' && k = 'M'
+                return: NcConsole\mouse\decode(@seq[0])
+            # SS3 F1 to F4 and both cursor key variants.
+            if: n = 2
+                if: prefix = 'O' && k >= 'P' && k <= 'S'
+                    return: 1001 + k - 'P'
+                if: k = 'A'
+                    return: 1101
+                if: k = 'B'
+                    return: 1102
+                if: k = 'H'
+                    return: 1105
+                if: k = 'F'
+                    return: 1106
+                if: k = 'D'
+                    return: 1107
+                if: k = 'C'
+                    return: 1108
+                if: k = 'Z'
+                    return: 1111
+            if: prefix != '[' || k != '~'
+                return: 0
+            if: n = 3
+                if: seq[1] = '5'
+                    return: 1103
+                if: seq[1] = '6'
+                    return: 1104
+                if: seq[1] = '1'
+                    return: 1105
+                if: seq[1] = '4'
+                    return: 1106
+                if: seq[1] = '2'
+                    return: 1109
+                if: seq[1] = '3'
+                    return: 1110
+            if: n = 4 && seq[2] >= '0' && seq[2] <= '9'
+                number :int (seq[1] - '0') * 10 + seq[2] - '0'
+                if: number >= 11 && number <= 15
+                    return: 990 + number
+                if: number >= 17 && number <= 21
+                    return: 989 + number
+            return: 0
+    event:
+        wait :int
+        return: int
+        read:
+            keys :@char Screen\keys
+            keys[0] := 0
+            if: c.nc_stopped != 0
+                return: -1
+            if: NcConsole\device\geometry() != 0
+                return: 1201
+            k :int NcConsole\poll\next(wait)
+            if: k = -2
+                return: -1
+            if: k < 0
+                return: 0
+            alt :int 0
+            if: k = 27
+                k := NcConsole\poll\next(38)
+                if: k < 0
+                    return: 27
+                if: k = '[' || k = 'O'
+                    return: NcConsole\escape\decode(k)
+                alt := 1
+            if: k = 127
+                return: 8
+            if: k < 32
+                return: k
+            if: alt
+                if: k >= 'A' && k <= 'Z'
+                    k += 32
+                return: 1300 + k
+            n :int 1
+            if: k >= 128
+                if: k < 194 || k > 244
+                    return: 0
+                n := 2
+                if: k >= 224
+                    n := 3
+                if: k >= 240
+                    n := 4
+            keys[0] := (cast: (char) k)
+            i :int 1
+            while: i < n
+                b :int NcConsole\poll\next(50)
+                if: b < 128 || b > 191
+                    return: 0
+                keys[i] := (cast: (char) b)
+                i += 1
+            keys[n] := 0
+            return: 2000

@@ -130,13 +130,13 @@ NcEmbed:
             if: side
                 pos := v\right
             selected :int v\active && side = v\side
-            c.nc_put(y x width selected NcWindow\literal\read(doc "title"))
+            NcConsole\line\put(y x width selected NcWindow\literal\read(doc "title"))
             i :int 0
             while: i < height - 1
                 row :@KernelLmx NcWindow\rows\at(doc i)
                 if: row = 0
                     break
-                c.nc_put(y + i + 1 x width (selected && pos = i) NcWindow\literal\read(row "caption"))
+                NcConsole\line\put(y + i + 1 x width (selected && pos = i) NcWindow\literal\read(row "caption"))
                 i += 1
             return: 1
     view:
@@ -150,17 +150,17 @@ NcEmbed:
         paint:
             v :@Local (cast: (@Local) handle)
             if: h < 9 || w < 20
-                c.nc_put(y x w 4 "Resize for workspace")
+                NcConsole\line\put(y x w 4 "Resize for workspace")
                 return: 1
-            c.nc_put(y x w selected NcWindow\literal\read(v\doc "title"))
-            c.nc_put(y + 1 x w 0 NcWindow\literal\read(NcWindow\rows\at(v\doc 0) "caption"))
+            NcConsole\line\put(y x w selected NcWindow\literal\read(v\doc "title"))
+            NcConsole\line\put(y + 1 x w 0 NcWindow\literal\read(NcWindow\rows\at(v\doc 0) "caption"))
             i :int 0
             while: i < 3
                 row :@KernelLmx NcWindow\rows\at(v\bar i)
                 active :int v\active = 0 && v\focus = 1 && v\button = i
-                c.nc_put(y + 2 x + i * w / 3 w / 3 active NcWindow\literal\read(row "caption"))
+                NcConsole\line\put(y + 2 x + i * w / 3 w / 3 active NcWindow\literal\read(row "caption"))
                 i += 1
-            c.nc_put(y + 3 x w (v\focus = 2) NcWindow\literal\read(NcWindow\rows\at(v\doc 2) "caption"))
+            NcConsole\line\put(y + 3 x w (v\focus = 2) NcWindow\literal\read(NcWindow\rows\at(v\doc 2) "caption"))
             prompt :int y + 4
             if: v\hidden
                 prompt := y + h - 3
@@ -168,22 +168,22 @@ NcEmbed:
                 total :int NcSessions\tick\lines()
                 i := 0
                 while: i < h - 7 && i < total
-                    c.nc_put(prompt - i - 1 x w 3 NcSessions\text\log(total - i - 1))
+                    NcConsole\line\put(prompt - i - 1 x w 3 NcSessions\text\log(total - i - 1))
                     i += 1
                 scope\swap(v)
             else:
                 body\draw(v 0 x y + 5 w / 2 - 1 h - 7)
                 body\draw(v 1 x + w / 2 y + 5 w - w / 2 h - 7)
-            c.nc_put(prompt x 2 3 "> ")
-            c.nc_put(prompt x + 2 w - 2 3 v\line)
+            NcConsole\line\put(prompt x 2 3 "> ")
+            NcConsole\line\put(prompt x + 2 w - 2 3 v\line)
             if: v\active && selected
                 NcWindow\State\caretY := prompt
-                NcWindow\State\caretX := x + 2 + c.nc_length(v\line)
-            c.nc_put(y + h - 2 x w 0 NcWindow\literal\read(NcWindow\rows\at(v\doc 3) "caption"))
+                NcWindow\State\caretX := x + 2 + NcConsole\measure\length(v\line)
+            NcConsole\line\put(y + h - 2 x w 0 NcWindow\literal\read(NcWindow\rows\at(v\doc 3) "caption"))
             footer :@char "Enter Focus   Esc Back"
             if: v\active
                 footer := "Tab Panel   Ctrl+O Terminal   Esc Return"
-            c.nc_put(y + h - 1 x w 6 footer)
+            NcConsole\line\put(y + h - 1 x w 6 footer)
             return: 1
     input:
         handle :@
@@ -231,7 +231,7 @@ NcEmbed:
                     n -= 1U
                 s[n] := 0
             if: k = 2000 && n < 4090U
-                c.strcat(s c.nc_keytext())
+                c.strcat(s NcConsole\text\key())
             if: k = 13 || k = 3 || k = 4
                 scope\swap(v)
                 if: k = 3

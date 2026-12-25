@@ -86,3 +86,52 @@ FsCheck:
 Программа `FsCheck.test\run()`. В Linux `st_ctim` хранит саму `struct timespec`. Tool 216 выдаёт `(&s)->st_ctim->tv_nsec`, и TinyCC сообщает `pointer expected`. Здесь нужен доступ `(&s)->st_ctim.tv_nsec`. В [operations.lm2](operations.lm2) время сначала присваивается локальной переменной `t :c.timespec s\st_ctim`, затем читается `t\tv_nsec`. Та же форма работает с `st_mtim` в [text.lm2](text.lm2).
 
 [Общий заголовок](port_operations.h) этих двух модулей содержит только `typedef struct stat CmdFsStat` по причине, описанной в разделе об именах системных записей. Работа с дескрипторами, чтение и запись, проверка версий и публикация выполняются на L2.
+
+## Макрос C в индексе указателя
+
+[Внешние имена](../../../spec/L2_spec_en.md#lowlevel-abi), строки 936–942. [Индекс](../../../spec/L2_spec_en.md#lowlevel-address), строки 918–926.
+
+```lm2
+include: "<port_linux.h>"
+Sample:
+    start:
+        return: int
+        run:
+            t :c.NcLineSettings sys.c\zero(c.NcLineSettings)
+            cc :@byte (cast: (@byte) t\c_cc)
+            cc[c.VMIN] := (cast: (byte) 1)
+            return: 0
+```
+
+Проверено на ядре 216 вызовом Sample.start\run(). Код 15, «an operation whose operands only a conversion joins cc[». В [console.lm2](console.lm2) индекс сначала записан в minimum :int c.VMIN. Присваивание через cc[minimum] проходит.
+
+## Размер типизированного указателя
+
+[Размер и вызовы C](../../../spec/L2_spec_en.md#lowlevel-abi), строки 954–956.
+
+```lm2
+Sample:
+    start:
+        return: int
+        run:
+            return: sizeof(@char) = 0
+```
+
+Проверено на ядре 216 вызовом Sample.start\run(). Tool выдаёт sizeof(l_Types_arena_to_ref_lmx_character_8cb193319501efa4 *). TinyCC сообщает «identifier expected». Для таблицы адресов строк в [switcher.lm2](switcher.lm2) сейчас берётся размер непрозрачного указателя sizeof(@).
+
+## Адрес первого элемента массива в записи C
+
+[Поля и индексы](../../../spec/L2_spec_en.md#lowlevel-address), строки 918–926. [Сырая память C](../../../spec/L2_spec_en.md#lowlevel-array), строка 931.
+
+```lm2
+include: "<port_api.h>"
+Sample:
+    start:
+        return: int
+        run:
+            addr :c.NcApiAddress sys.c\zero(c.NcApiAddress)
+            path :@char @addr\sun_path[0]
+            return: path = 0
+```
+
+Проверено на ядре 216 вызовом Sample.start\run(). Код 15, «path_index_member sun_path[». В [api.lm2](api.lm2) передача всего поля addr\sun_path в c.strcpy проходит после проверки длины.

@@ -233,7 +233,7 @@ NcWindow:
                     break
                 dir -= 1
             State\restoring := 1
-            if: c.strcmp(c.nc_base(p\folder) keys[dir]) != 0
+            if: c.strcmp(NcDirectory\location\base(p\folder) keys[dir]) != 0
                 if: directory\change(p keys[dir]) = 0
                     State\restoring := 0
                     return: 1
@@ -293,28 +293,28 @@ NcWindow:
         selected :int
         return: int
         paint:
-            c.nc_put(p\y p\x p\w selected title)
+            NcConsole\line\put(p\y p\x p\w selected title)
             if: p\trailCount < 2
                 return: 1
-            width :int c.nc_length(title)
+            width :int NcConsole\measure\length(title)
             spare :int p\w - width
             # Keep the full title visible. Reserve room for the nearest
             # forward entry first, then as many preceding entries as fit.
             last :int p\trailAt
             if: last + 1 < p\trailCount
-                need :int c.nc_length(trailTitle\text(p last + 1)) + 3
+                need :int NcConsole\measure\length(trailTitle\text(p last + 1)) + 3
                 if: need <= spare
                     spare -= need
                     last += 1
             first :int p\trailAt
             while: first > 0 && spare > 3
-                n :int c.nc_length(trailTitle\text(p first - 1)) + 3
+                n :int NcConsole\measure\length(trailTitle\text(p first - 1)) + 3
                 if: n > spare
                     break
                 spare -= n
                 first -= 1
             while: last + 1 < p\trailCount && spare > 3
-                n :int c.nc_length(trailTitle\text(p last + 1)) + 3
+                n :int NcConsole\measure\length(trailTitle\text(p last + 1)) + 3
                 if: n > spare
                     break
                 spare -= n
@@ -330,13 +330,13 @@ NcWindow:
                 if: i > p\trailAt
                     color := 6
                 if: i > first
-                    c.nc_put(p\y x 3 color " > ")
+                    NcConsole\line\put(p\y x 3 color " > ")
                     x += 3
                 label :@char title
                 if: i != p\trailAt
                     label := trailTitle\text(p i)
-                cells :int c.nc_length(label)
-                c.nc_put(p\y x cells color label)
+                cells :int NcConsole\measure\length(label)
+                NcConsole\line\put(p\y x cells color label)
                 x += cells
                 i += 1
             return: 1
@@ -345,19 +345,19 @@ NcWindow:
         path :@char
         return: int
         change:
-            d :@ c.nc_dir(path)
+            d :@ NcDirectory\path\open(path)
             if: d = 0
                 State\note := "Cannot open directory"
                 return: 0
             if: p\mode != 0
                 provider\close(p)
                 p\mode := 0
-            c.nc_drop(p\folder)
+            NcDirectory\handle\close(p\folder)
             p\folder := d
             p\menu := 0
-            p\count := c.nc_size(d)
+            p\count := NcDirectory\count\size(d)
             shift\move(p 10)
-            trail\visit(p c.nc_base(d))
+            trail\visit(p NcDirectory\location\base(d))
             return: 1
     shift:
         p :@Page
@@ -383,7 +383,7 @@ NcWindow:
             return: (cast: (@Page) State\right)
         create:
             p :@Page (cast: (@Page) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Page)))
-            ok :int directory\change(p c.nc_initial(index))
+            ok :int directory\change(p NcDirectory\side\initial(index))
             if: ok = 0
                 return: 0
             return: p
@@ -393,7 +393,7 @@ NcWindow:
         pty :int
         return: int
         start:
-            id :int NcSessions\launch\start(c.nc_base(p\folder) text pty c.nc_height() - 1 c.nc_width())
+            id :int NcSessions\launch\start(NcDirectory\location\base(p\folder) text pty NcConsole\device\height() - 1 NcConsole\device\width())
             if: id < 0
                 State\note := "Cannot start program"
                 return: 1
@@ -435,7 +435,7 @@ NcWindow:
                 c.memmove(line + at line + next (cast: (size_t) (n - next + 1)))
                 State\suffix := n - next
             if: k = 2000 && n < 4091
-                text :@char c.nc_keytext()
+                text :@char NcConsole\text\key()
                 size :size_t c.strlen(text)
                 c.memmove(line + at + size line + at (cast: (size_t) (n - at + 1)))
                 c.memcpy(line + at text size)
@@ -445,8 +445,8 @@ NcWindow:
         return: int
         open:
             closed :int listing\close(p)
-            name :@char c.nc_name(p\folder p\focus)
-            if: name[0] = 0 || c.nc_folder(p\folder p\focus) || c.nc_safe_path(name) = 0
+            name :@char NcDirectory\row\name(p\folder p\focus)
+            if: name[0] = 0 || NcDirectory\info\folder(p\folder p\focus) || NcDirectory\check\safe(name) = 0
                 State\note := "Select a regular file for less"
                 return: 1
             # The interactive shell receives one literal filename, even
@@ -502,23 +502,23 @@ NcWindow:
                         launched :int program\start(p s 0)
             return: 1
         paint:
-            w :int c.nc_width()
-            h :int c.nc_height() - 1
+            w :int NcConsole\device\width()
+            h :int NcConsole\device\height() - 1
             y :int 0
             id :int State\active
             if: id > 0
-                c.nc_put(0 0 w 1 NcSessions\text\name(id))
+                NcConsole\line\put(0 0 w 1 NcSessions\text\name(id))
                 while: y < h
-                    c.nc_put(y + 1 0 w 3 NcSessions\screen\line(id y))
+                    NcConsole\line\put(y + 1 0 w 3 NcSessions\screen\line(id y))
                     y += 1
-                c.nc_end(NcSessions\job\y(id) + 1 NcSessions\job\x(id))
+                NcConsole\cursor\finish(NcSessions\job\y(id) + 1 NcSessions\job\x(id))
                 return: 1
             n :int NcSessions\tick\lines()
             offset :int n - h
             if: offset < 0
                 offset := 0
             while: y < h
-                c.nc_put(y 0 w 3 NcSessions\text\log(offset + y))
+                NcConsole\line\put(y 0 w 3 NcSessions\text\log(offset + y))
                 y += 1
             return: 0
     child:
@@ -527,7 +527,7 @@ NcWindow:
         forward:
             id :int State\active
             if: k = 2000
-                sent :int NcSessions\input\send(id c.nc_keytext())
+                sent :int NcSessions\input\send(id NcConsole\text\key())
                 return: 1
             if: k > 0 && k <= 31
                 ch :[2]char
@@ -571,7 +571,7 @@ NcWindow:
                 p\revision := -1
             return: terminals\sync(p)
         save:
-            path :@char c.nc_base(p\folder)
+            path :@char NcDirectory\location\base(p\folder)
             if: State\reader != 0
                 path := State\filename
             if: NcPins\bookmark\add(path)
@@ -596,7 +596,7 @@ NcWindow:
                 return: terminals\sync(p)
             if: kind = 3
                 path :@char NcPins\label\name(key)
-                if: path[0] = 0 || c.nc_safe_path(path) = 0
+                if: path[0] = 0 || NcDirectory\check\safe(path) = 0
                     return: 1
                 if: CmdText\file\open(path 0) = 0
                     State\reader := p
@@ -664,9 +664,9 @@ NcWindow:
                 return: collection\size(p)
             if: p\menu != 0 || p\mode != 0 || p\focus < 0
                 return: 1
-            leaf :@char c.nc_name(p\folder p\focus)
-            name :@char c.nc_path(p\folder leaf)
-            if: c.nc_safe_path(name) = 0 || CmdMarks\item\toggle(State\side name) < 0
+            leaf :@char NcDirectory\row\name(p\folder p\focus)
+            name :@char NcDirectory\child\join(p\folder leaf)
+            if: NcDirectory\check\safe(name) = 0 || CmdMarks\item\toggle(State\side name) < 0
                 State\note := "Select an entry in this directory"
             return: 1
         select:
@@ -768,10 +768,10 @@ NcWindow:
             other :@Page side\get(1 - State\side)
             if: here
                 other := p
-            folder :@char c.nc_base(other\folder)
+            folder :@char NcDirectory\location\base(other\folder)
             if: op = 8
                 folder := ""
-            if: c.nc_safe_path(folder) = 0 || c.strlen(folder) >= 8192U
+            if: NcDirectory\check\safe(folder) = 0 || c.strlen(folder) >= 8192U
                 State\note := "Unsupported destination"
                 return: 1
             if: CmdMarks\job\start(State\side op folder) != 1
@@ -831,13 +831,13 @@ NcWindow:
                     State\preview += 1
                 group\inspect()
                 if: k = 2000
-                    text :@char c.nc_keytext()
+                    text :@char NcConsole\text\key()
                     if: text[0] = 'y' || text[0] = 'Y'
-                        if: c.nc_length(State\source) <= c.nc_width() && c.nc_length(State\target) <= c.nc_width() && c.nc_height() >= 10
+                        if: NcConsole\measure\length(State\source) <= NcConsole\device\width() && NcConsole\measure\length(State\target) <= NcConsole\device\width() && NcConsole\device\height() >= 10
                             State\phase := 2
                 return: 1
             if: State\phase = 3 && k = 2000
-                answer :@char c.nc_keytext()
+                answer :@char NcConsole\text\key()
                 if: answer[0] = 'r' || answer[0] = 'R'
                     CmdMarks\drive\retry()
                     State\phase := 2
@@ -853,7 +853,7 @@ NcWindow:
                 return: -2
             if: fromPath = 0 || toPath = 0 || c.strlen(fromPath) >= 8192U || c.strlen(toPath) >= 8192U
                 return: -1
-            if: c.nc_safe_path(fromPath) = 0 || c.nc_safe_path(toPath) = 0
+            if: NcDirectory\check\safe(fromPath) = 0 || NcDirectory\check\safe(toPath) = 0
                 State\note := "Unsupported characters in name"
                 return: -1
             rc :int CmdFiles\job\start(op fromPath toPath)
@@ -886,20 +886,20 @@ NcWindow:
                 State\inputMode := 7
                 c.strcpy(State\line "")
                 return: 1
-            leaf :@char c.nc_name(p\folder p\focus)
+            leaf :@char NcDirectory\row\name(p\folder p\focus)
             if: c.strcmp(leaf "..") = 0 || leaf[0] = 0
                 State\note := "Select a file or directory"
                 return: 1
-            source :@char c.nc_path(p\folder leaf)
+            source :@char NcDirectory\child\join(p\folder leaf)
             target :@char ""
             if: op = 5 || op = 6
                 peer :@Page side\get(1 - State\side)
-                target := c.nc_path(peer\folder leaf)
+                target := NcDirectory\child\join(peer\folder leaf)
                 if: c.strcmp(target source) = 0 || c.strlen(State\line) > 0U
                     if: c.strlen(State\line) = 0U
                         State\inputMode := op
                         return: 1
-                    target := c.nc_path(peer\folder State\line)
+                    target := NcDirectory\child\join(peer\folder State\line)
             proposed :int proposal\offer(op source target 0)
             c.strcpy(State\line "")
             return: 1
@@ -917,11 +917,11 @@ NcWindow:
             if: c.strlen(State\line) != 0U
                 State\note := "Clear the command line first"
                 return: 1
-            if: p\focus < 0 || c.nc_folder(p\folder p\focus)
+            if: p\focus < 0 || NcDirectory\info\folder(p\folder p\focus)
                 State\note := "Select a regular file"
                 return: 1
-            path :@char c.nc_path(p\folder c.nc_name(p\folder p\focus))
-            if: c.nc_safe_path(path) = 0 || CmdText\file\open(path edit) != 0
+            path :@char NcDirectory\child\join(p\folder NcDirectory\row\name(p\folder p\focus))
+            if: NcDirectory\check\safe(path) = 0 || CmdText\file\open(path edit) != 0
                 State\note := "Cannot open file"
                 return: 1
             State\side := 1 - State\side
@@ -1047,10 +1047,10 @@ NcWindow:
                 start := 3
             offset :longlong CmdText\line\start(row)
             if: State\ink = 0 || offset < 0 || offset + (cast: (longlong) c.strlen(s)) > State\inkSize
-                c.nc_put(y x width style s + start)
+                NcConsole\line\put(y x width style s + start)
                 return: 0
             ink :@char State\ink + offset
-            c.nc_put(y x width 0 "")
+            NcConsole\line\put(y x width 0 "")
             while: width > 0 && s[start] != 0
                 role :char ink[start]
                 end :int start + 1
@@ -1058,10 +1058,10 @@ NcWindow:
                     end += 1
                 saved :char s[end]
                 s[end] := 0
-                count :int c.nc_length(s + start)
+                count :int NcConsole\measure\length(s + start)
                 if: count > width
                     count := width
-                c.nc_put(y x count palette\color(role) s + start)
+                NcConsole\line\put(y x count palette\color(role) s + start)
                 s[end] := saved
                 width -= count
                 x += count
@@ -1168,7 +1168,7 @@ NcWindow:
                 if: CmdText\view\dirty()
                     mode := "Edit *"
             c.snprintf(s 16384U "%s  %s" mode State\filename)
-            c.nc_put(p\y p\x p\w 1 s)
+            NcConsole\line\put(p\y p\x p\w 1 s)
             if: State\detached = 0
                 if: row < p\top
                     p\top := row
@@ -1189,17 +1189,17 @@ NcWindow:
                     end :int prefix\length(s col)
                     next :char s[end]
                     s[end] := 0
-                    width :int c.nc_length(s)
+                    width :int NcConsole\measure\length(s)
                     if: width >= p\w - 6
                         head :int col - (p\w - 7) / 2
                         if: head < 0
                             head := 0
                         start := prefix\length(s head)
-                        width := c.nc_length(s + start)
+                        width := NcConsole\measure\length(s + start)
                     s[end] := next
                     State\caretX := p\x + 6 + width
                     State\caretY := p\y + 1 + i
-                c.nc_put(p\y + 1 + i p\x 6 2 @digits[0])
+                NcConsole\line\put(p\y + 1 + i p\x 6 2 @digits[0])
                 sourceLine\paint((p\y + 1 + i) (p\x + 6) (p\w - 6) n s start style)
                 i += 1
             c.snprintf(s 16384U "%d:%d  ^G Find  F3 Expand  Esc Close" (row + 1) (col + 1))
@@ -1207,7 +1207,7 @@ NcWindow:
                 c.snprintf(s 16384U "Reader %d at %d:%d  ^G Find   Esc Close" State\diagnostic State\problemLine State\problemColumn)
             if: State\editable
                 c.snprintf(s 16384U "%d:%d  F2 Save  ^G Find  F3 Expand  Esc Close" (row + 1) (col + 1))
-            c.nc_put(p\y + p\h - 1 p\x p\w 6 s)
+            NcConsole\line\put(p\y + p\h - 1 p\x p\w 6 s)
             return: 1
         close:
             history\remember(p)
@@ -1285,7 +1285,7 @@ NcWindow:
             if: k = 1002 && State\editable
                 return: manuscript\review()
             if: k = 2000 && State\editable
-                if: CmdText\edit\insert(c.nc_keytext()) < 0
+                if: CmdText\edit\insert(NcConsole\text\key()) < 0
                     State\note := "Cannot insert"
                 return: 1
             code :int 0
@@ -1312,8 +1312,8 @@ NcWindow:
     operation:
         return: int
         paint:
-            w :int c.nc_width()
-            y :int c.nc_height() / 2 - 2
+            w :int NcConsole\device\width()
+            y :int NcConsole\device\height() / 2 - 2
             label :@char "DELETE"
             if: State\op = 4
                 label := "SAVE"
@@ -1332,45 +1332,45 @@ NcWindow:
             if: State\group
                 origin := "Group"
             c.snprintf(@buf[0] 512U "%s  %s" origin label)
-            c.nc_put(y 0 w 5 @buf[0])
-            c.nc_put(y + 1 0 w 3 State\source)
-            c.nc_put(y + 2 0 w 3 State\target)
+            NcConsole\line\put(y 0 w 5 @buf[0])
+            NcConsole\line\put(y + 1 0 w 3 State\source)
+            NcConsole\line\put(y + 2 0 w 3 State\target)
             if: State\phase = 1
-                if: c.nc_length(State\source) > w || c.nc_length(State\target) > w
-                    c.nc_put(y + 3 0 w 5 "Enlarge terminal to inspect both names    Esc Cancel")
+                if: NcConsole\measure\length(State\source) > w || NcConsole\measure\length(State\target) > w
+                    NcConsole\line\put(y + 3 0 w 5 "Enlarge terminal to inspect both names    Esc Cancel")
                 else:
-                    c.nc_put(y + 3 0 w 4 "Y Confirm   Esc Cancel")
+                    NcConsole\line\put(y + 3 0 w 4 "Y Confirm   Esc Cancel")
                     if: State\group
-                        c.nc_put(y + 3 0 w 4 "Y Confirm   Up/Down Inspect   Esc Cancel")
+                        NcConsole\line\put(y + 3 0 w 4 "Y Confirm   Up/Down Inspect   Esc Cancel")
             if: State\phase = 2
                 c.snprintf(@buf[0] 512U "%lld files   %lld bytes   Esc Cancel" CmdFiles\progress\files() CmdFiles\progress\bytes())
                 if: State\group
                     c.snprintf(@buf[0] 512U "%lld files   %lld bytes   Esc Cancel" CmdMarks\progress\files() CmdMarks\progress\bytes())
                 if: State\op = 4
                     c.snprintf(@buf[0] 512U "%lld of %lld bytes   Esc Cancel" CmdText\progress\bytes() CmdText\progress\size())
-                c.nc_put(y + 3 0 w 1 @buf[0])
+                NcConsole\line\put(y + 3 0 w 1 @buf[0])
             if: State\phase = 3 && State\group
-                c.nc_put(y - 2 0 w 5 c.strerror(CmdMarks\drive\error()))
-                c.nc_put(y - 1 0 w 3 CmdMarks\State\source)
-                c.nc_put(y + 3 0 w 4 "R Retry   Esc Cancel")
-                c.nc_end(-1 0)
+                NcConsole\line\put(y - 2 0 w 5 c.strerror(CmdMarks\drive\error()))
+                NcConsole\line\put(y - 1 0 w 3 CmdMarks\State\source)
+                NcConsole\line\put(y + 3 0 w 4 "R Retry   Esc Cancel")
+                NcConsole\cursor\finish(-1 0)
                 return: 1
             if: State\phase = 3
                 if: State\op = 4
-                    c.nc_put(y + 3 0 w 4 "Conflict   R Retry   A Save As   Esc Cancel")
+                    NcConsole\line\put(y + 3 0 w 4 "Conflict   R Retry   A Save As   Esc Cancel")
                 else:
                     err :int CmdFiles\drive\error()
-                    c.nc_put(y - 2 0 w 5 c.strerror(err))
-                    c.nc_put(y - 1 0 w 3 CmdFiles\report\name(-1))
-                    c.nc_put(y + 3 0 w 4 "R Retry   S Skip   Esc Cancel")
+                    NcConsole\line\put(y - 2 0 w 5 c.strerror(err))
+                    NcConsole\line\put(y - 1 0 w 3 CmdFiles\report\name(-1))
+                    NcConsole\line\put(y + 3 0 w 4 "R Retry   S Skip   Esc Cancel")
                     if: State\op = 6 && err = c.EXDEV && CmdFiles\drive\kind() = 2
-                        c.nc_put(y + 3 0 w 4 "C Review copy only   Esc Cancel")
+                        NcConsole\line\put(y + 3 0 w 4 "C Review copy only   Esc Cancel")
             if: State\phase = 4
                 c.snprintf(@buf[0] 512U "Skipped %d   First 32 names   Up/Down   Esc Close" CmdFiles\drive\skipped())
-                c.nc_put(y 0 w 4 @buf[0])
-                c.nc_put(y + 1 0 w 3 CmdFiles\report\name(State\skipIndex))
-                c.nc_put(y + 2 0 w 3 "")
-            c.nc_end(-1 0)
+                NcConsole\line\put(y 0 w 4 @buf[0])
+                NcConsole\line\put(y + 1 0 w 3 CmdFiles\report\name(State\skipIndex))
+                NcConsole\line\put(y + 2 0 w 3 "")
+            NcConsole\cursor\finish(-1 0)
             return: 1
         refresh:
             i :int 0
@@ -1429,9 +1429,9 @@ NcWindow:
                 return: operation\refresh()
             if: k != 2000
                 return: 1
-            text :@char c.nc_keytext()
+            text :@char NcConsole\text\key()
             if: State\phase = 1 && (text[0] = 'y' || text[0] = 'Y')
-                if: c.nc_length(State\source) > c.nc_width() || c.nc_length(State\target) > c.nc_width() || c.nc_height() < 10
+                if: NcConsole\measure\length(State\source) > NcConsole\device\width() || NcConsole\measure\length(State\target) > NcConsole\device\width() || NcConsole\device\height() < 10
                     State\note := "Enlarge terminal to inspect both names"
                     return: 1
                 if: State\op = 9
@@ -1503,7 +1503,7 @@ NcWindow:
             p\count += CommanderTools\rows\count(p\provider) - 1
             return: shift\move(p 10)
         player:
-            handle :@ CommanderTools\list\open(c.nc_base(p\folder) 2)
+            handle :@ CommanderTools\list\open(NcDirectory\location\base(p\folder) 2)
             if: CommanderTools\rows\count(handle) = 0
                 CommanderTools\rows\close(handle)
                 State\note := "No MP3 files in this directory"
@@ -1598,7 +1598,7 @@ NcWindow:
                 op := 1
                 if: CommanderTools\rows\current(p\provider) = p\focus
                     op := 2
-            if: key = 2000 && c.strcmp(c.nc_keytext() " ") = 0
+            if: key = 2000 && c.strcmp(NcConsole\text\key() " ") = 0
                 op := 2
                 if: CommanderTools\rows\current(p\provider) < 0
                     op := 1
@@ -1656,10 +1656,10 @@ NcWindow:
                 p\menu := 0
                 p\focus := p\saved
                 p\top := p\oldTop
-                p\count := c.nc_size(p\folder)
+                p\count := NcDirectory\count\size(p\folder)
             return: shift\move(p 9)
         refresh:
-            name :@char c.nc_base(p\folder)
+            name :@char NcDirectory\location\base(p\folder)
             pos :int p\focus
             ok :int directory\change(p name)
             p\focus := pos
@@ -1692,7 +1692,7 @@ NcWindow:
         return: @char
         text:
             key :@char literal\read(row "key")
-            if: c.nc_width() < 70
+            if: NcConsole\device\width() < 70
                 if: c.strcmp(key "PICKCOMMANDS") = 0
                     return: "Cmd"
                 if: c.strcmp(key "TERMINALS") = 0
@@ -1716,7 +1716,7 @@ NcWindow:
                 synced :int terminals\sync(p)
                 p\choice := NcPins\key\at(p\focus)
             ok :int shift\move(p 9)
-            title :@char c.nc_base(p\folder)
+            title :@char NcDirectory\location\base(p\folder)
             if: p\menu != 0 || p\mode != 0
                 title := p\caption
             resultTitle :[256]char
@@ -1735,12 +1735,12 @@ NcWindow:
                     if: p\menu != 0 || p\mode = 4 || p\mode = 5
                         representation\paint(p i @buf[0])
                     else:
-                        leaf :@char c.nc_name(p\folder i)
+                        leaf :@char NcDirectory\row\name(p\folder i)
                         mark :@char " "
-                        if: c.nc_folder(p\folder i)
+                        if: NcDirectory\info\folder(p\folder i)
                             mark := "/"
                             style := 2
-                        if: CmdMarks\item\marked((p = State\right) c.nc_path(p\folder leaf))
+                        if: CmdMarks\item\marked((p = State\right) NcDirectory\child\join(p\folder leaf))
                             mark := "*"
                             style := 4
                         c.snprintf(@buf[0] 512U "%3d %s%s" (i + 1) mark leaf)
@@ -1748,7 +1748,7 @@ NcWindow:
                     style := 8
                     if: selected
                         style := 1
-                c.nc_put(p\y + 1 + i - p\top p\x p\w style @buf[0])
+                NcConsole\line\put(p\y + 1 + i - p\top p\x p\w style @buf[0])
                 i += 1
             c.snprintf(@buf[0] 512U " %d / %d  %s" (p\focus + 1) p\count State\title)
             count :int CmdMarks\list\count((p = State\right))
@@ -1761,7 +1761,7 @@ NcWindow:
             if: p\mode = 4
                 if: CommanderTools\line\draw(p\provider p\w @buf[0] 512U) <= 0
                     c.strcpy(@buf[0] "Enter Play   Space Pause   Ctrl+X Stop")
-            c.nc_put(p\y + p\h - 1 p\x p\w 6 @buf[0])
+            NcConsole\line\put(p\y + p\h - 1 p\x p\w 6 @buf[0])
             return: ok
     buttons:
         bar :@KernelLmx
@@ -1774,7 +1774,7 @@ NcWindow:
             line :int 0
             if: bottom
                 amount := 10
-                line := c.nc_height() - 1 - State\stacked
+                line := NcConsole\device\height() - 1 - State\stacked
             cols :int MixaTerminal\layout\columns(State\stacked bottom amount)
             lead :int MixaTerminal\layout\leading(State\stacked bottom amount)
             i :int 0
@@ -1785,8 +1785,8 @@ NcWindow:
                 extra :int 0
                 if: i < cols
                     extra := lead
-                x :int c.nc_width() * (2 * j + extra) / (2 * cols + lead)
-                endX :int c.nc_width() * (2 * j + 2 + extra) / (2 * cols + lead)
+                x :int NcConsole\device\width() * (2 * j + extra) / (2 * cols + lead)
+                endX :int NcConsole\device\width() * (2 * j + 2 + extra) / (2 * cols + lead)
                 if: hitX >= 0
                     if: y = hitY && hitX >= x && hitX < endX
                         return: i + 1
@@ -1796,19 +1796,19 @@ NcWindow:
                     if: bottom
                         c.snprintf(@buf[0] 256U "%d %s" (i + 1) value)
                         value := @buf[0]
-                    c.nc_put(y x endX - x 1 value)
+                    NcConsole\line\put(y x endX - x 1 value)
                 i += 1
             return: 0
     surface:
         return: int
         draw:
-            w :int c.nc_width()
-            h :int c.nc_height()
-            State\stacked := MixaShell\geometry\stacked(c.nc_pixels_x() c.nc_pixels_y())
-            c.nc_begin()
+            w :int NcConsole\device\width()
+            h :int NcConsole\device\height()
+            State\stacked := MixaShell\geometry\stacked(NcConsole\device\pixelsX() NcConsole\device\pixelsY())
+            NcConsole\frame\begin()
             if: w < 24 || h < 10
-                c.nc_put(0 0 w 5 "Resize   F10 Quit")
-                c.nc_end(-1 0)
+                NcConsole\line\put(0 0 w 5 "Resize   F10 Quit")
+                NcConsole\cursor\finish(-1 0)
                 return: 0
             prompt :int h - 1
             if: State\shown
@@ -1846,31 +1846,31 @@ NcWindow:
             else:
                 if: console\paint()
                     return: 0
-            c.nc_put(prompt 0 2 3 "> ")
-            c.nc_put(prompt 2 w - 2 3 State\line)
+            NcConsole\line\put(prompt 0 2 3 "> ")
+            NcConsole\line\put(prompt 2 w - 2 3 State\line)
             if: State\inputMode > 0
-                c.nc_put(prompt 0 2 4 "? ")
-                c.nc_put(prompt + 1 0 w 4 "Destination name    Enter Review    Esc Cancel")
+                NcConsole\line\put(prompt 0 2 4 "? ")
+                NcConsole\line\put(prompt + 1 0 w 4 "Destination name    Enter Review    Esc Cancel")
                 if: State\inputMode = 3
-                    c.nc_put(prompt + 1 0 w 4 "Find text   Enter Next   Up Previous   Esc Cancel")
+                    NcConsole\line\put(prompt + 1 0 w 4 "Find text   Enter Next   Up Previous   Esc Cancel")
                 if: State\inputMode = 10
-                    c.nc_put(prompt + 1 0 w 4 "Калькулятор   Enter Calculate    Esc Cancel")
+                    NcConsole\line\put(prompt + 1 0 w 4 "Калькулятор   Enter Calculate    Esc Cancel")
             if: State\phase > 0
                 return: operation\paint()
             if: State\note != 0
-                c.nc_put(prompt 0 w 4 State\note)
+                NcConsole\line\put(prompt 0 w 4 State\note)
             focused :@Page side\get(State\side)
             if: State\popup = 0 && State\shown && focused\mode = 6 && NcEmbed\owner\active(focused\sample)
-                c.nc_end(State\caretY State\caretX)
+                NcConsole\cursor\finish(State\caretY State\caretX)
                 return: 1
             if: State\reader != 0 && State\inputMode = 0 && State\shown
-                c.nc_end(State\caretY State\caretX)
+                NcConsole\cursor\finish(State\caretY State\caretX)
                 return: 1
             n :int (cast: (int) c.strlen(State\line))
             if: State\suffix > n || State\inputMode != 0
                 State\suffix := 0
-            reverse :int c.nc_length(State\line + n - State\suffix)
-            c.nc_end(prompt 2 + c.nc_length(State\line) - reverse)
+            reverse :int NcConsole\measure\length(State\line + n - State\suffix)
+            NcConsole\cursor\finish(prompt 2 + NcConsole\measure\length(State\line) - reverse)
             return: 0
     # General commands have their own list. Opening it must not release a
     # provider, change a selection, or replace the path on either side.
@@ -1924,10 +1924,10 @@ NcWindow:
             if: k = 1203 || k = 1204
                 return: shift\move(p k - 1196)
             if: k = 1202
-                y :int c.nc_my()
-                if: y = 0 || y >= c.nc_height() - 1 - State\stacked
+                y :int NcConsole\device\mouseY()
+                if: y = 0 || y >= NcConsole\device\height() - 1 - State\stacked
                     State\popup := 0
-                    return: mouse\click(c.nc_mx() y)
+                    return: mouse\click(NcConsole\device\mouseX() y)
                 i :int y - p\y - 1 + p\top
                 if: i < p\top || i >= p\count || y >= p\y + p\h - 1
                     return: 1
@@ -2039,8 +2039,8 @@ NcWindow:
                     return: 1
                 row :@KernelLmx rows\at(p\menu at)
                 return: action\choose(p literal\read(row "key"))
-            if: c.nc_folder(p\folder p\focus)
-                return: directory\change(p c.nc_path(p\folder c.nc_name(p\folder p\focus)))
+            if: NcDirectory\info\folder(p\folder p\focus)
+                return: directory\change(p NcDirectory\child\join(p\folder NcDirectory\row\name(p\folder p\focus)))
             return: 0
     mouse:
         x :int
@@ -2079,7 +2079,7 @@ NcWindow:
                 State\quit := 1
                 return: 1
             if: k = 1201
-                fit :int NcSessions\fit\resize(c.nc_height() - 1 c.nc_width())
+                fit :int NcSessions\fit\resize(NcConsole\device\height() - 1 NcConsole\device\width())
                 return: 1
             if: State\phase != 0
                 return: consent\press(k)
@@ -2105,8 +2105,8 @@ NcWindow:
                         return: locate\next(1)
                     if: typed = 4
                         origin :@Page side\get(1 - State\side)
-                        to :@char c.nc_path(origin\folder State\line)
-                        if: c.strlen(to) = 0U || c.nc_safe_path(to) = 0
+                        to :@char NcDirectory\child\join(origin\folder State\line)
+                        if: c.strlen(to) = 0U || NcDirectory\check\safe(to) = 0
                             State\note := "Invalid destination"
                         else:
                             reviewed :int manuscript\review()
@@ -2114,7 +2114,7 @@ NcWindow:
                         c.strcpy(State\line "")
                         return: 1
                     if: typed = 7
-                        created :int proposal\offer(7 "" c.nc_path(owner\folder State\line) 0)
+                        created :int proposal\offer(7 "" NcDirectory\child\join(owner\folder State\line) 0)
                         c.strcpy(State\line "")
                         return: 1
                     return: files\prepare(owner typed)
@@ -2123,7 +2123,7 @@ NcWindow:
             nested :@Page side\get(State\side)
             if: nested\mode = 6 && State\shown && State\inputMode = 0 && k != 2 && k != 6
                 if: NcEmbed\owner\active(nested\sample) || k = 13 || k = 27 || (k >= 1101 && k <= 1108)
-                    outcome :int NcEmbed\input\press(nested\sample k c.nc_base(nested\folder))
+                    outcome :int NcEmbed\input\press(nested\sample k NcDirectory\location\base(nested\folder))
                     if: outcome = 0
                         return: browse\move(nested -1)
                     if: outcome = 2
@@ -2180,7 +2180,7 @@ NcWindow:
                 State\right := tmp
                 State\side := 1 - State\side
             if: k = 1202 && State\shown
-                return: mouse\click(c.nc_mx() c.nc_my())
+                return: mouse\click(NcConsole\device\mouseX() NcConsole\device\mouseY())
             if: k = 1203 || k = 1204
                 return: shift\move(p k - 1196)
             if: k >= 1101 && k <= 1106
@@ -2218,18 +2218,18 @@ NcWindow:
                 a :@Page side\get(0)
                 b :@Page side\get(1)
                 NcApi\field\text("side" label)
-                NcApi\field\text("left" c.nc_base(a\folder))
-                NcApi\field\text("right" c.nc_base(b\folder))
+                NcApi\field\text("left" NcDirectory\location\base(a\folder))
+                NcApi\field\text("right" NcDirectory\location\base(b\folder))
                 NcApi\number\add("phase" State\phase)
                 NcApi\number\add("sessions" NcSessions\tick\count())
                 NcApi\number\add("visible" State\shown)
                 return: 0
             index :int (c.strcmp(source "right") = 0)
             p :@Page side\get(index)
-            n :int c.nc_size(p\folder)
+            n :int NcDirectory\count\size(p\folder)
             i :int NcApi\tick\offset()
             if: op = 2
-                NcApi\field\text("path" c.nc_base(p\folder))
+                NcApi\field\text("path" NcDirectory\location\base(p\folder))
                 NcApi\number\add("count" n)
                 pos :int p\focus
                 if: p\menu != 0 || p\mode != 0
@@ -2237,7 +2237,7 @@ NcWindow:
                 NcApi\number\add("cursor" pos)
                 end :int i + NcApi\tick\limit()
                 while: i < n && i < end
-                    NcApi\row\item(i c.nc_name(p\folder i) c.nc_folder(p\folder i))
+                    NcApi\row\item(i NcDirectory\row\name(p\folder i) NcDirectory\info\folder(p\folder i))
                     i += 1
                 return: 0
             host :@Page side\get(State\side)
@@ -2259,7 +2259,7 @@ NcWindow:
     loop:
         return: int
         serve:
-            if: c.nc_enter() = 0
+            if: NcConsole\device\enter() = 0
                 c.fputs("LMX Commander needs a terminal\n" c.stderr)
                 return: 4
             line :[4096]char
@@ -2286,7 +2286,7 @@ NcWindow:
                 pause :int 60
                 if: State\phase = 2
                     pause := 0
-                k :int c.nc_read(pause)
+                k :int NcConsole\event\read(pause)
                 if: k != 0
                     dirty := event\press(k)
                 else:
@@ -2319,7 +2319,7 @@ NcWindow:
             endpoint :int NcApi\tick\close()
             unpinned :int NcPins\list\close()
             stopped :int NcSessions\tick\close()
-            c.nc_restore()
+            NcConsole\device\leave()
             return: 0
     app:
         return: int
@@ -2328,8 +2328,8 @@ NcWindow:
             if: a = 0 || Types\arena_to_int\start(a) != 0
                 return: 1
             State\arena := a
-            State\layoutDoc := assets\parse(c.nc_asset(0))
-            State\menus := assets\parse(c.nc_asset(1))
+            State\layoutDoc := assets\parse(NcConsole\asset\data(0))
+            State\menus := assets\parse(NcConsole\asset\data(1))
             State\example := assets\parse((cast: (@char) c.nc_example_doc))
             State\top := data\payload(State\layoutDoc "menu")
             State\bottom := data\payload(State\layoutDoc "keys")
@@ -2350,7 +2350,7 @@ NcWindow:
             c.free(l\answer)
             c.free(l\lastRead)
             trailPage\release(l)
-            c.nc_drop(l\folder)
+            NcDirectory\handle\close(l\folder)
             r :@Page (cast: (@Page) State\right)
             NcEmbed\owner\close(r\sample)
             provider\close(r)
@@ -2358,6 +2358,6 @@ NcWindow:
             c.free(r\answer)
             c.free(r\lastRead)
             trailPage\release(r)
-            c.nc_drop(r\folder)
+            NcDirectory\handle\close(r\folder)
             Arena\arena\release(a)
             return: status

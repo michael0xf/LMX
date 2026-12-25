@@ -94,7 +94,20 @@ def exercise(term, api, root):
     page = request('list', side='left')
     assert 'alpha.txt' in page and 'Бета' in page and 'count: ' in page, page
     assert r'a\"b\173c}' in page, page
-    assert 'other.txt' in request('list', side='right')
+    page = request('list', side='right')
+    if os.environ.get('LMX_TEST_100K'):
+        page = request('list', side='right', offset=100001)
+    assert 'other.txt' in page and r'x\377name' in page, page
+    assert 'name: "link"\n        directory: 1\n' in page
+    request('delete', 'invalid', source=str(right) + r'/x\377name')
+    if os.environ.get('LMX_TEST_100K'):
+        for offset in (128, 1000, 34502, 99901):
+            page = request('list', side='right', offset=offset, limit=128)
+            names = [line[15:-1] for line in page.splitlines() if line.startswith('        name: "')]
+            # Parent occupies index 0. The three remaining entries follow the numbers.
+            count = min(128, 100001 - offset)
+            assert names[:count] == [f'{i - 1:05d}' for i in range(offset, offset + count)]
+
     request('list', 'invalid', side='right', limit=129)
     request('list', 'invalid', side='right', offset=-1)
     request('cursor', 'invalid', side='left', offset=10000)
@@ -159,6 +172,11 @@ def run(exe):
         (root / 'Left' / 'Бета').mkdir()
         (root / 'Left' / 'a"b{c}').touch()
         (root / 'Right' / 'other.txt').touch()
+        (root / 'Right' / os.fsdecode(b'x\xffname')).touch()
+        (root / 'Right' / 'link').symlink_to('../Left')
+        if os.environ.get('LMX_TEST_100K'):
+            for i in range(100000):
+                (root / 'Right' / f'{99999 - i:05d}').touch()
         api = root / 'local'
         term = Terminal(exe, root, LMX_COMMANDER_PIPE=str(api))
         try:

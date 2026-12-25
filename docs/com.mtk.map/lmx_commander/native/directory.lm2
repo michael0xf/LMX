@@ -1,0 +1,240 @@
+include: "<dirent.h>"
+include: "<wchar.h>"
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<unistd.h>"
+include: "<string.h>"
+include: "<port_directory.h>"
+
+# A directory snapshot belongs to one panel. The working directory of the
+# process never changes. Navigation first opens the next snapshot and only
+# then releases its predecessor, so on error the panel keeps its contents.
+NcDirectory:
+    import: @layout
+    Folder:
+        directory :@char 0
+        items :@ 0
+        count :int 0
+        paths :@char 0
+        slot :int 0
+        next :@ 0
+    Pool:
+        released :@ 0
+    ---
+    # Compare raw name bytes, independently of locale. The parent is
+    # first, then DT_DIR entries, then everything else, as in Commander.
+    pair:
+        leftItem :@
+        rightItem :@
+        return: int
+        before:
+            a :@c.dirent (cast: (@c.dirent) leftItem)
+            b :@c.dirent (cast: (@c.dirent) rightItem)
+            if: c.strcmp(a\d_name "..") = 0
+                return: 1
+            if: c.strcmp(b\d_name "..") = 0
+                return: 0
+            left :int a\d_type = c.DT_DIR
+            right :int b\d_type = c.DT_DIR
+            if: left != right
+                return: left
+            return: c.strcmp(a\d_name b\d_name) < 0
+    # In-place heap sort uses the scandir pointer array as its only
+    # workspace. No language callback needs to cross the C ABI.
+    heap:
+        items :@@
+        index :int
+        count :int
+        restore:
+            value :@ items[index]
+            while: index < count / 2
+                high :int index * 2 + 1
+                if: high + 1 < count && NcDirectory\pair\before(items[high] items[high + 1])
+                    high += 1
+                if: NcDirectory\pair\before(value items[high]) = 0
+                    break
+                items[index] := items[high]
+                index := high
+            items[index] := value
+    order:
+        items :@@
+        count :int
+        sort:
+            i :int count / 2
+            while: i > 0
+                i -= 1
+                NcDirectory\heap\restore(items i count)
+            while: count > 1
+                count -= 1
+                high :@ items[0]
+                items[0] := items[count]
+                items[count] := high
+                NcDirectory\heap\restore(items 0 count)
+    storage:
+        return: @Folder
+        take:
+            d :@Folder (cast: (@Folder) Pool\released)
+            if: d != 0
+                Pool\released := d\next
+                d\next := 0
+                return: d
+            return: (cast: (@Folder) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Folder)))
+    path:
+        path :@char
+        return: @
+        open:
+            if: path = 0
+                return: 0
+            d :@Folder NcDirectory\storage\take()
+            if: d = 0
+                return: 0
+            d\directory := c.realpath(path 0)
+            if: d\directory = 0
+                NcDirectory\handle\close(d)
+                return: 0
+            items :@@ 0
+            count :int c.scandir(d\directory (cast: (@) @items) 0 0)
+            if: count < 0
+                NcDirectory\handle\close(d)
+                return: 0
+            # scandir owns one allocation per entry. Discard "." and
+            # compact the vector before publishing it to the panel.
+            i :int 0
+            used :int 0
+            while: i < count
+                item :@c.dirent (cast: (@c.dirent) items[i])
+                if: c.strcmp(item\d_name ".") = 0
+                    c.free(item)
+                else:
+                    items[used] := item
+                    used += 1
+                i += 1
+            NcDirectory\order\sort(items used)
+            d\items := items
+            d\count := used
+            return: d
+    check:
+        path :@char
+        return: int
+        safe:
+            # Reject controls, invalid input and invisible characters in
+            # the confirmation prompt. The terminal uses a UTF-8 locale.
+            if: path = 0
+                return: 0
+            state :c.mbstate_t sys.c\zero(c.mbstate_t)
+            letter :c.wchar_t sys.c\zero(c.wchar_t)
+            while: path[0] != 0
+                n :size_t c.mbrtowc(@letter path 4U @state)
+                if: n = 0U || n > 4U || c.wcwidth(letter) <= 0
+                    return: 0
+                path += n
+            return: 1
+    handle:
+        handle :@
+        close:
+            d :@Folder (cast: (@Folder) handle)
+            if: d = 0
+                return
+            items :@@ (cast: (@@) d\items)
+            i :int 0
+            while: i < d\count
+                c.free(items[i])
+                i += 1
+            c.free(items)
+            c.free(d\directory)
+            c.free(d\paths)
+            d\count := 0
+            d\items := 0
+            d\directory := 0
+            d\paths := 0
+            d\slot := 0
+            d\next := Pool\released
+            Pool\released := d
+    count:
+        handle :@
+        return: int
+        size:
+            d :@Folder (cast: (@Folder) handle)
+            if: d = 0
+                return: 0
+            return: d\count
+    location:
+        handle :@
+        return: @char
+        base:
+            d :@Folder (cast: (@Folder) handle)
+            if: d = 0 || d\directory = 0
+                return: ""
+            return: d\directory
+    lookup:
+        handle :@
+        index :int
+        return: @c.dirent
+        entry:
+            d :@Folder (cast: (@Folder) handle)
+            if: d = 0 || index < 0 || index >= d\count
+                return: 0
+            items :@@ (cast: (@@) d\items)
+            return: (cast: (@c.dirent) items[index])
+    row:
+        handle :@
+        index :int
+        return: @char
+        name:
+            item :@c.dirent NcDirectory\lookup\entry(handle index)
+            if: item = 0
+                return: ""
+            return: item\d_name
+    info:
+        handle :@
+        index :int
+        return: int
+        folder:
+            item :@c.dirent NcDirectory\lookup\entry(handle index)
+            if: item = 0
+                return: 0
+            if: item\d_type = c.DT_DIR
+                return: 1
+            if: item\d_type != c.DT_UNKNOWN && item\d_type != c.DT_LNK
+                return: 0
+            info :c.NcDirectoryStat sys.c\zero(c.NcDirectoryStat)
+            path :@char NcDirectory\child\join(handle item\d_name)
+            return: c.stat(path @info) = 0 && c.S_ISDIR(info\st_mode) != 0
+    child:
+        handle :@
+        leaf :@char
+        return: @char
+        join:
+            if: leaf = 0 || leaf[0] = 0
+                return: ""
+            if: leaf[0] = 47
+                return: leaf
+            d :@Folder (cast: (@Folder) handle)
+            if: d = 0 || d\directory = 0
+                return: ""
+            # Borrow one of eight scratch paths on this snapshot. Copy the
+            # result before changing panels or keeping a pending job.
+            if: d\paths = 0
+                d\paths := (cast: (@char) c.malloc(65536U))
+                if: d\paths = 0
+                    return: ""
+            buffer :@char d\paths + d\slot * 8192
+            d\slot := (d\slot + 1) % 8
+            sep :@char "/"
+            if: c.strcmp(d\directory "/") = 0
+                sep := ""
+            n :int c.snprintf(buffer 8192U "%s%s%s" d\directory sep leaf)
+            if: n < 0 || n >= 8192
+                return: ""
+            return: buffer
+    side:
+        side :int
+        return: @char
+        initial:
+            key :@char "LMX_LEFT"
+            if: side
+                key := "LMX_RIGHT"
+            path :@char c.getenv(key)
+            if: path = 0 || path[0] = 0
+                return: "."
+            return: path

@@ -1,3 +1,4 @@
+include: "<wchar.h>"
 include: "<port_api.h>"
 include: "<stdio.h>"
 include: "<errno.h>"
@@ -294,17 +295,29 @@ NcApi:
                 if: at > 262138
                     NcApi\Wire\failed := 1
                     return
-                ch :char word[i]
-                if: (ch >= 0 && ch < 32) || ch = 127 || ch = 123
-                    c.snprintf(out + at 5U "\\%03o" (cast: (uint) ch))
+                code :byte (cast: (byte) word[i])
+                escape :int code < 32 || code = 127 || code = 123
+                span :size_t 1U
+                if: code >= 128
+                    state :c.mbstate_t sys.c\zero(c.mbstate_t)
+                    letter :c.wchar_t sys.c\zero(c.wchar_t)
+                    n :size_t c.mbrtowc(@letter word + i 4U @state)
+                    if: n = 0U || n > 4U || letter > 1114111
+                        # A Linux name can contain arbitrary bytes. Preserve
+                        # the offending byte in LMX and keep the reply UTF-8.
+                        escape := 1
+                    else:
+                        span := n
+                if: escape
+                    c.snprintf(out + at 5U "\\%03o" (cast: (uint) code))
                     at += 4
                 else:
-                    if: ch = 34 || ch = 92
+                    if: code = 34 || code = 92
                         out[at] := 92
                         at += 1
-                    out[at] := ch
-                    at += 1
-                i += 1
+                    c.memcpy(out + at word + i span)
+                    at += (cast: (int) span)
+                i += (cast: (int) span)
             NcApi\Wire\lengthOfReply := at
             NcApi\output\write("\"")
         status:

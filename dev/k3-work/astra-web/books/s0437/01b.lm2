@@ -1,0 +1,10 @@
+Reader:
+    return: int
+    fetch:
+        context: x
+        return: x
+Probe:
+    return: int
+    run:
+        x :int 7
+        return: Reader\fetch()

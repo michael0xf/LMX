@@ -1,0 +1,17 @@
+Counter:
+    calls :int 0
+    return: int
+    next:
+        Counter\calls += 1
+        return: 7
+Library:
+    x :int Counter\next()
+    return: int
+    read:
+        return: x
+Probe:
+    return: int
+    run:
+        import: @Library
+        result :int read()
+        return: 10 * Counter\calls + result

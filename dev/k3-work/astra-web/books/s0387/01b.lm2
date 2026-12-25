@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    run:
+        r :int 0
+        ---
+            q :int 4
+            r :int q
+        return: r

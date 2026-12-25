@@ -7,7 +7,11 @@ An entry gives a method the places of an owner above as COPIES filled from the g
 **Beside it**: ../own-name, a part of its own, without which this refusal would refuse a right program (`address_handed`).
 
 ## OPEN, owed by the record of the owner's active frame
-A method that RECEIVES the address and calls it in the same Thread while the owner is active still works on the copy: `../entries/open/entry_own_through.lm2` gives 66, due is 67. The rule cannot see it at the address. fable_pc has the shape of the mend (a record of the owner's places in the Thread's frame, set at its beginning, restored at every exit); before it is designed one thing is to be settled: `running.lm2` 263–269 invokes a body bound into a graph in the same Thread and expects the graph's value, not the active one.
+A method that RECEIVES the address and calls it in the same Thread while the owner is active still works on the copy: `../entries/open/entry_own_through.lm2` gives 66, due is 67. The rule cannot see it at the address. fable_pc has the shape of the mend: a record of the owner's places in the Thread's frame, set at its beginning, restored at every exit.
+
+**Settled before the design: a body started through its binding to a graph** (`running.lm2` 263-269: the graph is written by a path, and the body bound to that graph, invoked in the same Thread, reads the new value). The author, 25 December: «ну наверное там подразумевается что должна быть запись в граф.» fable_pc's reading: such a body begins its own activation from that graph and does not take the place of whoever invoked it; a plain call through a kept address inside the owner's activation shares the active place. So an entry GIVEN the graph it works on (`lexical`) takes the places from that graph; an entry given none asks the record, and copies from the graph only where there is none. running.lm2 stays as it is.
+
+The programs by which that part is judged: `../entries/open/` entry_own_through (66 compiled, due 67), entered_same_input (45 both ways, due 50), entered_helper (46 compiled, due 12).
 
 ## Files
 `apply.py KERNELFOLDER`: layout.lm2 (two fields), walk.lm2. Three rows.

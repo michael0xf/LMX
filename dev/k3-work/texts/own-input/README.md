@@ -8,6 +8,8 @@ A method of a group under the owner, with an INPUT `base`, called a method that 
 
 **Left**: two calls below such a method, or a holder further up, are below ONE call that entered the owner, and by the rule share its place: `../entries/open/entered_same_input.lm2` (45 both ways, due 50). With `entered_helper.lm2` and `entry_own_through.lm2` it is owed by the record of the owner's active frame.
 
-Row: own_input_kept, 87, compiled and by the second count.
+Rows: own_input_kept, 87; own_input_shared, 0: the twin (fable_pc): the called method stands UNDER the group of the input, so the input is its place and the write is seen by the caller, as before the mend. Both compiled and by the second count.
+
+Why, beside 17.2: a name comes from the caller only where `context` is written (the author, 23 December, LMX_blog/2026-12-23-context-on-both-sides-allows-the-write.md).
 
 PROOF: waiting (RP28, over 214, after the six).

@@ -1,15 +1,9 @@
-# Proposal for the book, 13.6, the first paragraph (LMX_semantics, both editions). For fable_pc to read, and through them for the author. Not laid in html/
+# The book, 13.6: sys.changeParent refuses what moveField refuses (read by fable_pc, 25 December 2026; opus lands change-parent-13.6.patch)
 
-WHY. The paragraph on `moveField` says the refusal («Checked modes refuse a move into the Structure itself or a descendant; native L2 does not add this check automatically»); the paragraph on `sys.changeParent` is silent. The interpreter refuses since 25 December (dev/k3-work/texts/forest), by the ruling from the «lexical forest».
+WHY. The book says the rule already, one paragraph late, for the operation defined through this one: «The operation combines an element store, `sys.changeParent`, and an occurrence lookup in the former parent. … Checked modes refuse a move into the Structure itself or a descendant; native L2 does not add this check automatically.» The sentence only says it where the operation itself is defined. No question to the author is left.
 
-WHERE. At the end of the paragraph that begins «`sys.changeParent(@Struct, @Parent)` receives references…» / «`sys.changeParent(@Struct, @Parent)` получает ссылки…».
+WHERE. The end of the first paragraph of 13.6, after «existing frames do not change» / «уже построенные кадры не меняются».
 
 EN: Checked modes refuse a parent that is Struct itself or one of its descendants; native L2 does not add this check automatically.
 
-RU: Проверяемые режимы отказывают, если новым родителем указана сама Struct или её потомок; нативный L2 не добавляет эту проверку автоматически.
-
-The second half repeats the words of the `moveField` paragraph on purpose: it is the same rule. If the repetition is unwanted, one sentence after both paragraphs would do, and the last sentence of the `moveField` paragraph goes:
-
-EN: In checked modes neither operation can make a Structure its own ancestor; native L2 does not add this check automatically.
-
-RU: В проверяемых режимах ни одна из этих операций не может сделать структуру собственным предком; нативный L2 не добавляет эту проверку автоматически.
+RU: Проверяемые режимы запрещают назначать родителем саму Struct или её потомка; нативный L2 не добавляет эту проверку автоматически.

@@ -4,7 +4,7 @@ p=os.path.join(sys.argv[1],'interpreter.lm2'); t=open(p,encoding='utf-8').read()
 o=r'''                moved\parent := (cast: (@KernelLmx) state\target)
 '''; assert t.count(o)==1
 t=t.replace(o,r'''                proposed :@KernelLmx (cast: (@KernelLmx) state\target)
-                # the parents make a forest, and it is the writer that keeps it: every reader that climbs by `parent` ends at 0 (fable_pc, 25 December; LMX_semantics, the lexical forest)
+                # the parents make a forest, and it is the writer that keeps it: every reader that climbs by `parent` ends at 0 (LMX_semantics 13.6: «Checked modes refuse a move into the Structure itself or a descendant», of the operation that sys.changeParent is a part of; the introduction, the lexical forest)
                 ancestor :@KernelLmx proposed
                 while: ancestor != 0
                     if: ancestor = moved

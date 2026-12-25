@@ -1,0 +1,9 @@
+Probe:
+    return: int
+    run:
+        double:
+            x := 1.5
+            pending
+        if: pending = 1.5
+            return: 1
+        return: 0

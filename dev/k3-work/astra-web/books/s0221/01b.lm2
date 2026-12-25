@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        source :double 1.5
+        destination :int32_t source
+        return: destination

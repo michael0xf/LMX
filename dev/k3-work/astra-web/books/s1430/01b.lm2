@@ -1,0 +1,9 @@
+A:
+    x :int
+Item:
+    z :int 8
+Probe:
+    return: int
+    run:
+        p :@A @Item
+        return: p\x

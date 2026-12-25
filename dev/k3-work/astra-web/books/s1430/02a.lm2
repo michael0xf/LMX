@@ -1,0 +1,15 @@
+Model:
+    x :int
+    y :int
+Scrambled:
+    y :int 7
+    extra :int 91
+    x :int 4
+Probe:
+    return: int
+    run:
+        view :@Model @Scrambled
+        before :int (view\x * 10 + view\y)
+        view\x := 9
+        value :int (before * 100 + view\x * 10 + view\y)
+        return: value = 4797

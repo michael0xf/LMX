@@ -1,210 +1,174 @@
+include: "<stdio.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
 include: "<cJSON.h>"
 
-# A mount is a second entry to a branch. The subtree keeps its address,
-# owner and storage. The catalogue is private to one trusted local group.
+# Parents contain ordinary Mix cells. Compute a spelling only for an
+# request for an address. An insertion only appends a local slot.
 MixBranch:
+    import: @MapTypes
+    import: @MixData
     import: @MixDirectory
-    root:
-        db :@
-        service :@char
-        parent :@char
+    index:
+        parent :@Doc
+        child :@Doc
+        link :@Link
         return: int
-        reserve:
-            # Choose a free top-level component. A previously published root
-            # such as 3.17 reserves the whole first component for this purpose.
-            sql :@char "WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<=(SELECT count(*) FROM services)) SELECT i FROM n WHERE NOT EXISTS(SELECT 1 FROM services WHERE base=cast(i AS TEXT) OR base LIKE i||'.%') LIMIT 1"
-            base :@char MixDirectory.read\one(db sql 0 0)
-            if: base = 0 || base[0] = 0
-                return: 0
-            # On promotion keep the startup parent. Restarting with the same
-            # settings must not move a service back under its original host.
-            ok :int MixDirectory.change\write(db "INSERT INTO services VALUES(?1,?3,?2,?1,0) ON CONFLICT(name) DO UPDATE SET base=?2,host=name WHERE host!=name" service base parent 0)
-            c.free(base)
-            return: ok
-    # Resolve only full component boundaries. The permanent path of a mount
-    # point cannot be reused. A detached prefix is a stop, never a fall-back.
-    position:
-        db :@
-        path :@char
-        return: @char
-        original:
-            current :@char c.strdup(path)
-            if: current = 0
-                return: 0
-            st :@ MixDirectory.sql\start(db "SELECT path,base,active FROM mounts ORDER BY length(path) DESC" 0 0 0 0)
-            if: st = 0
-                c.free(current)
-                return: 0
-            row :@c.sqlite3_stmt (cast: (@c.sqlite3_stmt) st)
-            budget :int 1
-            first :int 1
-            while: current != 0
-                changed :int 0
-                rc :int Sqlite.statement_to_int\step(st)
-                while: rc = c.SQLITE_ROW
-                    prefix :@char (cast: (@char) c.sqlite3_column_text(row 0))
-                    if: prefix != 0 && MixPath.pair\covers(prefix current)
-                        base :@char (cast: (@char) c.sqlite3_column_text(row 1))
-                        suffix :@char current + c.strlen(prefix)
-                        fresh :@char 0
-                        if: base != 0 && c.sqlite3_column_int(row 2) && budget > 0
-                            n :size_t c.strlen(base) + c.strlen(suffix)
-                            if: n <= 8192U
-                                fresh := (cast: (@char) c.malloc(n + 1U))
-                                if: fresh != 0
-                                    c.strcpy(fresh base)
-                                    c.strcat(fresh suffix)
-                        c.free(current)
-                        current := fresh
-                        changed := 1
-                        break
-                    rc := Sqlite.statement_to_int\step(st)
-                if: changed = 0
-                    if: rc != c.SQLITE_DONE
-                        c.free(current)
-                        current := 0
-                    break
-                if: first
-                    count :@char MixDirectory.read\one(db "SELECT count(*) FROM mounts" 0 0)
-                    if: count = 0
-                        c.free(current)
-                        current := 0
-                        break
-                    budget := c.atoi(count)
-                    c.free(count)
-                    first := 0
-                budget -= 1
-                Sqlite.statement_to_int\reset(st)
-            Sqlite.statement_to_int\finalize(st)
-            return: current
-    # Move the request onto its permanent position in a private decoded copy.
-    request:
-        db :@
-        args :@c.cJSON
-        return: int
-        resolve:
-            field :@c.cJSON MixCursor.field\get(args "path")
-            if: field = 0
-                return: 1
-            resolved :@char MixBranch.position\original(db c.cJSON_GetStringValue(field))
-            if: resolved = 0
-                return: 0
-            changed :@char c.cJSON_SetValuestring(field resolved)
-            c.free(resolved)
-            return: changed != 0
-    # Use a graph query before adding the edge parent -> source. Reachability
-    # includes both existing mounts and ordinary delegated prefixes.
-    edge:
-        s :@Service
+        find:
+            leaf :@Page parent\first
+            n :int 0
+            while: leaf != 0
+                cells :@@ leaf\slots
+                i :int 0
+                while: i < leaf\used
+                    item :@Value (cast: (@Value) cells[i])
+                    if: (child != 0 && item\child = (cast: (@) child)) || (link != 0 && item\link = (cast: (@) link))
+                        return: n
+                    i += 1
+                    n += 1
+                leaf := leaf\next
+            return: -1
+    address:
+        doc :@Doc
+        last :int
         base :@char
-        parent :@char
-        digit :@char
-        result :@c.cJSON
         return: @char
-        attach:
-            db :@ s\db
-            target :@char MixDirectory.read\one(db "SELECT name FROM services WHERE base=?1 AND name=host" parent 0)
-            if: target = 0 || target[0] = 0
-                c.free(target)
-                return: "unknownNode"
-            c.free(target)
-            graph :@char "WITH RECURSIVE edges(a,b) AS (SELECT parent,base FROM mounts WHERE active=1 UNION ALL SELECT p.base,q.base FROM services p JOIN services q ON substr(q.base,1,length(p.base)+1)=p.base||'.' WHERE p.host=p.name AND q.host=q.name), reach(p) AS (SELECT ?1 UNION SELECT b FROM edges JOIN reach ON edges.a=reach.p) SELECT 1 FROM reach WHERE p=?2"
-            loop :@char MixDirectory.read\one(db graph base parent)
-            if: loop = 0
-                return: "catalogueError"
-            cycle :int (cast: (int) (loop[0] != 0))
-            c.free(loop)
-            if: cycle
-                return: "cycle"
-            path :@char MixDirectory.branch\allocate(db parent digit)
+        spell:
+            buffer :[8193]char
+            part :[24]char
+            pos :int 8192
+            buffer[pos] := 0
+            here :@Doc doc
+            index :int last
+            while: 1
+                if: index >= 0
+                    size :int c.snprintf(@part[0] 24U "%d" index)
+                    if: size < 1 || pos <= size
+                        return: 0
+                    if: pos < 8192
+                        pos -= 1
+                        buffer[pos] := '.'
+                    pos -= size
+                    c.memcpy(@buffer[pos] @part[0] (cast: (size_t) size))
+                if: here = 0
+                    break
+                parent :@Doc here\parent
+                if: parent = 0
+                    break
+                index := MixBranch.index\find(parent here 0)
+                if: index < 0
+                    return: 0
+                here := parent
+            if: base != 0 && base[0] != 0
+                n :int (cast: (int) c.strlen(base))
+                if: pos <= n
+                    return: 0
+                if: pos < 8192
+                    pos -= 1
+                    buffer[pos] := '.'
+                pos -= n
+                c.memcpy(@buffer[pos] base (cast: (size_t) n))
+            return: c.strdup(@buffer[pos])
+    reply:
+        path :@char
+        out :@c.cJSON
+        return: @c.cJSON
+        pathOf:
             if: path = 0
-                return: "occupied"
-            ok :int MixDirectory.change\write(db "INSERT INTO mounts VALUES(?1,?2,?3,1)" path parent base 0)
-            if: c.cJSON_AddStringToObject(result "path" path) = 0
-                ok := 0
+                c.cJSON_Delete(out)
+                return: MixWire.error\make("noRoute" 0)
+            if: out = 0
+                out := c.cJSON_CreateObject()
+                c.cJSON_AddBoolToObject(out "ok" 1)
+            c.cJSON_AddStringToObject(out "path" path)
             c.free(path)
-            if: ok = 0
-                return: "catalogueError"
-            return: 0
-    operation:
+            return: out
+    bind:
+        parent :@Doc
+        slot :int
+        item :@Value
+        return: int
+        put:
+            previous :@Value 0
+            remove :int 0
+            if: slot < parent\count
+                previous := MixStore.slot\read(parent slot)
+                remove := 1
+            data :[1]@
+            data[0] := (cast: (@) item)
+            if: MixStore.change\apply(parent parent\revision slot remove @data[0] 1) = 0
+                return: 0
+            MixStore.recycle\drop(previous)
+            return: 1
+    child:
         s :@Service
+        parent :@Doc
+        op :@char
         args :@c.cJSON
-        id :@char
-        input :@char
-        return: @char
-        apply:
-            db :@ s\db
-            if: Sqlite.db_text_to_int\exec(db "BEGIN IMMEDIATE") != 0
-                return: 0
-            body :@char MixBranch.operation\once(s args id input)
-            if: body = 0 || Sqlite.db_text_to_int\exec(db "COMMIT") != 0
-                c.free(body)
-                Sqlite.db_text_to_int\exec(db "ROLLBACK")
-                return: 0
-            return: body
-        once:
-            db :@ s\db
-            previous :@char MixDirectory.read\one(db "SELECT source FROM bindings WHERE service=?1 AND id=?2" s\name id)
-            if: previous = 0
-                return: 0
-            if: previous[0] != 0
-                diff :int c.strcmp(previous input)
-                c.free(previous)
-                if: diff != 0
-                    return: MixStore.problem\reply(id "idConflict")
-                return: MixDirectory.read\one(db "SELECT reply FROM bindings WHERE service=?1 AND id=?2" s\name id)
-            c.free(previous)
-            body :@char MixBranch.operation\change(s args id input)
-            if: body = 0
-                return: 0
-            if: MixDirectory.change\write(db "INSERT INTO bindings VALUES(?1,?2,?3,?4)" s\name id input body) = 0
-                c.free(body)
-                return: 0
-            return: body
-        change:
-            db :@ s\db
-            op :@char MixCursor.string\read(args "op")
-            if: c.strcmp(op "branch") = 0
-                if: MixBranch.root\reserve(db s\name s\name) = 0
-                    return: 0
-                return: MixStore.member\describe(s id)
-            base :@char MixDirectory.read\one(db "SELECT base FROM services WHERE name=?1 AND host=name" s\name 0)
-            if: base = 0 || base[0] = 0
-                c.free(base)
-                return: MixStore.problem\reply(id "noBranch")
-            answer :@c.cJSON c.cJSON_CreateObject()
-            issue :@char 0
-            if: c.strcmp(op "detach") = 0
-                path :@char MixCursor.string\read(args "path")
-                if: path = 0 || MixPath.text\canonical(path) = 0
-                    issue := "badPath"
-                else:
-                    if: MixDirectory.change\write(db "UPDATE mounts SET active=0 WHERE path=?1 AND (parent=?2 OR base=?2) AND active=1" path base 0 0) = 0 || Sqlite.db_to_int\changes(db) != 1
-                        issue := "unknownMount"
-                    else:
-                        c.cJSON_AddStringToObject(answer "path" path)
+        base :@char
+        return: @c.cJSON
+        add:
+            slot :int MixWire.number\read(args "slot" parent\count)
+            if: slot < 0 || slot > parent\count || slot >= parent\limit
+                return: MixWire.error\make("badSlot" parent\revision)
+            if: slot < parent\count
+                old :@Value MixStore.slot\read(parent slot)
+                if: old = 0 || old\child != 0 || old\link != 0 || (old\text != 0 && c.strcmp(old\text "null") != 0)
+                    return: MixWire.error\make("occupied" parent\revision)
+            link :@Link 0
+            doc :@Doc 0
+            if: c.strcmp(op "attach") = 0
+                target :@char MixWire.string\read(args "target")
+                if: target = 0 || c.strcmp(target s\name) = 0
+                    return: MixWire.error\make("badTarget" 0)
+                link := MixDirectory.find\link(s target)
+                if: link = 0
+                    return: MixWire.error\make("noRoute" 0)
             else:
-                target :@char MixCursor.string\read(args "parent")
-                digit :@char MixCursor.string\read(args "slot")
-                if: target = 0 || c.strlen(target) > 8192U || MixPath.text\canonical(target) = 0 || (MixCursor.field\get(args "slot") != 0 && (digit = 0 || c.strchr(digit '.') != 0 || MixPath.text\canonical(digit) = 0))
-                    issue := "badPath"
-                else:
-                    parent :@char MixBranch.position\original(db target)
-                    if: parent = 0
-                        issue := "unknownNode"
-                    else:
-                        issue := MixBranch.edge\attach(s base parent digit answer)
-                        c.free(parent)
-            c.cJSON_AddStringToObject(answer "base" base)
-            c.free(base)
-            if: issue != 0
-                c.cJSON_Delete(answer)
-                if: c.strcmp(issue "catalogueError") = 0
-                    return: 0
-                return: MixStore.problem\reply(id issue)
-            c.cJSON_AddBoolToObject(answer "ok" 1)
-            body :@char MixStore.envelope\render(id answer)
-            c.cJSON_Delete(answer)
-            return: body
+                cells :@c.cJSON MixWire.field\get(args "cells")
+                if: c.cJSON_IsArray(cells) = 0 || c.cJSON_GetArraySize(cells) > 4096
+                    return: MixWire.error\make("badCells" 0)
+                doc := MapPages.book\create()
+                if: doc = 0
+                    return: MixWire.error\make("limit" 0)
+                problem :@char MixStore.edit\replace(doc 0 0 0 cells)
+                if: problem != 0
+                    return: MixWire.error\make(problem 0)
+                doc\revision := 0
+                doc\published := 0
+                doc\parent := parent
+            item :@Value MixStore.payload\take()
+            if: item = 0
+                return: 0
+            item\child := (cast: (@) doc)
+            item\link := (cast: (@) link)
+            if: MixBranch.bind\put(parent slot item) = 0
+                MixStore.recycle\drop(item)
+                return: MixWire.error\make("ownerFailure" 0)
+            out :@c.cJSON 0
+            if: link != 0
+                link\refs += 1
+                link\parent := (cast: (@) parent)
+            else:
+                out := MixStore.book\snapshot(doc)
+            return: MixBranch.reply\pathOf(MixBranch.address\spell(0 slot base) out)
+    unplug:
+        doc :@Doc
+        slot :int
+        link :@Link
+        path :@char
+        return: @c.cJSON
+        detach:
+            empty :@Value MixStore.payload\take()
+            if: empty = 0 || MixBranch.bind\put(doc slot empty) = 0
+                return: 0
+            link\refs -= 1
+            link\parent := 0
+            if: link\refs != 0
+                other :@Doc MapTypes\Pool\documents
+                while: other != 0
+                    if: MixBranch.index\find(other 0 link) >= 0
+                        link\parent := (cast: (@) other)
+                        break
+                    other := other\older
+            return: MixBranch.reply\pathOf(c.strdup(path) 0)

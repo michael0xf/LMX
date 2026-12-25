@@ -8,7 +8,6 @@ MapWorldAnchorModel:
 
 MapWorldPlaceModel:
     anchor :@ MapNil
-    ordinal :int 0
 
 MapWorldLocal:
     scope :@
@@ -21,7 +20,6 @@ MapWorldLocal:
             scope\home := merge(@MapWorldAnchorModel, ())
         place :@ (merge(@MapWorldPlaceModel, ()))
         place\anchor := scope\home
-        place\ordinal := document\id
         document\placement := place
         MapVector\push(scope\documents, document)
     ---
@@ -52,18 +50,22 @@ MapWorldLocal:
         anchor :@ place\anchor
         if: anchor\prefix = MapNil
             throw: MapFailure("private placement has no exportable address")
-        # Append one complete decimal component after revalidating the lease.
-        return: anchor\authority\path(anchor\prefix anchor\generation place\ordinal)
+        # Identity survives insertions. The current index belongs to this
+        # spelling only. The authority resolves the live parent prefix.
+        scope :@ document\scope
+        ordinal :int MapVector\indexOf(scope\documents, document)
+        if: ordinal < 0
+            throw: MapFailure("detached document")
+        return: anchor\authority\path(anchor\prefix anchor\generation ordinal)
     ---
     scope :@
     ordinal :int
     return: @
     local:
         throws: copy(@MapThrows)
-        i :int 0
-        while: i < MapVector\size(scope\documents)
-            child :@ MapVector\get(scope\documents i)
-            if: child\placement\anchor = scope\home && child\placement\ordinal = ordinal
-                return: child
-            i += 1
-        return: MapNil
+        if: ordinal < 0 || ordinal >= MapVector\size(scope\documents)
+            return: MapNil
+        child :@ MapVector\get(scope\documents ordinal)
+        if: child = MapNil || child\placement\anchor != scope\home
+            return: MapNil
+        return: child

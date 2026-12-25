@@ -1,19 +1,85 @@
-include: "<sys/socket.h>"
-include: "<sys/wait.h>"
-include: "<errno.h>"
-include: "<unistd.h>"
-include: "<stdio.h>"
 include: "<stdlib.h>"
+include: "<stdio.h>"
 include: "<dyad.h>"
+include: "<cJSON.h>"
 
-# Both sides are ordinary LMX HTTP applications. A node is an optional
-# document handler of the service. Its local I/O process can answer even
-# while the public listener is waiting for a different owner's response.
+# The root is the single Message owner. A turn receives a sequence number,
+# never a pointer borrowed from a foreign arena. The decoded arguments and
+# response belong to the owner until the synchronous HTTP handler returns.
+MapDocumentMessage:
+    import: @layout
+    import: @MixData
+    import: @MixDirectory
+    saved:
+        entry :@ 0
+    ---
+    turn:
+        n :int
+        return: int
+        apply:
+            return: MapDocumentMessage\action\run(MapDocumentMessage\saved\entry n)
+    action:
+        raw :@
+        n :int
+        return: int
+        run:
+            s :@Service (cast: (@Service) raw)
+            job :@Job (cast: (@Job) s\job)
+            if: n = 0
+                s\root := (cast: (@) MapPages.book\create())
+                return: s\root != 0
+            if: n != job\sequence || job\parameters = 0
+                return: 0
+            job\output := MixRoute.request\serve(s job)
+            return: job\output != 0
+    answer:
+        n :int
+        accepted:
+            s :@Service (cast: (@Service) MapDocumentMessage\saved\entry)
+            job :@Job (cast: (@Job) s\job)
+            job\done := n
+    request:
+        s :@Service
+        id :@char
+        args :@c.cJSON
+        input :@char
+        return: @char
+        send:
+            job :@Job (cast: (@Job) s\job)
+            me :@KernelLmx Thread\ref_lmx\current()
+            if: job\parameters != 0 || job\sequence = 2147483647
+                return: 0
+            job\sequence += 1
+            n :int job\sequence
+            job\done := 0
+            job\input := input
+            job\id := id
+            job\parameters := (cast: (@) args)
+            job\output := 0
+            post:
+                ask:
+                    me\MapDocumentMessage\turn\apply(n)
+                answer:
+                    MapDocumentMessage\answer\accepted
+            # This dedicated listener has one outstanding request. Honour
+            # the end of the submitting turn, the owner and its answer.
+            Exchange\item_end\turned(me 1)
+            submitted :int Exchange\item_end\turned(me 0)
+            answered :int Exchange\item_end\turned(me 0)
+            job\parameters := 0
+            job\id := 0
+            job\input := 0
+            output :@char job\output
+            job\output := 0
+            if: submitted != 1 || answered != 1 || job\done = 0
+                c.free(output)
+                return: 0
+            return: output
 wwm:
     import: @MixDirectory
+    import: @MixData
+    import: @layout
     import: http.*
-    # A service may also act as a client. The caller owns the returned
-    # bytes and releases them with c.free after reading the reply.
     post:
         port :int
         token :@char
@@ -21,92 +87,45 @@ wwm:
         return: @char
         send:
             return: MixPeer.post\send(port token body)
-    connection:
-        s :@Service
-        return: int
-        open:
-            s\db := Sqlite.path_to_ref\open("world.sqlite")
-            if: s\db = 0
-                return: 0
-            return: Sqlite.db_text_to_int\exec(s\db "PRAGMA busy_timeout=3000") = 0
-        listen:
-            http.Request\maximum := 139264
-            port :int http.application\listen(0, @(MixExchange.client\handle), (cast: (@) s))
-            c.dyad_setUpdateTimeout(0.02)
-            return: port
-    owner:
-        s :@Service
-        channel :int
-        return: int
-        serve:
-            if: wwm.connection\open(s) = 0
-                return: 3
-            database :[96]char
-            c.snprintf(@database[0] 96U "%s.documents.sqlite" s\name)
-            if: MixDirectory.change\write(s\db "ATTACH DATABASE ?1 AS own" @database[0] 0 0 0) = 0
-                return: 4
-            if: Sqlite.db_text_to_int\exec(s\db "CREATE TABLE IF NOT EXISTS own.documents(path TEXT PRIMARY KEY,state TEXT NOT NULL);CREATE TABLE IF NOT EXISTS own.receipts(peer TEXT,id TEXT,source TEXT NOT NULL,reply TEXT NOT NULL,PRIMARY KEY(peer,id))") != 0
-                return: 5
-            port :int wwm.connection\listen(s)
-            if: port = 0
-                return: 6
-            s\port := port
-            number :[16]char
-            c.snprintf(@number[0] 16U "%d" port)
-            if: MixDirectory.change\write(s\db "UPDATE services SET port=?2 WHERE name=?1" s\name @number[0] 0 0) = 0
-                return: 7
-            if: c.write(channel "1" 1U) = 1
-                while: http.loop\poll() > 0
-                    byteRead :char 0
-                    rc :longlong (cast: (longlong) c.recv(channel @byteRead 1U c.MSG_DONTWAIT))
-                    if: rc >= 0LL || (c.errno != c.EAGAIN && c.errno != c.EINTR)
-                        break
-            MixDirectory.change\write(s\db "UPDATE services SET port=0 WHERE name=?1" s\name 0 0 0)
-            Sqlite.db_to_int\close(s\db)
-            http.loop\close()
-            return: 0
-    front:
-        s :@Service
-        return: int
-        serve:
-            if: wwm.connection\open(s) = 0
-                return: 8
-            port :int wwm.connection\listen(s)
-            if: port = 0
-                return: 9
-            c.printf("%d\n" port)
-            c.fflush(c.stdout)
-            while: http.loop\poll() > 0
-                continue
-            http.loop\close()
-            Sqlite.db_to_int\close(s\db)
-            return: 0
+    remote:
+        ip :@char
+        port :int
+        token :@char
+        body :@char
+        return: @char
+        send:
+            return: MixPeer.remote\send(ip port token body)
     start:
         return: int
         run:
             s :@Service @(MixDirectory.Service)
             if: MixDirectory.setup\start(s) = 0
-                c.fputs("Check LMX_WWM_HOME, LMX_WWM_SERVICE, LMX_WWM_TOKEN and the node reservation.\n" c.stderr)
+                c.fputs("Check LMX_WWM_SERVICE, TOKEN, BIND, PORT and links.\n" c.stderr)
                 return: 2
-            ends :[2]int
-            if: c.socketpair(c.AF_UNIX c.SOCK_STREAM 0 @ends[0]) != 0
+            job :@Job @(MixData.Job)
+            s\job := (cast: (@) job)
+            MapDocumentMessage\saved\entry := (cast: (@) s)
+            if: MixReceipts.storage\open(s) = 0 || MapDocumentMessage.action\run((cast: (@) s) 0) = 0
                 return: 3
-            pid :int c.fork()
-            if: pid = 0
-                c.close(ends[0])
-                c._exit(wwm.owner\serve(s ends[1]))
-            if: pid < 0
-                return: 3
-            c.close(ends[1])
-            ready :char 0
-            result :int 4
-            if: c.read(ends[0] @ready 1U) = 1
-                result := wwm.front\serve(s)
-            c.close(ends[0])
+            http.Request\maximum := 139264
             status :int 0
-            while: c.waitpid(pid @status 0) < 0
-                if: c.errno != c.EINTR
-                    return: 5
-            if: status != 0
-                return: 6
-            return: result
+            port :int http.endpoint\listen(s\ip, s\port, @(MixExchange.client\handle), (cast: (@) s))
+            if: port <= 0
+                status := 4
+            else:
+                c.dyad_setUpdateTimeout(0.02)
+                c.printf("%d\n" port)
+                c.fflush(c.stdout)
+                me :@KernelLmx Thread\ref_lmx\current()
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+                while: http.loop\poll() > 0
+                    if: job\sequence - job\turns >= 16
+                        job\turns := job\sequence
+                        if: Collection\arena_thread\collect(arena me) != 0
+                            status := 5
+                            break
+                http.loop\close()
+            MixStore.storage\close()
+            MixReceipts.storage\close(s)
+            MixDirectory.setup\close(s)
+            return: status

@@ -12,6 +12,7 @@ Choose a task and open its group. The name above the table gives the path to its
 
 - **[Basic operators](operators/basic.en.md)** — assignment, declarations, control forms and links to specialized groups.
 - **[The `mcp` package](operators/basic.en.md#mcp-api)** — text messages, tool calls, graph export and SQLite catalogues.
+- **[The `wwm` package](operators/basic.en.md#wwm-api)** — navigate the Mix tree and edit a shared document using cursors.
 - **[Types and implementations](operators/types.en.md)** — native C99 representations, library-backed types, conversions and implementation code.
 - **[System operators](operators/sys.en.md)** — types, memory, names, compilation and serialization.
 

@@ -1,0 +1,117 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# One ledger per owner. Only the owner writes it during its turn. Each
+# pair of slots holds (peer NUL id NUL input NUL) and a separate reply.
+# Completed ids never expire while this service is running.
+MixReceipts:
+    import: @layout
+    import: @MixDirectory
+    Ledger:
+        slots :@@char 0
+        end :size_t 0U
+        used :size_t 0U
+        held :size_t 0U
+    ---
+    storage:
+        s :@Service
+        return: int
+        open:
+            if: s\ledger != 0
+                return: 0
+            model :@KernelLmx (cast: (@KernelLmx) @Ledger)
+            state :@Ledger (cast: (@Ledger) Arrays.duplicate_fields_to_ref_lmx\made(model))
+            if: state = 0
+                return: 0
+            state\slots := (cast: (@@char) c.calloc(8192U sizeof(@)))
+            if: state\slots = 0
+                return: 0
+            state\used := 8192U * sizeof(@)
+            s\ledger := state
+            return: 1
+        # Require this after a null lookup. An allocation error when making
+        # a caller-owned copy of an old receipt can also return null.
+        pending:
+            state :@Ledger (cast: (@Ledger) s\ledger)
+            return: state != 0 && state\held != 0U
+        close:
+            state :@Ledger (cast: (@Ledger) s\ledger)
+            if: state != 0
+                slots :@@char state\slots
+                i :size_t 0U
+                while: i < state\end
+                    c.free(slots[i])
+                    i += 1U
+                if: state\held != 0U
+                    c.free(slots[i])
+                c.free(slots)
+                state\slots := 0
+                s\ledger := 0
+            return: 1
+    request:
+        s :@Service
+        peer :@char
+        id :@char
+        input :@char
+        return: @char
+        lookup:
+            state :@Ledger (cast: (@Ledger) s\ledger)
+            if: state = 0 || state\held != 0U
+                return: c.strdup("receiptLimit")
+            slots :@@char state\slots
+            a :size_t c.strlen(peer) + 1U
+            b :size_t c.strlen(id) + 1U
+            i :size_t 0U
+            while: i < state\end
+                row :@char slots[i]
+                if: c.strcmp(row peer) = 0 && c.strcmp(row + a id) = 0
+                    if: c.strcmp(row + a + b input) != 0
+                        return: c.strdup("idConflict")
+                    if: slots[i + 1U] = 0
+                        return: c.strdup("receiptLimit")
+                    return: c.strdup(slots[i + 1U])
+                i += 2U
+            # Before admission keep room for a maximum HTTP reply (4 MiB
+            # plus NUL) within the 32 MiB budget. Only actual bytes count
+            # after save. The duplicate check above works even when full.
+            n :size_t c.strlen(input) + 1U
+            bytes :size_t a + b + n
+            if: i >= 8192U || state\used + bytes + 4194305U > 33554432U
+                return: c.strdup("receiptLimit")
+            copy :@char (cast: (@char) c.malloc(bytes))
+            if: copy = 0
+                return: c.strdup("receiptLimit")
+            c.memcpy(copy peer a)
+            c.memcpy(copy + a, id, b)
+            c.memcpy(copy + a + b, input, n)
+            slots[i] := copy
+            state\held := bytes
+            return: 0
+    result:
+        s :@Service
+        reply :@char
+        return: int
+        save:
+            state :@Ledger (cast: (@Ledger) s\ledger)
+            if: state = 0 || state\held = 0U
+                return: 0
+            slots :@@char state\slots
+            at :size_t state\end
+            if: reply = 0
+                c.free(slots[at])
+                slots[at] := 0
+                state\held := 0U
+                return: 1
+            # Commit the id before duplicating the answer. If duplication
+            # fails, the id stays occupied and cannot repeat the mutation.
+            state\end += 2U
+            state\used += state\held
+            state\held := 0U
+            size :size_t c.strlen(reply) + 1U
+            if: size > 4194305U
+                return: 0
+            slots[at + 1U] := c.strdup(reply)
+            if: slots[at + 1U] = 0
+                return: 0
+            state\used += size
+            return: 1

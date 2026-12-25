@@ -1,0 +1,91 @@
+include: "<cJSON.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# Wire values live for one HTTP request only.
+MixWire:
+    field:
+        obj :@c.cJSON
+        key :@char
+        return: @c.cJSON
+        get:
+            return: c.cJSON_GetObjectItemCaseSensitive(obj key)
+    string:
+        obj :@c.cJSON
+        key :@char
+        return: @char
+        read:
+            return: c.cJSON_GetStringValue(MixWire.field\get(obj key))
+    number:
+        obj :@c.cJSON
+        key :@char
+        absent :int
+        return: int
+        read:
+            node :@c.cJSON MixWire.field\get(obj key)
+            if: node = 0
+                return: absent
+            if: c.cJSON_IsNumber(node) = 0 || node\valueint < 0 || c.cJSON_GetNumberValue(node) != (cast: (double) node\valueint)
+                return: -1
+            return: node\valueint
+    error:
+        code :@char
+        revision :int
+        return: @c.cJSON
+        make:
+            result :@c.cJSON c.cJSON_CreateObject()
+            if: result = 0 || c.cJSON_AddBoolToObject(result "ok" 0) = 0 || c.cJSON_AddStringToObject(result "error" code) = 0 || c.cJSON_AddNumberToObject(result "revision" revision) = 0
+                c.cJSON_Delete(result)
+                return: 0
+            return: result
+    packet:
+        id :@char
+        value :@c.cJSON
+        relay :int
+        return: @char
+        render:
+            if: value = 0
+                return: 0
+            json :@char c.cJSON_PrintUnformatted(value)
+            literal :@char MessageValues.literal\quote(json)
+            c.cJSON_free(json)
+            if: literal = 0
+                return: 0
+            format :@char "message:\n    correlation: \"%s\"\n    expression:\n        result:\n            json: %s\n"
+            if: relay
+                format := "message:\n    id: \"%s\"\n    expression:\n        wwm:\n            paramsJson: %s\n"
+            size :size_t c.strlen(literal) + 192U
+            body :@char (cast: (@char) c.malloc(size))
+            if: body != 0
+                c.snprintf(body size format id literal)
+            c.free(literal)
+            return: body
+    local:
+        id :@char
+        value :@c.cJSON
+        return: @char
+        reply:
+            result :@char MixWire.packet\render(id value 0)
+            c.cJSON_Delete(value)
+            return: result
+    failure:
+        id :@char
+        issue :@char
+        return: @char
+        reply:
+            return: MixWire.local\reply(id MixWire.error\make(issue 0))
+    remote:
+        ip :@char
+        port :int
+        token :@char
+        id :@char
+        text :@char
+        return: @char
+        call:
+            body :@char MixPeer.remote\send(ip port token text)
+            prefix :[108]char
+            n :int c.snprintf(@prefix[0] 108U "message:\n    correlation: \"%s\"\n    expression:\n        result:\n" id)
+            if: body = 0 || n < 1 || n >= 108 || c.strncmp(body @prefix[0] (cast: (size_t) n)) != 0
+                c.free(body)
+                return: MixWire.failure\reply(id "outcomeUnknown")
+            return: body

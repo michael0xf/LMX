@@ -1,222 +1,212 @@
-include: "<stdio.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
-include: "<unistd.h>"
-include: "<sys/file.h>"
-include: "<sys/stat.h>"
+include: "<arpa/inet.h>"
 
-# A trusted local realm. This catalogue contains reservations and live
-# endpoints only. The owner opens a second, private database for its values.
+# A service knows its immediate neighbours only. Outgoing links supply a
+# destination. Incoming credentials identify callers, never a destination.
 MixDirectory:
     import: @layout
+    Link:
+        name :@char 0
+        ip :@char 0
+        port :int 0
+        token :@char 0
+        next :@ 0
+        refs :int 0
+        parent :@ 0
     Service:
-        db :@ 0
         name :@char 0
         token :@char 0
-        peer :@char 0
-        owner :int 0
+        ip :@char 0
         port :int 0
-        lock :int -1
+        parent :@Link 0
+        peer :@char 0
+        root :@ 0
+        job :@ 0
+        ledger :@ 0
+        owner :int 0
+        links :@Link 0
+        peers :@Link 0
+        outgoing :@char 0
+        incoming :@char 0
     ---
-    # Statements are static. All external strings are bound, including paths.
-    sql:
-        db :@
-        query :@char
-        a :@char
-        b :@char
-        d :@char
-        e :@char
-        return: @
-        start:
-            st :@ Sqlite.db_text_to_ref\prepare(db query)
-            if: st = 0
-                return: 0
-            if: (a != 0 && Sqlite.statement_place_text_to_int\bind(st 1 a) != 0) || (b != 0 && Sqlite.statement_place_text_to_int\bind(st 2 b) != 0) || (d != 0 && Sqlite.statement_place_text_to_int\bind(st 3 d) != 0) || (e != 0 && Sqlite.statement_place_text_to_int\bind(st 4 e) != 0)
-                Sqlite.statement_to_int\finalize(st)
-                return: 0
-            return: st
-    change:
-        db :@
-        query :@char
-        a :@char
-        b :@char
-        d :@char
-        e :@char
+    valid:
+        text :@char
         return: int
-        write:
-            st :@ MixDirectory.sql\start(db query a b d e)
-            if: st = 0
+        name:
+            if: text = 0 || text[0] = 0 || c.strlen(text) > 32U
                 return: 0
-            rc :int Sqlite.statement_to_int\step(st)
-            Sqlite.statement_to_int\finalize(st)
-            return: rc = c.SQLITE_DONE
-    read:
-        db :@
-        query :@char
-        a :@char
-        b :@char
-        return: @char
-        one:
-            st :@ MixDirectory.sql\start(db query a b 0 0)
-            if: st = 0
+            return: c.strspn(text "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") = c.strlen(text)
+        key:
+            if: text = 0 || c.strlen(text) < 16U || c.strlen(text) > 256U
                 return: 0
-            value :@char 0
-            rc :int Sqlite.statement_to_int\step(st)
-            if: rc = c.SQLITE_DONE
-                value := c.strdup("")
-            if: rc = c.SQLITE_ROW
-                p :@char (cast: (@char) c.sqlite3_column_text((cast: (@c.sqlite3_stmt) st) 0))
-                if: p != 0
-                    value := c.strdup(p)
-            Sqlite.statement_to_int\finalize(st)
-            return: value
-    # The realm owner serialises allocations. Explicit reservations need not
-    # fit the local counter. No slot is ever reclaimed when a server exits.
-    branch:
-        db :@
-        base :@char
-        digit :@char
-        return: @char
-        allocate:
-            path :[8193]char
-            while: 1
-                next :@char digit
-                if: digit = 0
-                    if: MixDirectory.change\write(db "INSERT INTO counters VALUES(?1,1) ON CONFLICT(base) DO UPDATE SET n=n+1" base 0 0 0) = 0
-                        return: 0
-                    next := MixDirectory.read\one(db "SELECT n FROM counters WHERE base=?1" base 0)
-                    if: next = 0
-                        return: 0
-                n :int c.snprintf(@path[0] 8193U "%s.%s" base next)
-                if: digit = 0
-                    c.free(next)
-                if: n < 1 || n > 8192 || MixPath.text\canonical(@path[0]) = 0
-                    return: 0
-                if: MixDirectory.change\write(db "INSERT OR IGNORE INTO slots VALUES(?1)" @path[0] 0 0 0) = 0
-                    return: 0
-                if: Sqlite.db_to_int\changes(db) = 1
-                    return: c.strdup(@path[0])
-                if: digit != 0
-                    return: 0
+            return: c.strspn(text "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~+/=") = c.strlen(text)
+        address:
+            bits :[4]byte
+            return: c.inet_pton(c.AF_INET text @bits[0]) = 1 && c.strcmp(text "0.0.0.0") != 0
+        port:
+            if: text[0] = 0 || c.strlen(text) > 5U || c.strspn(text "0123456789") != c.strlen(text)
+                return: -1
+            n :int c.atoi(text)
+            if: n > 65535
+                return: -1
+            return: n
+    list:
+        first :@Link
+        name :@char
+        return: @Link
+        named:
+            item :@Link first
+            while: item != 0
+                if: c.strcmp(item\name name) = 0
+                    return: item
+                item := (cast: (@Link) item\next)
             return: 0
-    # Resolve once. An owner with no live transport is still the owner.
-    route:
-        db :@
-        path :@char
-        return: @char
-        longest:
-            st :@ MixDirectory.sql\start(db "SELECT base,name FROM services WHERE host=name ORDER BY length(base) DESC" 0 0 0 0)
-            if: st = 0
-                return: 0
-            host :@char 0
-            row :@c.sqlite3_stmt (cast: (@c.sqlite3_stmt) st)
-            while: Sqlite.statement_to_int\step(st) = c.SQLITE_ROW
-                prefix :@char (cast: (@char) c.sqlite3_column_text(row 0))
-                if: prefix != 0 && MixPath.pair\covers(prefix path)
-                    host := c.strdup((cast: (@char) c.sqlite3_column_text(row 1)))
-                    break
-            Sqlite.statement_to_int\finalize(st)
-            return: host
-    member:
+    find:
         s :@Service
-        parent :@char
-        node :@char
+        name :@char
+        return: @Link
+        link:
+            if: name = 0
+                return: 0
+            return: MixDirectory.list\named(s\links name)
+    equal:
+        key :@char
+        candidate :@char
         return: int
-        register:
-            db :@ s\db
-            old :@char MixDirectory.read\one(db "SELECT host FROM services WHERE name=?1" s\name 0)
-            if: old = 0
+        test:
+            n :size_t c.strlen(key)
+            if: n != c.strlen(candidate)
                 return: 0
-            if: old[0] != 0
-                c.free(old)
-                # An omitted parent/number on restart reuses the reservation.
-                ok :@char MixDirectory.read\one(db "SELECT base FROM services WHERE name=?1 AND (parent=?2 OR ?2='')" s\name parent)
-                if: ok = 0
-                    return: 0
-                valid :int (cast: (int) (ok[0] != 0))
-                if: node != 0 && c.strcmp(node "auto") != 0 && c.strcmp(node "independent") != 0
-                    last :@char c.strrchr(ok '.')
-                    if: c.strcmp(ok node) != 0 && (last = 0 || c.strcmp(last + 1U node) != 0)
-                        valid := 0
-                c.free(ok)
-                return: valid
-            c.free(old)
-            if: node != 0 && c.strcmp(node "independent") = 0
-                return: MixBranch.root\reserve(db s\name s\name)
-            if: parent[0] = 0
-                parent := MixDirectory.read\one(db "SELECT name FROM services WHERE parent=''" 0 0)
-                if: parent = 0
-                    return: 0
-            if: parent[0] = 0
-                if: node = 0
-                    return: 0
-                if: c.strcmp(node "auto") = 0
-                    return: MixBranch.root\reserve(db s\name "")
-                return: MixDirectory.change\write(db "INSERT INTO services SELECT ?1,'',?2,?1,0 WHERE NOT EXISTS(SELECT 1 FROM services WHERE ?2=base OR substr(?2,1,length(base)+1)=base||'.')" s\name node 0 0) && Sqlite.db_to_int\changes(db) = 1
-            if: node = 0
-                if: MixDirectory.change\write(db "INSERT INTO services SELECT ?1,name,base,host,0 FROM services WHERE name=?2" s\name parent 0 0) = 0
-                    return: 0
-                return: Sqlite.db_to_int\changes(db) = 1
-            if: c.strcmp(node "auto") = 0
-                node := 0
+            diff :int 0
+            i :size_t 0U
+            while: i < n
+                diff := diff | (key[i] ^ candidate[i])
+                i += 1U
+            return: diff = 0
+    # A name is borrowed from the settings. No caller supplies its own name.
+    access:
+        s :@Service
+        token :@char
+        return: @char
+        peer:
+            if: s\token = 0 || token = 0
+                return: 0
+            result :@char 0
+            if: MixDirectory.equal\test(s\token token)
+                result := s\name
+            item :@Link s\peers
+            while: item != 0
+                if: MixDirectory.equal\test(item\token token)
+                    result := item\name
+                item := (cast: (@Link) item\next)
+            return: result
+    # Split one private copy per direction in place. '=' and '/' after
+    # the token starts are part of the credential (e.g. Base64 padding).
+    entries:
+        s :@Service
+        value :@char
+        outgoing :int
+        return: int
+        load:
+            if: value = 0 || value[0] = 0
+                return: 1
+            p :@char c.strdup(value)
+            if: p = 0
+                return: 0
+            if: outgoing
+                s\outgoing := p
             else:
-                if: c.strchr(node '.') != 0
+                s\incoming := p
+            while: p != 0
+                after :@char c.strchr(p ',')
+                if: after != 0
+                    after[0] := 0
+                    after := after + 1U
+                pair :@char c.strchr(p '=')
+                if: pair = 0
                     return: 0
-            base :@char MixDirectory.read\one(db "SELECT base FROM services WHERE name=?1" parent 0)
-            if: base = 0 || base[0] = 0
-                return: 0
-            allocated :@char MixDirectory.branch\allocate(db base node)
-            c.free(base)
-            if: allocated = 0
-                return: 0
-            success :int MixDirectory.change\write(db "INSERT INTO services VALUES(?1,?2,?3,?1,0)" s\name parent allocated 0)
-            c.free(allocated)
-            return: success
+                pair[0] := 0
+                if: MixDirectory.valid\name(p) = 0 || c.strcmp(p s\name) = 0
+                    return: 0
+                first :@Link s\peers
+                ip :@char 0
+                port :int 0
+                key :@char pair + 1U
+                if: outgoing
+                    first := s\links
+                    ip := key
+                    colon :@char c.strchr(ip ':')
+                    if: colon = 0
+                        return: 0
+                    colon[0] := 0
+                    number :@char colon + 1U
+                    slash :@char c.strchr(number '/')
+                    if: slash = 0
+                        return: 0
+                    slash[0] := 0
+                    key := slash + 1U
+                    port := MixDirectory.valid\port(number)
+                    if: port <= 0 || MixDirectory.valid\address(ip) = 0
+                        return: 0
+                if: MixDirectory.valid\key(key) = 0 || MixDirectory.list\named(first p) != 0
+                    return: 0
+                if: outgoing = 0 && MixDirectory.access\peer(s key) != 0
+                    return: 0
+                model :@KernelLmx (cast: (@KernelLmx) @Link)
+                item :@Link (cast: (@Link) Arrays.duplicate_fields_to_ref_lmx\made(model))
+                if: item = 0
+                    return: 0
+                item\name := p
+                item\ip := ip
+                item\port := port
+                item\token := key
+                item\next := first
+                if: outgoing
+                    s\links := item
+                else:
+                    s\peers := item
+                p := after
+            return: 1
+    # The service owns the two strings. Link records live in its arena.
+    # The application releases the document tree before closing settings.
     setup:
         s :@Service
         return: int
+        close:
+            s\links := 0
+            s\peers := 0
+            s\parent := 0
+            s\peer := 0
+            s\owner := 0
+            s\name := 0
+            s\token := 0
+            s\ip := 0
+            s\port := 0
+            c.free(s\incoming)
+            c.free(s\outgoing)
+            s\incoming := 0
+            s\outgoing := 0
+            return: 0
         start:
             s\name := c.getenv("LMX_WWM_SERVICE")
             s\token := c.getenv("LMX_WWM_TOKEN")
-            home :@char c.getenv("LMX_WWM_HOME")
-            if: s\name = 0 || c.strlen(s\name) = 0U || c.strlen(s\name) > 64U || c.strspn(s\name "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") != c.strlen(s\name)
-                return: 0
-            if: home = 0 || s\token = 0 || c.strlen(s\token) < 16U || c.strlen(s\token) > 256U || c.strpbrk(s\token "\r\n") != 0
-                return: 0
-            c.umask(63)
-            if: c.chdir(home) != 0
-                return: 0
-            key :[96]char
-            c.snprintf(@key[0] 96U "%s.lock" s\name)
-            s\lock := c.open(@key[0], c.O_RDWR | c.O_CREAT | c.O_NOFOLLOW, 384)
-            if: s\lock < 0 || c.flock(s\lock, c.LOCK_EX | c.LOCK_NB) != 0
-                return: 0
+            if: MixDirectory.valid\name(s\name) = 0 || MixDirectory.valid\key(s\token) = 0
+                return: MixDirectory.setup\close(s)
+            s\ip := c.getenv("LMX_WWM_BIND")
+            if: s\ip = 0
+                s\ip := "127.0.0.1"
+            number :@char c.getenv("LMX_WWM_PORT")
+            if: number != 0
+                s\port := MixDirectory.valid\port(number)
+            if: s\port < 0 || MixDirectory.valid\address(s\ip) = 0
+                return: MixDirectory.setup\close(s)
+            if: MixDirectory.entries\load(s c.getenv("LMX_WWM_LINKS") 1) = 0 || MixDirectory.entries\load(s c.getenv("LMX_WWM_PEERS") 0) = 0
+                return: MixDirectory.setup\close(s)
             parent :@char c.getenv("LMX_WWM_PARENT")
-            if: parent = 0
-                parent := ""
-            node :@char c.getenv("LMX_WWM_NODE")
-            if: node != 0 && c.strcmp(node "auto") != 0 && c.strcmp(node "independent") != 0
-                node := c.strdup(node)
-                if: node = 0 || c.strlen(node) > 8190U || MixPath.text\canonical(node) = 0
-                    return: 0
-            db :@ Sqlite.path_to_ref\open("world.sqlite")
-            if: db = 0
-                return: 0
-            s\db := db
-            schema :@char "PRAGMA busy_timeout=3000;BEGIN IMMEDIATE;CREATE TABLE IF NOT EXISTS services(name TEXT PRIMARY KEY,parent TEXT NOT NULL,base TEXT NOT NULL,host TEXT NOT NULL,port INTEGER NOT NULL);CREATE UNIQUE INDEX IF NOT EXISTS owners ON services(base) WHERE host=name;CREATE TABLE IF NOT EXISTS slots(path TEXT PRIMARY KEY);CREATE TABLE IF NOT EXISTS counters(base TEXT PRIMARY KEY,n INTEGER NOT NULL CHECK(typeof(n)='integer'));CREATE TABLE IF NOT EXISTS ticket(peer TEXT PRIMARY KEY,host TEXT,secret TEXT UNIQUE);CREATE TABLE IF NOT EXISTS mounts(path TEXT PRIMARY KEY,parent TEXT NOT NULL,base TEXT NOT NULL,active INTEGER NOT NULL);CREATE TABLE IF NOT EXISTS bindings(service TEXT,id TEXT,source TEXT,reply TEXT,PRIMARY KEY(service,id));CREATE TABLE IF NOT EXISTS creations(peer TEXT,id TEXT,host TEXT,PRIMARY KEY(peer,id));"
-            if: Sqlite.db_text_to_int\exec(db schema) != 0 || MixDirectory.member\register(s parent node) = 0
-                return: 0
-            host :@char MixDirectory.read\one(db "SELECT host FROM services WHERE name=?1" s\name 0)
-            if: host = 0
-                return: 0
-            s\owner := (cast: (int) (c.strcmp(host s\name) = 0))
-            c.free(host)
-            if: node != 0 && s\owner = 0
-                return: 0
-            if: MixDirectory.change\write(db "UPDATE services SET port=0 WHERE name=?1" s\name 0 0 0) = 0 || MixDirectory.change\write(db "DELETE FROM ticket WHERE peer=?1 OR host=?1" s\name 0 0 0) = 0
-                return: 0
-            if: Sqlite.db_text_to_int\exec(db "COMMIT") != 0
-                return: 0
-            Sqlite.db_to_int\close(db)
-            s\db := 0
+            if: parent != 0
+                s\parent := MixDirectory.find\link(s parent)
+                if: s\parent = 0
+                    return: MixDirectory.setup\close(s)
+            s\owner := (cast: (int) (s\parent = 0))
             return: 1

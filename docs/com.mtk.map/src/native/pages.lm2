@@ -1,0 +1,360 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# Positional profile for the Message port. A value is a reference owned by
+# the application. Pages never interpret it. The owner lends one scratch
+# location/receipt for the duration of its turn. No other turn can see it.
+MapTypes:
+    Doc:
+        id :int 0
+        scope :@Doc 0
+        document :@Doc 0
+        parent :@Doc 0
+        nextId :int 1
+        first :@Page 0
+        last :@Page 0
+        place :@Place 0
+        count :int 0
+        limit :int 4096
+        revision :int 0
+        txDepth :int 0
+        dirty :int 0
+        healthy :int 1
+        published :int 0
+        fresh :@Anchor 0
+        receipt :@Receipt 0
+        older :@Doc 0
+    Page:
+        document :@Doc 0
+        prev :@Page 0
+        next :@Page 0
+        used :int 0
+        held :int 0
+        slots :@@ 0
+        anchors :@@ 0
+        older :@Page 0
+    Place:
+        leaf :@Page 0
+        slot :int 0
+    Bounds:
+        head :@Anchor 0
+        tail :@Anchor 0
+    Anchor:
+        document :@Doc 0
+        scope :@Bounds 0
+        id :int 0
+        leaf :@Page 0
+        slot :int 0
+        registered :int 0
+        released :int 0
+        bias :int 1
+        attributes :@ 0
+        older :@Anchor 0
+    Edit:
+        baseRevision :int 0
+        begin :int 0
+        end :int 0
+        values :@Edit 0
+        items :@@ 0
+        n :int 0
+    Receipt:
+        documentId :int 0
+        revision :int 0
+        affected :int 0
+    Pool:
+        documents :@Doc 0
+        count :int 0
+        pages :@Page 0
+        spare :@Page 0
+        available :int 0
+        anchors :@Anchor 0
+        retired :@Anchor 0
+    ---
+MapPages:
+    import: @MapTypes
+    import: @layout
+    # All backing vectors are allocated before entering MapOwnerApply.
+    reserve:
+        required :int
+        return: int
+        pages:
+            pool :@Pool @(MapTypes\Pool)
+            while: pool\available < required
+                page :@Page (cast: (@Page) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @(MapTypes\Page))))
+                if: page = 0
+                    return: 0
+                page\older := pool\pages
+                pool\pages := page
+                page\slots := (cast: (@@) c.calloc(32U sizeof(@)))
+                page\anchors := (cast: (@@) c.calloc(256U sizeof(@)))
+                if: page\slots = 0 || page\anchors = 0
+                    return: 0
+                page\next := pool\spare
+                pool\spare := page
+                pool\available += 1
+            return: 1
+    book:
+        return: @Doc
+        create:
+            pool :@Pool @(MapTypes\Pool)
+            if: pool\count >= 1024 || MapPages\reserve\pages(1) = 0
+                return: 0
+            doc :@Doc (cast: (@Doc) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @(MapTypes\Doc))))
+            if: doc = 0
+                return: 0
+            pool\count += 1
+            doc\id := pool\count
+            doc\scope := doc
+            doc\document := doc
+            doc\older := pool\documents
+            pool\documents := doc
+            doc\place := @(MapTypes\Place)
+            doc\receipt := @(MapTypes\Receipt)
+            doc\first := MapPages\take\page(doc)
+            doc\last := doc\first
+            return: doc
+    take:
+        doc :@Doc
+        return: @Page
+        page:
+            pool :@Pool @(MapTypes\Pool)
+            leaf :@Page pool\spare
+            pool\spare := leaf\next
+            pool\available -= 1
+            leaf\document := doc
+            leaf\prev := 0
+            leaf\next := 0
+            leaf\used := 0
+            leaf\held := 0
+            return: leaf
+    prepare:
+        doc :@Doc
+        return: int
+        cursor:
+            pool :@Pool @(MapTypes\Pool)
+            cursor :@Anchor pool\retired
+            if: cursor = 0
+                cursor := (cast: (@Anchor) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @(MapTypes\Anchor))))
+                if: cursor = 0
+                    return: 0
+            else:
+                pool\retired := cursor\older
+            cursor\older := pool\anchors
+            pool\anchors := cursor
+            cursor\released := 0
+            doc\fresh := cursor
+            return: 1
+    retire:
+        cursor :@Anchor
+        release:
+            pool :@Pool @(MapTypes\Pool)
+            previous :@Anchor 0
+            current :@Anchor pool\anchors
+            while: current != 0 && current != cursor
+                previous := current
+                current := current\older
+            if: current != 0
+                if: previous = 0
+                    pool\anchors := current\older
+                else:
+                    previous\older := current\older
+                current\older := pool\retired
+                pool\retired := current
+    location:
+        doc :@Doc
+        index :int
+        return: @
+        get:
+            if: index < 0 || index >= doc\count
+                return: 0
+            at :@Place MapStorageLocate\locate(doc index 0)
+            leaf :@Page at\leaf
+            slots :@@ leaf\slots
+            return: slots[at\slot]
+            catch:
+                reason :@char
+                MapFailure:
+                    return: 0
+    storage:
+        close:
+            page :@Page MapTypes\Pool\pages
+            while: page != 0
+                c.free(page\slots)
+                c.free(page\anchors)
+                page := page\older
+MapReserve:
+    import: @MapTypes
+    leaf :@Page
+    n :int
+    reserve:
+        throws: copy(@MapThrows)
+        if: n > 256
+            throw: MapFailure((cast: (@char) "anchor capacity"))
+MapPush:
+    import: @MapTypes
+    leaf :@Page
+    cursor :@Anchor
+    push:
+        links :@@ leaf\anchors
+        links[leaf\held] := (cast: (@) cursor)
+        leaf\held += 1
+MapRemove:
+    import: @MapTypes
+    leaf :@Page
+    cursor :@Anchor
+    removeValue:
+        throws: copy(@MapThrows)
+        links :@@ leaf\anchors
+        i :int 0
+        while: i < leaf\held
+            if: links[i] = (cast: (@) cursor)
+                leaf\held -= 1
+                links[i] := links[leaf\held]
+                links[leaf\held] := 0
+                return
+            i += 1
+        throw: MapFailure((cast: (@char) "unregistered anchor"))
+MapVectorCreate:
+    return: @
+    create:
+        # Empty attribute vector. This profile admits unmarked values only.
+        return: 0
+MapVectorSize:
+    import: @MapTypes
+    values :@Edit
+    return: int
+    size:
+        return: values\n
+MapVectorGet:
+    import: @MapTypes
+    values :@Edit
+    i :int
+    return: @
+    get:
+        items :@@ values\items
+        return: items[i]
+MapStorageAdmitValues:
+    import: @MapTypes
+    doc :@Doc
+    values :@Edit
+    return: @Edit
+    admitValues:
+        throws: copy(@MapThrows)
+        if: values\n < 0 || (values\n != 0 && values\items = 0) || values\n > doc\limit
+            throw: MapFailure((cast: (@char) "value vector"))
+        # A full leaf splits in halves. At most one first split and one
+        # further split per 16 inserted values, plus the other boundary.
+        if: MapPages.reserve\pages(2 + values\n / 16) = 0
+            throw: MapFailure((cast: (@char) "page capacity"))
+        return: values
+MapTreeBegin:
+    import: @MapTypes
+    doc :@Doc
+    origin :int
+    begin:
+        throws: copy(@MapThrows)
+        if: doc\revision = 2147483647 || doc\txDepth != 0 || origin != 1
+            throw: MapFailure((cast: (@char) "invalid edit turn"))
+        doc\txDepth := 1
+        doc\dirty := 0
+MapTreeCommit:
+    import: @MapTypes
+    doc :@Doc
+    commit:
+        if: doc\dirty
+            doc\revision += 1
+        doc\txDepth := 0
+MapOwnerPublish:
+    import: @MapTypes
+    doc :@Doc
+    publish:
+        doc\published := doc\revision
+MapTagNormalize:
+    import: @MapTypes
+    doc :@Doc
+    normalize:
+        # No marks are admitted. Normalize the two faces of a page boundary.
+        throws: copy(@MapThrows)
+        page :@Page doc\first
+        while: page != 0
+            MapStorageBoundary\boundary(page\prev page)
+            page := page\next
+MapStorageUnlinkNode:
+    import: @MapTypes
+    leaf :@Page
+    unlinkNode:
+        pool :@Pool @(MapTypes\Pool)
+        leaf\next := pool\spare
+        pool\spare := leaf
+        pool\available += 1
+MapTreeInsert:
+    import: @MapTypes
+    doc :@Doc
+    position :int
+    value :@
+    insert:
+        throws: copy(@MapThrows)
+        at :@Place MapStorageLocate\locate(doc position 1)
+        leaf :@Page at\leaf
+        slot :int at\slot
+        cells :@@ leaf\slots
+        if: leaf\used = 32
+            sibling :@Page MapPages.take\page(doc)
+            after :@Page leaf\next
+            sibling\prev := leaf
+            sibling\next := after
+            leaf\next := sibling
+            if: after != 0
+                after\prev := sibling
+            else:
+                doc\last := sibling
+            tail :@@ sibling\slots
+            c.memcpy(tail @cells[16] 16U * sizeof(@))
+            leaf\used := 16
+            sibling\used := 16
+            MapAnchorsSplit\move(leaf sibling 16)
+            if: slot > 16
+                leaf := sibling
+                slot -= 16
+                cells := tail
+        MapStorageBoundary\boundary(leaf\prev leaf)
+        MapAnchorsInserted\shift(leaf slot)
+        i :int leaf\used
+        while: i > slot
+            cells[i] := cells[i - 1]
+            i -= 1
+        cells[slot] := value
+        leaf\used += 1
+        doc\count += 1
+        doc\dirty := 1
+MapTreeErase:
+    import: @MapTypes
+    doc :@Doc
+    begin :int
+    end :int
+    erase:
+        throws: copy(@MapThrows)
+        n :int end - begin
+        while: n > 0
+            where :@Place MapStorageLocate\locate(doc begin 0)
+            leaf :@Page where\leaf
+            slot :int where\slot
+            cells :@@ leaf\slots
+            i :int slot
+            leaf\used -= 1
+            while: i < leaf\used
+                cells[i] := cells[i + 1]
+                i += 1
+            MapAnchorsErased\shift(leaf slot)
+            doc\count -= 1
+            MapStorageDropEmpty\dropEmpty(leaf)
+            doc\dirty := 1
+            n -= 1
+MapAnchorAt:
+    import: @MapTypes
+    leaf :@Page
+    i :int
+    return: @Anchor
+    read:
+        links :@@ leaf\anchors
+        return: (cast: (@Anchor) links[i])

@@ -235,17 +235,58 @@ Each actor has a [conversion table](../LMX_semantics.en.md#conversion-context) i
 
 [Message exchange and ownership](message.en.md#base-message-operations)
 
-<a id="door-api"></a>
-### Receiving messages with `door`
+<a id="system-endpoints"></a>
+### System HTTP interfaces
 
-[The `door` package](../../lmx-dev/libraries/door/README.md) reads a `message` and passes its expression to a method selected by the application. The [Mix editor](#wwm-api) and the [agent interface](#mcp-api) use the same message format. Each has its own handler, permissions and receipts.
+An application can expose two interfaces, each with its own permissions. A `GET` request describes the selected interface. A `POST` to the same address carries one [LMX message](message.en.md#base-message-operations) with the content type `application/lmx`.
+
+| Path | Purpose |
+| --- | --- |
+| [`/mcp`](#mcp-api) | Discover application features, retrieve data and call a tool |
+| [`/wwm`](#wwm-api) | Open a Mix document and read or edit it with other participants |
+
+<a id="door-api"></a>
+Inside the application, [the `door` package](../../lmx-dev/libraries/door/README.md) parses `message` and passes its `expression` field to the handler for the selected interface. The package itself opens no network connections and defines no HTTP paths.
 
 **Local client.** In the [counter example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/door/examples/counter.lm2), `door.answered()` accepts complete LMX documents from standard input. The owner executes them on its turn. Within a document, `door.tell(x)` sends the value of `x` to the caller. This input is for trusted programs allowed to execute code. The HTTP handler at `/mcp` checks each request against the permitted operations.
 
 <a id="wwm-api"></a>
-### Shared Mix documents
+### The `wwm` package. Editing a shared Mix document
 
-The [World Wide Mix service](../../docs/com.mtk.map/http/shared/README.md) accepts LMX messages at `/wwm`. The application calls `wwm.start\run()`. An editor opens a document by its numeric path. For example, `3.17.4.1` identifies the document and cursor position 1 identifies the gap between its first two cells. [Attaching a branch](../../lmx-dev/libraries/wwm/README.md) gives the same data an additional path.
+The application calls `wwm.start\run()` to start the [World Wide Mix service](../../docs/com.mtk.map/http/shared/README.md). The service keeps the document and the readers’ cursors in memory. A cursor marks a gap between cells and moves as the document changes.
+
+Suppose the first cell of the root contains a document with two lines. The editor sends an `open` request to `/wwm`. The `path` field selects the document by cell index. The `position` field selects the insertion point within that document. Both count from zero.
+
+```lmx
+message:
+    id: "anna-1"
+    expression:
+        wwm:
+            op: "open"
+            path: "0"
+            position: 1
+            bias: "left"
+```
+
+The editor reads `cursor` and `revision` from the JSON string in the reply’s `expression.result.json` field. Suppose their values are `"c1"` and `0`. The next message inserts a line between the two existing lines. Setting `remove` to zero keeps both original lines.
+
+```lmx
+message:
+    id: "anna-2"
+    expression:
+        wwm:
+            op: "edit"
+            cursor: "c1"
+            baseRevision: 0
+            remove: 0
+            cells: ["Today"]
+```
+
+With `bias: "left"` the cursor stays before the inserted line. With `"right"` it moves past that line. If another participant has already changed the document, the service returns `staleRevision`. Use `snapshot` with the same cursor to read the current version and check the insertion point.
+
+**When to use a path.** Each number in `path` is a current index in an array of cells. Inserting a cell before the document in the root changes its path from `"0"` to `"1"`. The open cursor still refers to the same document. The `edit`, `move` and `close` operations need no path. Pass the cursor to `address` to compute the current path.
+
+To navigate within a [Mix branch](../../lmx-dev/libraries/wwm/README.md), pass the parent document’s cursor in `from`. An `open` request with the relative path `path: "2"` then opens the document in the parent’s third cell.
 
 <a id="mcp-api"></a>
 ### The `mcp` package. A text interface to an application

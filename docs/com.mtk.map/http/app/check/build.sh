@@ -18,6 +18,9 @@ for module in ${MODULES:-docs/com.mtk.map/http/app/check/site.lm2}; do
 done
 for package in ${EXTRA_PACKAGES:-}; do
     cp "$ROOT/lmx-dev/libraries/$package/"*.lm2 "$OUT/src/modules/" || exit 2
+    if [ "$package" = wwm ]; then
+        sh "$ROOT/docs/com.mtk.map/src/native/bind.sh" "$OUT/src/modules" || exit 2
+    fi
 done
 recipe=$APP/check/recipe.lm2
 program=$ROOT/${PROGRAM:-docs/com.mtk.map/http/app/check/program.lm2}

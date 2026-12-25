@@ -1,0 +1,269 @@
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+MixRoute:
+    import: @MixDirectory
+    import: @MixData
+    import: @MapTypes
+    member:
+        s :@Service
+        return: @c.cJSON
+        describe:
+            result :@c.cJSON c.cJSON_CreateObject()
+            name :@char s\name
+            if: s\owner = 0
+                p :@Link s\parent
+                name := p\name
+            c.cJSON_AddBoolToObject(result "ok" 1)
+            c.cJSON_AddBoolToObject(result "node" s\owner)
+            c.cJSON_AddStringToObject(result "service" s\name)
+            c.cJSON_AddStringToObject(result "owner" name)
+            return: result
+    # A cursor carries only a sequence of neighbour names and an owner
+    # handle. It never carries an index. A link must still be attached.
+    relay:
+        s :@Service
+        job :@Job
+        link :@Link
+        tail :@char
+        peer :@char
+        route :@char
+        base :@char
+        return: @char
+        send:
+            id :@char job\id
+            if: link = 0 || link\refs <= 0
+                return: MixWire.failure\reply(id "noRoute")
+            # No network address is accepted from a message. Bound the
+            # trusted forwarder chain and refuse a return to a caller.
+            next :[1089]char
+            n :int c.snprintf(@next[0] 1089U "%s%s/" route link\name)
+            if: n <= 0 || n > 1024 || c.strlen(peer) > 960U
+                return: MixWire.failure\reply(id "tooDeep")
+            p :@char peer
+            length :size_t c.strlen(link\name)
+            while: p != 0
+                if: c.strncmp(p link\name length) = 0 && (p[length] = 0 || p[length] = '/')
+                    return: MixWire.failure\reply(id "cycle")
+                p := c.strchr(p '/')
+                if: p != 0
+                    p := p + 1U
+            args :@c.cJSON (cast: (@c.cJSON) job\parameters)
+            op :@char MixWire.string\read(args "op")
+            if: c.strcmp(op "attach") = 0 || c.strcmp(op "detach") = 0
+                return: MixWire.failure\reply(id "denied")
+            packet :@c.cJSON c.cJSON_Duplicate(args 1)
+            if: packet = 0
+                return: 0
+            c.cJSON_DeleteItemFromObjectCaseSensitive(packet "path")
+            c.cJSON_DeleteItemFromObjectCaseSensitive(packet "_via")
+            c.cJSON_DeleteItemFromObjectCaseSensitive(packet "_route")
+            c.cJSON_DeleteItemFromObjectCaseSensitive(packet "_base")
+            if: tail != 0 && tail[0] != 0
+                c.cJSON_AddStringToObject(packet "path" tail)
+            c.cJSON_AddStringToObject(packet "_via" peer)
+            c.cJSON_AddStringToObject(packet "_route" @next[0])
+            if: c.strcmp(op "address") = 0
+                parent :@Doc (cast: (@Doc) link\parent)
+                slot :int MixBranch.index\find(parent 0 link)
+                prefix :@char MixBranch.address\spell(parent slot base)
+                if: prefix = 0
+                    c.cJSON_Delete(packet)
+                    return: MixWire.failure\reply(id "badPath")
+                c.cJSON_AddStringToObject(packet "_base" prefix)
+                c.free(prefix)
+            if: c.strcmp(op "create") = 0 && base != 0
+                # Preserve the caller's relative parent path for the reply.
+                c.cJSON_AddStringToObject(packet "_base" base)
+            body :@char MixWire.packet\render(id packet 1)
+            c.cJSON_Delete(packet)
+            if: body = 0
+                return: 0
+            result :@char MixWire.remote\call(link\ip link\port link\token id body)
+            c.free(body)
+            return: result
+    handle:
+        s :@Service
+        job :@Job
+        peer :@char
+        key :@char
+        route :@char
+        base :@char
+        op :@char
+        return: @char
+        use:
+            id :@char job\id
+            args :@c.cJSON (cast: (@c.cJSON) job\parameters)
+            from :@char MixWire.string\read(args "from")
+            if: MixWire.field\get(args "from") != 0 && MixWire.field\get(args "cursor") != 0
+                return: MixWire.failure\reply(id "invalidRequest")
+            off :size_t c.strlen(route)
+            if: c.strncmp(key route off) != 0
+                return: MixWire.failure\reply(id "unknownCursor")
+            start :@char key + off
+            end :@char c.strchr(start '/')
+            if: end != 0
+                end[0] := 0
+                link :@Link MixDirectory.find\link(s start)
+                end[0] := '/'
+                tail :@char 0
+                if: from != 0
+                    tail := MixWire.string\read(args "path")
+                return: MixRoute.relay\send(s job link tail peer route base)
+            h :@Handle MixCursor.lookup\find(peer key)
+            if: h = 0
+                return: MixWire.failure\reply(id "unknownCursor")
+            anchor :@Anchor (cast: (@Anchor) h\anchor)
+            doc :@Doc anchor\document
+            if: from != 0
+                return: MixRoute.relative\read(s job peer route base op doc)
+            if: c.strcmp(op "address") = 0
+                return: MixWire.local\reply(id MixBranch.reply\pathOf(MixBranch.address\spell(doc -1 base) 0))
+            return: MixWire.local\reply(id MixCursor.operation\apply(doc h peer route op (cast: (@c.cJSON) job\parameters)))
+    walk:
+        s :@Service
+        job :@Job
+        peer :@char
+        route :@char
+        base :@char
+        op :@char
+        return: @char
+        resolve:
+            id :@char job\id
+            args :@c.cJSON (cast: (@c.cJSON) job\parameters)
+            key :@char MixWire.string\read(args "cursor")
+            # Cursor operations bypass traversal altogether. A former path,
+            # even if supplied by a client, never selects another document.
+            if: key != 0
+                return: MixRoute.handle\use(s job peer key route base op)
+            if: MixWire.field\get(args "cursor") != 0
+                return: MixWire.failure\reply(id "unknownCursor")
+            p :@char MixWire.string\read(args "path")
+            if: MixWire.field\get(args "path") != 0
+                if: p = 0 || c.strlen(p) > 8192U || MixPath.text\canonical(p) = 0
+                    return: MixWire.failure\reply(id "badPath")
+            if: base = 0 && (c.strcmp(op "create") = 0 || c.strcmp(op "attach") = 0)
+                base := p
+            context :@char MixWire.string\read(args "from")
+            if: MixWire.field\get(args "from") != 0
+                if: context = 0 || (c.strcmp(op "open") != 0 && c.strcmp(op "snapshot") != 0 && c.strcmp(op "create") != 0)
+                    return: MixWire.failure\reply(id "invalidRequest")
+                return: MixRoute.handle\use(s job peer context route base op)
+            return: MixRoute.relative\read(s job peer route base op (cast: (@Doc) s\root))
+    relative:
+        s :@Service
+        job :@Job
+        peer :@char
+        route :@char
+        base :@char
+        op :@char
+        doc :@Doc
+        return: @char
+        read:
+            id :@char job\id
+            args :@c.cJSON (cast: (@c.cJSON) job\parameters)
+            p :@char MixWire.string\read(args "path")
+            while: p != 0 && p[0] != 0
+                index :int 0
+                while: p[0] >= '0' && p[0] <= '9'
+                    index := index * 10 + (p[0] - '0')
+                    if: index >= doc\count
+                        return: MixWire.failure\reply(id "noRoute")
+                    p := p + 1U
+                if: p[0] = '.'
+                    p := p + 1U
+                item :@Value MixStore.slot\read(doc index)
+                if: item = 0
+                    return: MixWire.failure\reply(id "noRoute")
+                if: item\link != 0
+                    c.cJSON_DeleteItemFromObjectCaseSensitive(args "from")
+                    link :@Link (cast: (@Link) item\link)
+                    if: p[0] = 0 && c.strcmp(op "detach") = 0
+                        return: MixWire.local\reply(id MixBranch.unplug\detach(doc index link MixWire.string\read(args "path")))
+                    return: MixRoute.relay\send(s job link p peer route base)
+                doc := (cast: (@Doc) item\child)
+                if: doc = 0
+                    return: MixWire.failure\reply(id "noRoute")
+            if: c.strcmp(op "detach") = 0
+                return: MixWire.failure\reply(id "noRoute")
+            if: c.strcmp(op "create") = 0 || c.strcmp(op "attach") = 0
+                return: MixWire.local\reply(id MixBranch.child\add(s doc op args base))
+            return: MixWire.local\reply(id MixCursor.operation\apply(doc 0 peer route op args))
+    action:
+        s :@Service
+        job :@Job
+        peer :@char
+        route :@char
+        base :@char
+        return: @char
+        run:
+            id :@char job\id
+            args :@c.cJSON (cast: (@c.cJSON) job\parameters)
+            op :@char MixWire.string\read(args "op")
+            if: op = 0
+                return: MixWire.failure\reply(id "invalidRequest")
+            if: s\name != s\peer && (c.strcmp(op "branch") = 0 || c.strcmp(op "attach") = 0 || c.strcmp(op "detach") = 0)
+                return: MixWire.failure\reply(id "denied")
+            if: c.strcmp(op "finish") = 0
+                if: s\name != s\peer
+                    return: MixWire.failure\reply(id "denied")
+                job\finish := 1
+                return: MixWire.local\reply(id MixRoute.member\describe(s))
+            if: c.strcmp(op "branch") = 0
+                s\owner := 1
+                return: MixWire.local\reply(id MixRoute.member\describe(s))
+            if: c.strcmp(op "node") = 0
+                return: MixWire.local\reply(id MixRoute.member\describe(s))
+            if: s\owner = 0
+                if: s\name != s\peer
+                    return: MixWire.failure\reply(id "noRoute")
+                parent :@Link s\parent
+                return: MixWire.remote\call(parent\ip parent\port parent\token id job\input)
+            # An editor which gains a local root must keep its existing
+            # cursors. Reserve ~ for handles issued through the new root.
+            if: s\parent != 0 && s\name = s\peer
+                key :@char MixWire.string\read(args "cursor")
+                if: key = 0
+                    key := MixWire.string\read(args "from")
+                if: key != 0 && key[0] != '~'
+                    upstream :@Link s\parent
+                    return: MixWire.remote\call(upstream\ip upstream\port upstream\token id job\input)
+                route := "~"
+            return: MixRoute.walk\resolve(s job peer route base op)
+    request:
+        s :@Service
+        job :@Job
+        return: @char
+        serve:
+            args :@c.cJSON (cast: (@c.cJSON) job\parameters)
+            peer :@char s\peer
+            via :@char MixWire.string\read(args "_via")
+            route :@char MixWire.string\read(args "_route")
+            base :@char MixWire.string\read(args "_base")
+            sender :[1089]char
+            if: via != 0 || route != 0 || base != 0
+                if: s\name = peer || via = 0 || route = 0 || c.strlen(via) > 1024U || c.strlen(route) > 1024U
+                    return: MixWire.failure\reply(job\id "denied")
+                if: base != 0 && (c.strlen(base) > 8192U || MixPath.text\canonical(base) = 0)
+                    return: MixWire.failure\reply(job\id "badPath")
+                c.snprintf(@sender[0] 1089U "%s/%s" peer via)
+                peer := @sender[0]
+            else:
+                route := ""
+            old :@char MixReceipts.request\lookup(s peer job\id job\input)
+            if: old != 0
+                if: c.strncmp(old "message:" 8U) = 0
+                    return: old
+                refusal :@char MixWire.failure\reply(job\id old)
+                c.free(old)
+                return: refusal
+            if: MixReceipts.storage\pending(s) = 0
+                return: MixWire.failure\reply(job\id "receiptLimit")
+            result :@char MixRoute.action\run(s job peer route base)
+            if: result = 0
+                MixReceipts.result\save(s "outcomeUnknown")
+            else:
+                MixReceipts.result\save(s result)
+            return: result

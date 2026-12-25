@@ -20,7 +20,8 @@ MapCursorCheck:
         throws: copy(@MapThrows)
         if: cursor\released != 0 || cursor\registered = 0 || cursor\leaf = MapNil
             throw: MapFailure("released cursor")
-        if: cursor\slot < 0 || cursor\slot > length(cursor\leaf\slots) || cursor\leaf\document != cursor\document
+        leaf :@ cursor\leaf
+        if: cursor\slot < 0 || cursor\slot > length(leaf\slots) || leaf\document != cursor\document
             throw: MapFailure("cursor placement")
         return: cursor
 
@@ -31,9 +32,12 @@ MapCursorPosition:
         throws: copy(@MapThrows)
         MapCursor\check(cursor)
         position :int cursor\slot
-        leaf :@ cursor\leaf\prev
+        document :@ cursor\document
+        scope :@ document\scope
+        leaf :@ cursor\leaf
+        leaf := leaf\prev
         while: leaf != MapNil
-            position := MapSize\sum(position, length(leaf\slots), cursor\document\scope\limit)
+            position := MapSize\sum(position, length(leaf\slots), scope\limit)
             leaf := leaf\prev
         return: position
 
@@ -61,8 +65,11 @@ MapCursorMove:
     move:
         throws: copy(@MapThrows)
         MapCursor\check(cursor)
-        if: cursor\scope != MapNil
-            if: position < MapCursor\position(cursor\scope\head) || position > MapCursor\position(cursor\scope\tail)
+        bounds :@ cursor\scope
+        if: bounds != MapNil
+            first :int MapCursor\position(bounds\head)
+            last :int MapCursor\position(bounds\tail)
+            if: position < first || position > last
                 throw: MapFailure("cursor escaped child document")
         ---
         location :@ MapStorage\locate(cursor\document, position, 1)
@@ -74,8 +81,9 @@ MapCursorRelease:
     release:
         throws: copy(@MapThrows)
         if: cursor\released = 0
-            if: cursor\leaf != MapNil
-                MapVector\removeValue(cursor\leaf\anchors, cursor)
+            leaf :@ cursor\leaf
+            if: leaf != MapNil
+                MapVector\removeValue(leaf\anchors, cursor)
             cursor\leaf := MapNil
             cursor\registered := 0
             cursor\released := 1

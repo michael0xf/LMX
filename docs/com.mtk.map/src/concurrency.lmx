@@ -108,10 +108,12 @@ MapOwnerApply:
             throw: MapFailure("owner recovery required")
         if: request\baseRevision != document\revision
             throw: MapFailure("stale edit revision")
-        if: request\begin < 0 || request\end < request\begin || request\end > MapTree\length(document)
+        count :int MapTree\length(document)
+        if: request\begin < 0 || request\end < request\begin || request\end > count
             throw: MapFailure("edit range")
         values :@ MapStorage\admitValues(document, request\values)
-        MapSize\sum(MapTree\length(document) - (request\end - request\begin), MapVector\size(values), document\scope\limit)
+        scope :@ document\scope
+        MapSize\sum(MapTree\length(document) - (request\end - request\begin), MapVector\size(values), scope\limit)
         receipt :@ (merge(@MapEditReceipt, ()))
         # Failure after mutation is NOT rollback. A failed owner remains marked
         # unhealthy and retains its pending/event state for explicit recovery.

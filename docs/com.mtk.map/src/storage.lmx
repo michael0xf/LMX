@@ -285,8 +285,9 @@ MapStorageLocate:
             throw: MapFailure("document position")
         if: allowEnd != 0 && position = document\count
             last :@ (merge(@MapLocationModel, ()))
-            last\leaf := document\last
-            last\slot := length(document\last\slots)
+            tail :@ document\last
+            last\leaf := tail
+            last\slot := length(tail\slots)
             return: last
         leaf :@ document\first
         remaining :int position
@@ -321,14 +322,30 @@ MapStorageMoveAnchor:
             cursor\slot := slot
             return: cursor
         MapVector\reserve(leaf\anchors, MapSize\sum(length(leaf\anchors), 1))
-        if: cursor\registered != 0 && cursor\leaf != MapNil
-            MapVector\removeValue(cursor\leaf\anchors, cursor)
+        previous :@ cursor\leaf
+        if: cursor\registered != 0 && previous != MapNil
+            MapVector\removeValue(previous\anchors, cursor)
         cursor\leaf := leaf
         cursor\document := leaf\document
         cursor\slot := slot
         MapVector\push(leaf\anchors, cursor)
         cursor\registered := 1
         return: cursor
+
+MapAnchorsSplit:
+    leaf :@
+    sibling :@
+    at :int
+    move:
+        throws: copy(@MapThrows)
+        i :int 0
+        while: i < length(leaf\anchors)
+            cursor :@ leaf\anchors[i]
+            if: cursor\slot > at || (cursor\slot = at && cursor\bias != 0)
+                MapStorage\moveAnchor(cursor, sibling, cursor\slot - at)
+            else:
+                i += 1
+        ---
 
 MapStorageSplitLeaf:
     leaf :@
@@ -351,14 +368,7 @@ MapStorageSplitLeaf:
         else:
             leaf\document\last := sibling
         leaf\next := sibling
-        i :int 0
-        while: i < length(leaf\anchors)
-            cursor :@ leaf\anchors[i]
-            if: cursor\slot > at || (cursor\slot = at && cursor\bias != 0)
-                MapStorage\moveAnchor(cursor, sibling, cursor\slot - at)
-            else:
-                i += 1
-        ---
+        MapAnchorsSplit\move(leaf, sibling, at)
         return: sibling
 
 MapStorageBoundary:
@@ -537,6 +547,28 @@ MapTreeAcknowledge:
         MapVector\erase(document\events, 0, amount)
         return: amount
 
+MapAnchorsInserted:
+    leaf :@
+    slot :int
+    shift:
+        i :int 0
+        while: i < length(leaf\anchors)
+            cursor :@ leaf\anchors[i]
+            if: cursor\slot > slot || (cursor\slot = slot && cursor\bias != 0)
+                cursor\slot += 1
+            i += 1
+
+MapAnchorsErased:
+    leaf :@
+    slot :int
+    shift:
+        i :int 0
+        while: i < length(leaf\anchors)
+            cursor :@ leaf\anchors[i]
+            if: cursor\slot > slot
+                cursor\slot -= 1
+            i += 1
+
 MapTreeInsert:
     document :@
     position :int
@@ -563,12 +595,7 @@ MapTreeInsert:
                 slot -= half
         ---
         MapStorage\boundary(leaf\prev, leaf)
-        i :int 0
-        while: i < length(leaf\anchors)
-            cursor :@ leaf\anchors[i]
-            if: cursor\slot > slot || (cursor\slot = slot && cursor\bias != 0)
-                cursor\slot += 1
-            i += 1
+        MapAnchorsInserted\shift(leaf, slot)
         MapVector\insert(leaf\slots, slot, cell)
         MapStorage\renumber(leaf, slot)
         document\count := newLength
@@ -589,12 +616,7 @@ MapStorageEraseOne:
         slot :int location\slot
         cell :@ MapVector\remove(leaf\slots, slot)
         MapStorage\renumber(leaf, slot)
-        i :int 0
-        while: i < length(leaf\anchors)
-            cursor :@ leaf\anchors[i]
-            if: cursor\slot > slot
-                cursor\slot -= 1
-            i += 1
+        MapAnchorsErased\shift(leaf, slot)
         cell\leaf := MapNil
         cell\index := 0
         document\count -= 1

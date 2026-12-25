@@ -10,7 +10,7 @@ include: "<sys/socket.h>"
 include: "<sys/select.h>"
 include: "<llhttp.h>"
 
-# Synchronous POSIX transport for the separate peer process. One exchange
+# Synchronous POSIX transport for a configured IPv4 peer. One exchange
 # has one deadline, even if the other end sends one byte at a time.
 MixPeer:
     import: @layout
@@ -78,14 +78,15 @@ MixPeer:
                     return: c.MSG_NOSIGNAL
                 ---
             ---
-    local:
+    socket:
         fd :int
+        address :@byte
         port :int
         deadline :uint64_t
         return: int
         connect:
-            # sockaddr_in in the Linux and Darwin ABI. The only address is
-            # IPv4 loopback. No hostname, URL or redirect from a message.
+            # sockaddr_in in the Linux and Darwin ABI. Address and port
+            # come from the same configured endpoint used in Host.
             words :[4]uint32_t
             bytes :@char (cast: (@char) @words[0])
             c.memset(bytes 0 16U)
@@ -93,8 +94,7 @@ MixPeer:
                 return: 0
             service :c.in_port_t c.htons(port)
             c.memcpy(bytes + 2U, @service, sizeof(c.in_port_t))
-            if: c.inet_pton(c.AF_INET, "127.0.0.1", bytes + 4U) != 1
-                return: 0
+            c.memcpy(bytes + 4U, address, 4U)
             if: c.fcntl(fd c.F_SETFD c.FD_CLOEXEC) != 0 || c.fcntl(fd c.F_SETFL c.O_NONBLOCK) != 0
                 return: 0
             if: c.connect(fd (cast: (@) bytes) 16U) = 0
@@ -128,7 +128,20 @@ MixPeer:
         body :@char
         return: @char
         send:
-            if: port < 1 || port > 65535 || token = 0 || body = 0 || token[0] = 0
+            return: MixPeer.remote\send("127.0.0.1" port token body)
+    remote:
+        ip :@char
+        port :int
+        token :@char
+        body :@char
+        return: @char
+        send:
+            if: ip = 0 || port < 1 || port > 65535 || token = 0 || body = 0 || token[0] = 0
+                return: 0
+            # Validate both header fields before constructing the request.
+            # No host name lookup, URL parsing or redirection.
+            address :[4]byte
+            if: c.inet_pton(c.AF_INET ip @address[0]) != 1 || c.strcmp(ip "0.0.0.0") = 0
                 return: 0
             if: c.strspn(token "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~+/=") != c.strlen(token)
                 return: 0
@@ -136,7 +149,7 @@ MixPeer:
             if: n = 0U || n > 131072U
                 return: 0
             head :[4096]char
-            length :int c.snprintf(@head[0] 4096U "POST /wwm HTTP/1.1\r\nHost: 127.0.0.1:%d\r\nAuthorization: Bearer %s\r\nContent-Type: application/lmx\r\nContent-Length: %zu\r\nConnection: close\r\n\r\n" port token n)
+            length :int c.snprintf(@head[0] 4096U "POST /wwm HTTP/1.1\r\nHost: %s:%d\r\nAuthorization: Bearer %s\r\nContent-Type: application/lmx\r\nContent-Length: %zu\r\nConnection: close\r\n\r\n" ip port token n)
             if: length <= 0 || length >= 4096
                 return: 0
             fd :int c.socket(c.AF_INET c.SOCK_STREAM 0)
@@ -144,7 +157,7 @@ MixPeer:
                 return: 0
             deadline :uint64_t Platform.uint64_t\read() + 5000U
             result :@char 0
-            if: MixPeer.local\connect(fd port deadline) && MixPeer.write\all(fd deadline @head[0] (cast: (size_t) length)) && MixPeer.write\all(fd deadline body n)
+            if: MixPeer.socket\connect(fd @address[0] port deadline) && MixPeer.write\all(fd deadline @head[0] (cast: (size_t) length)) && MixPeer.write\all(fd deadline body n)
                 result := MixPeer.reply\read(fd deadline)
             c.close(fd)
             return: result

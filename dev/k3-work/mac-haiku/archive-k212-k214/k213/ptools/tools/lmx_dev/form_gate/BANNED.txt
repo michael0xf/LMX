@@ -1,0 +1,39 @@
+# Carrier identifiers the form gate refuses in the kernel draft (stage 0; design/stage-0/PLAN.md, section 3).
+# Read by the gate at run time. UTF-8; one identifier per line; empty lines and lines starting with # are comments;
+# a trailing * makes the entry a prefix (lmx_code_* refuses every whole token that starts with lmx_code_).
+# A whole token is a maximal run of letters, digits and underscores; the gate skips comments and string literals.
+# Each identifier follows a comment line with its source anchor.
+#
+# Sources: docs/spec/kernel-implementation.en.md#audit, section 9 (first column: the former carriers).
+# docs/spec/L2_L3_CODING_INSTRUCTION.md#carrier-replacements (section 0.7) names no identifier: its former-code
+# column describes the mechanisms of the audit, so it adds no entry.
+#
+# Not entries on purpose: the replacement words of the audit (TypeRef, Structure, TYPE, Message, Thread, ABI, DATA)
+# and the parser name P0 are not carriers. The heads fn: and sub: are checked by the gate's form rules.
+#
+# kernel-implementation.en.md#audit, row 1
+lmx_ids
+# kernel-implementation.en.md#audit, row 1
+l2_ids
+# kernel-implementation.en.md#audit, row 1
+LMX_ID_*
+# kernel-implementation.en.md#audit, row 2
+LmxSourceName
+# kernel-implementation.en.md#audit, row 3
+LmxActivationBinding
+# kernel-implementation.en.md#audit, row 4
+LmxOp
+# kernel-implementation.en.md#audit, row 4
+LMX_WALK_OP_*
+# kernel-implementation.en.md#audit, row 6
+VoidArray
+# kernel-implementation.en.md#audit, row 8
+LmxCodeLink
+# kernel-implementation.en.md#audit, row 8
+lmx_code_*
+# kernel-implementation.en.md#audit, row 8
+reset_gen
+# kernel-implementation.en.md#audit, row 8
+code_uses
+# kernel-implementation.en.md#audit, row 10 (fncall is also a form word of the gate; this entry is its carrier use)
+fncall

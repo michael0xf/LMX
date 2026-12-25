@@ -1,0 +1,9 @@
+kw_bare	../programs/kw_bare.lm2	KwBare\run	0	by the backslash path; the bare path is not a form of a program today (15), after slice 4 the name is not found
+kw_bare_compound	../programs/kw_bare_compound.lm2	KwBareCompound\run	0	a compound write by the backslash path; the bare path is not a form of a program today (15), after slice 4 the name is not found
+bare_thread_path	../programs/bare_thread_path.lm2	BareThreadPath\run	0	Thread is a TYPE of the language: the bare path to the kernel group is refused
+refused_return_type	../programs/refused_return_type.lm2	RefusedReturnType\run	0	a return of a TYPE word is no value
+bigint_into_pointer	bigint_into_pointer.lm2	BigintIntoPointer\run	0	a data field of type bigint read into a pointer place of uint32_t Arrays (p :@[]uint32_t Amounts\big): refused; no row of the conversion table for these TYPEs
+root_call_write	root_call_write.lm2	SignatureRootCall\run	0	a write to a pointer of the root is not written yet
+root_group_count	root_group_count.lm2	GroupReturnB\run	0	a group returned by a call, assigned to a group
+root_place_formal	root_place_formal.lm2	RootPlaceFormal\run	0	a Structure declares no variables of its TYPE
+refused_eq	refused_eq.lm2	RefusedEq\run	0	a == is not an LMX operation: the Reader refuses it (html/LMX_semantics.en.md:517); refused on 0b4387cf2

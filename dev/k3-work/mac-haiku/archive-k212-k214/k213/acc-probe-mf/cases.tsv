@@ -1,0 +1,4 @@
+PL1	pl1.lm2	PL1\run	0	local lmx index written: box[1] := @Box (probe)
+PL2	pl2.lm2	PL2\run	0	local lmx index read and compared: box[1] = @Box (probe)
+PP1	pp1.lm2	PP1\run	0	parent of a local lmx item: parent(item) != box (probe)
+PN1	pn1.lm2	PN1\run	0	control: name index written: Box[1] := @Box (known: name Box refused)

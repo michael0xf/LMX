@@ -225,7 +225,8 @@ class RelinkTest(unittest.TestCase):
         module = load_relink_module()
         args = argparse.Namespace(report=self.report, new_main=self.N, write=True, gitlab_map=self.gitlab,
                                   prev_map=self.prev, old_repo=self.repo, new_repo=self.repo, old_main=self.O,
-                                  report_tsv=None, accept_pins_without_paths=False, allow_dirty=True, scan_dir=None)
+                                  report_tsv=None, accept_pins_without_paths=False, allow_dirty=True, scan_dir=None,
+                                  extra_map=None, gitlab_repo=None)
         relinker = module.Relinker(args)
         relinker.scan_all()
         with open(self.repo / "docs/links.md", "a", encoding="utf-8") as out:

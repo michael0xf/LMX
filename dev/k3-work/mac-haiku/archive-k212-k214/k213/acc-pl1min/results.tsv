@@ -1,0 +1,1 @@
+PL1MIN	TCC /Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/k213/acc-pl1min/PL1MIN/product/lmx.c:96707: error: cannot convert 'void *' to 'struct KernelLmx'

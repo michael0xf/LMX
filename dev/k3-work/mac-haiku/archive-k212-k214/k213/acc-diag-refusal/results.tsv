@@ -1,0 +1,9 @@
+bare_thread_path	REFUSED the tool's exit 15: a form is not written yet: path_level status
+bigint_into_pointer	REFUSED the tool's exit 15: a form is not written yet: a view is taken of a Structure or an Array 0
+kw_bare	REFUSED the tool's exit 15: a form is not written yet: path_level status
+kw_bare_compound	REFUSED the tool's exit 15: a form is not written yet: path_level status
+refused_eq	REFUSED the tool's exit 9: /Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/k213/acc-diag-refusal/refused_eq/sources/test/refused_eq.lm2:7: an expression that the rules of the operations refuse
+refused_return_type	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the result int
+root_call_write	REFUSED the tool's exit 15: a form is not written yet: the field is a declaration that is not one record sumPtr
+root_group_count	REFUSED the tool's exit 11: the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) f
+root_place_formal	REFUSED the tool's exit 11: an input of the group has no TYPE text for the header of its functions

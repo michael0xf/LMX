@@ -1,0 +1,41 @@
+include: "<stddef.h>"
+
+# e089-form: the book's table (LMX_semantics.en.md:1199), header form (haiku, 24 December 2026; expected: result, next calls, body runs, position)
+cycles:
+    @: iteration body
+    iterate:
+        while: 1
+            iteration()
+            catch:
+                Stop:
+                    break
+            ---
+            body()
+
+numbers:
+    position :int 0
+    nexts :int 0
+    bodies :int 0
+    return: int
+    next:
+        throws: Stop
+        \nexts += 1
+        if: \position >= 3
+            throw: Stop()
+        \position += 1
+        return: \position
+    demo:
+        \position := 0
+        total :int 0
+        cycles\iterate: item :int numbers\next()
+            item *= 2
+            total += item
+            \bodies += 1
+        return: total
+
+IterBookHeader:
+    import: @layout
+    return: int
+    run:
+        got :int numbers\demo()
+        return: 0

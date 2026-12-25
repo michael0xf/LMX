@@ -1,0 +1,9 @@
+bare_thread_path	PASS
+bigint_into_pointer	PASS
+kw_bare	PASS
+kw_bare_compound	PASS
+refused_eq	PASS
+refused_return_type	PASS
+root_call_write	PASS
+root_group_count	PASS
+root_place_formal	PASS

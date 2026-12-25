@@ -32,3 +32,7 @@ Read this first when continuing. Everything here is measured; nothing on main, t
 - Cause: Some is declared, so the undeclared test is 0, and the branch writes the not-written note for a declared name used as a value.
 - Candidate fix (not written, not tested): for a declared name that is a Structure TYPE in a return into a non-pointer result, refuse with the route words of walk.lm2 ~7298 ("the conversion table has no route from the TYPE of the value to the TYPE of the result"), exit 11. The branch may not have the return's result at hand: check how the return branch reaches this word (the operand is asked through the word path) before choosing the place.
 - Then: generations of the trial tree, refused_return_structure must read 11, lawful_return_type 0, and the families (step 2).
+
+## Open request from fifth (25 Dec, not started by helper)
+
+- Six cases of dev/k3-work/fifth/percall/tests/ (stale_int 7, stale_zero 0, stale_bump 221, stale_twice 41, stale_loop 6, stale_actual 14): run them interpreted, as the gives harness of interp_cases does, on origin/main. One table: case, expected, interpreted answer (or the refusal's words). Put it in the helper folder; mend nothing.

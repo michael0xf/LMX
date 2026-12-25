@@ -55,3 +55,12 @@ Table 214 part 0: 302 rows, mismatches 4 = `\` in block_e096: F lacked the root 
 ## 25 December, 14:43 (before Opus's stop of pushes at 16:00: GitHub history rewrite; after 16:00 no push, commit, pull, reset until «go on»)
 SWITCH PROVEN ON ONE KERNEL (not yet on the table): kernel/walk.lm2, builder.lm2, layout.lm2 of this folder (over main 215) — the translator's plain search asks F first, F's lists belong to one translation. Its translation of plain 215 sources equals today's C byte for byte (mark line apart); generations 2 and 3 equal. To do before it is laid: the table's C by both tools (rows), «list AND scan» in the builder's pass + case «a name asked early stands later on the same level», measure (cells per ask, calls of one translation before/after, peak memory of lists). count-f/: the counting tool as patches over 214 (94b9d978d), cnt.sh, probes.
 Count over 214: part 0 302 rows (267 translated, 35 refused as told) mismatches 4 = `\` in block_e096 (root rule «a name heading a statement is no Structure», added); part 1 done 14:39, part 2 running (~15:05). Kernel: 0 mismatches. drec: today's builder writes a wrong record for `import: Platform.*`.
+
+## 25 December, 15:15
+214 TABLE DONE (908 rows: 806 translated, 102 refused as told, other 0; records lost 0, extra 0). Mismatches 115, three causes, all mended: `\` root head (e096), own `layout:` beside the kernel's (layout_scalar, layout_alias 109+2 list/scan, layout_scalar_wrong) — F takes the source from the root list only when ONE Structure bears the name. Checked: e096, layout_scalar, bare_type 0.
+Calls of one translation of plain 215: today 2288274797, with the switch 2364995433 (+3.35%); peak 398748 → 399624 KiB.
+Trial (stop at a nearer place): all 947 rows as told (842 translated, 105 refused); a search stopped in 50 rows — their C being compared by both first-generation tools (cmp50.sh).
+Running: sw.sh (switch with the final builder), go215.sh (count over 215 with the mended F, ~16:30), cmp50.sh.
+
+## 25 December, 15:40 — the switch of this folder is verified with its final builder (kernel C of plain 215 byte-equal, generations 2 and 3 equal)
+count-f/proof-214.txt: per row of the 214 table, the differing lines (before the three mends). The count over 215 with the mended F runs (go215.sh, /tmp/k3-coder-c215), numbers ~16:35 by message (no pushes from 16:00 until Opus's «go on»). My /tmp: finished folders removed (60 GiB back); t215 goes after cmp50.

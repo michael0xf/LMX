@@ -631,3 +631,58 @@ in `\state`. Standalone `\` denotes that scope and `@\` takes its address.»
    Reader and the evaluation give it.
 3. A path that stands as written is printed as written, never respelled (the author, 24 Dec).
 4. Check both ways: the restored cell aims at the restored B; the text printed again is the same text.
+
+## The author weighs builder-computed addresses again (25 Dec, late; my assessment; nothing run)
+
+On the open question above he wrote (my chat, word for word): «"Адрес числом напечатать нельзя, поэтому p
+печатается ссылкой: p :@int @(\cell)." -- во-первых, адрес можно записать числом. Смещением от начала арены.
+Во-вторых, оцени корректность вычисления адресов построителем графа в случае если разрешим вычислять и потом
+записывать как ты предлагал @(\cell)».
+
+**An address as a number.** He is right, I was wrong to say it cannot be printed. An offset from the start of the
+arena is good wherever the arena comes back as it was, byte for byte: an image of the arena, a start without
+parsing. In a graph REBUILT from text by `sys.fromLmx` the same record lands at another offset (the live arena
+carries what was allocated and swept at run; the rebuilt one does not), so for text the address that survives is a
+path: by names, or by positions where a name repeats or is absent.
+
+**The builder computing `p :@int @(\cell)`.** The book, :201: «the graph builder stores all fully determined
+primitives in `{type value}` records … When their operands are known and the result is defined, it computes that
+result during construction»; :330 «Ready pointer values have the same primitive treatment». These are the
+sentences `owed` and `aimed` cite (builder.lm2 :199-203, :268-271).
+Correct when:
+1. every step of the reference is static — names back and up, the scope sign, literal indices. A step through a
+   run-time value (a pointer, a call, a computed index) cannot be computed: it stays as written, found in the frame;
+2. the resolution is the ONE the translator uses (today the builder has its own `upward`/`only`, the walk its own
+   `block_declares`: two resolvers may bind one path to two places);
+3. a target that comes later in the text (every cycle has one) is completed at the end of the build, before any
+   code runs; not found by then is a refusal by words;
+4. the result is an ordinary pointer record: the copier, merge, a transfer between arenas and `sys.toLmx` treat it
+   as they already treat a pointer stored at run (copy_path_stored); an element of an Array that can be resized
+   is held as descriptor and index, not a raw address.
+Eager against «at first need»: they differ only if the graph is edited between the build and the first use; for a
+value that was saved, eager is the faithful one (the pointer was a value when saved, not a computation).
+What it gives: the restored `p` is a record again and takes a named store — the open question closes with 14.1.1
+untouched. What it turns: the removal of `aimed`/`owed` under way (fifth). Opus asked to hold that removal until
+his answer.
+
+## DECIDED by the author: the builder may compute addresses under the four conditions (25 Dec, my chat, word for word)
+
+«разрешите при этих четырёх условиях и отмените моё "зачем построителю указатели"».
+
+So the section «The builder needs no pointers» above is superseded for pointers, and with it the order to take
+`owed` and `aimed` out. The four conditions of the section before this one are now his. What stands from 24 Dec:
+the builder executes no operator whose operands are not known; copy, merge, import and include are the frame; the
+graph lies as written.
+
+- `aimed` and `owed` stay (D: I read the cancellation as covering the typed null of `owed` too). fifth's share
+  «owed and aimed out» is cancelled; what remains of it is the read of a reference with a run-time step and the
+  path through a pointer field.
+- «OPEN, for the author: a stored pointer after `sys.toLmx` / `sys.fromLmx`» is closed: the restored pointer is a
+  record and takes a named store. 14.1.1 is untouched: no value, or a value that needs a run-time step or a call,
+  refuses a named store.
+- New work named by the conditions (Opus places; each design to me first): `aimed` to cover a static place of any
+  TYPE (`p :@int @(Shared\cell)` is left as written today, fifth's fact); one resolver for the builder and the
+  translator (the grouper's one owner of the resolution); cases for a later target, a cycle and a target that
+  never comes; coder's Writer forms for a pointer record as the main road of the round trip.
+- Not revived by itself: coder's root_call_write part 1 (the address of a method's Structure); allowed in
+  principle under the same conditions, a design of its own if Opus plans it.

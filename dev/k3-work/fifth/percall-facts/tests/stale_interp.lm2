@@ -1,0 +1,78 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# INTERPRETED POINTER DECLARATIONS (helper, for fifth and Opus, 24 December 2026; not in the table). The harness `gives` is the one of
+# tests/interpreter_pointers.lm2, copied as it stands. Four texts, each a program of its own (`main:` with `run:`), given to the interpreter:
+#   T1 (i)     the root's `link :@Model 0`, read through: a null pointer of Model's TYPE (owed), so the reading must STOP by the words
+#              "a dereference of a null pointer" (Opus, LMX_semantics: address zero is a null pointer; an operation checks at its own place)
+#   T2 (ii)    the root's `p :@int @(Data\cell)`; a value read through it (6)
+#   T3 (iii-a) `link :@Model 0` declared INSIDE the method: the same stop by the same words
+#   T4 (iii-b) `p :@int @(Data\cell)` declared INSIDE the method; a value read through it (6)
+# Each line of the run: `T<n> right <0|1>`; a refusal of the interpreter prints its words (the rule) on the line before it.
+# Exit: the number of the texts that did not give what is expected. (The compiled versions are decl_zero_root and decl_zero_method, rows in rows.tsv.)
+StaleInterp:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        # 1 where the text is the graph of the Thread while it runs, the program's own; 0 where it came from outside and is given its parent only
+        own :int 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            thread :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+            root :@KernelLmx Thread\item_to_ref_lmx\graph(thread)
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := root
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+            if: own != 0
+                (fields\graph)@ := (cast: (@) graph)
+                graph\parent := 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            (fields\graph)@ := (cast: (@) root)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            Platform\text_code\line("answer" (cast: (int) value\magnitude))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        failed :int 0
+        Platform\text\line("stale_int expected 7")
+        if: StaleInterp\text_expected\gives("Shared:\n    n :int 5\n    use:\n        return: int\n        one:\n            return: n\nmain:\n    return: int\n    run:\n        Shared\\n := 7\n        return: Shared\\use\\one()\n" 7ULL 0 0) = 0
+            failed := failed + 1
+        Platform\text\line("stale_zero expected 0")
+        if: StaleInterp\text_expected\gives("Shared:\n    cell :int 6\n    p :@int 0\n    use:\n        return: int\n        one:\n            return: p@\nmain:\n    return: int\n    run:\n        Shared\\p := @(Shared\\cell)\n        return: (cast: (int) (Shared\\use\\one() != 6))\n" 0ULL 0 0) = 0
+            failed := failed + 1
+        Platform\text\line("stale_bump expected 221")
+        if: StaleInterp\text_expected\gives("Shared:\n    n :int 1\n    use:\n        return: int\n        bump:\n            n := n + 1\n            return: n\nmain:\n    return: int\n    run:\n        a :int Shared\\use\\bump()\n        b :int Shared\\use\\bump()\n        return: a * 100 + b * 10 + Shared\\n\n" 221ULL 0 0) = 0
+            failed := failed + 1
+        Platform\text\line("stale_twice expected 41")
+        if: StaleInterp\text_expected\gives("Shared:\n    n :int 1\n    use:\n        return: int\n        bump:\n            n := n + 1\n            return: n\nmain:\n    return: int\n    run:\n        both :int Shared\\use\\bump() + Shared\\use\\bump()\n        return: both * 10 + Shared\\n\n" 41ULL 0 0) = 0
+            failed := failed + 1
+        Platform\text\line("stale_loop expected 6")
+        if: StaleInterp\text_expected\gives("Shared:\n    n :int 0\n    use:\n        return: int\n        one:\n            return: n\nmain:\n    return: int\n    run:\n        i :int 0\n        sum :int 0\n        while: i < 4\n            Shared\\n := i\n            sum := sum + Shared\\use\\one()\n            i := i + 1\n        return: sum\n" 6ULL 0 0) = 0
+            failed := failed + 1
+        Platform\text\line("stale_actual expected 14")
+        if: StaleInterp\text_expected\gives("Shared:\n    n :int 5\n    use:\n        return: int\n        one:\n            return: n\nmain:\n    twice:\n        a :int\n        return: int\n        of:\n            return: a * 2\n    ---\n    return: int\n    run:\n        Shared\\n := 7\n        return: twice\\of(Shared\\use\\one())\n" 14ULL 0 0) = 0
+            failed := failed + 1
+        return: failed
+end: StaleInterp

@@ -45,7 +45,7 @@ for fn, w in wrappers:
     s = s[:proto.end()] + w + s[proto.end():]
 fr = re.search(r"^static [^\n;=]*?\b(l_Memory_address_free_[0-9a-f]{16})\(([^\n]*)\)\n\{\n", s, re.M)
 s = s[:fr.end()] + "    wm_drop((void *) %s);\n" % fr[2].split()[-1].lstrip("*") + s[fr.end():]
-head = """static void wm_keep(int site, void *p, unsigned long long size); static void wm_drop(void *p);
+head = """static void wm_keep(int site, void *p, unsigned long long size); static void wm_drop(void *p); static void wm_say2(void); static int wm_set2;
 #include <stdio.h>
 #include <stdlib.h>
 static unsigned long long wm_bytes[%d], wm_asks[%d];
@@ -60,11 +60,11 @@ static void *wm_p[WM_PLACES]; static unsigned long long wm_z[WM_PLACES]; static 
 static unsigned long long wm_live[%d], wm_top[%d], wm_now, wm_max, wm_seen;
 static unsigned wm_at(void *p) { return (unsigned) ((((unsigned long long) p >> 4) * 0x9E3779B97F4A7C15ULL) >> 42); }
 static void wm_drop(void *p) { if (!p) return; unsigned h = wm_at(p); for (unsigned n = 0; n < WM_PLACES && wm_p[h]; n++, h = (h + 1) & (WM_PLACES - 1)) if (wm_p[h] == p && wm_z[h]) { wm_now -= wm_z[h]; wm_live[wm_s[h]] -= wm_z[h]; wm_z[h] = 0; return; } }
-static void wm_keep(int site, void *p, unsigned long long size) { if (!p || !size) return; unsigned h = wm_at(p); unsigned n = 0; for (; n < WM_PLACES && wm_p[h] && wm_p[h] != p; n++, h = (h + 1) & (WM_PLACES - 1)) ; if (n == WM_PLACES) return;
+static void wm_keep(int site, void *p, unsigned long long size) { if (!wm_set2) { wm_set2 = 1; atexit(wm_say2); } if (!p || !size) return; unsigned h = wm_at(p); unsigned n = 0; for (; n < WM_PLACES && wm_p[h] && wm_p[h] != p; n++, h = (h + 1) & (WM_PLACES - 1)) ; if (n == WM_PLACES) return;
     if (wm_p[h] == p && wm_z[h]) { wm_now -= wm_z[h]; wm_live[wm_s[h]] -= wm_z[h]; } wm_p[h] = p; wm_z[h] = size; wm_s[h] = site; wm_now += size; wm_live[site] += size;
     if (wm_now > wm_max + 4000000) { wm_max = wm_now; for (int i = 0; i < %d; i++) wm_top[i] = wm_live[i]; } }
 static void wm_say2(void) { fprintf(stderr, "library-live-max %%llu\\n", wm_max); for (int i = 0; i < %d; i++) if (wm_top[i] > 3000000) fprintf(stderr, "top %%llu %%s\\n", wm_top[i], wm_name[i]); }
-__attribute__((destructor)) static void wm_end(void) { wm_say2(); }
+
 """ % ((max(1, len(names)),) * 4)
 open(sys.argv[2], "w").write(head + s + tail)
 sys.stderr.write("wrapped %s, sites %d\n" % ([a[0][2:-17] for a in asks], len(names)))

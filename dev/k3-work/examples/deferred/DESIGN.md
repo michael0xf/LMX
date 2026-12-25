@@ -15,3 +15,20 @@
 **The interpreter** resolves names in its frame at run time, so it takes Way B naturally: the declared name is added to the receiver's frame when the input is executed. The answers of the two roads are the same in both ways.
 
 **Proposal: Way A for the translator**, keyed by the tuple above, and form 4 refused for a receiver that reads such a name until a signature states the name and its TYPE. It keeps every read static and costs code only where TYPEs differ. **fable_pc rules.**
+
+## Ruling (fable_pc, 25 December 2026): A for the translator, B for the interpreter
+
+The reason is not cost: compiled L2 «performs no runtime name lookup» (:1540), so B does not exist for native code; the interpreter has it by the same book.
+
+**A in one sentence:** in a variant of the receiver, executing the input that carries a declaration stands as that declaration written at that place. Every question about the name is then the ordinary question of a CODE local, already answered (text order :905, shadowing, two places of one level and `(i)name` when an input bears the name too :903, a second execution updates the same place :902). Nothing new is invented.
+
+**The judge:** for every program a twin with the declaration itself written where `step()` stood; variant and twin answer alike on both roads. Where the roads differ on the twin itself (a read before the declaration in the text, executed after it in a loop), record «rule, expected, observed» and give it to opus.
+
+Conditions:
+1. The place is in the receiver's frame, one per activation (a receiver that calls itself and executes the input in each activation has separate places).
+2. Variant key «name → TYPE and the input that declares it»; names and marks of variants as the automatic TYPE has them (`lmw_`), no second scheme.
+3. A call that hands a declaration of another name while the receiver reads `item`: refused at translation, the words naming the CALL the variant came from.
+4. Not written yet (15, by name), not forbidden: a call through a reference with a signature, and `step := @S`, where the receiver reads such a name. The words promise no «until a signature states it».
+5. A receiver that does not read the name itself (`cycles\iterate`) follows the same rule: the place is in its frame, its address goes to the declaration piece and the body. If the iterator of 7.7.1 keeps `item` in the caller's frame today, say so; it is mended by the same step.
+
+Rows: 05a, 06a, the iterator of 7.7.1 with its table of attempts, the twins, the recursion of condition 1, the refusal of condition 3.

@@ -1,0 +1,97 @@
+row	file	module	group	method	verdict	decision	reason	named_call	named_in_round
+6	admission.lm2	Admission	arena_type_literal_negate	pointer_string	REF	KEEP	reference: in-group,kernel		
+7	admission.lm2	Admission	arena_type_literal_negate	array_string	REF	KEEP	reference: in-group		
+8	admission.lm2	Admission	arena_value_name	step	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+9	arrays.lm2	Arrays	offset_levels_axes_to_ref_lmx	computed	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+10	arrays.lm2	Arrays	admitted_destination_source_to_int	asked	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+11	arrays.lm2	Arrays	block_destination_source_to_int	copied	NO-REF	REMOVE	group chosen by its parent; removed in the ninth check		
+12	arrays.lm2	Arrays	source_to_ref_lmx	copied	NO-REF	REMOVE	group chosen by its parent; removed in the ninth check		
+13	builder.lm2	Builder		arena_head_status_to_int	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+14	builder.lm2	Builder	text_char_used_to_size_t	put	NO-REF	KEEP	the translator names a call to it	not shown: the tenth refusal of main-1 names put without its caller	main-1
+15	builder.lm2	Builder		arena_head_status_template_to_ref_lmx	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+16	builder.lm2	Builder	arena_slot_to_ref_lmx	plain	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+17	builder.lm2	Builder		arena_square_to_int	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+18	callback.lm2	Callback	packet_to_ref_CallbackFields	fields	NO-REF	KEEP	the translator names a call to it	Callback\packet_to_ref_KernelLmx\token; Callback\packet\arm; Callback\packet\disarm	main-2
+19	collection.lm2	Collection	arena_thread\state_thread\state_ask	handlers	NO-REF	KEEP	the translator names a call to it	Collection\arena_thread\state_thread\state_arena\waiting	main-2
+20	collection.lm2	Collection	arena_thread\state_thread\state_arena	waiting	NO-REF	KEEP	the translator names a call to it	Collection\arena_thread\state_thread\mark	main-1
+21	collection.lm2	Collection	arena_thread\state\state_head_to_int	named	NO-REF	KEEP	the translator names a call to it	Collection\arena_thread\state\grow	main-2
+22	collection.lm2	Collection	arena_thread\state\state_head_to_int	associations	NO-REF	KEEP	the translator names a call to it	Collection\arena_thread\state\grow	hand-1
+23	collection.lm2	Collection	arena_thread\state\state_head_to_int	reserves	NO-REF	KEEP	the translator names a call to it	Collection\arena_thread\state\grow	hand-2
+24	collection.lm2	Collection	arena_thread\state\state_head	owned	NO-REF	KEEP	the translator names a call to it	Collection\arena_thread\state\finish	main-1
+25	collection.lm2	Collection	state_value_ref_byte_to_int	shallow	REF	KEEP	reference: in-group		
+26	collection.lm2	Collection	state_value_ref_byte_to_int	scan	NO-REF	KEEP	the translator names a call to it	Collection\arena_thread\state\drain	hand-1
+27	conversion_index.lm2	ConversionIndex		head_to_size_t	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+28	deliver.lm2	Deliver	postman_destination_to_ref_lmx	next	NO-REF	KEEP	the translator names a call to it	Deliver\arena_postman_letter_destination_donor\send	main-1
+29	exchange.lm2	Exchange	arena_to_ulong	nearest	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+30	executor.lm2	Executor	opener_chunk_size_turn_limit_close_limit\parent_arena_arena	allocation	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+31	executor.lm2	Executor	item_to_int\item_deadline	stages	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+32	executor_mail.lm2	ExecutorMail	item_out_err_code\arena_graph_sender\arena_item	valid	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+33	executor_mail.lm2	ExecutorMail	item_out_err_code\arena_graph_sender	exit	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+34	graph_put.lm2	GraphPut	put_name	null	NO-REF	REMOVE	group chosen by its parent; removed in the ninth check		
+35	graph_put.lm2	GraphPut	put_type_name	null	NO-REF	REMOVE	group chosen by its parent; removed in the ninth check		
+36	graph_put.lm2	GraphPut	put_type_target_offset_name	pointer	NO-REF	REMOVE	group chosen by its parent; removed in the ninth check		
+37	graph_put.lm2	GraphPut	put_type_target_storage_offset_name	pointer	NO-REF	REMOVE	group chosen by its parent; removed in the ninth check		
+38	graph_put.lm2	GraphPut	put_target_offset_name	pointer	NO-REF	REMOVE	group chosen by its parent; removed in the ninth check		
+39	graph_put.lm2	GraphPut	put_target_storage_offset_name	pointer	NO-REF	REMOVE	group chosen by its parent; removed in the ninth check		
+40	graph_put.lm2	GraphPut		put_number_index_address	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+41	graph_put.lm2	GraphPut		put_number_index_target_offset	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+42	graph_put.lm2	GraphPut		put_number_index_target_offset_storage	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+43	graph_transfer.lm2	GraphTransfer	scratch_source_destination_eternal_roots\scratch_view_eternal_roots	expand	NO-REF	KEEP	the translator names a call to it	GraphTransfer\scratch_source_destination_eternal_roots\create	main-3
+44	graph_transfer.lm2	GraphTransfer	context_value\context_source_value_description_bytes	append	NO-REF	KEEP	the translator names a call to it	GraphTransfer\context_value\copy	main-3
+45	interpreter.lm2	Interpreter	state_slot_to_int	called_for_value	REF	KEEP	reference: in-group		
+46	interpreter.lm2	Interpreter	state_slot_to_int	zero_blocked	REF	KEEP	reference: in-group		
+47	interpreter.lm2	Interpreter	state_block_to_ref_lmx	untyped	REF	KEEP	reference: in-group		
+48	interpreter.lm2	Interpreter	state_slot_name_word_to_int	opaque	REF	KEEP	reference: in-group		
+49	l1_text.lm2	L1Text	sink\grow	ensure	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+50	literal.lm2	Literal	arena_type_text_count_negate	place	REF	KEEP	reference: in-group		
+51	literal.lm2	Literal	arena_text_count\sign_fence	series	NO-REF	KEEP	the translator names a call to it	Literal\arena_text_count\string	main-3
+52	lower_text.lm2	LowerOut		text_text_start_bytes_indent_to_int	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+53	manager.lm2	Manager	item_schedule\item_owner	bind	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+54	manager.lm2	Manager	item_to_size_t	count	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+55	message.lm2	Message	arena_graph_view_description_count	create	NO-REF	KEEP	the translator names a call to it	Message\arena_graph\plain; Message\arena_graph_view\thread	main-1
+56	numbers.lm2	Numbers		buffer_count_value_to_int	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+57	operand.lm2	Operand		arena_slot_to_lmx	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+58	operand.lm2	Operand		arena_data_name_to_int	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+59	operand.lm2	Operand		row_to_int	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+60	operand.lm2	Operand	left_right_allowed_to_int	usage	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+61	orphan.lm2	Orphan	ledger_to_ref_OrphanFields	fields	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+62	ownership.lm2	Ownership	destination_source_to_int\destination_source	append_chains	NO-REF	KEEP	the translator names a call to it	Ownership\destination_source_to_int\splice	main-2
+63	ownership.lm2	Ownership	destination_source_to_int\destination_source	append_reserves	NO-REF	KEEP	the translator names a call to it	Ownership\destination_source_to_int\splice	main-3
+64	process_deadline.lm2	ProcessDeadline	payload\returned	expire	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+65	process_deadline.lm2	ProcessDeadline	payload	watch	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+66	reader.lm2	Reader	state_run_first_indent_stop_end_to_int	level_of	REF	KEEP	reference: in-group		
+67	reader.lm2	Reader	state_at_stop_to_int	another_value	REF	KEEP	reference: in-group		
+68	records.lm2	Records	place_source_bytes_to_ref	taken	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+69	records.lm2	Records		arena_value_source	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+70	reparent.lm2	Reparent	home_moved_view_proposed_external_prepare\scratch_moved_proposed_home_view_external	create	NO-REF	KEEP	the translator names a call to it	Reparent\home_moved_view_proposed_external_prepare\run	main-2
+71	reparent.lm2	Reparent	home_moved_view_proposed_external_prepare\env\context_subject\context_subject_todo_value_place\context_item_value	find	NO-REF	KEEP	the translator names a call to it	Reparent\home_moved_view_proposed_external_prepare\env\context_subject\context_subject_todo_value_place\follow	main-5
+72	reparent.lm2	Reparent	home_moved_view_proposed_external_prepare\env\context_subject\context_subject_todo_value_place	follow	NO-REF	KEEP	the translator names a call to it	Reparent\home_moved_view_proposed_external_prepare\env\context_subject\scan	main-4
+73	reparent.lm2	Reparent	home_moved_view_proposed_external_prepare\env\context_subject	scan	NO-REF	KEEP	the translator names a call to it	Reparent\home_moved_view_proposed_external_prepare\env\subjects	main-3
+74	reparent.lm2	Reparent	home_moved_view_proposed_external_prepare\env\context_arena_transfer	build	REF	KEEP	reference: in-file		
+75	reparent.lm2	Reparent	home_moved_view_proposed_external_prepare\env\context_arena_transfer	publish	NO-REF	KEEP	the translator names a call to it	Reparent\home_moved_view_proposed_external_prepare\env\perform	main-3
+76	retention.lm2	Retention	scratch_records_value_description_count	append	NO-REF	KEEP	the translator names a call to it	Retention\scratch_owner_branch\collect; Retention\scratch_owner_records_value\record	main-4
+77	retention.lm2	Retention	arena_branch\arena_records	memory	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+78	scan.lm2	Scan	text_end_index_start_to_size_t\signs_sign	among	NO-REF	KEEP	the translator names a call to it	Scan\text_end_index_start_to_size_t\scan_registry_compact_atom_piece	main-3
+79	scan.lm2	Scan	text_start_end_index_count_to_int\sign	fence_line	NO-REF	KEEP	the translator names a call to it	Scan\text_start_end_index_count_to_int\match_block_string_fence_line; Scan\text_start_end_index_count_to_int\match_raw_comment_fence_line	main-3
+80	service.lm2	Service		service_index	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+81	service.lm2	Service	service_address_to_size_t\left_right	order	NO-REF	KEEP	the translator names a call to it	Service\service_address_to_size_t\lower	main-2
+82	service.lm2	Service	arena_service_target_target_arena	place	REF	KEEP	reference: in-group		
+83	static.lm2	Static		arena_type_result_to_int	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+84	static.lm2	Static	arena_code_left_right_result_to_int	typed	REF	KEEP	reference: in-group		
+85	static.lm2	Static	arena_code_left_right_result_to_int	logical	REF	KEEP	reference: in-group		
+86	static.lm2	Static	code_left_right_result_to_int	ordered	REF	KEEP	reference: in-group		
+87	thread.lm2	Thread	item_to_ref_lmx	next	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+88	thread.lm2	Thread	arena_graph_limit_view\arena_item	scheduler_open	NO-REF	KEEP	the translator names a call to it	Thread\arena_graph_limit_view\create	main-1
+89	thread.lm2	Thread	item_now_deadline\item_deadline	publish	NO-REF	KEEP	the translator names a call to it	Thread\item_now_deadline\request	main-1
+90	types.lm2	Types	arena_to_int\arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type_expression_size\item_family_bytes_alignment_target	fill	NO-REF	KEEP	the translator names a call to it	Types\arena_to_int\...\build	main-1
+91	types.lm2	Types	arena_to_int\spelled_description	put	NO-REF	KEEP	the translator names a call to it	Types\arena_to_int\system	main-1
+92	types.lm2	Types	arena_type_negative_magnitude_to_ref_byte	stored	REF	KEEP	reference: in-group		
+93	types.lm2	Types	arena_family_bytes_alignment_target_shape_requirements_template_rank\item_to_int	matches	NO-REF	KEEP	the translator names a call to it	not shown: main-2 names matches without its caller	main-2
+94	types.lm2	Types	arena_family_bytes_alignment_target_shape_requirements_template_rank\arena_source_parent	preserve	NO-REF	KEEP	the translator names a call to it	Types\...\canonical\intern	main-2
+95	unit.lm2	Unit		state_root_to_int	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+96	unit.lm2	Unit	state_holder_key_to_int	modules	REF	KEEP	reference: in-file		
+97	unit_check.lm2	UnitCheck		text_count_to_int	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+98	unit_text.lm2	UnitText		unit_start_to_int	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+99	walk.lm2	Walk	state_array_convert_to_int	source_text	REF	KEEP	reference: in-file,in-group		
+100	walk.lm2	Walk	state_route_to_int	routed	NO-REF	REMOVE	no caller; removed together with the rest, generations equal		
+101	walk.lm2	Walk	state_handler_word_serial_indent_text_to_int	standing	REF	KEEP	reference: in-file,in-group		

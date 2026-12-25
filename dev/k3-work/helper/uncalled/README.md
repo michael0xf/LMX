@@ -1,0 +1,74 @@
+# Methods nobody calls: kernel 214 → kernel 216 (helper, 25 December 2026)
+
+Base: kernel 214, commit 94b9d978d. Source of the candidates: finder's sweep
+(dev/k3-work/finder/UNCALLED-214-REFS-20261225.tsv, 96 rows: 77 NO-REF, 19 REF; the file column
+comes from dev/k3-work/finder/UNCALLED-20261225.tsv, same row numbers).
+
+## Result
+
+| | rows |
+| --- | --- |
+| removed (kernel 216) | 46 |
+| kept: the translator names a call to it | 31 |
+| kept: a reference is found by the sweep (REF) | 19 |
+| total | 96 |
+
+Removed source: 24 files, 384 lines, 21 899 bytes (21.4 kB) of `.lm2`.
+Generated C of the tool (generations/b/3/lmx.c): same size, 5 150 775 bytes. Only the stamp line
+changes: `/* text <size> <hash> 713 <hash> */` (the size of the kernel text, 4 770 291 → 4 750 466).
+The removed methods are not emitted into the tool's C.
+
+Every row with its decision, and for each kept row the call that the translator named and the round
+it was found in: MANIFEST.tsv (columns decision, reason, named_call, named_in_round).
+
+## How the set was reached
+
+The sweep (finder) looked for full paths `Module\group\method`, bare names inside the same group, and
+addresses `@(...)`. A call by name on an object, `object\method(...)`, is not in that form, so the sweep
+missed it. The generations check is the real test: the translator walks every method and names each
+call to a removed one (`a form is not written yet: call_method <name>`, with the caller's place).
+
+| round | removals | named by the translator, put back |
+| --- | --- | --- |
+| main-1 | 66 | create, scheduler_open, publish, fill, put ×2, next, waiting, owned |
+| main-2 | 57 | fields, handlers, named, preserve, create, order, append_chains, matches |
+| main-3 | 49 | append_reserves, publish, scan, expand, fence_line, among, series, append |
+| main-4 | 41 | follow, append (retention) |
+| main-5 | 39 | find |
+| main-6 | 38 | none: GENERATIONS EQUAL |
+| hand-1 | 11 rows with several headers | associations, scan |
+| hand-2 | 9 | reserves |
+| hand-3 | 8 | none: GENERATIONS EQUAL (the final set, with main-6: 46 removals) |
+
+The eleven rows whose label heads several lines are removed by the name of their parent group
+(`hand_rows.py`): 8 removed, 3 kept (associations, reserves, scan).
+
+## Files in this folder
+
+- `remove_methods.py`: removes one method block by its header line; refuses a label that heads two
+  lines unless a parent group is given; keeps CRLF.
+- `make_components.py`: builds `components/<file>/apply.py` and MANIFEST.tsv from the sweep, checking that
+  each label heads one line on kernel 214.
+- `components/*/apply.py`: the 34 components of the first build (66 removals).
+- `apply_all.py <tree> [file|label ...]`: applies all components in one run; the arguments put methods back.
+- `hand_rows.py`: the eleven rows with several headers, by parent group (8 are in the final set).
+- `run_components.sh`: the component-by-component runner, stopped after the first hour (it would take ~3 h).
+- `kernel-216-over-214.patch`: the final set as a patch over 214 (729 lines; `patch -p1 --dry-run` on a
+  clean copy: ok). Over kernel 215 it is made when 215 is published, and checked with one generations run.
+- `kernel-216-over-215.patch`: the same 46 removals over kernel 215 (fd4d6a9c3), 729 lines; `patch -p1 --dry-run`
+  on a clean 215 copy: ok. Generations of the 215 copy: GENERATIONS EQUAL on the first run, no refusal; generated C
+  5 198 412 bytes before and after, only the stamp line differs.
+- Windows and macOS branches: no removed name is called inside an `os: win` or `os: mac` branch of any .lm2 of
+  kernel 215 (41 distinct names, scanned by indentation). The Linux generations do not walk those branches; the
+  translation for the Windows row itself was not run here (the target is the host's, see tools/lmx_dev/target_row.sh).
+- `MANIFEST.tsv`: the 96 rows.
+
+## Not done
+
+- Acceptance cases were not run: the check is the generations only, as asked. A method used only by a
+  program or a test is not caught by it.
+- Two kept rows have a caller that the translator did not show: `builder.lm2 put` (round main-1, the tenth
+  refusal) and `types.lm2 matches` (round main-2). They stay kept; the caller is to be found.
+- The patch over 215: waiting for the commit of kernel 215.
+- The test-text changes of the catalogue tools (nine points, commit 1f37150b0) are a separate change, not
+  part of kernel 216.

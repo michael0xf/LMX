@@ -1,0 +1,729 @@
+diff -ruN tree/lmx-dev/kernel-3/kernel/admission.lm2 all9/lmx-dev/kernel-3/kernel/admission.lm2
+--- a/lmx-dev/kernel-3/kernel/admission.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/admission.lm2	2026-12-25 12:59:17.491974731 -0300
+@@ -590,10 +590,6 @@
+                     return: 0
+                 return: length(name) = 1U && ((cast: (@char) name\storage))@ = '-'
+             # the atom of a \, which parts the steps of a path
+-            step:
+-                if: name = 0 || Records\value\type_of(value) != Types\arena_to_ref_lmx\name(arena) || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+-                    return: 0
+-                return: length(name) = 1U && ((cast: (@char) name\storage))@ = '\\'
+             # a row of a [...] of elements: a [...] of its own, or a group without a name
+             row:
+                 if: name = 0
+diff -ruN tree/lmx-dev/kernel-3/kernel/arrays.lm2 all9/lmx-dev/kernel-3/kernel/arrays.lm2
+--- a/lmx-dev/kernel-3/kernel/arrays.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/arrays.lm2	2026-12-25 12:59:20.824300034 -0300
+@@ -310,19 +310,6 @@
+             size_t: offset levels
+             axes :@KernelLmx
+             return: @KernelLmx
+-            computed:
+-                if: axes = 0
+-                    return: 0
+-                cells :@@ (cast: (@@) axes\storage)
+-                count :size_t 1U
+-                at :size_t 0U
+-                while: at < length(axes)
+-                    extent :@size_t (cast: (@size_t) cells[at])
+-                    if: extent = 0 || (extent@ != 0U && count > (cast: (size_t) -1) / extent@)
+-                        return: 0
+-                    count := count * extent@
+-                    at := at + 1U
+-                return: Arrays\offset_levels_axes_count_to_ref_lmx\array(offset levels axes count)
+         ---
+         rank_to_ref_lmx:
+             rank :size_t
+@@ -521,15 +508,6 @@
+             destination :@KernelLmx
+             source :@KernelLmx
+             return: int
+-            asked:
+-                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+-                if: arena = 0 || destination = 0 || source = 0
+-                    return: 1
+-                fields :@KernelTypeFields (cast: (@KernelTypeFields) Records\value\type_of((cast: (@byte) destination))\storage)
+-                if: Arrays\array_shape_count_to_int\takes(arena (cast: (@KernelLmx) (fields\axes)@) length(source)) = 0
+-                    c.fprintf(c.stderr "lmx: an assignment of an Array: the source has %lu elements\n" (cast: (ulong) length(source)))
+-                    Platform\text\abort("lmx: the failure interpreter: an Array assignment of a length the receiver does not admit\n")
+-                return: 0
+         ---
+         # an Array takes another: its extents are asked, and one with an open extent takes the source's length
+         sized_destination_source_to_int:
+@@ -561,10 +539,6 @@
+             source :@KernelLmx
+             bytes :size_t
+             return: int
+-            copied:
+-                if: destination != source
+-                    Memory\destination_source_count\move(destination\storage, source\storage, bytes)
+-                return: 0
+         ---
+         # an Array takes a written list of count elements: the count is asked as of another Array, and one with an open extent takes it
+         sized_count_destination_to_int:
+@@ -630,11 +604,6 @@
+         source_to_ref_lmx:
+             source :@KernelLmx
+             return: @KernelLmx
+-            copied:
+-                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+-                if: arena = 0 || source = 0
+-                    return: 0
+-                return: Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) source)) 0 length(source) source\storage)
+         ---
+         structure_levels_axes_count_to_ref_lmx:
+             structure :@KernelLmx
+diff -ruN tree/lmx-dev/kernel-3/kernel/builder.lm2 all9/lmx-dev/kernel-3/kernel/builder.lm2
+--- a/lmx-dev/kernel-3/kernel/builder.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/builder.lm2	2026-12-25 12:59:17.495471768 -0300
+@@ -632,11 +632,6 @@
+         # operation is undefined, E20 for a floating token), -1 where the
+         # memory is short or the head is invalid (the status says which). The parts after the last one are the
+         # base; the walk reads them right to left, the pass reads them left to right, one classification
+-        arena_head_status_to_int:
+-            arena :@KernelArena
+-            head :@KernelLmx
+-            status :@int
+-            return: int
+         ---
+         # a character, a word or a number in decimal written into a text at used: the length written, or 255 where it does
+         # not fit in the 255 characters the text holds - nothing is written then, so that a text never fills past its last byte
+@@ -688,11 +683,6 @@
+         # Keep the complete written type expression. Never rename counters n0/e0,
+         # intern an expression by spelling, or evaluate it in the builder's scope.
+         # The descriptor is local recipe data; materialization belongs to a frame.
+-        arena_head_status_template_to_ref_lmx:
+-            arena :@KernelArena
+-            head :@KernelLmx
+-            status :@int
+-            return: @KernelLmx
+         ---
+         arena_slot_to_ref_lmx:
+             arena :@KernelArena
+@@ -716,25 +706,6 @@
+                 Memory\address\free(made)
+                 return: answer
+             # a kept declaration whose TYPE is such a chain, as a copy whose TYPE is the word, for the writers of its text; 0 for any other cell
+-            plain:
+-                declared :@KernelLmx 0
+-                if: Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared) = 0
+-                    return: 0
+-                body :@KernelLmx (cast: (@KernelLmx) slot@)
+-                if: length(body) < 2U
+-                    return: 0
+-                cells :@@ (cast: (@@) body\storage)
+-                word :@KernelLmx Builder\arena_slot_to_ref_lmx\marked(arena cells + 1U)
+-                if: word = 0
+-                    return: 0
+-                copy :@KernelLmx Graph\arena_parent_count\create(arena 0 length(body))
+-                value :@byte Records\arena_description\fresh(arena Types\arena_to_ref_lmx\name(arena))
+-                if: copy = 0 || value = 0 || Names\arena_address_record\bind(arena value word) != 0
+-                    return: 0
+-                made_cells :@@ (cast: (@@) copy\storage)
+-                Memory\destination_source_count\copy(made_cells cells length(body) * sizeof(@))
+-                made_cells[1] := value
+-                return: copy
+         ---
+         arena_slot_depth_to_ref_lmx:
+             arena :@KernelArena
+@@ -1060,10 +1031,6 @@
+                 Memory\address\free(nexts)
+                 return: answer
+         ---
+-        arena_square_to_int:
+-            arena :@KernelArena
+-            square :@KernelLmx
+-            return: int
+         ---
+         arena_value_name:
+             arena :@KernelArena
+diff -ruN tree/lmx-dev/kernel-3/kernel/conversion_index.lm2 all9/lmx-dev/kernel-3/kernel/conversion_index.lm2
+--- a/lmx-dev/kernel-3/kernel/conversion_index.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/conversion_index.lm2	2026-12-25 12:59:17.505380129 -0300
+@@ -132,6 +132,3 @@
+             @@: head index
+             row :@KernelLmx
+         ---
+-        head_to_size_t:
+-            head :@@
+-            return: size_t
+diff -ruN tree/lmx-dev/kernel-3/kernel/exchange.lm2 all9/lmx-dev/kernel-3/kernel/exchange.lm2
+--- a/lmx-dev/kernel-3/kernel/exchange.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/exchange.lm2	2026-12-25 12:59:17.509698365 -0300
+@@ -120,14 +120,6 @@
+             arena :@KernelArena
+             return: ulong
+             # the moment of the nearest expiry, 0 for none: a Thread that waits for a letter wakes by then
+-            nearest:
+-                soonest :ulong 0
+-                at :@ExchangeWait (cast: (@ExchangeWait) arena\waits)
+-                while: at != 0
+-                    if: at\expiry != 0 && at\told = 0 && at\late != 0 && (soonest = 0 || at\expiry < soonest)
+-                        soonest := at\expiry
+-                    at := at\next
+-                return: soonest
+         ---
+         item_to_ref_lmx:
+             item :@KernelLmx
+diff -ruN tree/lmx-dev/kernel-3/kernel/executor.lm2 all9/lmx-dev/kernel-3/kernel/executor.lm2
+--- a/lmx-dev/kernel-3/kernel/executor.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/executor.lm2	2026-12-25 12:59:17.511291563 -0300
+@@ -31,32 +31,6 @@
+             return: @KernelLmx
+             parent_arena_arena:
+                 @KernelArena: parent_arena arena
+-                allocation:
+-                    parent :@KernelLmx 0
+-                    if: parent_arena != 0 && parent_arena\root != 0
+-                        roots :@KernelRootFields (cast: (@KernelRootFields) parent_arena\root\storage)
+-                        parent := (cast: (@KernelLmx) (roots\thread)@)
+-                    if: arena != 0 && arena\root != 0
+-                        roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+-                        thread :@KernelLmx (cast: (@KernelLmx) (roots\thread)@)
+-                        if: thread != 0
+-                            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+-                            if: fields != 0
+-                                # leaving the stub also takes R0 out of the stub's registry
+-                                if: (fields\parent)@ = parent && parent != 0
+-                                    Thread\parent_child\remove(parent thread)
+-                                if: (fields\mail)@ != 0
+-                                    ThreadMail\arena_item\close(arena thread)
+-                                ---
+-                            ---
+-                        ---
+-                    if: parent != 0
+-                        fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(parent)
+-                        if: fields != 0 && (fields\mail)@ != 0
+-                            ThreadMail\arena_item\close(parent_arena parent)
+-                        ---
+-                    Ownership\arena\release(arena)
+-                    Ownership\arena\release(parent_arena)
+                 ---
+             open:
+                 if: turn_limit = 0U || close_limit = 0U || close_limit >= Clock\size_t\half()
+@@ -297,52 +271,6 @@
+                 return: int
+                 # The stages after the watchdog is armed. Each runs once: a stage whose bit is set is skipped on a retry, and a
+                 # refusal keeps the bits of the stages that completed. The deadline is the absolute one stored at the first arm.
+-                stages:
+-                    fields :@ExecutorFields item_to_ref_ExecutorFields\fields(item)
+-                    @KernelArena:
+-                        arena := (cast: (@KernelArena) (fields\arena)@)
+-                        parent_arena := (cast: (@KernelArena) (fields\parent_arena)@)
+-                    @KernelLmx: thread := (cast: (@KernelLmx) (fields\thread)@), parent := (cast: (@KernelLmx) (fields\parent)@)
+-                    @ThreadFields:
+-                        thread_fields := Thread\item_to_ref_ThreadFields\fields(thread)
+-                        parent_fields := Thread\item_to_ref_ThreadFields\fields(parent)
+-                    # keep changes the capacity row of the stub's Array and no membership; it is atomic, so a refusal leaves the row
+-                    # unchanged and its bit stays clear
+-                    if: ((fields\progress)@ & bit\keep) = 0
+-                        if: Thread\parent_child\keep(parent thread) != Thread\status\ok
+-                            return: 1
+-                        (fields\keeps)@ := (fields\keeps)@ + 1
+-                        (fields\progress)@ := (fields\progress)@ + bit\keep
+-                    # R0 stops once: its running flag is committed by this stage and not again
+-                    if: ((fields\progress)@ & bit\stop) = 0
+-                        Memory\flag_value\store(thread_fields\running 0)
+-                        (fields\stops)@ := (fields\stops)@ + 1
+-                        (fields\progress)@ := (fields\progress)@ + bit\stop
+-                    # the per-child pass is resumable (R8). Its wait for R0's children runs in one_level (settle.lm2): each child's lane must end,
+-                    # and a child whose own limit has passed since its stop refuses this stage with overdue. The absolute deadline, stored at the
+-                    # first arm and never re-armed, bounds the whole close (the watchdog aborts when it passes), not this wait alone
+-                    if: ((fields\progress)@ & bit\levels) = 0
+-                        # overdue is passed up as itself (close returns it); any other refusal of the level pass is 1
+-                        level_outcome :int Settle\item_arena_deadline\one_level(thread arena deadline)
+-                        if: level_outcome = Settle\status\overdue
+-                            return: level_outcome
+-                        if: level_outcome != 0
+-                            return: 1
+-                        (fields\progress)@ := (fields\progress)@ + bit\levels
+-                    # the mailbox of the stub closes: the preflight checked it
+-                    if: ((fields\progress)@ & bit\mail_parent) = 0
+-                        if: (parent_fields\mail)@ != 0 && ThreadMail\arena_item\shut(parent_arena parent) != Post\status\ok
+-                            return: 1
+-                        (fields\progress)@ := (fields\progress)@ + bit\mail_parent
+-                    # R0 is given back: its entry takes the facts of R0's end and is retired, then R0 is given back; nothing after this touches R0 except the
+-                    # the settle of R0 is the close's last act, after R0 is ready and the watchdog is disarmed (see close)
+-                    if: ((fields\progress)@ & bit\retired) = 0
+-                        # an entry retired by an earlier step (its driver gave R0 back) is not read again
+-                        if: Executor\thread_to_ref_lmx\entry(thread) = 0
+-                            if: Thread\item_to_int\retire(thread) != Thread\status\ok || Thread\item_to_int\relinquish(thread) != Thread\status\ok
+-                                return: 1
+-                        (fields\progress)@ := (fields\progress)@ + bit\retired
+-                    return: 0
+                 ---
+             close:
+                 fields :@ExecutorFields item_to_ref_ExecutorFields\fields(item)
+diff -ruN tree/lmx-dev/kernel-3/kernel/executor_mail.lm2 all9/lmx-dev/kernel-3/kernel/executor_mail.lm2
+--- a/lmx-dev/kernel-3/kernel/executor_mail.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/executor_mail.lm2	2026-12-25 12:59:17.511937531 -0300
+@@ -197,37 +197,7 @@
+                     arena :@KernelArena
+                     item :@KernelLmx
+                     return: int
+-                    valid:
+-                        description :@KernelLmx Retention\owner_value\read(arena, (cast: (@byte) item))
+-                        if: description = 0
+-                            return: 0
+-                        fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+-                        if: fields\family != Types\arena_to_ref_lmx\characters(arena) || (fields\target)@ != Types\arena_to_ref_lmx\character(arena)
+-                            return: 0
+-                        if: length(item) = 0U
+-                            return: 1
+-                        return: Collection\arena_address_count\find(arena, (cast: (@byte) item\storage), length(item)) != 0
+                     ---
+-                exit:
+-                    if: arena_item_count\structure(arena, graph, sizeof(ExecutorEnvelopeFields) / sizeof(@)) = 0
+-                        return: 0
+-                    envelope :@ExecutorEnvelopeFields (cast: (@ExecutorEnvelopeFields) graph\storage)
+-                    sender_type :@KernelLmx Retention\owner_value\read(arena, (cast: (@byte) envelope\sender))
+-                    if: sender_type = 0
+-                        return: 0
+-                    sender_shape :@KernelTypeFields (cast: (@KernelTypeFields) sender_type\storage)
+-                    if: sender_shape\family != Types\arena_to_ref_lmx\pointer(arena) || (sender_shape\target)@ != Types\arena_to_ref_lmx\message(arena) || (envelope\sender)@ != sender
+-                        return: 0
+-                    payload :@KernelLmx envelope\payload
+-                    if: arena_item_count\structure(arena, payload, sizeof(ExecutorExitFields) / sizeof(@)) = 0
+-                        return: 0
+-                    actual :@ExecutorExitFields (cast: (@ExecutorExitFields) payload\storage)
+-                    # the letter is R0's own data: what its three fields hold decides whether it is the exit Message
+-                    if: Retention\owner_value\read(arena, (cast: (@byte) actual\code)) != Types\arena_to_ref_lmx\integer(arena)
+-                        return: 0
+-                    if: arena_item\valid(arena actual\standard_output) = 0 || arena_item\valid(arena actual\standard_error) = 0
+-                        return: 0
+-                    return: payload
+                 ---
+             payload_out_err:
+                 payload :@KernelLmx
+diff -ruN tree/lmx-dev/kernel-3/kernel/graph_put.lm2 all9/lmx-dev/kernel-3/kernel/graph_put.lm2
+--- a/lmx-dev/kernel-3/kernel/graph_put.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/graph_put.lm2	2026-12-25 12:59:20.848502818 -0300
+@@ -498,9 +498,6 @@
+                 return: 0
+             ---
+             # a pointer that is null: a record of the pointer TYPE that holds no address, named by the text
+-            null:
+-                empty :@ 0
+-                return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena Types\arena_to_ref_lmx\pointer(put\arena) @empty)) name)
+             ---
+         put_type_name:
+             put :@GraphPutState
+@@ -511,9 +508,6 @@
+             empty:
+                 return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description\fresh(put\arena GraphPut\arena_held_index\type(put\arena put\held type))) name)
+             # a pointer that is null: a record of the TYPE of number type that holds no address, named by the text
+-            null:
+-                empty :@ 0
+-                return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @empty)) name)
+             ---
+         put_type_address_name:
+             put :@GraphPutState
+@@ -533,13 +527,6 @@
+             name :@char
+             return: int
+             # a pointer to the byte at offset of the object of number target, made before: a record of the TYPE of number type that holds that address, named by the text
+-            pointer:
+-                if: target >= put\count
+-                    put\failed := put\failed + 1
+-                    return: 1
+-                pointed :@ put\objects[target]
+-                at :@ (cast: (@) ((cast: (@char) pointed) + offset))
+-                return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @at)) name)
+             ---
+         put_type_target_storage_offset_name:
+             put :@GraphPutState
+@@ -548,13 +535,6 @@
+             name :@char
+             return: int
+             # a pointer to the byte at offset of the storage of the Array of number target, made before: a record of the TYPE of number type that holds that address, named by the text
+-            pointer:
+-                if: target >= put\count
+-                    put\failed := put\failed + 1
+-                    return: 1
+-                pointed :@KernelLmx (cast: (@KernelLmx) put\objects[target])
+-                at :@ (cast: (@) ((cast: (@char) pointed\storage) + offset))
+-                return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena GraphPut\arena_held_index\type(put\arena put\held type) @at)) name)
+             ---
+         put_chars_count:
+             put :@GraphPutState
+@@ -595,13 +575,6 @@
+             name :@char
+             return: int
+             # a pointer to the byte at offset of the object of number target, made before: a record of the pointer TYPE that holds that address, named by the text
+-            pointer:
+-                if: target >= put\count
+-                    put\failed := put\failed + 1
+-                    return: 1
+-                pointed :@ put\objects[target]
+-                at :@ (cast: (@) ((cast: (@char) pointed) + offset))
+-                return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena Types\arena_to_ref_lmx\pointer(put\arena) @at)) name)
+             ---
+         put_target_storage_offset_name:
+             put :@GraphPutState
+@@ -609,13 +582,6 @@
+             name :@char
+             return: int
+             # a pointer to the byte at offset of the storage of the Array of number target, made before: a record of the pointer TYPE that holds that address, named by the text
+-            pointer:
+-                if: target >= put\count
+-                    put\failed := put\failed + 1
+-                    return: 1
+-                pointed :@KernelLmx (cast: (@KernelLmx) put\objects[target])
+-                at :@ (cast: (@) ((cast: (@char) pointed\storage) + offset))
+-                return: GraphPut\put_object_text\cell(put (cast: (@) Records\arena_description_source\write(put\arena Types\arena_to_ref_lmx\pointer(put\arena) @at)) name)
+             ---
+         put_address_name:
+             put :@GraphPutState
+@@ -1066,24 +1032,6 @@
+             size_t: number index
+             return: int
+             ---
+-        put_number_index_address:
+-            put :@GraphPutState
+-            size_t: number index
+-            address :size_t
+-            return: int
+-            ---
+-        put_number_index_target_offset:
+-            put :@GraphPutState
+-            size_t: number index
+-            size_t: target offset
+-            return: int
+-            ---
+-        put_number_index_target_offset_storage:
+-            put :@GraphPutState
+-            size_t: number index
+-            size_t: target offset
+-            return: int
+-            ---
+         arena_axes_size_t_size_t_int:
+             arena :@KernelArena
+             axes :@KernelLmx
+diff -ruN tree/lmx-dev/kernel-3/kernel/l1_text.lm2 all9/lmx-dev/kernel-3/kernel/l1_text.lm2
+--- a/lmx-dev/kernel-3/kernel/l1_text.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/l1_text.lm2	2026-12-25 12:59:17.534955780 -0300
+@@ -313,18 +313,6 @@
+             grow:
+                 extra :size_t
+                 return: int
+-                ensure:
+-                    if: used + extra + 1U <= room
+-                        return: 0
+-                    wider :size_t ((used + extra + 1U) * 2U)
+-                    grown :@char (cast: (@char) Memory\count_size\allocate(wider 1U))
+-                    if: grown = 0
+-                        return: 1
+-                    Memory\destination_source_count\copy(grown out used)
+-                    Memory\address\free(out)
+-                    out := grown
+-                    room := wider
+-                    return: 0
+             ---
+             bytes:
+                 text :@char
+diff -ruN tree/lmx-dev/kernel-3/kernel/lower_text.lm2 all9/lmx-dev/kernel-3/kernel/lower_text.lm2
+--- a/lmx-dev/kernel-3/kernel/lower_text.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/lower_text.lm2	2026-12-25 12:59:17.538699676 -0300
+@@ -168,8 +168,4 @@
+                     return: LowerOut\text_char_to_int\put(text '`')
+                 return: LowerOut\text_bytes_count_to_int\add(text bytes count)
+         ---
+-        text_text_start_bytes_indent_to_int:
+-            @LowerText: text other
+-            size_t: start bytes indent
+-            return: int
+         ---
+diff -ruN tree/lmx-dev/kernel-3/kernel/manager.lm2 all9/lmx-dev/kernel-3/kernel/manager.lm2
+--- a/lmx-dev/kernel-3/kernel/manager.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/manager.lm2	2026-12-25 12:59:17.539317320 -0300
+@@ -58,16 +58,6 @@
+             item_owner:
+                 @KernelLmx: item owner
+                 return: int
+-                bind:
+-                    fields :@ManagerFields item_to_ref_ManagerFields\fields(item)
+-                    if: fields = 0 || Message\item_to_int\is_thread(owner) = 0
+-                        return: status\invalid
+-                    if: (fields\owner)@ != 0 && (fields\owner)@ != owner
+-                        return: status\invalid
+-                    (fields\owner)@ := owner
+-                    if: (fields\cursor)@ > Thread\item_to_size_t\count(owner)
+-                        (fields\cursor)@ := 0U
+-                    return: status\ok
+                 ---
+             add:
+                 fields :@ManagerFields item_to_ref_ManagerFields\fields(item)
+@@ -113,11 +103,6 @@
+         item_to_size_t:
+             item :@KernelLmx
+             return: size_t
+-            count:
+-                fields :@ManagerFields item_to_ref_ManagerFields\fields(item)
+-                if: fields = 0
+-                    return: 0U
+-                return: Thread\item_to_size_t\count((cast: (@KernelLmx) (fields\owner)@))
+             ---
+         item_now:
+             item :@KernelLmx
+diff -ruN tree/lmx-dev/kernel-3/kernel/numbers.lm2 all9/lmx-dev/kernel-3/kernel/numbers.lm2
+--- a/lmx-dev/kernel-3/kernel/numbers.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/numbers.lm2	2026-12-25 12:59:17.544095711 -0300
+@@ -1079,11 +1079,6 @@
+                     return: 0
+                 return: (cast: (int) at)
+         ---
+-        buffer_count_value_to_int:
+-            buffer :@char
+-            count :size_t
+-            value :ldouble
+-            return: int
+         ---
+         # THE DIGITS OF A FLOATING VALUE, by integer arithmetic alone: no printf and no parse of the machine that writes, so one value is
+         # written the same on every machine (fable_pc, 22 December 2026). A number is taken apart into sign, mantissa and power of
+diff -ruN tree/lmx-dev/kernel-3/kernel/operand.lm2 all9/lmx-dev/kernel-3/kernel/operand.lm2
+--- a/lmx-dev/kernel-3/kernel/operand.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/operand.lm2	2026-12-25 12:59:17.544608085 -0300
+@@ -15,19 +15,8 @@
+             prefix :int 2
+             suffix :int 4
+         ---
+-        arena_slot_to_lmx:
+-            arena :@KernelArena
+-            slot :@@
+-            return: @KernelLmx
+         ---
+-        arena_data_name_to_int:
+-            arena :@KernelArena
+-            @KernelLmx: data name
+-            return: int
+         ---
+-        row_to_int:
+-            row :@ExpressionSign
+-            return: int
+         ---
+         arena_name_to_int:
+             arena :@KernelArena
+@@ -45,12 +34,3 @@
+             return: int
+             # Candidate availability is checked only after the frontend selected
+             # adjacency/fixity. It cannot turn an unspaced binary sign into infix.
+-            usage:
+-                if: left = Operand\class\value
+-                    if: right = Operand\class\value && (allowed & Operand\uses\infix) != 0
+-                        return: Operand\uses\infix
+-                    if: (allowed & Operand\uses\suffix) != 0
+-                        return: Operand\uses\suffix
+-                if: right = Operand\class\value
+-                    return: allowed & Operand\uses\prefix
+-                return: 0
+diff -ruN tree/lmx-dev/kernel-3/kernel/orphan.lm2 all9/lmx-dev/kernel-3/kernel/orphan.lm2
+--- a/lmx-dev/kernel-3/kernel/orphan.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/orphan.lm2	2026-12-25 12:59:17.546102285 -0300
+@@ -26,10 +26,6 @@
+         ledger_to_ref_OrphanFields:
+             ledger :@KernelLmx
+             return: @OrphanFields
+-            fields:
+-                if: ledger = 0 || length(ledger) != sizeof(OrphanFields) / sizeof(@) || ledger\storage = 0
+-                    return: 0
+-                return: (cast: (@OrphanFields) ledger\storage)
+             ---
+         ledger_to_size_t:
+             ledger :@KernelLmx
+diff -ruN tree/lmx-dev/kernel-3/kernel/process_deadline.lm2 all9/lmx-dev/kernel-3/kernel/process_deadline.lm2
+--- a/lmx-dev/kernel-3/kernel/process_deadline.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/process_deadline.lm2	2026-12-25 12:59:17.550977872 -0300
+@@ -71,28 +71,4 @@
+             return: int
+             returned:
+                 return: int
+-                expire:
+-                    Platform\text\abort("lmx: the overall close deadline expired with the close still running; aborting rather than returning a partially closed runtime\n")
+-                    return: 1
+                 ---
+-            watch:
+-                item :@KernelLmx
+-                item := (cast: (@KernelLmx) payload)
+-                if: item = 0 || item\storage = 0 || length(item) != sizeof(ProcessDeadlineFields) / sizeof(@)
+-                    return: 1
+-                fields :@ProcessDeadlineFields (cast: (@ProcessDeadlineFields) item\storage)
+-                limit :size_t (fields\deadline)@
+-                while: Memory\flag\acquire(fields\signaled) = 0
+-                    remaining :size_t 0U
+-                    if: (fields\deadline)@ != 0U
+-                        remaining := Clock\deadline_now_to_size_t\milliseconds(limit Clock\size_t\now())
+-                    if: remaining = 0U
+-                        break
+-                    if: remaining > 10U
+-                        remaining := 10U
+-                    if: Platform\ms\milliseconds((cast: (uint) remaining)) != 0
+-                        break
+-                    ---
+-                if: Memory\flag\acquire(fields\signaled) != 0
+-                    return: 0
+-                return: returned\expire()
+diff -ruN tree/lmx-dev/kernel-3/kernel/records.lm2 all9/lmx-dev/kernel-3/kernel/records.lm2
+--- a/lmx-dev/kernel-3/kernel/records.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/records.lm2	2026-12-25 12:59:17.554377543 -0300
+@@ -339,9 +339,6 @@
+             @: place source
+             bytes :size_t
+             return: @
+-            taken:
+-                Memory\destination_source_count\copy(place source bytes)
+-                return: place
+         ---
+         # sys.changeParent(item, parent) of the program (LMX_semantics 13.6; interpreter.lm2 refuses the same change): the walk up from parent by the header parent
+         # meets item where item would become its own ancestor, and then the program stops with the interpreter's words and exit 16, writing nothing; any other change
+@@ -403,11 +400,6 @@
+                     return: 0
+                 return: arena_description_source\write(arena description 0)
+             ---
+-        arena_value_source:
+-            arena :@KernelArena
+-            value :@byte
+-            source :@
+-            return: int
+         ---
+         value_destination_capacity:
+             value :@byte
+diff -ruN tree/lmx-dev/kernel-3/kernel/retention.lm2 all9/lmx-dev/kernel-3/kernel/retention.lm2
+--- a/lmx-dev/kernel-3/kernel/retention.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/retention.lm2	2026-12-25 12:59:17.555937619 -0300
+@@ -252,21 +252,6 @@
+                 arena :@KernelArena
+                 records :@KernelLmx
+                 return: int
+-                memory:
+-                    rows :@@ (cast: (@@) records\storage)
+-                    index :size_t 0U
+-                    while: index < length(records)
+-                        row :@KernelLmx (cast: (@KernelLmx) rows[index])
+-                        fields :@RetentionVisitFields (cast: (@RetentionVisitFields) row\storage)
+-                        description :@KernelLmx (cast: (@KernelLmx) (fields\description)@)
+-                        # a record without payload is the arena's one record of its description, made outside any branch
+-                        shared :int 0
+-                        if: description != 0
+-                            shared := (cast: (int) (Types\item\bytes(description) = 0U))
+-                        if: shared = 0 && Collection\arena_address_count\find(arena, (cast: (@byte) (fields\value)@), 1U) != 0
+-                            return: 1
+-                        index += 1U
+-                    return: 0
+                 ---
+             check:
+                 if: arena = 0 || arena\root = 0 || branch = 0
+diff -ruN tree/lmx-dev/kernel-3/kernel/service.lm2 all9/lmx-dev/kernel-3/kernel/service.lm2
+--- a/lmx-dev/kernel-3/kernel/service.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/service.lm2	2026-12-25 12:59:17.561202043 -0300
+@@ -99,11 +99,6 @@
+                     return: 0U
+                 return: (fields\count)@
+             ---
+-        service_index:
+-            service :@KernelLmx
+-            index :size_t
+-            return: @KernelLmx
+-            ---
+         service_address_to_size_t:
+             service :@KernelLmx
+             address :@
+diff -ruN tree/lmx-dev/kernel-3/kernel/static.lm2 all9/lmx-dev/kernel-3/kernel/static.lm2
+--- a/lmx-dev/kernel-3/kernel/static.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/static.lm2	2026-12-25 12:59:17.564676938 -0300
+@@ -574,11 +574,6 @@
+                 # a number written in base 8 or 16 has the TYPE of its base (C99 6.4.4.1) and is not open; the lone `0` is the zero
+                 return: (cast: (int) (ending = 0 && (radix = 10U || count - at = 1U)))
+         ---
+-        arena_type_result_to_int:
+-            arena :@KernelArena
+-            type :@KernelLmx
+-            result :@StaticValue
+-            return: int
+         ---
+         arena_type_operand_result_to_int:
+             arena :@KernelArena
+diff -ruN tree/lmx-dev/kernel-3/kernel/thread.lm2 all9/lmx-dev/kernel-3/kernel/thread.lm2
+--- a/lmx-dev/kernel-3/kernel/thread.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/thread.lm2	2026-12-25 12:59:17.568157332 -0300
+@@ -135,17 +135,6 @@
+                 if: fields = 0
+                     return: 0
+                 return: (cast: (@KernelLmx) (fields\slot)@)
+-            next:
+-                parent :@KernelLmx
+-                parent := item_to_ref_lmx\parent(item)
+-                size_t: index count
+-                index := 0U
+-                count := item_to_size_t\count(parent)
+-                while: index < count
+-                    if: item_index\at(parent index) = item
+-                        return: item_index\at(parent, index + 1U)
+-                    index += 1U
+-                return: 0
+             ---
+         item_to_ref_KernelArena:
+             item :@KernelLmx
+diff -ruN tree/lmx-dev/kernel-3/kernel/unit.lm2 all9/lmx-dev/kernel-3/kernel/unit.lm2
+--- a/lmx-dev/kernel-3/kernel/unit.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/unit.lm2	2026-12-25 12:59:17.573129672 -0300
+@@ -609,14 +609,6 @@
+                 refused@ := longer
+                 return: 0
+         ---
+-        state_root_to_int:
+-            state :@WalkState
+-            root :@KernelLmx
+-            key :@LowerText
+-            return: int
+-            # the unit by reach (opus, 19 December: the executor of sys\compile starts at S and writes what the calls reach, each method once): the methods named by LMX_FLAT_START go on the work list of the
+-            # state, each method that is written puts the callees of its calls on it (Walk reached), and the loop ends where the list is written. Each group has a sink of its own, with its header and DATA, and the
+-            # sinks are put together by module at the end, the modules and the groups in the order they were first reached. 0, or 1 where
+         # memory is short or a start names no method. The operator's route reads no environment (U4,
+         # dev/k3-actors/fable/SILENT-LOSSES-20261220.md: the product depends on its arguments alone): the seam calls the method below with
+         # no start; `reach` is the shadow's test's (tests/walk_shadow.lm2), which names its starts by LMX_FLAT_START
+diff -ruN tree/lmx-dev/kernel-3/kernel/unit_check.lm2 all9/lmx-dev/kernel-3/kernel/unit_check.lm2
+--- a/lmx-dev/kernel-3/kernel/unit_check.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/unit_check.lm2	2026-12-25 12:59:17.573938130 -0300
+@@ -6,10 +6,6 @@
+ # after the product was taken for good, or not at all where the program is never linked.
+ immutable:
+     UnitCheck:
+-        text_count_to_int:
+-            text :@char
+-            count :size_t
+-            return: int
+         ---
+         text_count_first_width_to_int:
+             text :@char
+diff -ruN tree/lmx-dev/kernel-3/kernel/unit_text.lm2 all9/lmx-dev/kernel-3/kernel/unit_text.lm2
+--- a/lmx-dev/kernel-3/kernel/unit_text.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/unit_text.lm2	2026-12-25 12:59:17.574933521 -0300
+@@ -8,10 +8,6 @@
+ immutable:
+     UnitText:
+         import: @layout
+-        unit_start_to_int:
+-            unit :@LowerText
+-            start :size_t
+-            return: int
+         ---
+         unit_text_to_int:
+             unit :@LowerText
+diff -ruN tree/lmx-dev/kernel-3/kernel/walk.lm2 all9/lmx-dev/kernel-3/kernel/walk.lm2
+--- a/lmx-dev/kernel-3/kernel/walk.lm2	2026-12-25 11:04:08.000000000 -0300
++++ b/lmx-dev/kernel-3/kernel/walk.lm2	2026-12-25 12:59:17.579657215 -0300
+@@ -4468,13 +4468,6 @@
+             return: int
+             # whether the conversion table has a route from the TYPE of the actual at value to the TYPE of the input declared at formal («To convert a primitive, a method uses a permitted route from its actor's
+             # conversion table. Without such a route, the conversion is rejected», LMX_semantics :229): 1 where it has one, or where one of the two TYPEs is not known here; 0 otherwise
+-            routed:
+-                # `@u` of an Array, or a pointer place, goes to an input written `@[]T` (LMX_semantics :1983): the walk reads the input's TYPE as the Array's, so the pointer
+-                # is told by the declarations
+-                if: Walk\state_array_cell_to_int\kind(state formal) = 2 && (Walk\state_array_name_to_int\addressed(state value) != 0 || Walk\state_array_name_to_int\declared(state value) = 2)
+-                    return: 1
+-                into :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state formal)
+-                return: Walk\state_route_into_to_int\routed_into(state into value)
+         ---
+         state_slot_at_to_ref_lmx:
+             state :@WalkState

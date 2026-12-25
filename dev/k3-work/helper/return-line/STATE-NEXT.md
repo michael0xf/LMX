@@ -23,3 +23,12 @@ Read this first when continuing. Everything here is measured; nothing on main, t
 
 - Address row: conversion_table.lm2 about 224-226; admission addressed at admission.lm2 675-690; the route at walk.lm2 about 7283-7298.
 - Analysis: return-line/ROUTE-AND-MODEL-25DEC.md; trial: return-line/TRIAL-ADDRESS-ROW-25DEC.md.
+
+## Step 1 result (25 Dec, late; helper)
+
+- The translator's own words for refused_return_structure (trial run tool.out): "a form is not written yet: name Some" in RefusedReturnStructure\run, exit 15.
+- The path: origin/main walk.lm2, lines 10832-10833 (found by content, not by a number from an older base):
+  `if: Walk\state_word_to_int\undeclared(state name) != 0` then refuse "the name is not declared" (a rule, exit 11); otherwise `return: Walk\state_form_to_int\note(state "name")` (not written yet, exit 15).
+- Cause: Some is declared, so the undeclared test is 0, and the branch writes the not-written note for a declared name used as a value.
+- Candidate fix (not written, not tested): for a declared name that is a Structure TYPE in a return into a non-pointer result, refuse with the route words of walk.lm2 ~7298 ("the conversion table has no route from the TYPE of the value to the TYPE of the result"), exit 11. The branch may not have the return's result at hand: check how the return branch reaches this word (the operand is asked through the word path) before choosing the place.
+- Then: generations of the trial tree, refused_return_structure must read 11, lawful_return_type 0, and the families (step 2).

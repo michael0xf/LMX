@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# refused_return_structure.lm2 (helper, 25 December 2026): a method whose declared result is int returns the name of a Structure. A reference
+# to a Structure has no conversion route to int, so the translator refuses it by the route's own words (exit 11). Expected: refused:11.
+RefusedReturnStructure:
+    import: @layout
+    return: int
+    Some:
+        a :int 3
+    run:
+        return: Some

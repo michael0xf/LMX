@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# lawful_return_type.lm2 (helper, 25 December 2026): a method whose declared result is a reference to a TYPE returns int, which is the TYPE
+# int. This is lawful: the operand's TYPE is a reference to a TYPE, and the declared result is a reference to a TYPE, so a route exists. The
+# returned reference is not null, so run returns 0. Expected: 0.
+LawfulReturnType:
+    import: @layout
+    return: int
+    ints:
+        return: @KernelLmx
+        pick:
+            return: int
+    run:
+        t :@KernelLmx LawfulReturnType\ints\pick()
+        if: t = 0
+            return: 1
+        return: 0

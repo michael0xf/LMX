@@ -685,3 +685,5 @@ interpreter_turns_hold	interpreter_turns_hold.lm2	TurnsHold\run	0	a Thread whose
 interpreter_bigint	../programs/interpreter_bigint.lm2	-	0	packages: numbers; bigint in the interpreter: locals, an input, a result, the signs, a made Thread
 interpreter_alias_chain	interpreter_alias_chain.lm2	InterpreterAliasChain\run	0	the alias chain of seventeen (lawful, resolved) and the cycle of two (refused by name, the words of the interpreter)
 refused_return_type	../programs/refused_return_type.lm2	RefusedReturnType\run	refused:11	return: int in CODE is a TYPE, not a value: the translator refuses it by name (red today: exit 24, the TYPE record address as the value)
+refused_return_structure	../programs/refused_return_structure.lm2	RefusedReturnStructure\run	refused:11	return: Some, a Structure, in a method whose result is int: no conversion route, refused by its words
+lawful_return_type	../programs/lawful_return_type.lm2	LawfulReturnType\run	0	return: int in a method whose result is a reference to a TYPE: lawful, a route exists

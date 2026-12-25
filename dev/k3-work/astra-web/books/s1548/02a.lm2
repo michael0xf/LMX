@@ -1,0 +1,14 @@
+Sample:
+    n :int 8
+Checks:
+    item :@
+    return: int
+    accept:
+        return: item\n > 0
+Use:
+    op :@
+    test: op @(Checks\accept)
+Probe:
+    return: int
+    run:
+        return: satisfies(@Sample, @Sample, @Use)

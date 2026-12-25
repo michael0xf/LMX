@@ -1,0 +1,15 @@
+State:
+    count :int 0
+immutable: Reader:
+    return: int
+    read:
+        local :int 3
+        State\count += local
+        return: State\count
+Probe:
+    return: int
+    run:
+        n :int length(@(Reader\read))
+        if: 0
+            Reader\read()
+        return: State\count

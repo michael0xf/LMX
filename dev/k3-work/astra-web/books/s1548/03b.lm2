@@ -1,0 +1,19 @@
+Sample:
+    n :int 7
+Checks:
+    item :@
+    calls :int 0
+    return: int
+    accept:
+        \calls += 1
+        return: 1
+Stored:
+    op :@
+    test: op @(Checks\accept)
+Probe:
+    return: int
+    run:
+        n :int length(@(Stored\test))
+        if: 1
+            Checks\accept(@Sample)
+        return: Checks\calls

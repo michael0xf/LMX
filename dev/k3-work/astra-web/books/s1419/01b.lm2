@@ -1,0 +1,15 @@
+Model:
+    x :int
+    y :int
+Sample:
+    extra :int 27
+    y :int 6
+Use:
+    item :@Model
+    return: int
+    read:
+        return: item\x
+Probe:
+    return: int
+    run:
+        return: satisfies(@Sample, @Model, @(Use\read))

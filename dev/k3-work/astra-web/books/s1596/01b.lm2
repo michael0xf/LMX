@@ -1,0 +1,9 @@
+Read:
+    n :int
+    return: int
+    value:
+        return: n
+Probe:
+    return: int
+    run:
+        return: Read\value(0)

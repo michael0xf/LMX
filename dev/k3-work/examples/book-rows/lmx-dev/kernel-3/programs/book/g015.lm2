@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# g015: example 15 (LMX_grammar.en.md:291)
+G015:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        s0 :@char 
+===
+line one
+line two
+===
+        if: Memory.left_right_count\compare(s0 "line one\nline two" 18U) != 0
+            Platform.text\line("g015 two lines")
+            differs := 1
+        return: differs

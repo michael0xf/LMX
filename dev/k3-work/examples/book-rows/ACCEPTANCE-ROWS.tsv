@@ -1,0 +1,89 @@
+block_e064	../programs/book/e064.lm2	E064\run	0	the author's block, example 64 (LMX_semantics.en.md:186)
+block_e065	../programs/book/e065.lm2	E065\run	0	the author's block, example 65 (LMX_semantics.en.md:402)
+block_e066	../programs/book/e066.lm2	E066\run	0	the author's block, example 66 (LMX_semantics.en.md:420)
+block_e067	../programs/book/e067.lm2	E067\run	0	the author's block, example 67 (LMX_semantics.en.md:427)
+block_e068	../programs/book/e068.lm2	E068\run	0	the author's block, example 68 (LMX_semantics.en.md:439)
+block_e069	../programs/book/e069.lm2	E069\run	0	the author's block, example 69 (LMX_semantics.en.md:450)
+block_e070	../programs/book/e070.lm2	E070\run	0	the author's block, example 70 (LMX_semantics.en.md:461)
+block_e071	../programs/book/e071.lm2	E071\run	0	the author's block, example 71 (LMX_semantics.en.md:475)
+block_e072	../programs/book/e072.lm2	E072\run	0	the author's block, example 72 (LMX_semantics.en.md:491)
+block_e073	../programs/book/e073.lm2	E073\run	0	the author's block, example 73 (LMX_semantics.en.md:519); the book names no value here: it translates and runs
+block_e075	../programs/book/e075.lm2	E075\run	0	the author's block, example 75 (LMX_semantics.en.md:681); the book names no value here: it translates and runs
+block_e076	../programs/book/e076.lm2	E076\run	0	the author's block, example 76 (LMX_semantics.en.md:697)
+block_e079_path	../programs/book/e079_path.lm2	E079_PATH\run	0	the author's block, example 79 (LMX_semantics.en.md:941)
+block_e082	../programs/book/e082.lm2	E082\run	0	the author's block, example 82 (LMX_semantics.en.md:1047); the book names no value here: it translates and runs
+block_e083	../programs/book/e083.lm2	E083\run	0	the author's block, example 83 (LMX_semantics.en.md:1059); the book names no value here: it translates and runs
+block_e084	../programs/book/e084.lm2	E084\run	0	the author's block, example 84 (LMX_semantics.en.md:1073); the book names no value here: it translates and runs
+block_e085	../programs/book/e085.lm2	E085\run	0	the author's block, example 82 (LMX_semantics.en.md:1047); example 85 (LMX_semantics.en.md:1083)
+block_e087	../programs/book/e087.lm2	E087\run	0	the author's block, example 87 (LMX_semantics.en.md:1129)
+block_e088	../programs/book/e088.lm2	E088\run	0	the author's block, example 88 (LMX_semantics.en.md:1171); the book names no value here: it translates and runs
+block_e089	../programs/book/e089.lm2	E089\run	0	the author's block, example 89 (LMX_semantics.en.md:1287)
+block_e090	../programs/book/e090.lm2	E090\run	0	the author's block, example 89 (LMX_semantics.en.md:1287); example 90 (LMX_semantics.en.md:1332)
+block_e091	../programs/book/e091.lm2	E091\run	0	the author's block, example 92 (LMX_semantics.en.md:1387)
+block_e091_iterate	../programs/book/e091_iterate.lm2	E091_ITERATE\run	0	the author's block, example 89 (LMX_semantics.en.md:1287); example 91 (LMX_semantics.en.md:1346)
+block_e092	../programs/book/e092.lm2	E092\run	0	the author's block, example 93 (LMX_semantics.en.md:1407)
+block_e095	../programs/book/e095.lm2	E095\run	0	the author's block, example 96 (LMX_semantics.en.md:1571)
+block_e096	../programs/book/e096.lm2	E096\run	0	the author's block, example 98 (LMX_semantics.en.md:1769)
+block_e097	../programs/book/e097.lm2	E097\run	0	the author's block, example 99 (LMX_semantics.en.md:1810); the book names no value here: it translates and runs
+block_e098	../programs/book/e098.lm2	E098\run	0	the author's block, example 100 (LMX_semantics.en.md:1859)
+block_e100	../programs/book/e100.lm2	E100\run	0	the author's block, example 102 (LMX_semantics.en.md:2029)
+block_e101	../programs/book/e101.lm2	E101\run	0	the author's block, example 103 (LMX_semantics.en.md:2071)
+block_e102	../programs/book/e102.lm2	E102\run	0	the author's block, example 104 (LMX_semantics.en.md:2187); the book names no value here: it translates and runs
+block_e103	../programs/book/e103.lm2	E103\run	0	the author's block, example 105 (LMX_semantics.en.md:2216)
+block_e105	../programs/book/e105.lm2	E105\run	0	the author's block, example 58 (LMX_grammar.en.md:1100); example 107 (LMX_semantics.en.md:2257)
+block_e106	../programs/book/e106.lm2	E106\run	0	the author's block, example 108 (LMX_semantics.en.md:2278)
+block_e107	../programs/book/e107.lm2	E107\run	0	the author's block, example 108 (LMX_semantics.en.md:2278); example 109 (LMX_semantics.en.md:2295)
+block_e109	../programs/book/e109.lm2	E109\run	0	the author's block, example 111 (LMX_semantics.en.md:2316)
+block_e110	../programs/book/e110.lm2	E110\run	0	the author's block, example 112 (LMX_semantics.en.md:2472)
+block_e111	../programs/book/e111.lm2	E111\run	0	the author's block, example 113 (LMX_semantics.en.md:2484)
+block_e116	../programs/book/e116.lm2	E116\run	0	the author's block, example 118 (LMX_semantics.en.md:2980); the book names no value here: it translates and runs
+block_e117	../programs/book/e117.lm2	E117\run	0	the author's block, example 119 (LMX_semantics.en.md:3640)
+block_e118	../programs/book/e118.lm2	E118\run	0	the author's block, example 120 (LMX_semantics.en.md:3657)
+block_e119	../programs/book/e119.lm2	E119\run	0	the author's block, example 121 (LMX_semantics.en.md:3733)
+block_e120	../programs/book/e120.lm2	E120\run	0	the author's block, example 122 (LMX_semantics.en.md:3758)
+block_e121	../programs/book/e121.lm2	E121\run	0	the author's block, example 123 (LMX_semantics.en.md:3801)
+block_e123	../programs/book/e123.lm2	E123\run	0	the author's block, example 125 (LMX_semantics.en.md:3882)
+block_e124	../programs/book/e124.lm2	E124\run	0	the author's block, example 126 (LMX_semantics.en.md:3911)
+block_g007	../programs/book/g007.lm2	G007\run	0	the author's block, example 7 (LMX_grammar.en.md:200)
+block_g008	../programs/book/g008.lm2	G008\run	0	the author's block, example 8 (LMX_grammar.en.md:222)
+block_g009	../programs/book/g009.lm2	G009\run	0	the author's block, example 9 (LMX_grammar.en.md:236)
+block_g011	../programs/book/g011.lm2	G011\run	0	the author's block, example 11 (LMX_grammar.en.md:258)
+block_g012	../programs/book/g012.lm2	G012\run	0	the author's block, example 12 (LMX_grammar.en.md:264)
+block_g013	../programs/book/g013.lm2	G013\run	0	the author's block, example 13 (LMX_grammar.en.md:273)
+block_g014	../programs/book/g014.lm2	G014\run	0	the author's block, example 14 (LMX_grammar.en.md:280)
+block_g015	../programs/book/g015.lm2	G015\run	0	the author's block, example 15 (LMX_grammar.en.md:291)
+block_g016	../programs/book/g016.lm2	G016\run	0	the author's block, example 16 (LMX_grammar.en.md:302)
+block_g023	../programs/book/g023.lm2	G023\run	0	the author's block, example 23 (LMX_grammar.en.md:436)
+block_g024	../programs/book/g024.lm2	G024\run	0	the author's block, example 24 (LMX_grammar.en.md:443)
+block_g030	../programs/book/g030.lm2	G030\run	0	the author's block, example 30 (LMX_grammar.en.md:565)
+block_g031	../programs/book/g031.lm2	G031\run	0	the author's block, example 31 (LMX_grammar.en.md:582)
+block_g032	../programs/book/g032.lm2	G032\run	0	the author's block, example 32 (LMX_grammar.en.md:601)
+block_g034	../programs/book/g034.lm2	G034\run	0	the author's block, example 34 (LMX_grammar.en.md:637); the book names no value here: it translates and runs
+block_g044	../programs/book/g044.lm2	G044\run	0	the author's block, example 44 (LMX_grammar.en.md:839)
+block_g047	../programs/book/g047.lm2	G047\run	0	the author's block, example 47 (LMX_grammar.en.md:878)
+block_g049	../programs/book/g049.lm2	G049\run	0	the author's block, example 49 (LMX_grammar.en.md:909)
+block_g060	../programs/book/g060.lm2	G060\run	0	the author's block, example 60 (LMX_grammar.en.md:1178)
+block_g061	../programs/book/g061.lm2	G061\run	0	the author's block, example 61 (LMX_grammar.en.md:1195)
+block_g062	../programs/book/g062.lm2	G062\run	0	the author's block, example 62 (LMX_grammar.en.md:1210)
+block_g063	../programs/book/g063.lm2	G063\run	0	the author's block, example 63 (LMX_grammar.en.md:1222)
+block_p_e067_remaining	../programs/book/p_e067_remaining.lm2	P_E067_REMAINING\run	0	the author's block, p_e067_remaining (part: the two cells by the path Object\int are not compared): example 67 (LMX_semantics.en.md:427)
+block_p_e072_alone	../programs/book/p_e072_alone.lm2	P_E072_ALONE\run	0	the author's block, example 72 (LMX_semantics.en.md:491); the book names no value here: it translates and runs
+block_p_e076_normal	../programs/book/p_e076_normal.lm2	P_E076_NORMAL\run	0	the author's block, p_e076_normal (part: the example's line without `, sequential := linear(...)`): example 76 (LMX_semantics.en.md:697)
+block_p_e079_path	../programs/book/p_e079_path.lm2	P_E079_PATH\run	0	the author's block, example 79 (LMX_semantics.en.md:941)
+block_p_e080_nocall	../programs/book/p_e080_nocall.lm2	P_E080_NOCALL\run	0	the author's block, p_e080_nocall (part: without the `call(...)` line; steps is then 7): example 80 (LMX_semantics.en.md:977)
+block_p_e081_alone	../programs/book/p_e081_alone.lm2	P_E081_ALONE\run	0	the author's block, example 81 (LMX_semantics.en.md:1002)
+block_p_e081_noconst	../programs/book/p_e081_noconst.lm2	P_E081_NOCONST\run	0	the author's block, example 81 (LMX_semantics.en.md:1002)
+block_p_e092_checked	../programs/book/p_e092_checked.lm2	P_E092_CHECKED\run	0	the author's block, p_e092_checked (the cell result points to is read before `return: 0`): example 93 (LMX_semantics.en.md:1407)
+block_p_e099_elements	../programs/book/p_e099_elements.lm2	P_E099_ELEMENTS\run	0	the author's block, p_e099_nothrows (part: without the example's `throws:` line): example 101 (LMX_semantics.en.md:2001)
+block_p_e099_nothrows	../programs/book/p_e099_nothrows.lm2	P_E099_NOTHROWS\run	0	the author's block, p_e099_nothrows (part: without the example's `throws:` line): example 101 (LMX_semantics.en.md:2001)
+block_p_e101_alone	../programs/book/p_e101_alone.lm2	P_E101_ALONE\run	0	the author's block, example 103 (LMX_semantics.en.md:2071); the book names no value here: it translates and runs
+block_p_e103_names	../programs/book/p_e103_names.lm2	P_E103_NAMES\run	0	the author's block, example 105 (LMX_semantics.en.md:2216), the block's `short` (a word of C99) named `brief`
+block_p_e106_alone	../programs/book/p_e106_alone.lm2	P_E106_ALONE\run	0	the author's block, example 108 (LMX_semantics.en.md:2278); the book names no value here: it translates and runs
+block_p_e109_alone	../programs/book/p_e109_alone.lm2	P_E109_ALONE\run	0	the author's block, example 111 (LMX_semantics.en.md:2316); the book names no value here: it translates and runs
+block_p_e112_alone	../programs/book/p_e112_alone.lm2	P_E112_ALONE\run	0	the author's block, example 114 (LMX_semantics.en.md:2522); the book names no value here: it translates and runs
+block_p_e115_alone	../programs/book/p_e115_alone.lm2	P_E115_ALONE\run	0	the author's block, example 117 (LMX_semantics.en.md:2958); the book names no value here: it translates and runs
+block_p_e124_f	../programs/book/p_e124_f.lm2	P_E124_F\run	0	the author's block, p_e124_f (part: the block without G): example 126 (LMX_semantics.en.md:3911)
+block_p_g008_char	../programs/book/p_g008_char.lm2	P_G008_CHAR\run	0	the author's block, example 8 (LMX_grammar.en.md:222)
+block_p_g042_call	../programs/book/p_g042_call.lm2	P_G042_CALL\run	0	the author's block, example 42 (LMX_grammar.en.md:791)
+block_p_g044_value	../programs/book/p_g044_value.lm2	P_G044_VALUE\run	0	the author's block, example 44 (LMX_grammar.en.md:839)
+block_p_g047_values	../programs/book/p_g047_values.lm2	P_G047_VALUES\run	0	the author's block, example 47 (LMX_grammar.en.md:878)

@@ -1,0 +1,29 @@
+include: "<stddef.h>"
+
+# g008: example 8 (LMX_grammar.en.md:222)
+G008:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        s0 :@char "hello"
+        if: Memory.left_right_count\compare(s0 "hello" 6U) != 0
+            Platform.text\line("g008 hello")
+            differs := 1
+        s1 :@char "line one\nline two"
+        if: Memory.left_right_count\compare(s1 "line one\nline two" 18U) != 0
+            Platform.text\line("g008 line break escape")
+            differs := 1
+        s2 :@char "quote: \" and backslash: \\"
+        if: Memory.left_right_count\compare(s2 "quote: \" and backslash: \\" 26U) != 0
+            Platform.text\line("g008 quote and backslash")
+            differs := 1
+        s3 :@char "octal A: \101; hex A: \x41; lambda: \u03BB"
+        if: Memory.left_right_count\compare(s3 "octal A: A; hex A: A; lambda: \316\273" 33U) != 0
+            Platform.text\line("g008 octal hex u03BB")
+            differs := 1
+        s4 :@char "grinning face: \U0001F600"
+        if: Memory.left_right_count\compare(s4 "grinning face: \360\237\230\200" 20U) != 0
+            Platform.text\line("g008 U0001F600")
+            differs := 1
+        return: differs

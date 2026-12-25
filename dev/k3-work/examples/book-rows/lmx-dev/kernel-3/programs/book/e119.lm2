@@ -1,0 +1,27 @@
+include: "<stddef.h>"
+
+# e119: example 121 (LMX_semantics.en.md:3733)
+Caller:
+    run:
+        x :int 5
+        Callee\work()
+        if: x != 5
+            Platform.text_code\line("e119 caller x, book 5" x)
+            Seen\differs := 1
+
+Callee:
+    context: x :int
+    work:
+        x := 9
+
+Seen:
+    differs :int 0
+
+E119:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        Caller\run()
+        differs := Seen\differs
+        return: differs

@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+
+# e070: example 70 (LMX_semantics.en.md:461)
+Arithmetic:
+    T :lmx
+    T:
+        a
+        b
+        c
+    return: T
+    calculate:
+        return: a * b + c
+
+E070:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int Arithmetic\calculate(2, 3, 4)
+        if: got != 10
+            Platform.text_code\line("e070 2 times 3 plus 4" (cast: (int) (got)))
+            differs := 1
+        return: differs

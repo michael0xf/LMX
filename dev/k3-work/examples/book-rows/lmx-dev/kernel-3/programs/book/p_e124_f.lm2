@@ -1,0 +1,27 @@
+include: "<stddef.h>"
+
+# p_e124_f (part: the block without G): example 126 (LMX_semantics.en.md:3911)
+F:
+    required: a :int 5
+    return: int
+    f:
+        return: a
+
+P_E124_F:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        a :int F\f(7)
+        if: a != 7
+            Platform.text_code\line("e124 f of 7, book 7" (cast: (int) (a)))
+            differs := 1
+        b :int F\f(a := 7)
+        if: b != 7
+            Platform.text_code\line("e124 f of a 7, book 7" (cast: (int) (b)))
+            differs := 1
+        c :int F\f(0)
+        if: c != 0
+            Platform.text_code\line("e124 f of 0, book 0" (cast: (int) (c)))
+            differs := 1
+        return: differs

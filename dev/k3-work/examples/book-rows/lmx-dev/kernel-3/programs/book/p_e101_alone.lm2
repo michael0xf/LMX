@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# p_e101_alone: example 103 (LMX_semantics.en.md:2071)
+A:
+    return: int
+    m:
+        values :[][3]int [1 2 3 4 5 6]
+        return: 0
+
+P_E101_ALONE:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        A\m()
+        return: differs

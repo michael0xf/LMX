@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# p_e081_noconst: example 81 (LMX_semantics.en.md:1002)
+D:
+    return: int
+    Inner(return: 7)
+    Call(return: Inner())
+
+P_E081_NOCONST:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int D\Call()
+        if: got != 7
+            Platform.text_code\line("e081 without const, book 7" (cast: (int) (got)))
+            differs := 1
+        return: differs

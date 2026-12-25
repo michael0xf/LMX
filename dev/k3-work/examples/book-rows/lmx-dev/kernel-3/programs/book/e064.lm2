@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+# e064: example 64 (LMX_semantics.en.md:186)
+E064:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        double:
+            x := 1.5
+            pending
+        margin :[3]double [1.5 2.5 3.5]
+        if: x != 1.5
+            Platform.text_code\line("e064 x, book 1.5" (cast: (int) (x)))
+            differs := 1
+        if: margin[0] != 1.5
+            Platform.text_code\line("e064 margin 0" (cast: (int) (margin[0])))
+            differs := 1
+        if: margin[2] != 3.5
+            Platform.text_code\line("e064 margin 2" (cast: (int) (margin[2])))
+            differs := 1
+        return: differs

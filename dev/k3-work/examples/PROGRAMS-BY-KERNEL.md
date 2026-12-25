@@ -113,7 +113,7 @@ One row a program, one column a kernel, its commit at the head. A cell is `VALUE
 | p_g042_call | VALUE | VALUE | VALUE | VALUE | VALUE | VALUE | VALUE | VALUE | VALUE | VALUE | VALUE |  |
 | p_g044_value | VALUE | VALUE | VALUE | VALUE | VALUE | VALUE | VALUE | VALUE | VALUE | VALUE | VALUE |  |
 | p_g047_values | VALUE | VALUE | VALUE | VALUE | VALUE | VALUE | VALUE | VALUE | VALUE | VALUE | VALUE |  |
-| r075_use | 15 a form is not written yet: name S1 in R075_USE\run | 15 a form is not written yet: name S1 in R075_USE\run | 15 a form is not written yet: name S1 in R075_USE\run | 15 a form is not written yet: name S1 in R075_USE\run | 15 every method is walked, for: the program has no C and text of its own beside it a form is not written yet: name S1 | 15 a form is not written yet: name S1 in R075_USE\run | 15 a form is not written yet: name S1 in R075_USE\run | 15 a form is not written yet: name S1 in R075_USE\run | 15 a form is not written yet: name S1 in R075_USE\run | 15 a form is not written yet: name S1 in R075_USE\run | 15 a form is not written yet: name S1 in R075_USE\run |  |
+| r075_use | 15 a form is not written yet: name S1 in R075_USE\run | 15 a form is not written yet: name S1 in R075_USE\run | 15 a form is not written yet: name S1 in R075_USE\run | 15 a form is not written yet: name S1 in R075_USE\run | 15 every method is walked, for: the program has no C and text of its own beside it a form is not written yet: name S1 | 15 a form is not written yet: name S1 in R075_USE\run | 15 a form is not written yet: name S1 in R075_USE\run | 15 a form is not written yet: name S1 in R075_USE\run | 15 a form is not written yet: name S1 in R075_USE\run | 15 a form is not written yet: name S1 in R075_USE\run | 15 a form is not written yet: name S1 in R075_USE\run | refused, as the book says |
 | r079_body | 15 a form is not written yet: name x in R079_BODY\run | 15 a form is not written yet: name x in R079_BODY\run | 15 a form is not written yet: name x in R079_BODY\run | 15 a form is not written yet: name x in R079_BODY\run | 15 every method is walked, for: the program has no C and text of its own beside it a form is not written yet: name x | 15 a form is not written yet: name x in R079_BODY\run | 15 a form is not written yet: name x in R079_BODY\run | 15 a form is not written yet: name x in R079_BODY\run | 15 a form is not written yet: name x in R079_BODY\run | 15 a form is not written yet: name x in R079_BODY\run | 15 an input of the group has no TYPE text for the header of its functions at the name x |  |
 | r081 | 11 return: value in a method whose group describes no result return in D\const\Inner | 11 return: value in a method whose group describes no result return in D\const\Inner | 11 return: value in a method whose group describes no result return in D\const\Inner | 11 return: value in a method whose group describes no result return in D\const\Inner | 11 every method is walked, for: the program has no C and text of its own beside it return: value in a method whose group describes no result return | 11 return: value in a method whose group describes no result return in D\const\Inner | 11 return: value in a method whose group describes no result return in D\const\Inner | 11 return: value in a method whose group describes no result return in D\const\Inner | 11 return: value in a method whose group describes no result return in D\const\Inner | 11 return: value in a method whose group describes no result return in D\const\Inner | 11 return: value in a method whose group describes no result return in D\const\Inner | refused, as the book says |
 | r106_short | 11 a step of a path takes a physical field: the field stands under a modifier, which the path has to name double in R106_SHORT\run | 11 a step of a path takes a physical field: the field stands under a modifier, which the path has to name double in R106_SHORT\run | 11 a step of a path takes a physical field: the field stands under a modifier, which the path has to name double in R106_SHORT\run | 11 a step of a path takes a physical field: the field stands under a modifier, which the path has to name double in R106_SHORT\run | 11 every method is walked, for: the program has no C and text of its own beside it a step of a path takes a physical field: the field stands under a modifier, which the path has to name double | 11 a step of a path takes a physical field: the field stands under a modifier, which the path has to name double in R106_SHORT\run | 11 a step of a path takes a physical field: the field stands under a modifier, which the path has to name double in R106_SHORT\run | 11 a step of a path takes a physical field: the field stands under a modifier, which the path has to name double in R106_SHORT\run | 11 a step of a path takes a physical field: the field stands under a modifier, which the path has to name double in R106_SHORT\run | 11 a step of a path takes a physical field: the field stands under a modifier, which the path has to name double in R106_SHORT\run | 11 a step of a path takes a physical field: the field stands under a modifier, which the path has to name double in R106_SHORT\run | refused, as the book says |
@@ -124,15 +124,15 @@ One row a program, one column a kernel, its commit at the head. A cell is `VALUE
 
 ## Counts
 
-- d91c2a732: VALUE 64, 15 36, 11 7, book 7, blank 2
-- c51e2fbb9: VALUE 66, 15 34, 11 7, book 7, blank 2
-- f472c8b6b: VALUE 66, 15 34, 11 7, book 7, blank 2
-- 2716ce893: VALUE 66, 15 36, 11 5, book 7, blank 2
-- 0d859c8d2: VALUE 68, 15 31, 11 5, book 7, other 3, blank 2
-- 8355c3dd6: VALUE 71, 15 29, 11 6, book 7, other 2, blank 1
-- a7bdfaeef: VALUE 74, 15 28, 11 4, book 7, other 2, blank 1
-- e1d4a6e47: VALUE 77, 15 27, 11 3, book 7, other 1, blank 1
-- c81693b3d: VALUE 80, 15 24, 11 3, book 7, other 1, blank 1 (kept from the table: its run output is gone)
-- 5fed73496: VALUE 80, 15 24, 11 3, book 7, other 1, blank 1 (kept from the table: its run output is gone)
-- 0e2ced3a1: VALUE 89, 15 17, 11 2, book 7, other 1
-- reachable aim: 109 of 116 programs; the 7 refused as the book says are counted apart, as book
+- d91c2a732: VALUE 64, 15 35, 11 7, book 8, blank 2
+- c51e2fbb9: VALUE 66, 15 33, 11 7, book 8, blank 2
+- f472c8b6b: VALUE 66, 15 33, 11 7, book 8, blank 2
+- 2716ce893: VALUE 66, 15 35, 11 5, book 8, blank 2
+- 0d859c8d2: VALUE 68, 15 30, 11 5, book 8, other 3, blank 2
+- 8355c3dd6: VALUE 71, 15 28, 11 6, book 8, other 2, blank 1
+- a7bdfaeef: VALUE 74, 15 27, 11 4, book 8, other 2, blank 1
+- e1d4a6e47: VALUE 77, 15 26, 11 3, book 8, other 1, blank 1
+- c81693b3d: VALUE 80, 15 23, 11 3, book 8, other 1, blank 1 (kept from the table: its run output is gone)
+- 5fed73496: VALUE 80, 15 23, 11 3, book 8, other 1, blank 1 (kept from the table: its run output is gone)
+- 0e2ced3a1: VALUE 89, 15 16, 11 2, book 8, other 1
+- reachable aim: 108 of 116 programs; the 8 refused as the book says are counted apart, as book

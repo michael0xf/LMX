@@ -1,0 +1,28 @@
+include: "<stddef.h>"
+
+# e120: example 122 (LMX_semantics.en.md:3758)
+Context:
+    context: x :int
+    Worker:
+        work:
+            x := 9
+
+Caller:
+    run:
+        context: x :int 5
+        Context\Worker\work()
+        if: x != 9
+            Platform.text_code\line("e120 caller x, book 9" x)
+            Seen\differs := 1
+
+Seen:
+    differs :int 0
+
+E120:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        Caller\run()
+        differs := Seen\differs
+        return: differs

@@ -1,0 +1,21 @@
+include: "<stddef.h>"
+
+# p_e080_nocall (part: without the `call(...)` line; steps is then 7): example 80 (LMX_semantics.en.md:977)
+Counter:
+    steps :int 0
+
+Step:
+    x :int 5
+    add:
+        Counter\steps := Counter\steps + x
+P_E080_NOCALL:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        Step\add()
+        Step\add(x := 2)
+        if: Counter\steps != 7
+            Platform.text_code\line("e080 two calls, 5 and 2" (cast: (int) (Counter\steps)))
+            differs := 1
+        return: differs

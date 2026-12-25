@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# g034: example 34 (LMX_grammar.en.md:637)
+#Draft:
+    title: "Draft"
+    pages: 12
+Published:
+    title: "First edition"
+
+G034:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        differs := 0
+        return: differs

@@ -14,3 +14,4 @@ p_e099_inside	refused, as the book says
 g001	my program's fault: `\place` names no field of the lexical scope (LMX_semantics :420), the refusal is right
 e112	reads no field by LMX_semantics :2415 «The `copy` syntax stays in the source graph» and :961 (not executed early); the author, 24 December: only the frame; do not mend it back — read through a call (case copy_merge_frame)
 e114	reads no field by LMX_semantics :2415 «The `copy` syntax stays in the source graph» and :961 (not executed early); the author, 24 December: only the frame; do not mend it back — read through a call (case copy_merge_frame); merge likewise
+r075_use	refused, as the book says

@@ -1084,13 +1084,13 @@ Exact `` `[*: 1:0]` `` is one identifier, including its backticks; its square ch
 
 The entire path is attached. Leading `\` selects lexical scope, as in `\state`. Standalone `\` denotes that scope and `@\` takes its address. So `a \ b` is three values, the middle one being the scope, and `a\ b` is an error.
 
-Every kernel package separates its first field with one dot and later steps with `\`: `math.cephes\sqrt`, `sys.c\layout`, `crypto.monocypher\crypto_aead_lock`. Import a package with `import: math.*`. Use `math.*`, `sys.*`, and likewise for other packages without a continuation.
+Every package and every source brought by `include` separates its first field with one dot and later steps with `\`: `math.cephes\sqrt`, `sys.c\layout`, `crypto.monocypher\crypto_aead_lock`, `Parser.read\line`. Import a package with `import: math.*`. Use `math.*`, `sys.*`, and likewise for other packages without a continuation.
 
 An ordinary user Structure with the same name retains its own paths, such as `net\layers`.
 
 One dot between an initial identifier and its first member is accepted for any identifier root: `library.member`, `library.member\child`, `import: library.*`. The known-package inventory does not restrict lexical parsing; name resolution determines whether the name exists and what it denotes.
 
-`include` brings the Structures of the named file into the [namespace](LMX_semantics.en.md#binding-places) where it is written; the graph keeps the written `include`, so a library is not copied into every actor that uses it. When that file declares a kernel package, its name is then an ordinary Structure of that namespace, and its fields are reached structurally: `include: "../math.lm2"` is followed by `math\transform\pffft\pffft_transform_t`. The same holds for every kernel package. Documentation and examples that do not include the package source write the first step with a dot, as in `math.sdl\case\double\x\sqrt`.
+`include` opens access to the Structures of the named file from the [namespace](LMX_semantics.en.md#binding-places) where it is written; the graph keeps the written `include`, so a library is not copied into every actor that uses it. What `include` brings is written like a package, with the dot at the first step, whether the file is a library of the kernel or the program's own: after `include: "../math.lm2"` one writes `math.transform\pffft\pffft_transform_t`, and after `include: "parts.lm2"`, a file that declares `Parser`, one writes `Parser.read\line`. A kernel package is written the same way with no `include`, as in `math.sdl\case\double\x\sqrt`. A name written with the dot is never hidden by an input, a field or a local of the same name.
 
 A repeated name is selected by a zero-based occurrence: `S\(number)field`. The whole `(number)field` head is retained, with the number expression and name or call inside. Count all same-named fields of the owner before testing type or callability. `S\ (number)field` and `S\(number) field` violate adjacency.
 

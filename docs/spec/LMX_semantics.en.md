@@ -211,11 +211,11 @@ Array assignment `destination := source` copies elements from `source` storage t
 <a id="system-receivers"></a>
 ### Auxiliary sys methods
 
-Every kernel package separates its first field with one dot: `sys.check(@S)`, `math.cephes\sqrt`, `crypto.monocypher\crypto_aead_lock`. Later steps keep `\`, for example `sys.c\layout`. Import such a package with `import: math.*`, `import: sys.*`, and the same form for every other root that is itself addressed with a dot.
+Every package and every source brought by `include` separates its first field with one dot: `sys.check(@S)`, `math.cephes\sqrt`, `crypto.monocypher\crypto_aead_lock`. Later steps keep `\`, for example `sys.c\layout`. Import such a package with `import: math.*`, `import: sys.*`, and the same form for every other root that is itself addressed with a dot.
 
-`include` brings the Structures of a file into the namespace where it is written; the graph keeps the written `include`. When that file declares the package, its name is then an ordinary Structure of that namespace: a named group of fields. A path to one of those fields stays structural and has no dot. In `numeric_extra_pffft.lm2`, `include: "../math.lm2"` is followed by `return: math\transform\pffft\pffft_transform_t`. The same rule applies to every kernel package.
+`include` opens access to the Structures of a file from the namespace where it is written; the graph keeps the written `include`. What it brings is written like a package, with the dot at the first step, whether the file is a library of the kernel or the program's own: `include: "../math.lm2"` is followed by `return: math.transform\pffft\pffft_transform_t`. The name before the dot is the Structure that the file declares at its root, not the name of the file. A name written with the dot is never hidden by an input, a field or a local of the same name.
 
-Documentation and examples that do not include that source name the package with a dot: `math.sdl\case\double\x\sqrt`. An ordinary Structure with the same name keeps its own path, such as `net\layers`. Lexical parsing does not consult the package inventory. Name resolution decides what the name denotes.
+A kernel package is written the same way with no `include`: `math.sdl\case\double\x\sqrt`. An ordinary Structure with the same name keeps its own path, such as `net\layers`. Lexical parsing does not consult the package inventory. Name resolution decides what the name denotes.
 
 | Task | Methods and description |
 | --- | --- |

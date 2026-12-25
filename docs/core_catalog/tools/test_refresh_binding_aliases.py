@@ -13,30 +13,30 @@ import refresh_binding_aliases as refresh
 
 
 def fixture():
-    lines = ["math:"]
+    lines = []
     entries = {}
     for library, prefix in (("cephes", "cephes"), ("sdl", "SDL")):
-        body = "math\\" + library + "\\double\\x\\sqrt"
-        signature = "math\\" + library + "\\" + prefix + "_double_x"
-        alias = "math\\" + library + "\\sqrt"
-        lines += ["    " + library + ":", "        double:", "            x:",
-                  "                double: x", "                return: double", "                sqrt:",
-                  "                    return: c." + prefix + "_sqrt(x)",
-                  "        " + prefix + "_double_x :: math\\" + library + "\\double\\x",
-                  "        @" + prefix + "_double_x: sqrt := " + body]
+        body = "math." + library + "\\double\\x\\sqrt"
+        signature = "math." + library + "\\" + prefix + "_double_x"
+        alias = "math." + library + "\\sqrt"
+        lines += [library + ":", "    double:", "        x:",
+                  "            double: x", "            return: double", "            sqrt:",
+                  "                return: c." + prefix + "_sqrt(x)",
+                  "    " + prefix + "_double_x :: math." + library + "\\double\\x",
+                  "    @" + prefix + "_double_x: sqrt := " + body]
         eid = "capi_" + library
         entries[eid] = {
             "id": eid, "component": "test:" + library, "symbol": prefix + "_sqrt",
-            "package": "math", "library": library, "library_path": "math\\" + library,
+            "package": "math", "library": library, "library_path": "math." + library,
             "adapter_file": "bindings/math.lm2", "signature_path": signature,
             "body_path": body, "data_path": body.rsplit("\\", 1)[0], "alias_path": alias,
             "prepared_binding_path": body,
-            "public_path": "math\\sqrt" if library == "sdl" else alias,
-            "default_path": "math\\sqrt" if library == "sdl" else "",
+            "public_path": "math.sqrt" if library == "sdl" else alias,
+            "default_path": "math.sqrt" if library == "sdl" else "",
             "data": [{"name": "x", "type": "double"}], "return": "double", "mode": "direct_scalar",
             "help_file": "bindings/help/test.md", "help_anchor": "method-" + eid, "old_routes": [body, alias],
         }
-    lines += ["    @math\\sdl\\SDL_double_x: sqrt := math\\sdl\\double\\x\\sqrt"]
+    lines += ["@math.sdl\\SDL_double_x: sqrt := math.sdl\\double\\x\\sqrt"]
     text = "\n".join(lines) + "\n"
     locations = adapters.source_locations(text)
     for row in entries.values():
@@ -49,12 +49,12 @@ def fixture():
 
 class BindingAliasTests(unittest.TestCase):
     def test_group_removal_preserves_library_references_and_recomputes_coordinates(self):
-        prefix = ("math:\n    lib:\n        @Unary:\n"
-                  "            a := math\\lib\\body\\a\n            b := math\\lib\\body\\b\n")
-        source = prefix + ("    @math\\lib\\Unary:\n        a := math\\lib\\a\n        b := math\\lib\\b\n")
-        previous = {"math\\" + name: {"signature": "math\\lib\\Unary", "target": "math\\lib\\" + name}
+        prefix = ("lib:\n    @Unary:\n"
+                  "        a := math.lib\\body\\a\n        b := math.lib\\body\\b\n")
+        source = prefix + ("@math.lib\\Unary:\n    a := math.lib\\a\n    b := math.lib\\b\n")
+        previous = {"math." + name: {"signature": "math.lib\\Unary", "target": "math.lib\\" + name}
                     for name in ("a", "b")}
-        current = {"math\\b": previous["math\\b"]}
+        current = {"math.b": previous["math.b"]}
         rendered, locations, digest = refresh.rewrite_aliases(source, previous, current)
         self.assertEqual(rendered, prefix + "    @math\\lib\\Unary: b := math\\lib\\b\n")
         self.assertEqual(locations["math\\b"], 6)

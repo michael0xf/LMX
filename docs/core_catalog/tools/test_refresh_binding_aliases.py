@@ -10,6 +10,7 @@ import unittest
 import build_adapter_drafts as adapters
 import refresh_argument_types as types
 import refresh_binding_aliases as refresh
+from package_notation import source_path
 
 
 def fixture():
@@ -38,12 +39,12 @@ def fixture():
         }
     lines += ["@math.sdl\\SDL_double_x: sqrt := math.sdl\\double\\x\\sqrt"]
     text = "\n".join(lines) + "\n"
-    locations = adapters.source_locations(text)
+    locations = adapters.source_locations(text, "bindings/math.lm2")
     for row in entries.values():
         for field, path in (("body_line", "body_path"), ("data_line", "data_path"),
                             ("alias_line", "alias_path"), ("public_line", "public_path"),
                             ("library_line", "library_path"), ("prepared_line", "prepared_binding_path")):
-            row[field] = locations[row[path]]
+            row[field] = locations[source_path(row[path])]
     return entries, text
 
 
@@ -56,7 +57,7 @@ class BindingAliasTests(unittest.TestCase):
                     for name in ("a", "b")}
         current = {"math.b": previous["math.b"]}
         rendered, locations, digest = refresh.rewrite_aliases(source, previous, current)
-        self.assertEqual(rendered, prefix + "    @math\\lib\\Unary: b := math\\lib\\b\n")
+        self.assertEqual(rendered, prefix + "    @math.lib\\Unary: b := math.lib\\b\n")
         self.assertEqual(locations["math\\b"], 6)
         self.assertEqual(digest, refresh.digest(prefix.encode()))
         self.assertEqual(refresh.rewrite_aliases(rendered, current, previous)[0], source)
@@ -135,17 +136,17 @@ class BindingAliasRefreshTests(unittest.TestCase):
         for name in ("bindings/native/test.lmx", "bindings/help/test.md"):
             self.assertEqual(after[name], before[name])
         source = after["bindings/math.lm2"].decode()
-        self.assertIn("    @math\\sdl\\SDL_double_x:\n"
-                      "        sdl_sqrt := math\\sdl\\double\\x\\sqrt\n        sqrt := math\\sdl_sqrt\n", source)
-        self.assertIn("    @math\\cephes\\cephes_double_x: cephes_sqrt := math\\cephes\\double\\x\\sqrt\n", source)
+        self.assertIn("    @math.sdl\\SDL_double_x:\n"
+                      "        sdl_sqrt := math.sdl\\double\\x\\sqrt\n        sqrt := math.sdl_sqrt\n", source)
+        self.assertIn("    @math.cephes\\cephes_double_x: cephes_sqrt := math.cephes\\double\\x\\sqrt\n", source)
         current = json.loads(gzip.decompress(after[refresh.INDEX]))
-        locations = adapters.source_locations(source)
+        locations = adapters.source_locations(source, "bindings/math.lm2")
         for eid, row in current["entries"].items():
             self.assertEqual(row["data"], self.index["entries"][eid]["data"])
             self.assertEqual(row["body_path"], self.index["entries"][eid]["body_path"])
             for field, key in (("body_line", "body_path"), ("public_line", "public_path"),
                                ("alias_line", "alias_path"), ("prefixed_line", "prefixed_path")):
-                self.assertEqual(row[field], locations[row[key]])
+                self.assertEqual(row[field], locations[source_path(row[key])])
             self.assertEqual(current["legacy_paths"][row["prefixed_path"]], eid)
         self.assertEqual(report["scope"]["native_bodies_and_data"], "BYTE_IDENTICAL")
         self.assertEqual(report["counts"]["prefixed_references"], 2)

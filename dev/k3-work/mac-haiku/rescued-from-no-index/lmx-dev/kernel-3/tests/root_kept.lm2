@@ -1,0 +1,10 @@
+# the scope sign kept in a place (road 2): must come out whole
+include: "<stddef.h>"
+
+RootKept:
+    import: @layout
+    return: int
+    run:
+        r :@KernelLmx (cast: (@KernelLmx) @(\))
+        return: (cast: (int) (r = 0))
+end: RootKept

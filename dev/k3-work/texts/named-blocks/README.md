@@ -61,4 +61,4 @@ THE TRANSLATOR'S PART IS A FIRST SLICE: a block of written numbers, of other blo
 The words for `S1: 3 +` differ: the translator «the operation has no right operand», the interpreter «a value that is no number is not interpreted yet».
 The question of the block is asked in two places today (Walk expression, Interpreter expression) with one rule in both: to be made one when coder's function comes under the look-up.
 
-PROOF (RP19): in the queue, not ended.
+PROOF (RP19): running. named_blocks was RED in it at first by a check of my own, `type(NbS) != type(1)`: `type(…)` of a value that is no Array is not written in the translator at all, with a block or without (`type(2 + 3) != type(1)` is refused by the same words). The check is replaced by one of `sizeof`; the test then gives 0, and its twin that wants 84 for 85 gives 1. My first run of the compiled programs, before the proof, was worth nothing: its entry was spoiled by the shell, and the five refusals gave 0 in it too.

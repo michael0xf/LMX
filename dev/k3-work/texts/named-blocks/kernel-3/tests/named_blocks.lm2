@@ -48,7 +48,7 @@ NamedBlocks:
         NbWidth :int 3
         if: NbWidth + NbArea != 43
             return: 11
-        if: type(NbS) != type(1)
+        if: sizeof(NbQuarter * 1.0) != sizeof(double)
             return: 12
         return: 0
 end: NamedBlocks

@@ -30,7 +30,7 @@ RuntimeImports:
             while: i < length(body)
                 item :@@ cells + i
                 i := i + 1U
-                if: SljitEmit\cell_of\real(item) = 0
+                if: SljitEmit\cell_of\floating(item) = 0
                     continue
                 name :@KernelLmx Names\arena_slot\lookup(arena item)
                 if: name = 0 || Printer\arena_name_word\equals(arena name "import") = 0
@@ -56,7 +56,7 @@ RuntimeImports:
             while: i < length(sources)
                 slot :@@ cells + i
                 i := i + 1U
-                if: SljitEmit\cell_of\real(slot) = 0
+                if: SljitEmit\cell_of\floating(slot) = 0
                     continue
                 # Walk accepts @Name and K.*. Check the inner field as well:
                 # the head of @Name(...) alone cannot stand for its result.
@@ -113,7 +113,7 @@ RuntimeImports:
             while: at < count
                 item :@@ cells + at
                 at := at + 1U
-                if: SljitEmit\cell_of\real(item) = 0
+                if: SljitEmit\cell_of\floating(item) = 0
                     continue
                 name :@KernelLmx Names\arena_slot\lookup(arena item)
                 if: name = 0 || (arguments != 0 && arguments@ != 0) || Printer\arena_name\composite(arena name) != 0

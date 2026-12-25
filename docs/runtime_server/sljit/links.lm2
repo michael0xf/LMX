@@ -69,7 +69,7 @@ RuntimeLinks:
             while: at < length(parent)
                 item :@@ cells + at
                 at := at + 1U
-                if: SljitEmit\cell_of\real(item) = 0 || Names\arena_slot\lookup(arena item) != name
+                if: SljitEmit\cell_of\floating(item) = 0 || Names\arena_slot\lookup(arena item) != name
                     continue
                 if: found != 0 || Printer\arena_place\field(arena item) != Printer\field\frame || item@ = 0
                     return: 0
@@ -198,7 +198,7 @@ RuntimeLinks:
             while: at < length(actuals)
                 item :@@ cells + at
                 at := at + 1U
-                if: SljitEmit\cell_of\real(item) = 0
+                if: SljitEmit\cell_of\floating(item) = 0
                     continue
                 expected :@KernelLmx (cast: (@KernelLmx) row[5U + i])
                 category :int SljitEmit\kind\held(expected)

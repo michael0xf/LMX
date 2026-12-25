@@ -121,7 +121,7 @@ RuntimeSljit:
             while: i < length(row)
                 arg :@@ cells + i
                 i := i + 1U
-                if: SljitEmit\cell_of\real(arg) = 0
+                if: SljitEmit\cell_of\floating(arg) = 0
                     continue
                 if: Printer\arena_place\field(arena arg) != Printer\field\atom
                     return: 15
@@ -151,7 +151,7 @@ RuntimeSljit:
             while: at < length(group)
                 slot :@@ cells + at
                 at := at + 1U
-                if: SljitEmit\cell_of\real(slot) = 0
+                if: SljitEmit\cell_of\floating(slot) = 0
                     continue
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
                 field :int Printer\arena_place\field(arena slot)
